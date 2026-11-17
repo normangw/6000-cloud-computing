@@ -1,0 +1,11 @@
+pyspark==4.3.0
+pandas
+pyarrow
+pyyaml
+matplotlib
+statsmodels
+requests
+
+[dev]
+pytest
+ruff

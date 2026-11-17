@@ -1,0 +1,44 @@
+
+## Top 20 unmatched codes by units, 2023 (vs same-year ASP quarters)
+Empty DataFrame
+Columns: [HCPCS_Cd, desc, units, rows, spend_usd]
+Index: []
+
+## 10 largest J-codes by units 2023: unit-weighted Medicare allowed amt vs mean ASP payment limit (same-year quarters)
+HCPCS_Cd                                                                                                                                                                               desc          units  allowed_per_unit  asp_limit_mean  asp_min  asp_max dosage  ratio_allowed_to_limit
+   J0717 Injection, certolizumab pegol, 1 mg (code may be used for medicare when drug administered under the direct supervision of a physician, not for use when drug is self administered) 55,220,402.000             4.896           5.001    4.900    5.073   1 MG                   0.979
+   J0897                                                                                                                                                         Injection, denosumab, 1 mg 48,034,893.000            23.038          23.623   23.018   24.217   1 MG                   0.975
+   J1439                                                                                                                                             Injection, ferric carboxymaltose, 1 mg 46,709,069.000             1.098           1.121    1.102    1.134   1 MG                   0.980
+   J0585                                                                                                                                              Injection, onabotulinumtoxina, 1 unit 42,430,556.500             6.102           6.329    6.318    6.352 1 UNIT                   0.964
+   J0878                                                                                                                                                        Injection, daptomycin, 1 mg 34,330,175.700             0.051           0.052    0.040    0.078   1 MG                   0.986
+   J2777                                                                                                                                                  Injection, faricimab-svoa, 0.1 mg 33,436,398.500            36.330          37.189   36.573   37.672 0.1 MG                   0.977
+   J3262                                                                                                                                                       Injection, tocilizumab, 1 mg 30,446,775.600             5.824           5.987    5.860    6.188   1 MG                   0.973
+   J9271                                                                                                                                                     Injection, pembrolizumab, 1 mg 27,083,045.000            53.503          55.139   53.914   56.412   1 MG                   0.970
+   J1071                                                                                                                                            Injection, testosterone cypionate, 1 mg 25,753,851.000             0.029           0.030    0.029    0.032   1 MG                   0.972
+   J3111                                                                                                                                                  Injection, romosozumab-aqqg, 1 mg 21,005,979.500             9.935          10.142    9.897   10.367   1 MG                   0.980
+
+## Top 20 unmatched codes by units, 2024 (vs same-year ASP quarters)
+Empty DataFrame
+Columns: [HCPCS_Cd, desc, units, rows, spend_usd]
+Index: []
+
+## 10 largest J-codes by units 2024: unit-weighted Medicare allowed amt vs mean ASP payment limit (same-year quarters)
+HCPCS_Cd                                                                                                                                                                               desc          units  allowed_per_unit  asp_limit_mean  asp_min  asp_max dosage  ratio_allowed_to_limit
+   J1010                                                                                                                                        Injection, methylprednisolone acetate, 1 mg 74,842,825.500             0.127           0.130    0.119    0.138   1 MG                   0.977
+   J0717 Injection, certolizumab pegol, 1 mg (code may be used for medicare when drug administered under the direct supervision of a physician, not for use when drug is self administered) 61,123,645.000             4.538           4.637    4.456    4.816   1 MG                   0.979
+   J2777                                                                                                                                                  Injection, faricimab-svoa, 0.1 mg 52,964,777.000            34.370          35.151   34.247   36.092 0.1 MG                   0.978
+   J0897                                                                                                                                                         Injection, denosumab, 1 mg 48,156,716.000            25.408          26.024   25.189   26.960   1 MG                   0.976
+   J0585                                                                                                                                              Injection, onabotulinumtoxina, 1 unit 45,215,954.000             6.132           6.357    6.319    6.406 1 UNIT                   0.965
+   J2403                                                                                                                                        Chloroprocaine hcl ophthalmic, 3% gel, 1 mg 41,903,093.000             0.636           0.642    0.628    0.664   1 MG                   0.992
+   J1439                                                                                                                                             Injection, ferric carboxymaltose, 1 mg 38,342,118.000             1.094           1.117    1.094    1.147   1 MG                   0.980
+   J3262                                                                                                                                                       Injection, tocilizumab, 1 mg 35,790,556.400             5.861           6.018    5.950    6.120   1 MG                   0.974
+   J0174                                                                                                                                                    Injection, lecanemab-irmb, 1 mg 31,382,754.100             1.304           1.339    1.336    1.346   1 MG                   0.974
+   J3111                                                                                                                                                  Injection, romosozumab-aqqg, 1 mg 28,416,634.100            10.699          10.936   10.692   11.170   1 MG                   0.978
+
+## Part B to ASP match
+ year     ASP files used  drug rows (indiv, excl 90/91)  share rows matched             units  share units matched  allowed spend $bn  share spend matched
+ 2023 same-year quarters                         270528               1.000   865,744,193.300                1.000             14.617                1.000
+ 2023     all 9 quarters                         270528               1.000   865,744,193.300                1.000             14.617                1.000
+ 2024 same-year quarters                         272071               1.000 1,049,656,688.000                1.000             17.660                1.000
+ 2024     all 9 quarters                         272071               1.000 1,049,656,688.000                1.000             17.660                1.000
+RUNTIME_SEC 48.3

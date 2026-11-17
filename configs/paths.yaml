@@ -1,0 +1,26 @@
+# All data locations. To move to S3, set mode: s3 and fill s3.base (e.g. s3a://<BUCKET>/opan_project).
+mode: local
+local:
+  base: /home/ubuntu/opan_project
+s3:
+  # base: s3a://<BUCKET>/opan_project     # TODO: bucket name not provided yet
+  base: null
+# Folders relative to base (same layout locally and on S3)
+dirs:
+  raw: raw
+  interim: data/interim
+  analysis: data/analysis
+  tables: outputs/tables
+  figures: outputs/figures
+  docs: docs
+# Feasibility outputs reused (not re-downloaded)
+inputs:
+  partb_class: raw/partb_api            # partb_class_<year>.parquet, class codes, 2013-2024
+  partb_drugs: raw/partb_api_alldrugs   # all individual drug rows 2023, 2024
+  asp_all: outputs/asp_all.parquet      # nine ASP quarters, flags added
+spark:
+  master: "local[*]"                    # cluster URL would go here later (unused now)
+  cluster_master: null
+  driver_memory: 4g
+  shuffle_partitions: 16
+  spark_home: /home/ubuntu/spark-4.3.0-bin-hadoop3

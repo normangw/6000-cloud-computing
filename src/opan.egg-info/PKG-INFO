@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: opan
+Version: 0.1.0
+Summary: Part B drug choices, pharma payments and the ASP add-on (DSAN 6000 final project)
+Requires-Python: >=3.10
+Requires-Dist: pyspark==4.3.0
+Requires-Dist: pandas
+Requires-Dist: pyarrow
+Requires-Dist: pyyaml
+Requires-Dist: matplotlib
+Requires-Dist: statsmodels
+Requires-Dist: requests
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

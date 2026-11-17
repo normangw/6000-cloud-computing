@@ -1,0 +1,53 @@
+hcpcs         class  first_year_units  nonzero_pre_oct2022(<=2021)  units_2022 flag_2022Q4 flag_2023Q1 flag_2023Q4(Oct2023)
+Q5101    filgrastim            2015.0                         True  15370126.0          8%          8%                   8%
+Q5103    infliximab            2018.0                         True    188303.0          8%          8%                   8%
+Q5104    infliximab            2018.0                         True    329964.0 not flagged not flagged                   8%
+Q5107   bevacizumab            2019.0                         True    480025.0          8%          8%                   8%
+Q5108 pegfilgrastim            2018.0                         True     34919.0 not flagged          8%          not flagged
+Q5110    filgrastim            2019.0                         True   2696941.0          8%          8%                   8%
+Q5111 pegfilgrastim            2019.0                         True    107160.0 not flagged not flagged          not flagged
+Q5112   trastuzumab            2021.0                         True     14625.0          8%          8%                   8%
+Q5113   trastuzumab               NaN                        False         0.0          8%          8%                   8%
+Q5114   trastuzumab            2020.0                         True      2785.0          8%          8%                   8%
+Q5115     rituximab            2020.0                         True    280263.0          8%          8%                   8%
+Q5116   trastuzumab            2020.0                         True     54993.0          8%          8%                   8%
+Q5117   trastuzumab            2020.0                         True    117292.0          8%          8%                   8%
+Q5118   bevacizumab            2020.0                         True    665653.0          8%          8%                   8%
+Q5119     rituximab            2020.0                         True    988908.0          8%          8%                   8%
+Q5120 pegfilgrastim            2020.0                         True     79034.0 not flagged          8%               absent
+Q5121    infliximab            2020.0                         True     50012.5 not flagged          8%                   8%
+Q5122 pegfilgrastim            2021.0                         True    118275.0 not flagged not flagged          not flagged
+Q5123     rituximab            2021.0                         True     85188.0          8%          8%                   8%
+Q5125    filgrastim            2023.0                        False         0.0      absent      absent                   8%
+Q5126   bevacizumab            2023.0                        False         0.0      absent      absent                   8%
+Q5127 pegfilgrastim            2023.0                        False         0.0      absent      absent          not flagged
+Q5129   bevacizumab            2023.0                        False         0.0      absent      absent          not flagged
+Q5130 pegfilgrastim            2023.0                        False         0.0      absent      absent          not flagged
+Q5146   trastuzumab               NaN                        False         0.0      absent      absent               absent
+
+Biosimilars with nonzero individual-provider units in 2015-2021: 18
+flag_2022Q4 {'8%': 12, 'not flagged': 6}
+flag_2023Q4(Oct2023) {'8%': 14, 'not flagged': 3, 'absent': 1}
+
+By class (pre-existing, flag Oct 2022):
+flag_2022Q4    8%  not flagged
+class                         
+bevacizumab     2            0
+filgrastim      2            0
+infliximab      1            2
+pegfilgrastim   0            4
+rituximab       3            0
+trastuzumab     4            0
+
+By class (pre-existing, flag Oct 2023):
+flag_2023Q4(Oct2023)  8%  absent  not flagged
+class                                        
+bevacizumab            2       0            0
+filgrastim             2       0            0
+infliximab             3       0            0
+pegfilgrastim          0       1            3
+rituximab              3       0            0
+trastuzumab            4       0            0
+
+No units in any year: ['Q5113', 'Q5146']
+First nonzero in 2022: [] | 2023+: ['Q5125', 'Q5126', 'Q5127', 'Q5129', 'Q5130']

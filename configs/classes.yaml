@@ -1,0 +1,40 @@
+# Drug classes. Units are converted to the "current" billing unit of the class originator code.
+# Legacy conversions confirmed by code descriptions in the Part B files:
+#   J2505 "Injection, pegfilgrastim, 6 mg"  -> J2506 "... 0.5 mg": 1 unit of J2505 = 12 units of J2506
+#   J9310 "Injection, rituximab, 100 mg"    -> J9312 "... 10 mg"  : 1 unit of J9310 = 10 units of J9312
+classes:
+  infliximab:
+    unit: "10 mg"
+    originator: [{hcpcs: J1745, brand: Remicade}]
+    biosimilars: [{hcpcs: Q5103, brand: Inflectra}, {hcpcs: Q5104, brand: Renflexis}, {hcpcs: Q5121, brand: Avsola}]
+  trastuzumab:
+    unit: "10 mg"
+    originator: [{hcpcs: J9355, brand: Herceptin}]
+    biosimilars: [{hcpcs: Q5112, brand: Ontruzant}, {hcpcs: Q5114, brand: Ogivri}, {hcpcs: Q5116, brand: Trazimera}, {hcpcs: Q5117, brand: Kanjinti}]
+  bevacizumab:
+    unit: "10 mg"
+    originator: [{hcpcs: J9035, brand: Avastin}]
+    biosimilars: [{hcpcs: Q5107, brand: Mvasi}, {hcpcs: Q5118, brand: Zirabev}, {hcpcs: Q5126, brand: Alymsys}, {hcpcs: Q5129, brand: Vegzelma}]
+  rituximab:
+    unit: "10 mg"
+    originator: [{hcpcs: J9312, brand: Rituxan}, {hcpcs: J9310, brand: Rituxan, legacy: true, unit_multiplier: 10}]
+    biosimilars: [{hcpcs: Q5115, brand: Truxima}, {hcpcs: Q5119, brand: Ruxience}, {hcpcs: Q5123, brand: Riabni}]
+  filgrastim:
+    unit: "1 mcg"
+    originator: [{hcpcs: J1442, brand: Neupogen}]
+    biosimilars: [{hcpcs: Q5101, brand: Zarxio}, {hcpcs: Q5110, brand: Nivestym}, {hcpcs: Q5125, brand: Releuko}]
+  pegfilgrastim:
+    unit: "0.5 mg"
+    low_confidence_prices: true        # ASP limits unstable: originator $135 -> $31; biosimilars 1.0-9.8x originator
+    originator: [{hcpcs: J2506, brand: Neulasta}, {hcpcs: J2505, brand: Neulasta, legacy: true, unit_multiplier: 12}]
+    biosimilars: [{hcpcs: Q5108, brand: Fulphila}, {hcpcs: Q5111, brand: Udenyca}, {hcpcs: Q5120, brand: Ziextenzo}, {hcpcs: Q5122, brand: Nyvepria}, {hcpcs: Q5127, brand: Stimufend}, {hcpcs: Q5130, brand: Fylnetra}]
+dropped:
+  Q5113: "Herzuma: zero Part B rows in every year"
+  Q5146: "Hercessi: zero Part B rows and absent from all ASP files"
+design2:
+  exclude_classes: [pegfilgrastim]      # excluded from Design 2 treatment and intensity (low-confidence prices)
+  intensity_formula: "0.02 * originator_limit / 1.06 per billing unit"
+  reference_quarter: "2022Q4"
+filters:
+  entity_code: "I"                      # individual providers only
+  exclude_hcpcs_prefix: ["90", "91"]    # vaccines

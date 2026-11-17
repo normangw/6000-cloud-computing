@@ -1,0 +1,11 @@
+pyproject.toml
+src/opan/__init__.py
+src/opan/classes.py
+src/opan/config.py
+src/opan/qa.py
+src/opan/spark.py
+src/opan.egg-info/PKG-INFO
+src/opan.egg-info/SOURCES.txt
+src/opan.egg-info/dependency_links.txt
+src/opan.egg-info/requires.txt
+src/opan.egg-info/top_level.txt

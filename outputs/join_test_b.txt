@@ -1,0 +1,42 @@
+OP rows 15498687
+
+By recipient type:
++--------------------------------------------+-------+------+--------+------+
+|Covered_Recipient_Type                      |rows   |npis  |profiles|usd_m |
++--------------------------------------------+-------+------+--------+------+
+|Covered Recipient Teaching Hospital         |37388  |0     |0       |679.2 |
+|Covered Recipient Non-Physician Practitioner|5495656|336800|339595  |242.1 |
+|Covered Recipient Physician                 |9965643|651919|654047  |2503.0|
++--------------------------------------------+-------+------+--------+------+
+
+NPI null rows: 51278 | profile null rows: 37388
+NPI not 10 digits (non-null): 0
+Distinct NPIs: 984069 | distinct profile IDs: 988992
+Total USD: 3424344413.2221804 | median payment row: 20.4 | neg amounts: 0
+
+Part B individual class NPIs matched to Open Payments 2024 (any payment record):
+ partb_year         class  distinct_NPIs  with_OP2024_payment  share
+       2024           ALL           4407                 3885  0.882
+       2024    infliximab           1464                 1247  0.852
+       2024   trastuzumab             41                   38  0.927
+       2024   bevacizumab           2009                 1778  0.885
+       2024     rituximab            701                  626  0.893
+       2024    filgrastim            438                  410  0.936
+       2024 pegfilgrastim            735                  665  0.905
+       2023           ALL           4738                 4137  0.873
+       2023    infliximab           1465                 1235  0.843
+       2023   trastuzumab             66                   55  0.833
+       2023   bevacizumab           2094                 1819  0.869
+       2023     rituximab            746                  653  0.875
+       2023    filgrastim            471                  435  0.924
+       2023 pegfilgrastim            995                  911  0.916
+       2022           ALL           5124                 4379  0.855
+       2022    infliximab           1457                 1198  0.822
+       2022   trastuzumab            105                   90  0.857
+       2022   bevacizumab           2212                 1888  0.854
+       2022     rituximab            885                  773  0.873
+       2022    filgrastim            629                  561  0.892
+       2022 pegfilgrastim           1302                 1158  0.889
+
+Payment rows naming any product: 14152204 | rows naming a class brand/generic: 12907 | USD of those: 361070.18000000046
+RUNTIME_SEC 353.3

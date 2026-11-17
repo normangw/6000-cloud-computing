@@ -1,0 +1,70 @@
+== Raw Notes for odd cases
+hcpcs quarter                                           notes_raw
+Q5101  2022Q4                      8% of reference add-on applied
+Q5101  2023Q1                      8% of reference add-on applied
+Q5108  2023Q1                      8% of reference add-on applied
+Q5120  2023Q1                      8% of reference add-on applied
+Q5122  2023Q1                              Updated January 2024  
+Q5101  2023Q2                      8% of reference add-on applied
+Q5120  2023Q2                      8% of reference add-on applied
+Q5122  2023Q2                                Updated January 2024
+Q5125  2023Q2                                    Added April 2023
+Q5101  2023Q3                      8% of reference add-on applied
+Q5120  2023Q3                      8% of reference add-on applied
+Q5122  2023Q3                                Updated January 2024
+Q5125  2023Q3                      8% of reference add-on applied
+Q5101  2023Q4                      8% of reference add-on applied
+Q5125  2023Q4                      8% of reference add-on applied
+Q5101  2024Q1                      8% of reference add-on applied
+Q5125  2024Q1                      8% of reference add-on applied
+Q5101  2024Q2                      8% of reference add-on applied
+Q5122  2024Q2                      8% of reference add-on applied
+Q5125  2024Q2 Updated April 2025 - 8% of reference add-on applied
+Q5101  2024Q3                             AMP-based payment limit
+Q5125  2024Q3                             AMP-based payment limit
+
+== Class codes in no ASP file: ['Q5146']
+
+== Quarter-over-quarter change >40% in absolute value (volatility flag)
+hcpcs quarter   qoq
+J2506  2024Q2  1.17
+J2506  2024Q3 -0.50
+J2506  2024Q4 -0.44
+Q5101  2024Q1  0.88
+Q5101  2024Q3 -0.41
+Q5101  2024Q4  0.46
+Q5113  2024Q1  1.00
+Q5114  2024Q2  0.41
+Q5116  2024Q4  0.52
+Q5117  2024Q1 -0.45
+Q5120  2023Q3 -0.62
+
+== Biosimilar limit > originator limit by class (ratio >1 is unexpected for 8%-flagged)
+('infliximab', 'Q5104', ['2022Q4:1.39', '2023Q1:1.30', '2023Q2:1.07', '2023Q3:1.08'])
+('infliximab', 'Q5121', ['2022Q4:1.04'])
+('bevacizumab', 'Q5126', ['2023Q2:1.03'])
+('pegfilgrastim', 'Q5108', ['2022Q4:1.07', '2023Q1:1.01', '2023Q2:1.21', '2023Q3:1.30', '2023Q4:1.29', '2024Q1:2.42', '2024Q2:1.49', '2024Q3:2.68', '2024Q4:4.35'])
+('pegfilgrastim', 'Q5111', ['2022Q4:1.24', '2023Q1:1.02', '2023Q2:1.29', '2023Q3:1.46', '2023Q4:2.01', '2024Q1:2.41', '2024Q2:1.23', '2024Q3:3.01', '2024Q4:4.60'])
+('pegfilgrastim', 'Q5120', ['2022Q4:1.03'])
+('pegfilgrastim', 'Q5122', ['2022Q4:1.30', '2023Q1:1.06', '2023Q2:1.12', '2023Q3:1.17', '2023Q4:1.19', '2024Q1:1.23', '2024Q3:1.44', '2024Q4:3.10'])
+('pegfilgrastim', 'Q5127', ['2023Q4:4.66', '2024Q1:6.48', '2024Q2:3.14', '2024Q3:6.08', '2024Q4:9.81'])
+('pegfilgrastim', 'Q5130', ['2023Q4:2.79', '2024Q1:3.99', '2024Q2:1.82', '2024Q3:3.45', '2024Q4:5.64'])
+
+== Design 2 intensity = 0.02 x (originator limit /1.06) per billing unit, Oct 2022 file
+        class originator   unit  orig_limit_2022Q4  intensity_per_unit  add_on_6pct_per_unit(L*6/106)
+   infliximab      J1745  10 MG             35.022              0.6608                         1.9824
+  trastuzumab      J9355  10 MG             84.401              1.5925                         4.7774
+  bevacizumab      J9035  10 MG             69.722              1.3155                         3.9465
+    rituximab      J9312  10 MG             82.251              1.5519                         4.6557
+   filgrastim      J1442  1 MCG              0.987              0.0186                         0.0559
+pegfilgrastim      J2506 0.5 MG            131.414              2.4795                         7.4385
+
+== Spread over 9 quarters (originator limit) min/max
+          min      max
+hcpcs                 
+J1745  31.671   35.022
+J9355  77.940   84.401
+J9035  69.722   74.156
+J9312  77.314   82.251
+J1442   0.980    0.995
+J2506  31.144  135.166

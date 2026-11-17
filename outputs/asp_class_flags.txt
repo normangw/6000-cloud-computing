@@ -1,0 +1,146 @@
+== Description check (latest quarter)
+        class hcpcs       type                   short_desc dosage
+   infliximab J1745 originator Infliximab not biosimil 10mg  10 MG
+   infliximab Q5103 biosimilar         Injection, inflectra  10 MG
+   infliximab Q5104 biosimilar         Injection, renflexis  10 MG
+   infliximab Q5121 biosimilar           Inj. avsola, 10 mg  10 MG
+  trastuzumab J9355 originator Inj trastuzumab excl biosimi  10 MG
+  trastuzumab Q5112 biosimilar          Inj ontruzant 10 mg  10 MG
+  trastuzumab Q5113 biosimilar            Inj herzuma 10 mg  10 MG
+  trastuzumab Q5114 biosimilar             Inj ogivri 10 mg  10 MG
+  trastuzumab Q5116 biosimilar       Inj., trazimera, 10 mg  10 MG
+  trastuzumab Q5117 biosimilar        Inj., kanjinti, 10 mg  10 MG
+  trastuzumab Q5146 biosimilar                          NaN    NaN
+  bevacizumab J9035 originator        Bevacizumab injection  10 MG
+  bevacizumab Q5107 biosimilar              Inj mvasi 10 mg  10 MG
+  bevacizumab Q5118 biosimilar         Inj., zirabev, 10 mg  10 MG
+  bevacizumab Q5126 biosimilar            Inj alymsys 10 mg  10 MG
+  bevacizumab Q5129 biosimilar         Inj, vegzelma, 10 mg  10 MG
+    rituximab J9312 originator       Inj., rituximab, 10 mg  10 MG
+    rituximab Q5115 biosimilar            Inj truxima 10 mg  10 MG
+    rituximab Q5119 biosimilar          Inj ruxience, 10 mg  10 MG
+    rituximab Q5123 biosimilar           Inj. riabni, 10 mg  10 MG
+   filgrastim J1442 originator Inj filgrastim excl biosimil  1 MCG
+   filgrastim Q5101 biosimilar            Injection, zarxio  1 MCG
+   filgrastim Q5110 biosimilar                     Nivestym  1 MCG
+   filgrastim Q5125 biosimilar           Inj, releuko 1 mcg  1 MCG
+pegfilgrastim J2506 originator Inj pegfilgrast ex bio 0.5mg 0.5 MG
+pegfilgrastim Q5108 biosimilar          Injection, fulphila 0.5 MG
+pegfilgrastim Q5111 biosimilar    Injection, udenyca 0.5 mg 0.5 MG
+pegfilgrastim Q5120 biosimilar                          NaN    NaN
+pegfilgrastim Q5122 biosimilar                Inj, nyvepria 0.5 MG
+pegfilgrastim Q5127 biosimilar       Inj, stimufend, 0.5 mg 0.5 MG
+pegfilgrastim Q5130 biosimilar        Inj, fylnetra, 0.5 mg 0.5 MG
+
+== Quarters present per code (of 9)
+hcpcs
+J1745    9
+Q5103    9
+Q5104    9
+Q5121    9
+J9355    9
+Q5112    9
+Q5113    9
+Q5114    9
+Q5116    9
+Q5117    9
+Q5146    0
+J9035    9
+Q5107    9
+Q5118    9
+Q5126    7
+Q5129    5
+J9312    9
+Q5115    9
+Q5119    9
+Q5123    9
+J1442    9
+Q5101    9
+Q5110    9
+Q5125    7
+J2506    9
+Q5108    9
+Q5111    9
+Q5120    4
+Q5122    9
+Q5127    5
+Q5130    5
+
+== Payment limit per unit
+quarter                          2022Q4   2023Q1   2023Q2   2023Q3   2023Q4   2024Q1   2024Q2   2024Q3   2024Q4
+class         type       hcpcs                                                                                 
+bevacizumab   biosimilar Q5107   30.310   31.696   28.567   28.398   27.853   25.620   26.750   26.604   26.585
+                         Q5118   38.664   32.679   29.477   26.168   23.737   21.511   20.755   20.970   23.586
+                         Q5126      NaN      NaN   73.708   72.518   63.916   60.584   55.386   52.351   48.702
+                         Q5129      NaN      NaN      NaN      NaN   69.772   72.412   69.268   61.241   56.824
+              originator J9035   69.722   70.752   71.354   73.579   73.810   74.073   74.156   72.462   72.704
+filgrastim    biosimilar Q5101    0.273    0.238    0.224    0.181    0.170    0.319    0.423    0.248    0.362
+                         Q5110    0.400    0.358    0.334    0.326    0.297    0.291    0.285    0.277    0.270
+                         Q5125      NaN      NaN    0.585    0.586    0.525    0.539    0.445    0.410    0.472
+              originator J1442    0.987    0.980    0.980    0.985    0.986    0.985    0.994    0.995    0.995
+infliximab    biosimilar Q5103   30.945   24.417   19.983   17.581   13.931   14.294   11.092   10.663   13.618
+                         Q5104   48.649   45.471   36.430   35.547   32.562   31.499   30.579   29.911   27.182
+                         Q5121   36.419   33.502   28.459   28.334   26.468   25.555   24.373   21.889   21.290
+              originator J1745   35.022   34.862   34.043   32.907   32.637   32.161   31.671   31.707   32.223
+pegfilgrastim biosimilar Q5108  141.114  136.543  132.515  111.145   96.464  122.540  164.037  147.755  135.534
+                         Q5111  163.600  137.659  141.166  124.782  150.701  122.103  135.486  166.046  143.377
+                         Q5120  135.548   89.942   80.062   30.049      NaN      NaN      NaN      NaN      NaN
+                         Q5122  171.378  143.863  122.663  100.475   88.980   62.377   65.506   79.595   96.548
+                         Q5127      NaN      NaN      NaN      NaN  349.140  328.640  344.101  335.393  305.659
+                         Q5130      NaN      NaN      NaN      NaN  208.796  201.974  199.924  189.935  175.768
+              originator J2506  131.414  135.166  109.685   85.710   74.948   50.678  109.754   55.126   31.144
+rituximab     biosimilar Q5115   53.020   48.829   47.801   39.791   37.626   35.892   30.980   33.703   33.594
+                         Q5119   39.741   31.087   27.585   24.718   22.304   20.447   20.275   19.251   22.437
+                         Q5123   48.600   49.750   45.205   44.579   43.475   41.419   41.418   40.372   38.645
+              originator J9312   82.251   81.748   81.187   81.037   80.192   79.198   78.872   77.675   77.314
+trastuzumab   biosimilar Q5112   63.120   58.343   49.853   46.927   41.651   38.936   34.057   32.455   34.165
+                         Q5113   52.971   36.399   29.526   29.870   20.183   40.307   55.797   62.632   60.437
+                         Q5114   45.318   42.597   47.132   40.405   40.040   44.428   62.618   55.784   54.158
+                         Q5116   40.006   31.936   24.978   21.928   19.622   16.367   12.765   12.644   19.170
+                         Q5117   32.699   33.373   25.926   23.960   24.341   13.450   17.681   19.339   24.332
+              originator J9355   84.401   82.743   80.249   81.079   80.785   80.465   80.048   78.082   77.940
+
+== Flag by quarter (8% / AMP / LESSER / - none / NaN code absent)
+quarter                        2022Q4 2023Q1 2023Q2 2023Q3 2023Q4 2024Q1 2024Q2 2024Q3 2024Q4
+class         type       hcpcs                                                               
+bevacizumab   biosimilar Q5107     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5118     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5126    NaN    NaN      -     8%     8%     8%     8%     8%     8%
+                         Q5129    NaN    NaN    NaN    NaN      -     8%     8%     8%     8%
+              originator J9035      -      -      -      -      -      -      -      -      -
+filgrastim    biosimilar Q5101     8%     8%     8%     8%     8%     8%     8%    AMP      -
+                         Q5110     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5125    NaN    NaN      -     8%     8%     8%     8%    AMP      -
+              originator J1442      -      -      -      -      -      -      -      -      -
+infliximab    biosimilar Q5103     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5104      -      -      -      -     8%     8%     8%     8%     8%
+                         Q5121      -     8%     8%     8%     8%     8%     8%     8%     8%
+              originator J1745      -      -      -      -      -      -      -      -      -
+pegfilgrastim biosimilar Q5108      -     8%      -      -      -      -      -      -      -
+                         Q5111      -      -      -      -      -      -      -      -      -
+                         Q5120      -     8%     8%     8%    NaN    NaN    NaN    NaN    NaN
+                         Q5122      -      -      -      -      -      -     8%      -      -
+                         Q5127    NaN    NaN    NaN    NaN      -      -      -      -      -
+                         Q5130    NaN    NaN    NaN    NaN      -      -      -      -      -
+              originator J2506      -      -      -      -      -      -      -      -      -
+rituximab     biosimilar Q5115     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5119     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5123     8%     8%     8%     8%     8%     8%     8%     8%     8%
+              originator J9312      -      -      -      -      -      -      -      -      -
+trastuzumab   biosimilar Q5112     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5113     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5114     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5116     8%     8%     8%     8%     8%     8%     8%     8%     8%
+                         Q5117     8%     8%     8%     8%     8%     8%     8%     8%     8%
+              originator J9355      -      -      -      -      -      -      -      -      -
+
+== Flag status changes between quarters
+('bevacizumab', 'biosimilar', 'Q5126') [('2022Q4', nan), ('2023Q1', nan), ('2023Q2', '-'), ('2023Q3', '8%'), ('2023Q4', '8%'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', '8%'), ('2024Q4', '8%')]
+('bevacizumab', 'biosimilar', 'Q5129') [('2022Q4', nan), ('2023Q1', nan), ('2023Q2', nan), ('2023Q3', nan), ('2023Q4', '-'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', '8%'), ('2024Q4', '8%')]
+('filgrastim', 'biosimilar', 'Q5101') [('2022Q4', '8%'), ('2023Q1', '8%'), ('2023Q2', '8%'), ('2023Q3', '8%'), ('2023Q4', '8%'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', 'AMP'), ('2024Q4', '-')]
+('filgrastim', 'biosimilar', 'Q5125') [('2022Q4', nan), ('2023Q1', nan), ('2023Q2', '-'), ('2023Q3', '8%'), ('2023Q4', '8%'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', 'AMP'), ('2024Q4', '-')]
+('infliximab', 'biosimilar', 'Q5104') [('2022Q4', '-'), ('2023Q1', '-'), ('2023Q2', '-'), ('2023Q3', '-'), ('2023Q4', '8%'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', '8%'), ('2024Q4', '8%')]
+('infliximab', 'biosimilar', 'Q5121') [('2022Q4', '-'), ('2023Q1', '8%'), ('2023Q2', '8%'), ('2023Q3', '8%'), ('2023Q4', '8%'), ('2024Q1', '8%'), ('2024Q2', '8%'), ('2024Q3', '8%'), ('2024Q4', '8%')]
+('pegfilgrastim', 'biosimilar', 'Q5108') [('2022Q4', '-'), ('2023Q1', '8%'), ('2023Q2', '-'), ('2023Q3', '-'), ('2023Q4', '-'), ('2024Q1', '-'), ('2024Q2', '-'), ('2024Q3', '-'), ('2024Q4', '-')]
+('pegfilgrastim', 'biosimilar', 'Q5120') [('2022Q4', '-'), ('2023Q1', '8%'), ('2023Q2', '8%'), ('2023Q3', '8%'), ('2023Q4', nan), ('2024Q1', nan), ('2024Q2', nan), ('2024Q3', nan), ('2024Q4', nan)]
+('pegfilgrastim', 'biosimilar', 'Q5122') [('2022Q4', '-'), ('2023Q1', '-'), ('2023Q2', '-'), ('2023Q3', '-'), ('2023Q4', '-'), ('2024Q1', '-'), ('2024Q2', '8%'), ('2024Q3', '-'), ('2024Q4', '-')]
