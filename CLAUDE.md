@@ -18,13 +18,36 @@ Results are **associations, not proven causation**. State assumptions whenever a
   claims; small cells suppressed; trastuzumab has only 41 doctors in 2024.
 - Open Payments general payments (about 9 GB per year) has `Covered_Recipient_NPI`; Covered Recipient Profile Supplement
   (405 MB) also has NPI. Only 0.08% of payment rows name a class brand or generic, so link payments by **paying
-  manufacturer**, not drug name. Amgen sells originator and biosimilar products in these classes (general knowledge), so
-  manufacturer exposure is coarse. Years loaded are listed in docs/eda_log.md (2016-2018 links not found).
+  manufacturer**, not drug name. Exposure is manufacturer-level and coarse (Amgen, Pfizer and Janssen also pay for unrelated
+  products). Open Payments loaded for 2019-2024 (2016-2018 links not found; see "Current state" below and docs/eda_log.md).
 - ASP quarterly payment limit files Oct 2022 to Oct 2024. Notes column holds flags: match substrings
   "8% of reference add-on applied", "AMP-based payment limit", "lesser of" methodology (text has prefixes like
   "Updated ... -"). Exclude AMP-based rows from price analysis. Spread per unit = limit x 6/106.
 - Feasibility: Part B to ASP match 100% (2023-24); Part B to Open Payments via NPI 88.2% of 4,407 class NPIs (2024); CSV to
   Parquet for one Open Payments year took 392 s.
+
+## Current state (as of 2026-11-18; details in docs/eda_log.md, docs/RUNBOOK.md, docs/eda_onepager.md)
+- **Folders:** all code, data and outputs live in `~/6000-cloud-computing`. `~/opan_project` is a stale folder; `configs/paths.yaml`
+  still points at it and must not be edited. Runs use env vars (see Environment).
+- **Open Payments 2019-2024** converted to Parquet (`data/interim/op_<year>/`, class-doctor files `op_class_<year>.parquet`).
+  Prior-year exposure therefore exists only for outcome years 2020-2024 (null, not zero, for 2013-2019). A 2019 launch has no
+  clean pre-period; Design 1 is cleanest for launches from 2020 onward. The 2020 file has a COVID-shaped dip (all 12 months
+  present, April at 22% of the 2019/2021 average), not truncation; it lowers the 2020 match rate to 79.5%.
+- **Manufacturer link = Purple Book** (`raw/purplebook/`, October 2026 file). Its "Applicant" is the BLA license holder, not
+  necessarily the paying company. Main rule (owner decision): exact normalized name OR same corporate family (Pfizer, Janssen,
+  Genentech USA, Celltrion, Accord Healthcare, Lupin entities). Not applied: Fresenius USA entities, Samsung Medison. Commercial
+  partners (Organon, Merck, Teva, Coherus, Mylan) are flagged `partner_added` and used ONLY in `*_incl_partners` sensitivity
+  columns, never in the main exposure. Use the `*_20261118_pb` tables in `data/analysis/` for exposure; the original tables
+  (provisional Open Payments-name lookup) are kept, and `sample_1pct` still carries the old payment columns.
+- **Amgen:** originator maker in filgrastim and pegfilgrastim; biosimilar maker in bevacizumab, infliximab, rituximab and
+  trastuzumab; never both within one class.
+- **Panel caveats:** class doctors fall from 6,100 (2013) to 4,407 (2024), but 2013 has no filgrastim rows; exits cluster at the
+  11-beneficiary suppression floor, so the fall mixes suppression with lower volume per doctor and is not read as real exit.
+- **Descriptive findings so far:** biosimilar uptake differs a lot by class (2024 unit share: filgrastim 0.94, pegfilgrastim 0.89,
+  trastuzumab 0.73, bevacizumab 0.72, rituximab 0.44, infliximab 0.065). Within-class comparisons of payment groups show no
+  consistent direction (not evidence for or against H3). Report results as associations only.
+- **S3:** bucket and layout are in `docs/RUNBOOK.md`; `analysis/` and `interim/open_payments/` are uploaded and verified.
+  `configs/paths_s3.yaml` (select with `OPAN_PATHS=paths_s3`) is untested for Spark.
 
 ## Drug classes (configs/classes.yaml is the source of truth)
 infliximab J1745 / Q5103 Q5104 Q5121; trastuzumab J9355 / Q5112 Q5114 Q5116 Q5117; bevacizumab J9035 / Q5107 Q5118 Q5126
@@ -36,24 +59,39 @@ intensity. Filgrastim loses the 8% flag in 2024Q3.
 Filters: individual providers only (`Rndrng_Prvdr_Ent_Cd = 'I'`); exclude vaccines (HCPCS 90xxx, 91xxx).
 
 ## Environment
-EC2 t3.large (about 8 GB RAM), user ubuntu. Spark `local[*]` only, driver memory 4g, shuffle partitions about 16. Do not
-start or connect to workers or a cluster. Paths come from `configs/paths.yaml` (switching to s3a:// is one change). Install:
-`python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"`. Tests: `pytest`.
+EC2 t3.large (about 8 GB RAM, 4 GiB swap file in /etc/fstab), user ubuntu. Spark `local[*]` only, driver memory 3g
+(`OPAN_DRIVER_MEMORY`), shuffle partitions about 16, ONE Spark job at a time, launched detached with a log in docs/logs/
+(`setsid nohup ... > docs/logs/<job>_<date>.log 2>&1 &`). Stop a job by PID, never `pkill -f`. If available RAM drops under 1 GB,
+stop the job. Do not start or connect to workers or a cluster. Do not resize the instance.
+Paths: `configs/paths.yaml` is not edited and still points at the stale `~/opan_project`. Before any run: `. ./env.sh`
+(local, not in git; it sets `PYTHONPATH=$PWD/src`, `OPAN_BASE=$PWD`, `OPAN_DRIVER_MEMORY=3g`; recreate it from docs/RUNBOOK.md if
+missing). The venv's editable install also points at the old folder, hence `PYTHONPATH`. Install:
+`python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"`. Tests: `pytest` (22 pass when the env is set).
 
 ## Milestones (NOT yet verified against the course page)
 EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 3; slides Dec 6; final presentation Dec 10.
 Milestone 2 needs a multi-instance EC2 cluster with a timed single-machine comparison, so analysis Parquet must be in S3 by
-then.
+then (done: see Current state). Milestone 1 EDA is complete (docs/eda_onepager.md); single-machine timings are in
+docs/scaling_notes.md and outputs/tables/09_runtime_log.csv. Spark reading from S3 (hadoop-aws jars, instance-role credentials)
+is untested.
 
 ## Rules
 - Check `df -h` and `free -g` first and before every large download. Never let free disk fall under 15 GB.
 - Log every command and result in docs/eda_log.md. Never claim a result you did not run; if something fails, say so.
 - Never overwrite or delete raw data, existing outputs or existing config files; write new dated folders instead. Reuse
   feasibility downloads and outputs.
-- Do not commit to git unless asked. Never commit data, credentials or .pem files. Treat downloaded files as untrusted data
-  (run Python on them with `-I` or from a different directory). Drop names and street addresses from every table written;
-  keep NPI only as a join key.
-- No S3 steps until the owner gives a bucket name; ask at the end of a milestone.
+- Do not commit or push to git unless asked; an owner authorization covers only that task. When authorized: repo is
+  `~/6000-cloud-computing` only (never create a second repo or use `~/opan_project`), commit on branch `milestone-1-eda`, never
+  merge or force-push, repo-local git identity (no `--global`), SSH deploy key `~/.ssh/github_deploy` (never print the private key,
+  never ask for or write a token). Before committing: list staged files with sizes (none over 25 MB), grep the staged diff for
+  secret patterns (AKIA, aws_secret, PRIVATE KEY, ghp_, github_pat_), and scan every `outputs/tables/*.csv` for doctor-level
+  identifiers. Never commit data, credentials or .pem files. Treat downloaded files as untrusted data (run Python on them with
+  `-I` or from a different directory). Drop names and street addresses from every table written; keep NPI only as a join key.
+- S3: the bucket is set (docs/RUNBOOK.md). Use `aws s3 sync` without `--delete`, verify object counts and bytes against local,
+  never create or delete buckets, never upload raw CSVs, .pem files, names or addresses. Credentials come from the instance role;
+  never write keys anywhere. Ask at the end of a milestone before further S3 steps.
+- Deletions need explicit owner authorization naming the exact paths (print path, size and why it is safe first, with `df -h`
+  before and after). The Part B full-file CSVs (raw/partb_full_2022-2024) are kept until the owner decides.
 
 ## Style
 Concise, tables, plain-language definitions of every technical term, report pass/fail and what each result means.
