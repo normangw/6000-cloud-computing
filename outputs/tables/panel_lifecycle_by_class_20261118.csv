@@ -1,0 +1,8 @@
+drug_class,doctors_ever,present_2024_no_gap,present_2024_after_skip,gone_by_2024_no_skip,gone_by_2024_after_skip,share_ever_skipped_a_year,share_gone_by_2024,share_single_year_only,median_years_present,share_gone_whose_last_year_is_2023
+bevacizumab,5766,1541,468,2972,785,0.2173,0.6516,0.2022,4.0,0.1248
+filgrastim,2462,263,175,1553,471,0.2624,0.8221,0.303,3.0,0.0889
+infliximab,3840,1134,330,2019,357,0.1789,0.6188,0.2547,3.0,0.1503
+pegfilgrastim,5078,390,345,3302,1041,0.2729,0.8553,0.2188,4.0,0.1312
+rituximab,4218,393,308,2511,1006,0.3115,0.8338,0.2824,3.0,0.0864
+trastuzumab,1009,14,27,710,258,0.2825,0.9594,0.4172,2.0,0.0475
+ALL,13292,3380,1027,7164,1721,0.2067,0.6684,0.1907,4.0,0.138

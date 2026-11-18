@@ -1,0 +1,4 @@
+rows,null_or_bad_date,date_year_differs_from_program_year,min_date,max_date,distinct_makers_year,program_year
+10558933,0,0,2019-01-01,2019-12-31,1722,2019
+5851438,0,0,2020-01-01,2020-12-31,1683,2020
+11558469,0,0,2021-01-01,2021-12-31,1767,2021
