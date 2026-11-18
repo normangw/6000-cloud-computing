@@ -1,0 +1,2 @@
+year,rows,columns,drug_rows,vaccine_rows,vaccine_drug_rows,org_rows,org_drug_rows,distinct_npis,share_vaccine_of_rows,share_vaccine_of_drug_rows,share_org_of_rows,share_org_of_drug_rows,duplicate_key_groups_NPI_HCPCS_POS
+2022,9755427,28,486508,330592,216330,545285,94181,1148873,0.03388800920759286,0.4446586695388359,0.05589555434118876,0.19358571698718213,0

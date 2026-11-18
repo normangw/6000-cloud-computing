@@ -1,0 +1,34 @@
+OK inventory
+Traceback (most recent call last):
+  File "/home/ubuntu/6000-cloud-computing/scripts/05_eda.py", line 8, in <module>
+    r = S[k](); print("OK", k, flush=True)
+        ^^^^^^
+  File "/home/ubuntu/6000-cloud-computing/src/opan/eda.py", line 115, in partb_quality
+    b = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(T / "partb_quality_*_benes_summary.csv")))])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 382, in concat
+    op = _Concatenator(
+         ^^^^^^^^^^^^^^
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 445, in __init__
+    objs, keys = self._clean_keys_and_objs(objs, keys)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 507, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
+FAILED partb ValueError('No objects to concatenate')
+OK drug
+/home/ubuntu/6000-cloud-computing/src/opan/eda.py:199: FutureWarning: The default fill_method='pad' in DataFrame.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  qoq = p.pct_change(axis=1).stack().rename("qoq_change").reset_index()
+OK asp
+OK op
+{
+ "verdict": "NO",
+ "share_nonblank_mean": 0.06481375990247615,
+ "median_len": 18.0,
+ "rows_nonblank_total": 4484080,
+ "rule": ">=10% of rows non-blank AND median non-blank length >=40 characters"
+} [2019, 2020, 2021, 2022, 2023, 2024]
+OK manuf
+OK joins
+OK preview
+OK scaling

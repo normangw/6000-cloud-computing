@@ -1,0 +1,7 @@
+maker_id,maker_name,classes,reason,source
+100000000203,Amgen Inc.,"bevacizumab:biosimilar_maker, infliximab:biosimilar_maker, pegfilgrastim:originator_maker, rituximab:biosimilar_maker, trastuzumab:biosimilar_maker","originator in pegfilgrastim but biosimilar in bevacizumab, infliximab, rituximab, trastuzumab","open_payments_names, provisional"
+100000126368,Amneal Pharmaceuticals LLC,"bevacizumab:both, filgrastim:originator_maker",role 'both' in bevacizumab: brand-naming rows for both originator and biosimilar products,"open_payments_names, provisional"
+100000126368,Amneal Pharmaceuticals LLC,filgrastim:originator_maker,"only 10 evidence rows and it is the only filgrastim originator maker found; suspect a co-mention, check whether this maker sells the filgrastim originator (general knowledge: Amgen sells Neupogen, and Amgen has no filgrastim row at all)","open_payments_names, provisional"
+100000000343,Celgene Corporation,rituximab:originator_maker,"thin evidence (31 rows); payment rows list up to 5 products, so a co-mentioned product can create a link","open_payments_names, provisional"
+100000005656,F. Hoffmann-La Roche AG,rituximab:originator_maker,"thin evidence (9 rows); payment rows list up to 5 products, so a co-mentioned product can create a link","open_payments_names, provisional"
+100000010434,"Chugai Pharmaceutical Co., Ltd.",rituximab:originator_maker,"thin evidence (7 rows); payment rows list up to 5 products, so a co-mentioned product can create a link","open_payments_names, provisional"

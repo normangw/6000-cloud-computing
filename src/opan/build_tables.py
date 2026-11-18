@@ -245,7 +245,9 @@ def doctor_class_year(spark, pb: DataFrame, prod: DataFrame, pdc: DataFrame | No
         known = F.col("year").isin([y + 1 for y in loaded])
         for c in ren.values():
             g = g.withColumn(c, F.when(known, F.coalesce(F.col(c), F.lit(0.0))))
+        g = g.withColumn("payments_prior_year_available", known)
     else:
+        g = g.withColumn("payments_prior_year_available", F.lit(False))
         for c in ren.values():
             g = g.withColumn(c, F.lit(None).cast("double"))
     return g
@@ -272,35 +274,60 @@ def sample_1pct(spark, dcy: DataFrame, seed: int = 42) -> tuple[DataFrame, int]:
     return dcy.join(npis, "npi"), npis.count()
 
 
+def _log_step(name: str, rows: int, t0: float) -> None:
+    """Print and append (step, rows, seconds) to outputs/tables/build_runtime.csv."""
+    import time
+    sec = round(time.time() - t0, 1)
+    print(f"STEP {name} rows={rows} seconds={sec}", flush=True)
+    p = Path(config.base()) / "outputs/tables/build_runtime.csv"
+    new = not p.exists()
+    with open(p, "a") as fh:
+        if new:
+            fh.write("step,rows,seconds\n")
+        fh.write(f"{name},{rows},{sec}\n")
+
+
 def build_all(spark) -> dict:
-    """Build and write every table. Returns row counts."""
+    """Build and write every table, one at a time, logging rows and seconds. Returns row counts."""
+    import time
     res = {}
+    t = time.time()
     lkc = lookup_class_codes(spark)
     write(lkc, "lookup_class_codes"); res["lookup_class_codes"] = lkc.count()
+    _log_step('lookup_class_codes', res['lookup_class_codes'], t); t = time.time()
     roles = manufacturer_lookup()
     lkm = spark.createDataFrame(roles) if len(roles) else None
     if lkm is not None:
         write(lkm, "lookup_manufacturers"); res["lookup_manufacturers"] = lkm.count()
+        _log_step('lookup_manufacturers', res['lookup_manufacturers'], t); t = time.time()
     asp = asp_quarterly(spark)
     write(asp, "asp_quarterly"); res["asp_quarterly"] = asp.count()
+    _log_step('asp_quarterly', res['asp_quarterly'], t); t = time.time()
     pb = partb_class(spark).cache()
     prod = product_year(spark, pb, spark.read.parquet(out_dir("asp_quarterly")))
     write(prod, "product_year"); res["product_year"] = prod.count()
+    _log_step('product_year', res['product_year'], t); t = time.time()
     pdy, pdc = payments_tables(spark, roles)
     if pdy is not None:
         write(pdy, "payments_doctor_year"); res["payments_doctor_year"] = pdy.count()
+        _log_step('payments_doctor_year', res['payments_doctor_year'], t); t = time.time()
         write(pdc, "payments_doctor_class_year"); res["payments_doctor_class_year"] = pdc.count()
+        _log_step('payments_doctor_class_year', res['payments_doctor_class_year'], t); t = time.time()
     prod = spark.read.parquet(out_dir("product_year"))
     dcy = doctor_class_year(spark, pb, prod, spark.read.parquet(out_dir("payments_doctor_class_year")) if pdc is not None else None)
     write(dcy, "doctor_class_year", partition="year"); res["doctor_class_year"] = dcy.count()
+    _log_step('doctor_class_year', res['doctor_class_year'], t); t = time.time()
     dcy = spark.read.parquet(out_dir("doctor_class_year"))
     cy = class_year(dcy, prod)
     write(cy, "class_year"); res["class_year"] = cy.count()
+    _log_step('class_year', res['class_year'], t); t = time.time()
     smp, n = sample_1pct(spark, dcy)
     smp = smp.cache()
     smp.coalesce(1).write.mode("overwrite").option("compression", "snappy").parquet(out_dir("sample_1pct_parquet"))
     p = analysis_root()
     smp.toPandas().to_csv(p / "sample_1pct.csv", index=False)
     res["sample_1pct"] = smp.count()
+    _log_step('sample_1pct', res['sample_1pct'], t); t = time.time()
     res["sample_1pct_npis"] = n
+    _log_step('sample_1pct_npis', res['sample_1pct_npis'], t); t = time.time()
     return res

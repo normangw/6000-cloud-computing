@@ -1,0 +1,30 @@
+drug_class,product_type,hcpcs,2022Q4,2023Q1,2023Q2,2023Q3,2023Q4,2024Q1,2024Q2,2024Q3,2024Q4
+bevacizumab,biosimilar,Q5107,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+bevacizumab,biosimilar,Q5118,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+bevacizumab,biosimilar,Q5126,,,no flag,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+bevacizumab,biosimilar,Q5129,,,,,no flag,8% add-on,8% add-on,8% add-on,8% add-on
+bevacizumab,originator,J9035,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+filgrastim,biosimilar,Q5101,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,AMP-based,no flag
+filgrastim,biosimilar,Q5110,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+filgrastim,biosimilar,Q5125,,,no flag,8% add-on,8% add-on,8% add-on,8% add-on,AMP-based,no flag
+filgrastim,originator,J1442,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+infliximab,biosimilar,Q5103,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+infliximab,biosimilar,Q5104,no flag,no flag,no flag,no flag,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+infliximab,biosimilar,Q5121,no flag,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+infliximab,originator,J1745,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+pegfilgrastim,biosimilar,Q5108,no flag,8% add-on,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+pegfilgrastim,biosimilar,Q5111,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+pegfilgrastim,biosimilar,Q5120,no flag,8% add-on,8% add-on,8% add-on,,,,,
+pegfilgrastim,biosimilar,Q5122,no flag,no flag,no flag,no flag,no flag,no flag,8% add-on,no flag,no flag
+pegfilgrastim,biosimilar,Q5127,,,,,no flag,no flag,no flag,no flag,no flag
+pegfilgrastim,biosimilar,Q5130,,,,,no flag,no flag,no flag,no flag,no flag
+pegfilgrastim,originator,J2506,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+rituximab,biosimilar,Q5115,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+rituximab,biosimilar,Q5119,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+rituximab,biosimilar,Q5123,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+rituximab,originator,J9312,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag
+trastuzumab,biosimilar,Q5112,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+trastuzumab,biosimilar,Q5114,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+trastuzumab,biosimilar,Q5116,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+trastuzumab,biosimilar,Q5117,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on,8% add-on
+trastuzumab,originator,J9355,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag,no flag

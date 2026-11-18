@@ -1,0 +1,2 @@
+distinct_npis,distinct_profile_ids,total_usd,mean_usd,negative_rows,null_npi_rows,teaching_hospital_rows,year,rows,median_usd,p90_usd,p99_usd,max_usd
+623682,625118,3719284386.1012945,352.240551777466,0,54480,49544,2019,10558933,16.51,126.35,3600.0,300000000.0

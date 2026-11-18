@@ -1,0 +1,10 @@
+drug_class,hcpcs,flag_sequence
+bevacizumab,Q5126,2023Q2:no flag | 2023Q3:8% add-on | 2023Q4:8% add-on | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:8% add-on | 2024Q4:8% add-on
+bevacizumab,Q5129,2023Q4:no flag | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:8% add-on | 2024Q4:8% add-on
+filgrastim,Q5101,2022Q4:8% add-on | 2023Q1:8% add-on | 2023Q2:8% add-on | 2023Q3:8% add-on | 2023Q4:8% add-on | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:AMP-based | 2024Q4:no flag
+filgrastim,Q5125,2023Q2:no flag | 2023Q3:8% add-on | 2023Q4:8% add-on | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:AMP-based | 2024Q4:no flag
+infliximab,Q5104,2022Q4:no flag | 2023Q1:no flag | 2023Q2:no flag | 2023Q3:no flag | 2023Q4:8% add-on | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:8% add-on | 2024Q4:8% add-on
+infliximab,Q5121,2022Q4:no flag | 2023Q1:8% add-on | 2023Q2:8% add-on | 2023Q3:8% add-on | 2023Q4:8% add-on | 2024Q1:8% add-on | 2024Q2:8% add-on | 2024Q3:8% add-on | 2024Q4:8% add-on
+pegfilgrastim,Q5108,2022Q4:no flag | 2023Q1:8% add-on | 2023Q2:no flag | 2023Q3:no flag | 2023Q4:no flag | 2024Q1:no flag | 2024Q2:no flag | 2024Q3:no flag | 2024Q4:no flag
+pegfilgrastim,Q5120,2022Q4:no flag | 2023Q1:8% add-on | 2023Q2:8% add-on | 2023Q3:8% add-on
+pegfilgrastim,Q5122,2022Q4:no flag | 2023Q1:no flag | 2023Q2:no flag | 2023Q3:no flag | 2023Q4:no flag | 2024Q1:no flag | 2024Q2:8% add-on | 2024Q3:no flag | 2024Q4:no flag

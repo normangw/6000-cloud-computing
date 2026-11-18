@@ -1,0 +1,11 @@
+step,rows,seconds
+lookup_class_codes,31,7.7
+lookup_manufacturers,55,1.1
+asp_quarterly,7081,1.2
+product_year,181,15.4
+payments_doctor_year,58329,20.6
+payments_doctor_class_year,349974,25.6
+doctor_class_year,97666,13.1
+class_year,71,3.1
+sample_1pct,1096,2.8
+sample_1pct_npis,151,0.0

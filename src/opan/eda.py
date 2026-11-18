@@ -381,17 +381,24 @@ def outcome_preview() -> dict:
         g = x.groupby(["drug_class", "year"]).payments_prior_year_from_originator_maker
         x["p25"] = g.transform(lambda s: s.quantile(.25))
         x["p75"] = g.transform(lambda s: s.quantile(.75))
-        x["grp"] = np.where(x.payments_prior_year_from_originator_maker >= x.p75, "top", np.where(x.payments_prior_year_from_originator_maker <= x.p25, "bottom", "middle"))
-        x = x[(x.p75 > x.p25) | (x.grp == "top")]
+        pay = x.payments_prior_year_from_originator_maker
+        # "top" needs a positive payment: where most doctors got $0 the 75th percentile is 0 and everyone would be "top"
+        x["grp"] = np.where((pay > 0) & (pay >= x.p75), "top", np.where(pay <= x.p25, "bottom", "middle"))
         tab = x[x.grp != "middle"].groupby(["year", "grp"]).agg(doctor_class_rows=("npi", "size"), mean_biosimilar_share=("biosimilar_share", "mean")).reset_index()
         out["quartile"] = wr(tab, "08_mean_biosimilar_share_top_vs_bottom_payment_quartile.csv")
+        # same comparison inside each class (the pooled table mixes classes with very different biosimilar uptake)
+        bc = (x[x.grp != "middle"].groupby(["drug_class", "year", "grp"]).agg(doctor_class_rows=("npi", "size"), mean_biosimilar_share=("biosimilar_share", "mean"))
+              .reset_index().pivot(index=["drug_class", "year"], columns="grp", values=["doctor_class_rows", "mean_biosimilar_share"]))
+        bc.columns = [f"{a}_{b}" for a, b in bc.columns]
+        out["quartile_by_class"] = wr(bc.reset_index(), "08_biosimilar_share_top_vs_bottom_by_class_year.csv")
         fig, ax = plt.subplots(figsize=(7, 4))
         for gname, col in (("top", "#2a78d6"), ("bottom", "#eb6834")):
             t = tab[tab.grp == gname]
-            ax.plot(t.year, t.mean_biosimilar_share, color=col, marker="o", lw=2, label=f"{gname} quartile of prior-year payments from originator maker")
+            ax.plot(t.year, t.mean_biosimilar_share, color=col, marker="o", lw=2, label=f"{gname}: prior-year payments from originator maker ({'above 75th pct, >$0' if gname=='top' else 'at or below 25th pct'})")
         ax.axvspan(2021.5, 2022.5, color=GRID, alpha=0.6)
         ax.text(2022, ax.get_ylim()[0] + 0.01, "2022\ntransition", fontsize=7, color=INK2, ha="center")
-        style_ax(ax, "Mean biosimilar share, top vs bottom payment quartile (descriptive)", "Year", "Mean doctor biosimilar share")
+        style_ax(ax, "Biosimilar share, top vs bottom payment group (descriptive, classes pooled)", "Year", "Mean doctor biosimilar share")
+        ax.set_xticks(sorted(tab.year.unique()))
         ax.legend(frameon=False, fontsize=8, labelcolor=INK2)
         out["fig"] = save(fig, "08_biosimilar_share_by_payment_quartile.png")
     return out

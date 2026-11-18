@@ -1,0 +1,33 @@
+source,year_or_quarter,rows,columns,size_bytes,download_date,note
+Part B by Provider and Service (class-code rows via API),2013,8564.0,12,198530,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2014,10061.0,12,229968,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2015,9803.0,12,224135,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2016,9748.0,12,223167,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2017,9476.0,12,217854,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2018,9188.0,12,211782,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2019,9039.0,12,210469,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2020,7929.0,12,187861,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2021,7370.0,12,176101,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2022,6942.0,12,167323,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2023,6194.0,12,151776,2026-11-17,33 class codes only
+Part B by Provider and Service (class-code rows via API),2024,5634.0,12,138585,2026-11-17,33 class codes only
+"Part B by Provider and Service (full yearly file, profiled then deleted)",2023,9660647.0,28,3062332720,2026-11-17,"all HCPCS, all provider types"
+"Part B by Provider and Service (full yearly file, profiled then deleted)",2024,9781673.0,28,3250282192,2026-11-17,"all HCPCS, all provider types"
+"Part B all individual drug rows (API, for ASP match)",2023,398839.0,8,6874739,2026-11-17,"HCPCS_Drug_Ind=Y, Ent_Cd=I"
+"Part B all individual drug rows (API, for ASP match)",2024,390717.0,8,6805880,2026-11-17,"HCPCS_Drug_Ind=Y, Ent_Cd=I"
+Open Payments general payments,2019,10558933.0,91,5951024439,2026-11-18,CSV size shown; 31 columns kept
+Open Payments general payments,2020,5851438.0,91,3284739477,2026-11-18,CSV size shown; 31 columns kept
+Open Payments general payments,2021,11558469.0,91,6463248098,2026-11-18,CSV size shown; 31 columns kept
+Open Payments general payments,2022,13322266.0,91,7439205273,2026-11-18,CSV size shown; 31 columns kept
+Open Payments general payments,2023,14734121.0,91,8231891293,2026-11-18,CSV size shown; 31 columns kept
+Open Payments general payments,2024,15498687.0,91,8970316799,2026-11-17,CSV size shown; 31 columns kept
+Covered Recipient Profile Supplement,2026 release,,32,404839303,,"header read only (curl -r), not downloaded or loaded; rows unknown"
+ASP pricing file,2022Q4,663.0,10,52569,2026-11-17,section 508 version of October 2022 ASP Pricing File updated 062223xls.csv
+ASP pricing file,2023Q1,734.0,10,57002,2026-11-17,section 508 version of January 2023 ASP Pricing File updated 120623.csv
+ASP pricing file,2023Q2,749.0,10,60942,2026-11-17,section 508 version of April 2023 ASP Pricing File updated 022324.csv
+ASP pricing file,2023Q3,787.0,10,64621,2026-11-17,section 508 version of July 2023 ASP Pricing File updated 060524.csv
+ASP pricing file,2023Q4,798.0,10,66037,2026-11-17,section 508 version of October 2023 ASP Pricing File updated 101024.csv
+ASP pricing file,2024Q1,821.0,10,66431,2026-11-17,section 508 version of January 2024 ASP Pricing File updated 120524.csv
+ASP pricing file,2024Q2,819.0,10,66626,2026-11-17,section 508 version of April 2024 ASP Pricing File updated 030725.csv
+ASP pricing file,2024Q3,846.0,10,69936,2026-11-17,section 508 version of Jul 2024 ASP Pricing File updated 052725.csv
+ASP pricing file,2024Q4,864.0,10,71421,2026-11-17,section 508 version of Oct 2024 ASP Pricing File updated 052725.csv

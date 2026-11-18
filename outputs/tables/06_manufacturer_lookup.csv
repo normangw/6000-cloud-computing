@@ -1,0 +1,56 @@
+maker_id,maker_name,drug_class,role,evidence_rows,evidence_usd,evidence_brands,years_seen,source
+100001351954,Celltrion USA Inc.,bevacizumab,biosimilar_maker,4125,100740.99000000002,Vegzelma,"2023,2024",open_payments_brand_naming_rows
+100000000203,Amgen Inc.,bevacizumab,biosimilar_maker,2945,181763.1400000001,Mvasi,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000286,PFIZER INC.,bevacizumab,biosimilar_maker,56,975.81,Zirabev,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000126368,Amneal Pharmaceuticals LLC,bevacizumab,both,1045,22726.54,Alymsys; Avastin,"2022,2023,2024",open_payments_brand_naming_rows
+100000000226,"Genentech USA, Inc.",bevacizumab,originator_maker,5332,1505577.8099999994,Avastin,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000089,"Genentech, Inc.",bevacizumab,originator_maker,301,43390194.58,Avastin,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000010434,"Chugai Pharmaceutical Co., Ltd.",bevacizumab,originator_maker,43,134377.24,Avastin,"2019,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000005656,F. Hoffmann-La Roche AG,bevacizumab,originator_maker,40,92276.38,Avastin,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000010364,Roche Products Limited,bevacizumab,originator_maker,19,11599.48,Avastin,"2019,2020",open_payments_brand_naming_rows
+100000005726,Hoffmann-La Roche Limited,bevacizumab,originator_maker,5,10025.4,Avastin,2020,open_payments_brand_naming_rows
+100000000286,PFIZER INC.,filgrastim,biosimilar_maker,541,13273.119999999995,Nivestym,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000000062,Sandoz Inc.,filgrastim,biosimilar_maker,119,10726.580000000005,Zarxio,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000294,PFIZER PHARMACEUTICALS LLC,filgrastim,biosimilar_maker,18,282.44,Nivestym,2019,open_payments_brand_naming_rows
+100000126368,Amneal Pharmaceuticals LLC,filgrastim,originator_maker,10,228.67000000000002,Neupogen,"2022,2024",open_payments_brand_naming_rows
+100000000286,PFIZER INC.,infliximab,biosimilar_maker,34750,1024080.8099999999,Inflectra,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000203,Amgen Inc.,infliximab,biosimilar_maker,18353,623936.9500000002,Avsola,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000866821,Organon LLC,infliximab,biosimilar_maker,11854,193178.02999999985,Renflexis,"2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000053,Merck Sharp & Dohme Corporation,infliximab,biosimilar_maker,4105,187073.62,Renflexis,"2019,2020,2021",open_payments_brand_naming_rows
+100000401810,PBG PUERTO RICO LLC,infliximab,biosimilar_maker,237,4493.74,Inflectra,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000294,PFIZER PHARMACEUTICALS LLC,infliximab,biosimilar_maker,51,769.44,Inflectra,2019,open_payments_brand_naming_rows
+100000321812,"Samsung Bioepis Co., Ltd.",infliximab,biosimilar_maker,17,12472.21,Renflexis,"2019,2020,2021",open_payments_brand_naming_rows
+100000005445,"HOSPIRA, INC.",infliximab,biosimilar_maker,11,178.96,Inflectra,2019,open_payments_brand_naming_rows
+100000000329,"Janssen Biotech, Inc.",infliximab,originator_maker,146947,2572312.929999996,Remicade,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000332,"Janssen Scientific Affairs, LLC",infliximab,originator_maker,1117,361481.1299999999,Remicade,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000262,Johnson & Johnson Health Care Systems Inc.,infliximab,originator_maker,91,10311.7,Remicade,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000005592,"Janssen Research & Development, LLC",infliximab,originator_maker,5,16054.5,Remicade,"2019,2023,2024",open_payments_brand_naming_rows
+100000506819,Coherus Biosciences Inc.,pegfilgrastim,biosimilar_maker,9697,776334.84,Udenyca,"2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000005575,Mylan Institutional Inc.,pegfilgrastim,biosimilar_maker,900,40026.88,Fulphila,"2019,2020,2021,2023",open_payments_brand_naming_rows
+100000010706,"Fresenius Kabi USA, LLC",pegfilgrastim,biosimilar_maker,558,112081.62000000001,Stimufend,"2022,2023,2024",open_payments_brand_naming_rows
+100000000062,Sandoz Inc.,pegfilgrastim,biosimilar_maker,79,8693.419999999998,Ziextenzo,"2020,2021,2022,2024",open_payments_brand_naming_rows
+100001351968,Biocon Biologics Inc,pegfilgrastim,biosimilar_maker,61,1401.35,Fulphila,"2023,2024",open_payments_brand_naming_rows
+100000000286,PFIZER INC.,pegfilgrastim,biosimilar_maker,36,688.24,Nyvepria,"2021,2022",open_payments_brand_naming_rows
+100000401810,PBG PUERTO RICO LLC,pegfilgrastim,biosimilar_maker,7,133.14,Nyvepria,2021,open_payments_brand_naming_rows
+100000005572,Mylan Pharmaceuticals Inc.,pegfilgrastim,biosimilar_maker,5,90.44,Fulphila,2019,open_payments_brand_naming_rows
+100000000203,Amgen Inc.,pegfilgrastim,originator_maker,5377,377003.46,Neulasta,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000286,PFIZER INC.,rituximab,biosimilar_maker,2733,111800.77999999998,Ruxience,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000000141,"Teva Pharmaceuticals USA, Inc.",rituximab,biosimilar_maker,1046,20814.01000000001,Truxima,"2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000203,Amgen Inc.,rituximab,biosimilar_maker,167,6597.79,Riabni,"2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000226,"Genentech USA, Inc.",rituximab,originator_maker,19778,869349.1099999995,Rituxan,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000089,"Genentech, Inc.",rituximab,originator_maker,287,65197474.989999995,Rituxan,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000343,Celgene Corporation,rituximab,originator_maker,31,51036.23,Rituxan,"2019,2020",open_payments_brand_naming_rows
+100000005656,F. Hoffmann-La Roche AG,rituximab,originator_maker,9,6368.43,Rituxan,2019,open_payments_brand_naming_rows
+100000010434,"Chugai Pharmaceutical Co., Ltd.",rituximab,originator_maker,7,11382.49,Rituxan,"2020,2021,2022",open_payments_brand_naming_rows
+100000000203,Amgen Inc.,trastuzumab,biosimilar_maker,5988,200431.13000000006,Kanjinti,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000866821,Organon LLC,trastuzumab,biosimilar_maker,1491,25143.17,Ontruzant,"2021,2022,2023,2024",open_payments_brand_naming_rows
+100000005575,Mylan Institutional Inc.,trastuzumab,biosimilar_maker,833,71141.01,Ogivri,"2019,2020,2021,2022,2023",open_payments_brand_naming_rows
+100000000286,PFIZER INC.,trastuzumab,biosimilar_maker,508,7660.75,Trazimera,"2019,2020,2021,2022",open_payments_brand_naming_rows
+100000000053,Merck Sharp & Dohme Corporation,trastuzumab,biosimilar_maker,129,4796.570000000001,Ontruzant,"2020,2021",open_payments_brand_naming_rows
+100001351968,Biocon Biologics Inc,trastuzumab,biosimilar_maker,89,2296.9900000000002,Ogivri,"2023,2024",open_payments_brand_naming_rows
+100000005518,Mylan Inc.,trastuzumab,biosimilar_maker,62,49628.89000000001,Ogivri,"2019,2020",open_payments_brand_naming_rows
+100000321812,"Samsung Bioepis Co., Ltd.",trastuzumab,biosimilar_maker,10,20650.0,Ontruzant,2020,open_payments_brand_naming_rows
+100000231820,ARRAY BIOPHARMA INC,trastuzumab,biosimilar_maker,5,62.72,Trazimera,2020,open_payments_brand_naming_rows
+100000000226,"Genentech USA, Inc.",trastuzumab,originator_maker,1501,583106.9199999997,Herceptin,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000000089,"Genentech, Inc.",trastuzumab,originator_maker,75,52395829.38,Herceptin,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows
+100000005656,F. Hoffmann-La Roche AG,trastuzumab,originator_maker,55,103259.25,Herceptin,"2019,2020,2021,2022,2023,2024",open_payments_brand_naming_rows

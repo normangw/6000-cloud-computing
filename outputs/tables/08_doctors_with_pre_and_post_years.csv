@@ -1,0 +1,8 @@
+drug_class,doctor_class_pairs,pre_ge2,post_ge2,pre_ge2_and_post_ge2
+ALL,22373,15176,3911,3059
+infliximab,3840,2379,1108,788
+trastuzumab,1009,557,20,14
+bevacizumab,5766,4150,1625,1342
+rituximab,4218,2788,442,336
+filgrastim,2462,1585,291,244
+pegfilgrastim,5078,3717,425,335

@@ -10,7 +10,7 @@ from . import config
 
 
 def _add_spark_home() -> None:
-    home = config.load("paths")["spark"].get("spark_home")
+    home = config.load(config.paths_name())["spark"].get("spark_home")
     if home:
         py = f"{home}/python"
         sys.path[:0] = [py] + glob.glob(f"{py}/lib/py4j*.zip")
@@ -23,7 +23,7 @@ def get_spark(app_name: str = "opan"):
     except ImportError:
         _add_spark_home()
         from pyspark.sql import SparkSession
-    s = config.load("paths")["spark"]
+    s = config.load(config.paths_name())["spark"]
     spark = (
         SparkSession.builder.master(s["master"])  # always local[*]; s["cluster_master"] is unused
         .appName(app_name)

@@ -1,0 +1,39 @@
+# Alternative paths file for the S3 layout (new file; configs/paths.yaml is untouched).
+# Select it with:  export OPAN_PATHS=paths_s3        (default stays 'paths')
+# Data was uploaded 2026-11-18 (verified object counts and bytes) to:
+#   s3://gw341-dsan6000-partb-2026-251214821740-us-east-1-an/analysis/                      (data/analysis/)
+#   s3://gw341-dsan6000-partb-2026-251214821740-us-east-1-an/interim/open_payments/op_<year>/full.parquet
+#   s3://gw341-dsan6000-partb-2026-251214821740-us-east-1-an/interim/open_payments/op_class_<year>.parquet
+# Raw CSVs, Part B pulls and ASP files are NOT in S3.
+# The bucket layout differs from the local one, so the S3 block below overrides the folder names.
+# Untested: reading these paths from Spark needs the hadoop-aws jars (version matching Spark's Hadoop) and the
+# instance role (LabRole) through the S3A credentials provider. Confirm both at the start of Milestone 2.
+
+mode: local                      # change to "s3" to read the bucket (and uncomment the block below)
+local:
+  base: /home/ubuntu/6000-cloud-computing
+s3:
+  base: null                     # uncomment the next line when switching:
+  # base: s3a://gw341-dsan6000-partb-2026-251214821740-us-east-1-an
+dirs:
+  raw: raw
+  interim: data/interim
+  analysis: data/analysis
+  tables: outputs/tables
+  figures: outputs/figures
+  docs: docs
+  # --- S3 layout: replace the 'interim' and 'analysis' lines above with these two when mode is s3 ---
+  # interim: interim/open_payments
+  # analysis: analysis
+inputs:
+  partb_class: raw/partb_api            # local only (not uploaded)
+  partb_drugs: raw/partb_api_alldrugs   # local only (not uploaded)
+  asp_all: outputs/asp_all.parquet      # local only (not uploaded)
+spark:
+  master: "local[*]"                    # Milestone 2 cluster master goes here later
+  cluster_master: null
+  driver_memory: 4g
+  shuffle_partitions: 16
+  spark_home: /home/ubuntu/spark-4.3.0-bin-hadoop3
+  # Milestone 2 only (untested): pass  --packages org.apache.hadoop:hadoop-aws:<version>  and
+  #   an S3A credentials provider that uses the instance role (the class name depends on the hadoop-aws version)

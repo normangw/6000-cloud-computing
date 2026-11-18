@@ -1,0 +1,14 @@
+drug_class,role,maker_name
+bevacizumab,biosimilar_maker,Amgen Inc.; Celltrion USA Inc.; PFIZER INC.
+bevacizumab,both,Amneal Pharmaceuticals LLC
+bevacizumab,originator_maker,"Chugai Pharmaceutical Co., Ltd.; F. Hoffmann-La Roche AG; Genentech USA, Inc.; Genentech, Inc.; Hoffmann-La Roche Limited; Roche Products Limited"
+filgrastim,biosimilar_maker,PFIZER INC.; PFIZER PHARMACEUTICALS LLC; Sandoz Inc.
+filgrastim,originator_maker,Amneal Pharmaceuticals LLC
+infliximab,biosimilar_maker,"Amgen Inc.; HOSPIRA, INC.; Merck Sharp & Dohme Corporation; Organon LLC; PBG PUERTO RICO LLC; PFIZER INC.; PFIZER PHARMACEUTICALS LLC; Samsung Bioepis Co., Ltd."
+infliximab,originator_maker,"Janssen Biotech, Inc.; Janssen Research & Development, LLC; Janssen Scientific Affairs, LLC; Johnson & Johnson Health Care Systems Inc."
+pegfilgrastim,biosimilar_maker,"Biocon Biologics Inc; Coherus Biosciences Inc.; Fresenius Kabi USA, LLC; Mylan Institutional Inc.; Mylan Pharmaceuticals Inc.; PBG PUERTO RICO LLC; PFIZER INC.; Sandoz Inc."
+pegfilgrastim,originator_maker,Amgen Inc.
+rituximab,biosimilar_maker,"Amgen Inc.; PFIZER INC.; Teva Pharmaceuticals USA, Inc."
+rituximab,originator_maker,"Celgene Corporation; Chugai Pharmaceutical Co., Ltd.; F. Hoffmann-La Roche AG; Genentech USA, Inc.; Genentech, Inc."
+trastuzumab,biosimilar_maker,"ARRAY BIOPHARMA INC; Amgen Inc.; Biocon Biologics Inc; Merck Sharp & Dohme Corporation; Mylan Inc.; Mylan Institutional Inc.; Organon LLC; PFIZER INC.; Samsung Bioepis Co., Ltd."
+trastuzumab,originator_maker,"F. Hoffmann-La Roche AG; Genentech USA, Inc.; Genentech, Inc."

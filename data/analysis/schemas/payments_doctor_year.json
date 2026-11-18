@@ -1,0 +1,59 @@
+{
+  "fields": [
+    {
+      "metadata": {},
+      "name": "npi",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "metadata": {},
+      "name": "year",
+      "nullable": true,
+      "type": "integer"
+    },
+    {
+      "metadata": {},
+      "name": "total_payments",
+      "nullable": true,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "n_payments",
+      "nullable": true,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "payments_from_originator_maker",
+      "nullable": false,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "payments_from_biosimilar_makers",
+      "nullable": false,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "payments_from_both_role_makers",
+      "nullable": false,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "payments_other",
+      "nullable": false,
+      "type": "double"
+    },
+    {
+      "metadata": {},
+      "name": "top_nature_of_payment",
+      "nullable": true,
+      "type": "string"
+    }
+  ],
+  "type": "struct"
+}

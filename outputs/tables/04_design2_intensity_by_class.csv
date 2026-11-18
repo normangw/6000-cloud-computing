@@ -1,0 +1,7 @@
+drug_class,hcpcs,payment_limit,dosage,design2_intensity,add_on_6pct_per_unit,confidence,design2_intensity_if_computed
+filgrastim,J1442,0.987,1 MCG,0.018622641509433963,0.05586792452830188,ok,
+infliximab,J1745,35.022,10 MG,0.6607924528301886,1.9823773584905662,ok,
+pegfilgrastim,J2506,131.414,0.5 MG,,7.438528301886792,LOW (unstable limits; excluded from Design 2),2.4795094339622636
+bevacizumab,J9035,69.722,10 MG,1.315509433962264,3.9465283018867923,ok,
+rituximab,J9312,82.251,10 MG,1.5519056603773584,4.655716981132076,ok,
+trastuzumab,J9355,84.401,10 MG,1.5924716981132074,4.777415094339622,ok,

@@ -1,0 +1,2 @@
+share_nonblank,rows_nonblank,year,rows,len_p10,len_p25,len_median,len_p75,len_p90,len_p99,mean_len_nonblank
+0.05925165132008893,873021,2023,14734121,11.0,18.0,18.0,24.0,45.0,255.0,28.586684627288463

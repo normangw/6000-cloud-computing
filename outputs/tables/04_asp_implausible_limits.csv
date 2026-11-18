@@ -1,0 +1,54 @@
+drug_class,hcpcs,quarter,issue
+filgrastim,Q5101,2024Q1,limit changed +88% vs prior quarter
+filgrastim,Q5101,2024Q3,limit changed -41% vs prior quarter
+filgrastim,Q5101,2024Q4,limit changed +46% vs prior quarter
+pegfilgrastim,Q5120,2023Q3,limit changed -62% vs prior quarter
+pegfilgrastim,J2506,2024Q2,limit changed +117% vs prior quarter
+pegfilgrastim,J2506,2024Q3,limit changed -50% vs prior quarter
+pegfilgrastim,J2506,2024Q4,limit changed -44% vs prior quarter
+trastuzumab,Q5114,2024Q2,limit changed +41% vs prior quarter
+trastuzumab,Q5116,2024Q4,limit changed +52% vs prior quarter
+trastuzumab,Q5117,2024Q1,limit changed -45% vs prior quarter
+infliximab,Q5104,2022Q4,biosimilar limit is 1.39x the originator limit
+infliximab,Q5104,2023Q1,biosimilar limit is 1.30x the originator limit
+infliximab,Q5104,2023Q2,biosimilar limit is 1.07x the originator limit
+infliximab,Q5104,2023Q3,biosimilar limit is 1.08x the originator limit
+infliximab,Q5121,2022Q4,biosimilar limit is 1.04x the originator limit
+bevacizumab,Q5126,2023Q2,biosimilar limit is 1.03x the originator limit
+pegfilgrastim,Q5108,2022Q4,biosimilar limit is 1.07x the originator limit
+pegfilgrastim,Q5108,2023Q1,biosimilar limit is 1.01x the originator limit
+pegfilgrastim,Q5108,2023Q2,biosimilar limit is 1.21x the originator limit
+pegfilgrastim,Q5108,2023Q3,biosimilar limit is 1.30x the originator limit
+pegfilgrastim,Q5108,2023Q4,biosimilar limit is 1.29x the originator limit
+pegfilgrastim,Q5108,2024Q1,biosimilar limit is 2.42x the originator limit
+pegfilgrastim,Q5108,2024Q2,biosimilar limit is 1.49x the originator limit
+pegfilgrastim,Q5108,2024Q3,biosimilar limit is 2.68x the originator limit
+pegfilgrastim,Q5108,2024Q4,biosimilar limit is 4.35x the originator limit
+pegfilgrastim,Q5111,2022Q4,biosimilar limit is 1.24x the originator limit
+pegfilgrastim,Q5111,2023Q1,biosimilar limit is 1.02x the originator limit
+pegfilgrastim,Q5111,2023Q2,biosimilar limit is 1.29x the originator limit
+pegfilgrastim,Q5111,2023Q3,biosimilar limit is 1.46x the originator limit
+pegfilgrastim,Q5111,2023Q4,biosimilar limit is 2.01x the originator limit
+pegfilgrastim,Q5111,2024Q1,biosimilar limit is 2.41x the originator limit
+pegfilgrastim,Q5111,2024Q2,biosimilar limit is 1.23x the originator limit
+pegfilgrastim,Q5111,2024Q3,biosimilar limit is 3.01x the originator limit
+pegfilgrastim,Q5111,2024Q4,biosimilar limit is 4.60x the originator limit
+pegfilgrastim,Q5120,2022Q4,biosimilar limit is 1.03x the originator limit
+pegfilgrastim,Q5122,2022Q4,biosimilar limit is 1.30x the originator limit
+pegfilgrastim,Q5122,2023Q1,biosimilar limit is 1.06x the originator limit
+pegfilgrastim,Q5122,2023Q2,biosimilar limit is 1.12x the originator limit
+pegfilgrastim,Q5122,2023Q3,biosimilar limit is 1.17x the originator limit
+pegfilgrastim,Q5122,2023Q4,biosimilar limit is 1.19x the originator limit
+pegfilgrastim,Q5122,2024Q1,biosimilar limit is 1.23x the originator limit
+pegfilgrastim,Q5122,2024Q3,biosimilar limit is 1.44x the originator limit
+pegfilgrastim,Q5122,2024Q4,biosimilar limit is 3.10x the originator limit
+pegfilgrastim,Q5127,2023Q4,biosimilar limit is 4.66x the originator limit
+pegfilgrastim,Q5127,2024Q1,biosimilar limit is 6.48x the originator limit
+pegfilgrastim,Q5127,2024Q2,biosimilar limit is 3.14x the originator limit
+pegfilgrastim,Q5127,2024Q3,biosimilar limit is 6.08x the originator limit
+pegfilgrastim,Q5127,2024Q4,biosimilar limit is 9.81x the originator limit
+pegfilgrastim,Q5130,2023Q4,biosimilar limit is 2.79x the originator limit
+pegfilgrastim,Q5130,2024Q1,biosimilar limit is 3.99x the originator limit
+pegfilgrastim,Q5130,2024Q2,biosimilar limit is 1.82x the originator limit
+pegfilgrastim,Q5130,2024Q3,biosimilar limit is 3.45x the originator limit
+pegfilgrastim,Q5130,2024Q4,biosimilar limit is 5.64x the originator limit

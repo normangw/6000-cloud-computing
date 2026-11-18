@@ -1,0 +1,12 @@
+scope,year,asp_files,rows,rows_matched,share_rows,share_units,share_spend
+class-code rows,2016,none (ASP files start Oct 2022),9729,,,,
+class-code rows,2017,none (ASP files start Oct 2022),9458,,,,
+class-code rows,2018,none (ASP files start Oct 2022),9173,,,,
+class-code rows,2019,none (ASP files start Oct 2022),9028,,,,
+class-code rows,2020,none (ASP files start Oct 2022),7919,,,,
+class-code rows,2021,none (ASP files start Oct 2022),7357,,,,
+class-code rows,2022,2022Q4 only (partial year),6929,6929.0,1.0,1.0,1.0
+class-code rows,2023,all four quarters,6182,6182.0,1.0,1.0,1.0
+class-code rows,2024,all four quarters,5625,5625.0,1.0,1.0,1.0
+all individual drug rows (excl 90/91),2023,all four quarters,270528,270528.0,1.0,1.0,1.0
+all individual drug rows (excl 90/91),2024,all four quarters,272071,272071.0,1.0,1.0,1.0

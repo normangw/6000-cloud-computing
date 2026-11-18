@@ -1,0 +1,84 @@
+# data/analysis: analysis-ready Parquet tables
+
+Built 2026-11-18 from Part B (class-code pulls, 2013-2024), ASP payment limit files (2022Q4-2024Q4) and Open Payments
+general payments (2019-2024). Column meanings: [docs/DATA_DICTIONARY.md](../../docs/DATA_DICTIONARY.md). Checks:
+[outputs/qa_report.md](../../outputs/qa_report.md). Schema JSON per table: `schemas/<table>.json`.
+
+Associations only. These tables hold no estimates or tests.
+
+## Tables
+
+| table | rows | key |
+|---|---|---|
+| lookup_class_codes | 31 | hcpcs |
+| lookup_manufacturers (provisional) | 55 | maker_id + drug_class |
+| asp_quarterly | 7,081 | hcpcs + quarter |
+| product_year | 181 | hcpcs + year |
+| payments_doctor_year | 58,329 | npi + year |
+| payments_doctor_class_year | 349,974 | npi + drug_class + year |
+| doctor_class_year (partitioned by year) | 97,666 | npi + drug_class + year |
+| class_year | 71 | drug_class + year |
+| sample_1pct (`.csv` and `sample_1pct_parquet/`) | 1,096 (151 doctors, seed 42) | npi + drug_class + year |
+
+## Read this before using the payment columns
+
+- Open Payments years loaded: **2019-2024**. 2016-2018 links were not found; nothing was loaded for 2013-2015.
+- `payments_prior_year_*` use the previous year's payments, so they are filled only for outcome years **2020-2024**
+  (`payments_prior_year_available = true`). For 2013-2019 they are **null, not zero**.
+- A 2019 launch therefore has no clean pre-period; Design 1 is cleanest for launches from 2020 onward.
+- Payments are linked by paying manufacturer, and the manufacturer lookup is built from payment-row names (Purple Book not
+  obtained). Amgen sells both originators and biosimilars, and filgrastim has no reliable originator maker.
+  See `outputs/tables/lookup_manufacturers_ambiguous.csv`.
+- Pegfilgrastim (`low_confidence`) is in descriptive tables and Design 1 but not in Design 2 treatment or intensity.
+
+## Build order and rerun
+
+Each step writes a new table and reads only earlier ones. One Spark job at a time (EC2 t3.large, 4 GiB swap, driver 3g).
+
+1. `scripts/03_openpayments.py --years 2024 2023` then `--years 2022 2021 2020 2019 --delete-csv`: CSV to Parquet (`data/interim/op_<year>/full.parquet`),
+   class-doctor files (`data/interim/op_class_<year>.parquet`), summaries (`outputs/tables/op_<year>_*.csv`). Runtime log: `outputs/tables/op_runtime.csv`.
+2. `scripts/04_build_tables.py`: writes, in order, lookup_class_codes, lookup_manufacturers, asp_quarterly, product_year,
+   payments_doctor_year, payments_doctor_class_year, doctor_class_year, class_year, sample_1pct. Per-step rows and seconds: `outputs/tables/build_runtime.csv`.
+3. `python -I scripts/06_qa.py <project_root>` writes `outputs/qa_report.md`; `scripts/07_data_dictionary.py <project_root>` writes the dictionary.
+
+To rebuild, write to a new folder (the scripts refuse to overwrite the QA report and dictionary; `04_build_tables.py` replaces tables
+inside `data/analysis/`, so move the old folder first). Environment used:
+
+```bash
+cd ~/6000-cloud-computing && . .venv/bin/activate
+export PYTHONPATH=$PWD/src OPAN_BASE=$PWD OPAN_DRIVER_MEMORY=3g
+export OPAN_OP_CSV_DIR_2023=/home/ubuntu/opan_project/raw/op_general_2023   # only if 2023 CSV is re-read
+setsid nohup python scripts/04_build_tables.py > docs/logs/build_tables_$(date +%Y%m%d_%H%M).log 2>&1 &
+```
+
+`PYTHONPATH` is set because the venv's editable install points at the old `~/opan_project` folder.
+
+## Loaders
+
+PySpark (local, or swap the path for `s3a://<bucket>/...` once a bucket exists):
+
+```python
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.master("local[*]").config("spark.driver.memory", "3g").getOrCreate()
+dcy = spark.read.parquet("data/analysis/doctor_class_year")      # `year` comes from the partition folder
+cy = spark.read.parquet("data/analysis/class_year")
+```
+
+pandas (needs pyarrow):
+
+```python
+import pandas as pd
+dcy = pd.read_parquet("data/analysis/doctor_class_year")
+dcy["year"] = dcy["year"].astype(int)
+smp = pd.read_csv("data/analysis/sample_1pct.csv", dtype={"npi": str})   # keep NPI as text
+```
+
+R:
+
+```r
+library(arrow); library(dplyr)
+# Spark writes each table as a folder of part files, so use open_dataset() (read_parquet() takes a single file)
+dcy <- open_dataset("data/analysis/doctor_class_year") |> collect()   # `year` comes from the partition folder
+cy  <- open_dataset("data/analysis/class_year") |> collect()
+```
+

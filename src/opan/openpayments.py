@@ -47,7 +47,7 @@ FIXED = {
 def dirs(year: int) -> dict[str, Path]:
     root = Path(config.base())
     return {
-        "csv": root / "raw" / f"op_general_{year}",
+        "csv": Path(config.op_csv_dir_override(year) or root / "raw" / f"op_general_{year}"),
         "full": root / "data/interim" / f"op_{year}" / "full.parquet",
         "cls": root / "data/interim" / f"op_class_{year}.parquet",
         "tables": root / "outputs/tables",

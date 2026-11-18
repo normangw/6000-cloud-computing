@@ -1,13 +1,28 @@
-CLAUDE.md
-data/
+# --- data never goes to git (it lives in S3) ---
+data/*
+!data/analysis/
+data/analysis/*
+!data/analysis/README.md
+!data/analysis/schemas/
 raw/
 *.parquet
-*.csv
+sample_1pct*
 *.zip
+# --- secrets ---
 *.pem
+*.key
+.env
+.env.*
+*.env
+credentials*
+# --- local-only files ---
 .venv/
+env.sh
 __pycache__/
 .ipynb_checkpoints/
 spark-warehouse/
 metastore_db/
 derby.log
+# --- CSVs: ignored everywhere except summary tables (each scanned: no doctor-level identifiers) ---
+*.csv
+!outputs/tables/*.csv

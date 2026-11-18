@@ -91,7 +91,7 @@ def profile_year(year: int, spark, csv_path: Path) -> dict:
     pd.DataFrame({"column": list(miss), "missing_rows": list(miss.values()),
                   "missing_share": [v / n for v in miss.values()]}).to_csv(t / f"partb_quality_{year}_missing.csv", index=False)
     # Tot_Benes: small-cell suppression threshold check
-    q = df.approxQuantile("benes", [0, 0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99, 1], 0.0005)
+    q = df.approxQuantile("benes", [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99, 1.0], 0.0005)
     hist = (df.filter(F.col("benes") <= max(BENE_VALUES)).groupBy("benes").count().orderBy("benes").toPandas())
     hist["share_of_rows"] = hist["count"] / n
     hist.to_csv(t / f"partb_quality_{year}_benes_hist.csv", index=False)
