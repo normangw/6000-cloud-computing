@@ -1,0 +1,61 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "maker_id",
+      "type": "string"
+    },
+    {
+      "name": "maker_name",
+      "type": "string"
+    },
+    {
+      "name": "drug_class",
+      "type": "string"
+    },
+    {
+      "name": "role",
+      "type": "string"
+    },
+    {
+      "name": "pb_applicant",
+      "type": "string"
+    },
+    {
+      "name": "pb_brands",
+      "type": "string"
+    },
+    {
+      "name": "pb_bla_numbers",
+      "type": "string"
+    },
+    {
+      "name": "pb_brand_in_class_config",
+      "type": "bool"
+    },
+    {
+      "name": "pb_licensure",
+      "type": "string"
+    },
+    {
+      "name": "match_rule",
+      "type": "string"
+    },
+    {
+      "name": "op_rows_2019_2024",
+      "type": "int64"
+    },
+    {
+      "name": "op_usd_2019_2024",
+      "type": "double"
+    },
+    {
+      "name": "source",
+      "type": "string"
+    },
+    {
+      "name": "pb_file",
+      "type": "string"
+    }
+  ]
+}

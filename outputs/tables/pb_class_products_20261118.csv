@@ -1,0 +1,49 @@
+drug_class,pb_role,Applicant,BLA Number,Proprietary Name,Proper Name,License Type,Marketing Status,Licensure,Ref. Product Proprietary Name,brand_in_class_config
+bevacizumab,biosimilar,Amneal Pharmaceuticals LLC,761231,Alymsys,bevacizumab-maly,351(k) Biosimilar,Rx,Licensed,Avastin,True
+bevacizumab,biosimilar,"Bio-Thera Solutions, Ltd.",761198,Avzivi,bevacizumab-tnjn,351(k) Biosimilar,Rx,Licensed,Avastin,False
+bevacizumab,biosimilar,Biocon Biologics Inc.,761175,Jobevne,bevacizumab-nwgd,351(k) Biosimilar,Rx,Licensed,Avastin,False
+bevacizumab,biosimilar,Amgen Inc.,761028,Mvasi,bevacizumab-awwb,351(k) Biosimilar,Rx,Licensed,Avastin,True
+bevacizumab,biosimilar,"CELLTRION, Inc.",761268,Vegzelma,bevacizumab-adcd,351(k) Biosimilar,Rx,Licensed,Avastin,True
+bevacizumab,biosimilar,Pfizer Inc.,761099,Zirabev,bevacizumab-bvzr,351(k) Biosimilar,Rx,Licensed,Avastin,True
+bevacizumab,originator,"Genentech, Inc.",125085,Avastin,bevacizumab,351(a),Rx,Licensed,,True
+bevacizumab,other_product,"Outlook Therapeutics, Inc.",761320,Lytenava,bevacizumab-vikg,351(a),Rx,Licensed,,False
+filgrastim,biosimilar,Accord BioPharma Inc.,761027,Filkri,filgrastim-laha,351(k) Biosimilar,Rx,Licensed,Neupogen,False
+filgrastim,biosimilar,"Hospira Inc., a Pfizer Company",761080,Nivestym,filgrastim-aafi,351(k) Biosimilar,Rx,Licensed,Neupogen,True
+filgrastim,biosimilar,"Tanvex BioPharma USA, Inc.",761126,Nypozi,filgrastim-txid,351(k) Biosimilar,Rx,Licensed,Neupogen,False
+filgrastim,biosimilar,"Kashiv BioSciences, LLC",761082,Releuko,filgrastim-ayow,351(k) Biosimilar,Rx,Licensed,Neupogen,True
+filgrastim,biosimilar,Sandoz Inc.,125553,Zarxio,filgrastim-sndz,351(k) Biosimilar,Rx,Licensed,Neupogen,True
+filgrastim,biosimilar,Sandoz Inc.,125553,Zarxio,filgrastim-sndz,351(k) Biosimilar,Disc,Licensed,Neupogen,True
+filgrastim,originator,Amgen Inc.,103353,Neupogen,filgrastim,351(a),Rx,Licensed,,True
+infliximab,biosimilar,Amgen Inc.,761086,Avsola,infliximab-axxq,351(k) Biosimilar,Rx,Licensed,Remicade,True
+infliximab,biosimilar,"CELLTRION, Inc.",125544,Inflectra,infliximab-dyyb,351(k) Biosimilar,Rx,Licensed,Remicade,True
+infliximab,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,761072,Ixifi,infliximab-qbtx,351(k) Biosimilar,Disc,Licensed,Remicade,False
+infliximab,biosimilar,"Samsung Bioepis Co., Ltd.",761054,Renflexis,infliximab-abda,351(k) Biosimilar,Rx,Licensed,Remicade,True
+infliximab,originator,"Janssen Biotech, Inc.",103772,Remicade,infliximab,351(a),Rx,Licensed,,True
+infliximab,other_product,"CELLTRION, Inc.",761358,Zymfentra,infliximab-dyyb,351(a),Rx,Licensed,,False
+pegfilgrastim,biosimilar,Lupin Limited (Biotech Division),761212,Armlupeg,pegfilgrastim-unne,351(k) Biosimilar,Rx,Licensed,Neulasta,False
+pegfilgrastim,biosimilar,Accord BioPharma Inc.,761147,Ennumo,pegfilgrastim-pccg,351(k) Biosimilar,Rx,Licensed,Neulasta,False
+pegfilgrastim,biosimilar,Biocon Biologics Inc.,761075,Fulphila,pegfilgrastim-jmdb,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,biosimilar,"Kashiv BioSciences, LLC",761084,Fylnetra,pegfilgrastim-pbbk,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,biosimilar,"Hospira Inc., a Pfizer Company",761111,Nyvepria,pegfilgrastim-apgf,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,biosimilar,"Fresenius Kabi USA, LLC",761173,Stimufend,pegfilgrastim-fpgk,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,biosimilar,Accord BioPharma Inc.,761039,Udenyca,pegfilgrastim-cbqv,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,biosimilar,Accord BioPharma Inc.,761039,Udenyca Onbody,pegfilgrastim-cbqv,351(k) Biosimilar,Rx,Licensed,Neulasta,False
+pegfilgrastim,biosimilar,Sandoz Inc.,761045,Ziextenzo,pegfilgrastim-bmez,351(k) Biosimilar,Rx,Licensed,Neulasta,True
+pegfilgrastim,originator,Amgen Inc.,125031,Neulasta,pegfilgrastim,351(a),Rx,Licensed,,True
+pegfilgrastim,originator,Amgen Inc.,125031,Neulasta Onpro,pegfilgrastim,351(a),Rx,Licensed,,False
+rituximab,biosimilar,Amgen Inc.,761140,Riabni,rituximab-arrx,351(k) Biosimilar,Rx,Licensed,Rituxan,True
+rituximab,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,761103,Ruxience,rituximab-pvvr,351(k) Biosimilar,Rx,Licensed,Rituxan,True
+rituximab,biosimilar,"CELLTRION, Inc.",761088,Truxima,rituximab-abbs,351(k) Interchangeable,Rx,Licensed,Rituxan,True
+rituximab,biosimilar,Dr. Reddy's Laboratories SA,761376,Zimrixby,rituximab-cdxx,351(k) Biosimilar,Rx,Licensed,Rituxan,False
+rituximab,originator,"Genentech, Inc.",103705,Rituxan,rituximab,351(a),Rx,Licensed,,True
+rituximab,originator,IDEC Pharmaceuticals Corp.,103737,Rituxan,rituximab,351(a),Disc,Voluntarily Revoked,,True
+rituximab,other_product,"Genentech, Inc.",761064,Rituxan Hycela,rituximab and hyaluronidase human,351(a),Rx,Licensed,,False
+trastuzumab,biosimilar,Accord BioPharma Inc.,761346,Hercessi,trastuzumab-strf,351(k) Biosimilar,Rx,Licensed,Herceptin,False
+trastuzumab,biosimilar,"CELLTRION, Inc.",761091,Herzuma,trastuzumab-pkrb,351(k) Biosimilar,Rx,Licensed,Herceptin,False
+trastuzumab,biosimilar,Amgen Inc.,761073,Kanjinti,trastuzumab-anns,351(k) Biosimilar,Rx,Licensed,Herceptin,True
+trastuzumab,biosimilar,Biocon Biologics Inc.,761074,Ogivri,trastuzumab-dkst,351(k) Biosimilar,Rx,Licensed,Herceptin,True
+trastuzumab,biosimilar,"Samsung Bioepis Co., Ltd.",761100,Ontruzant,trastuzumab-dttb,351(k) Biosimilar,Rx,Licensed,Herceptin,True
+trastuzumab,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,761081,Trazimera,trastuzumab-qyyp,351(k) Biosimilar,Rx,Licensed,Herceptin,True
+trastuzumab,originator,"Genentech, Inc.",103792,Herceptin,trastuzumab,351(a),Disc*,Licensed,,True
+trastuzumab,originator,"Genentech, Inc.",103792,Herceptin,trastuzumab,351(a),Rx,Licensed,,True
+trastuzumab,other_product,"Genentech, Inc.",761106,Herceptin Hylecta,trastuzumab and hyaluronidase-oysk,351(a),Rx,Licensed,,False

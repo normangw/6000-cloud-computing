@@ -1,0 +1,5 @@
+step,rows,seconds
+lookup_manufacturers_20261118_pb,138,0.8
+payments_doctor_year_20261118_pb,58329,34.9
+payments_doctor_class_year_20261118_pb,349974,29.4
+doctor_class_year_20261118_pb,97666,18.1

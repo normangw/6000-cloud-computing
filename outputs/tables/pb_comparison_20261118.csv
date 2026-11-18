@@ -1,0 +1,64 @@
+drug_class,company_family,provisional_role,purple_book_role,result,provisional_names,pb_applicants,provisional_evidence_rows
+pegfilgrastim,accord,-,biosimilar,purple_book_only,,Accord BioPharma Inc.,0
+pegfilgrastim,amgen,originator,originator,agree,Amgen Inc.,Amgen Inc.,5377
+pegfilgrastim,biocon,biosimilar,biosimilar,agree,Biocon Biologics Inc,Biocon Biologics Inc.,61
+pegfilgrastim,coherus,biosimilar,-,provisional_only,Coherus Biosciences Inc.,,9697
+pegfilgrastim,fresenius,biosimilar,biosimilar,agree,"Fresenius Kabi USA, LLC","Fresenius Kabi USA, LLC",558
+pegfilgrastim,hospira,-,biosimilar,purple_book_only,,"Hospira Inc., a Pfizer Company",0
+pegfilgrastim,kashiv,-,biosimilar,purple_book_only,,"Kashiv BioSciences, LLC",0
+pegfilgrastim,lupin,-,biosimilar,purple_book_only,,Lupin Limited (Biotech Division),0
+pegfilgrastim,mylan,biosimilar,-,provisional_only,Mylan Institutional Inc.; Mylan Pharmaceuticals Inc.,,905
+pegfilgrastim,pbg,biosimilar,-,provisional_only,PBG PUERTO RICO LLC,,7
+pegfilgrastim,pfizer,biosimilar,-,provisional_only,PFIZER INC.,,36
+pegfilgrastim,sandoz,biosimilar,biosimilar,agree,Sandoz Inc.,Sandoz Inc.,79
+filgrastim,accord,-,biosimilar,purple_book_only,,Accord BioPharma Inc.,0
+filgrastim,amgen,-,originator,purple_book_only,,Amgen Inc.,0
+filgrastim,amneal,originator,-,provisional_only,Amneal Pharmaceuticals LLC,,10
+filgrastim,hospira,-,biosimilar,purple_book_only,,"Hospira Inc., a Pfizer Company",0
+filgrastim,kashiv,-,biosimilar,purple_book_only,,"Kashiv BioSciences, LLC",0
+filgrastim,pfizer,biosimilar,-,provisional_only,PFIZER INC.; PFIZER PHARMACEUTICALS LLC,,559
+filgrastim,sandoz,biosimilar,biosimilar,agree,Sandoz Inc.,Sandoz Inc.,119
+filgrastim,tanvex,-,biosimilar,purple_book_only,,"Tanvex BioPharma USA, Inc.",0
+infliximab,amgen,biosimilar,biosimilar,agree,Amgen Inc.,Amgen Inc.,18353
+infliximab,celltrion,-,biosimilar,purple_book_only,,"CELLTRION, Inc.",0
+infliximab,hospira,biosimilar,-,provisional_only,"HOSPIRA, INC.",,11
+infliximab,janssen,originator,originator,agree,"Janssen Biotech, Inc.; Janssen Research & Development, LLC; Janssen Scientific Affairs, LLC","Janssen Biotech, Inc.",148069
+infliximab,johnson,originator,-,provisional_only,Johnson & Johnson Health Care Systems Inc.,,91
+infliximab,merck,biosimilar,-,provisional_only,Merck Sharp & Dohme Corporation,,4105
+infliximab,organon,biosimilar,-,provisional_only,Organon LLC,,11854
+infliximab,pbg,biosimilar,-,provisional_only,PBG PUERTO RICO LLC,,237
+infliximab,pfizer,biosimilar,biosimilar,agree,PFIZER INC.; PFIZER PHARMACEUTICALS LLC,Pfizer Ireland Pharmaceuticals Unlimited Company,34801
+infliximab,samsung,biosimilar,biosimilar,agree,"Samsung Bioepis Co., Ltd.","Samsung Bioepis Co., Ltd.",17
+trastuzumab,accord,-,biosimilar,purple_book_only,,Accord BioPharma Inc.,0
+trastuzumab,amgen,biosimilar,biosimilar,agree,Amgen Inc.,Amgen Inc.,5988
+trastuzumab,array,biosimilar,-,provisional_only,ARRAY BIOPHARMA INC,,5
+trastuzumab,biocon,biosimilar,biosimilar,agree,Biocon Biologics Inc,Biocon Biologics Inc.,89
+trastuzumab,celltrion,-,biosimilar,purple_book_only,,"CELLTRION, Inc.",0
+trastuzumab,f,originator,-,provisional_only,F. Hoffmann-La Roche AG,,55
+trastuzumab,genentech,originator,originator,agree,"Genentech USA, Inc.; Genentech, Inc.","Genentech, Inc.",1576
+trastuzumab,merck,biosimilar,-,provisional_only,Merck Sharp & Dohme Corporation,,129
+trastuzumab,mylan,biosimilar,-,provisional_only,Mylan Inc.; Mylan Institutional Inc.,,895
+trastuzumab,organon,biosimilar,-,provisional_only,Organon LLC,,1491
+trastuzumab,pfizer,biosimilar,biosimilar,agree,PFIZER INC.,Pfizer Ireland Pharmaceuticals Unlimited Company,508
+trastuzumab,samsung,biosimilar,biosimilar,agree,"Samsung Bioepis Co., Ltd.","Samsung Bioepis Co., Ltd.",10
+bevacizumab,amgen,biosimilar,biosimilar,agree,Amgen Inc.,Amgen Inc.,2945
+bevacizumab,amneal,both,biosimilar,DIFFERENT,Amneal Pharmaceuticals LLC,Amneal Pharmaceuticals LLC,1045
+bevacizumab,bio thera,-,biosimilar,purple_book_only,,"Bio-Thera Solutions, Ltd.",0
+bevacizumab,biocon,-,biosimilar,purple_book_only,,Biocon Biologics Inc.,0
+bevacizumab,celltrion,biosimilar,biosimilar,agree,Celltrion USA Inc.,"CELLTRION, Inc.",4125
+bevacizumab,chugai,originator,-,provisional_only,"Chugai Pharmaceutical Co., Ltd.",,43
+bevacizumab,f,originator,-,provisional_only,F. Hoffmann-La Roche AG,,40
+bevacizumab,genentech,originator,originator,agree,"Genentech USA, Inc.; Genentech, Inc.","Genentech, Inc.",5633
+bevacizumab,hoffmann,originator,-,provisional_only,Hoffmann-La Roche Limited,,5
+bevacizumab,pfizer,biosimilar,biosimilar,agree,PFIZER INC.,Pfizer Inc.,56
+bevacizumab,roche,originator,-,provisional_only,Roche Products Limited,,19
+rituximab,amgen,biosimilar,biosimilar,agree,Amgen Inc.,Amgen Inc.,167
+rituximab,celgene,originator,-,provisional_only,Celgene Corporation,,31
+rituximab,celltrion,-,biosimilar,purple_book_only,,"CELLTRION, Inc.",0
+rituximab,chugai,originator,-,provisional_only,"Chugai Pharmaceutical Co., Ltd.",,7
+rituximab,dr reddy,-,biosimilar,purple_book_only,,Dr. Reddy's Laboratories SA,0
+rituximab,f,originator,-,provisional_only,F. Hoffmann-La Roche AG,,9
+rituximab,genentech,originator,originator,agree,"Genentech USA, Inc.; Genentech, Inc.","Genentech, Inc.",20065
+rituximab,idec,-,originator,purple_book_only,,IDEC Pharmaceuticals Corp.,0
+rituximab,pfizer,biosimilar,biosimilar,agree,PFIZER INC.,Pfizer Ireland Pharmaceuticals Unlimited Company,2733
+rituximab,teva,biosimilar,-,provisional_only,"Teva Pharmaceuticals USA, Inc.",,1046

@@ -1,0 +1,7 @@
+drug_class,old,new_main,new_incl_partners,old_doctors,new_doctors,incl_partners_doctors
+bevacizumab,839,844,844,475,478,478
+filgrastim,1600,1602,1602,718,719,719
+infliximab,4554,4364,4558,1761,1697,1763
+pegfilgrastim,3071,2974,3076,1515,1483,1519
+rituximab,2652,2653,2656,1240,1238,1240
+trastuzumab,259,241,257,181,170,179

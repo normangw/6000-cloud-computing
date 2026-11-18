@@ -20,15 +20,26 @@ Associations only. These tables hold no estimates or tests.
 | class_year | 71 | drug_class + year |
 | sample_1pct (`.csv` and `sample_1pct_parquet/`) | 1,096 (151 doctors, seed 42) | npi + drug_class + year |
 
+## Added 2026-11-18: Purple Book family-rule tables (new dated folders; the originals above are kept)
+
+| table | rows | note |
+|---|---|---|
+| lookup_manufacturers_purplebook_20261118 | 28 | strict exact-name matches only |
+| lookup_manufacturers_20261118_pb | 138 | strict + same corporate family (128 main rows) + 10 partner rows (`partner_added = true`) |
+| payments_doctor_year_20261118_pb | 58,329 | adds `payments_from_biosimilar_makers_incl_partners` |
+| payments_doctor_class_year_20261118_pb | 349,974 | same, within class |
+| doctor_class_year_20261118_pb (partitioned by year) | 97,666 | adds `payments_prior_year_from_biosimilar_makers_incl_partners`; units unchanged |
+
+Use the `_pb` tables for exposure. `sample_1pct` still carries the old payment columns. Partners (Organon, Merck, Teva, Coherus, Mylan) never enter the main columns. Build: `scripts/08_purplebook_lookup.py`, `scripts/09_rebuild_pb_family.py`; QA: `scripts/06_qa.py <root> 20261118_pb`.
+
 ## Read this before using the payment columns
 
 - Open Payments years loaded: **2019-2024**. 2016-2018 links were not found; nothing was loaded for 2013-2015.
 - `payments_prior_year_*` use the previous year's payments, so they are filled only for outcome years **2020-2024**
   (`payments_prior_year_available = true`). For 2013-2019 they are **null, not zero**.
 - A 2019 launch therefore has no clean pre-period; Design 1 is cleanest for launches from 2020 onward.
-- Payments are linked by paying manufacturer, and the manufacturer lookup is built from payment-row names (Purple Book not
-  obtained). Amgen sells both originators and biosimilars, and filgrastim has no reliable originator maker.
-  See `outputs/tables/lookup_manufacturers_ambiguous.csv`.
+- Payments are linked by paying manufacturer. The `_pb` tables use the Purple Book (applicants are license holders) with a same-family rule.
+  Exposure stays coarse: Amgen is originator in filgrastim and pegfilgrastim and biosimilar maker in four classes (never both within a class).
 - Pegfilgrastim (`low_confidence`) is in descriptive tables and Design 1 but not in Design 2 treatment or intensity.
 
 ## Build order and rerun

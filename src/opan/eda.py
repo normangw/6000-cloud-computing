@@ -5,6 +5,7 @@ Reads small tables with pandas; the heavy passes (Open Payments, full Part B fil
 from __future__ import annotations
 
 import glob
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -58,6 +59,8 @@ def save(fig, name):
 
 
 def read_analysis(name):
+    if name == "doctor_class_year":   # OPAN_DCY=doctor_class_year_20261118_pb selects the rebuilt table (default: original)
+        name = os.environ.get("OPAN_DCY", name)
     return pd.read_parquet(ROOT / "data/analysis" / name)
 
 

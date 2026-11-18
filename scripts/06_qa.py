@@ -1,6 +1,6 @@
 """QA report for the analysis tables -> outputs/qa_report.md (+ outputs/tables/qa_*.csv). Descriptive checks only.
 Self-contained (pandas + pyarrow only) so it can run with `python -I` from another directory.
-Usage: python -I scripts/06_qa.py <project_root>
+Usage: python -I scripts/06_qa.py <project_root> [tag]   (tag, e.g. 20261118_pb, checks the *_<tag> tables and writes qa_report_<tag>.md)
 """
 import sys
 from pathlib import Path
@@ -8,12 +8,15 @@ from pathlib import Path
 import pandas as pd
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+TAG = sys.argv[2] if len(sys.argv) > 2 else ""
+SUF = f"_{TAG}" if TAG else ""
+REBUILT = {"lookup_manufacturers", "payments_doctor_year", "payments_doctor_class_year", "doctor_class_year"}
 A = root / "data/analysis"
 OUT = root / "outputs"
-if (OUT / "qa_report.md").exists():
-    sys.exit(f"{OUT/'qa_report.md'} exists; refusing to overwrite (move it or pass a new root)")
+if (OUT / f"qa_report{SUF}.md").exists():
+    sys.exit(f"{OUT/('qa_report'+SUF+'.md')} exists; refusing to overwrite (move it or pass a new root)")
 
-T = {t: pd.read_parquet(A / t) for t in ["lookup_class_codes", "lookup_manufacturers", "asp_quarterly", "product_year",
+T = {t: pd.read_parquet(A / (t + SUF if (TAG and t in REBUILT) else t)) for t in ["lookup_class_codes", "lookup_manufacturers", "asp_quarterly", "product_year",
                                          "payments_doctor_year", "payments_doctor_class_year", "doctor_class_year", "class_year"]}
 dcy = T["doctor_class_year"].copy()
 dcy["year"] = dcy["year"].astype(int)
@@ -40,7 +43,7 @@ for t, k in KEYS.items():
 smp = pd.read_csv(A / "sample_1pct.csv", dtype={"npi": str})
 sk = len(smp) == len(smp.drop_duplicates(subset=["npi", "drug_class", "year"]))
 chk("unique key: sample_1pct (npi+drug_class+year)", f"{len(smp):,} rows, {smp.npi.nunique()} doctors", sk, "sample keeps whole doctors, so panels stay intact")
-pd.DataFrame(kt).to_csv(OUT / "tables/qa_keys.csv", index=False)
+pd.DataFrame(kt).to_csv(OUT / f"tables/qa_keys{SUF}.csv", index=False)
 
 # 2. null share per column
 ns = []
@@ -48,7 +51,7 @@ for t, d in T.items():
     for c in d.columns:
         ns.append({"table": t, "column": c, "null_share": round(float(d[c].isna().mean()), 4)})
 ns = pd.DataFrame(ns)
-ns.to_csv(OUT / "tables/qa_null_share.csv", index=False)
+ns.to_csv(OUT / f"tables/qa_null_share{SUF}.csv", index=False)
 nz = ns[ns.null_share > 0]
 
 # 3. missing years
@@ -68,8 +71,9 @@ for t, cols in {"doctor_class_year": ["units_originator", "units_biosimilar", "u
                 "product_year": ["doctors", "units_original", "units", "spend_estimate"],
                 "class_year": ["doctors", "units_total", "spend_estimate"],
                 "payments_doctor_year": ["total_payments", "payments_from_originator_maker", "payments_from_biosimilar_makers",
+                                         *(["payments_from_biosimilar_makers_incl_partners"] if TAG else []),
                                          "payments_from_both_role_makers", "payments_other"],
-                "payments_doctor_class_year": ["total_payments"]}.items():
+                "payments_doctor_class_year": ["total_payments", *(["payments_from_biosimilar_makers_incl_partners"] if TAG else [])]}.items():
     for c in cols:
         neg[f"{t}.{c}"] = int((T[t][c] < 0).sum())
 bad = {k: v for k, v in neg.items() if v}
@@ -86,6 +90,20 @@ for t, cols in SH.items():
 chk("shares within 0-1", f"{sum(len(v) for v in SH.values())} columns, {sum(oor.values())} outside", sum(oor.values()) == 0,
     "share columns are valid proportions" if sum(oor.values()) == 0 else f"OUT OF RANGE: { {k:v for k,v in oor.items() if v} }")
 
+# 4b. rebuilt-table checks: sensitivity column vs main, partner rows kept out of main roles
+if TAG:
+    for t, a, b in [("payments_doctor_class_year", "payments_from_biosimilar_makers_incl_partners", "payments_from_biosimilar_makers"),
+                    ("payments_doctor_year", "payments_from_biosimilar_makers_incl_partners", "payments_from_biosimilar_makers"),
+                    ("doctor_class_year", "payments_prior_year_from_biosimilar_makers_incl_partners", "payments_prior_year_from_biosimilar_makers")]:
+        x = T[t][[a, b]].dropna()
+        viol = int((x[a] < x[b] - 1e-6).sum())
+        chk(f"sensitivity column >= main column: {t}", f"{len(x):,} rows with values, {viol} violations", viol == 0,
+            "partners can only add dollars to the biosimilar side, never remove them")
+    lkm = T["lookup_manufacturers"]
+    chk("partner rows flagged and separate", f"{int(lkm.partner_added.sum())} partner rows of {len(lkm)}; roles among main rows: "
+        f"{lkm[~lkm.partner_added].role.value_counts().to_dict()}", bool(set(lkm[~lkm.partner_added].role) <= {"originator", "biosimilar"}),
+        "main exposure roles come only from Purple Book strict and same-family rows; partners feed only the sensitivity column")
+
 # 5. match rates per year
 py = T["product_year"]
 asp_codes = set(T["asp_quarterly"].dropna(subset=["drug_class"]).hcpcs)
@@ -99,7 +117,7 @@ for y in sorted(py.year.unique()):
     m.append({"year": y, "hcpcs_with_units": len(p), "in_asp": int(hit.sum()), "code_match": round(hit.mean(), 4),
               "unit_weighted_match": round(p.units[hit].sum() / p.units.sum(), 4)})
 m = pd.DataFrame(m)
-m.to_csv(OUT / "tables/qa_match_partb_asp.csv", index=False)
+m.to_csv(OUT / f"tables/qa_match_partb_asp{SUF}.csv", index=False)
 mm = m[m.year >= 2022]
 chk("Part B to ASP match on HCPCS (2022-2024)", "; ".join(f"{r.year}: {r.code_match:.0%} codes, {r.unit_weighted_match:.1%} units" for r in mm.itertuples()),
     bool((mm.code_match >= 0.99).all()), "every billed class code has an ASP price in the years ASP files exist; 2013-2021 have no ASP file (not applicable)")
@@ -111,7 +129,7 @@ for y in sorted(dcy.year.unique()):
     npi_m.append({"year": y, "class_npis": len(cls_npis), "with_any_payment_row": None if pay is None else len(cls_npis & pay),
                   "match_rate": None if pay is None else round(len(cls_npis & pay) / len(cls_npis), 4)})
 npi_m = pd.DataFrame(npi_m)
-npi_m.to_csv(OUT / "tables/qa_match_partb_openpayments.csv", index=False)
+npi_m.to_csv(OUT / f"tables/qa_match_partb_openpayments{SUF}.csv", index=False)
 mo = npi_m.dropna(subset=["match_rate"])
 chk("Part B NPI to Open Payments (share of class doctors with any payment row that year)",
     "; ".join(f"{r.year}: {r.match_rate:.1%}" for r in mo.itertuples()), None,
@@ -130,7 +148,7 @@ for y in range(2013, 2025):
 rec = pd.DataFrame(rec).merge(dcy.groupby(["year", "drug_class"]).units_total.sum().reset_index(), on=["year", "drug_class"], how="outer")
 rec = rec.merge(T["class_year"][["year", "drug_class", "units_total"]].rename(columns={"units_total": "class_year_units"}), on=["year", "drug_class"], how="outer")
 rec["pct_diff"] = (rec.units_total - rec.raw_units) / rec.raw_units * 100
-rec.to_csv(OUT / "tables/qa_reconcile_units.csv", index=False)
+rec.to_csv(OUT / f"tables/qa_reconcile_units{SUF}.csv", index=False)
 mx = rec.pct_diff.abs().max()
 chk("doctor_class_year unit totals vs raw Part B class totals (individual, non-vaccine, x multiplier)",
     f"{len(rec)} class-years, max |diff| = {mx:.6f}%", bool(mx < 0.1 and rec.pct_diff.notna().all()),
@@ -143,13 +161,13 @@ tot_pairs = dcy.drop_duplicates(["npi", "drug_class"]).groupby("drug_class").npi
 chk("doctors with >=2 pre-2022 and >=2 post-2022 years (2022 excluded; years with class units > 0)",
     f"{both.npi.nunique():,} doctors overall; " + "; ".join(f"{c} {byc.get(c,0):,}/{tot_pairs[c]:,}" for c in tot_pairs.index), None,
     "doctors who could contribute to an event-study style panel; trastuzumab is thin because of small-cell suppression")
-pd.DataFrame({"doctors_with_2plus_pre_and_post": byc, "doctors_in_class": tot_pairs}).fillna(0).astype(int).to_csv(OUT / "tables/qa_panel_balance.csv")
+pd.DataFrame({"doctors_with_2plus_pre_and_post": byc, "doctors_in_class": tot_pairs}).fillna(0).astype(int).to_csv(OUT / f"tables/qa_panel_balance{SUF}.csv")
 
 # 8. prior-year coverage by year
 cov = dcy.groupby("year").agg(rows=("npi", "size"), prior_available=("payments_prior_year_available", "mean"),
                               prior_total_null=("payments_prior_year_total", lambda s: s.isna().mean())).reset_index()
 cov["prior_op_year_loaded"] = (cov.year - 1).isin(op_years)
-cov.round(4).to_csv(OUT / "tables/qa_openpayments_coverage.csv", index=False)
+cov.round(4).to_csv(OUT / f"tables/qa_openpayments_coverage{SUF}.csv", index=False)
 avail = cov[cov.prior_available > 0].year.tolist()
 consistent = bool((cov.prior_available.isin([0.0, 1.0])).all() and ((cov.prior_available == 1.0) == cov.prior_op_year_loaded).all()
                   and ((cov.prior_total_null == 1.0) == (cov.prior_available == 0.0)).all())
@@ -191,5 +209,5 @@ rep = [f"# QA report: analysis tables\n", f"Built from `data/analysis/` (descrip
        "\n## Prior-year payment coverage by outcome year\n", table(cov.round(4)),
        "\n## Unit reconciliation (largest absolute differences)\n", table(rec.reindex(rec.pct_diff.abs().sort_values(ascending=False).index).head(8).round(6)),
        "\n## Columns with any nulls (full list: outputs/tables/qa_null_share.csv)\n", table(nz)]
-(OUT / "qa_report.md").write_text("\n".join(rep) + "\n")
+(OUT / f"qa_report{SUF}.md").write_text("\n".join(rep) + "\n")
 print(table(res))

@@ -1,0 +1,29 @@
+maker_id,maker_name,drug_class,role,pb_applicant,pb_brands,pb_bla_numbers,pb_brand_in_class_config,pb_licensure,match_rule,op_rows_2019_2024,op_usd_2019_2024,source
+100000000203,Amgen Inc.,bevacizumab,biosimilar,Amgen Inc.,Mvasi,761028,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100000126368,Amneal Pharmaceuticals LLC,bevacizumab,biosimilar,Amneal Pharmaceuticals LLC,Alymsys,761231,True,Licensed,exact_normalized_name,90004,8358748.939999998,purple_book
+100001351968,Biocon Biologics Inc,bevacizumab,biosimilar,Biocon Biologics Inc.,Jobevne,761175,False,Licensed,exact_normalized_name,903,30495.75,purple_book
+100000191764,"Celltrion, Inc.",bevacizumab,biosimilar,"CELLTRION, Inc.",Vegzelma,761268,True,Licensed,exact_normalized_name,128,421527.55999999994,purple_book
+100000000089,"Genentech, Inc.",bevacizumab,originator,"Genentech, Inc.",Avastin,125085,True,Licensed,exact_normalized_name,17271,899418757.7399993,purple_book
+100000000286,PFIZER INC.,bevacizumab,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,exact_normalized_name,2382873,468732154.02000016,purple_book
+100000000323,PFIZER LIMITED,bevacizumab,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,exact_normalized_name,16,62744.69,purple_book
+100000000203,Amgen Inc.,filgrastim,originator,Amgen Inc.,Neupogen,103353,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100000005445,"HOSPIRA, INC.",filgrastim,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,exact_normalized_name,2298,48132.0,purple_book
+100000000062,Sandoz Inc.,filgrastim,biosimilar,Sandoz Inc.,Zarxio,125553,True,Licensed,exact_normalized_name,16425,841630.3200000001,purple_book
+100000000203,Amgen Inc.,infliximab,biosimilar,Amgen Inc.,Avsola,761086,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100000191764,"Celltrion, Inc.",infliximab,biosimilar,"CELLTRION, Inc.",Inflectra,125544,True,Licensed,exact_normalized_name,128,421527.55999999994,purple_book
+100000000329,"Janssen Biotech, Inc.",infliximab,originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,exact_normalized_name,1155837,84266108.60000077,purple_book
+100000321812,"Samsung Bioepis Co., Ltd.",infliximab,biosimilar,"Samsung Bioepis Co., Ltd.",Renflexis,761054,True,Licensed,exact_normalized_name,190,270080.4,purple_book
+100000000203,Amgen Inc.,pegfilgrastim,originator,Amgen Inc.,Neulasta; Neulasta Onpro,125031,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100001351968,Biocon Biologics Inc,pegfilgrastim,biosimilar,Biocon Biologics Inc.,Fulphila,761075,True,Licensed,exact_normalized_name,903,30495.75,purple_book
+100000010706,"Fresenius Kabi USA, LLC",pegfilgrastim,biosimilar,"Fresenius Kabi USA, LLC",Stimufend,761173,True,Licensed,exact_normalized_name,20301,4580609.029999999,purple_book
+100000005445,"HOSPIRA, INC.",pegfilgrastim,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,exact_normalized_name,2298,48132.0,purple_book
+100000000062,Sandoz Inc.,pegfilgrastim,biosimilar,Sandoz Inc.,Ziextenzo,761045,True,Licensed,exact_normalized_name,16425,841630.3200000001,purple_book
+100000000203,Amgen Inc.,rituximab,biosimilar,Amgen Inc.,Riabni,761140,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100000191764,"Celltrion, Inc.",rituximab,biosimilar,"CELLTRION, Inc.",Truxima,761088,True,Licensed,exact_normalized_name,128,421527.55999999994,purple_book
+100000005388,"Dr.Reddy's Laboratories,Inc.",rituximab,biosimilar,Dr. Reddy's Laboratories SA,Zimrixby,761376,False,Licensed,exact_normalized_name,303,1733914.02,purple_book
+100000000089,"Genentech, Inc.",rituximab,originator,"Genentech, Inc.",Rituxan,103705,True,Licensed,exact_normalized_name,17271,899418757.7399993,purple_book
+100000000203,Amgen Inc.,trastuzumab,biosimilar,Amgen Inc.,Kanjinti,761073,True,Licensed,exact_normalized_name,2242626,189237101.4799999,purple_book
+100001351968,Biocon Biologics Inc,trastuzumab,biosimilar,Biocon Biologics Inc.,Ogivri,761074,True,Licensed,exact_normalized_name,903,30495.75,purple_book
+100000191764,"Celltrion, Inc.",trastuzumab,biosimilar,"CELLTRION, Inc.",Herzuma,761091,False,Licensed,exact_normalized_name,128,421527.55999999994,purple_book
+100000000089,"Genentech, Inc.",trastuzumab,originator,"Genentech, Inc.",Herceptin,103792,True,Licensed,exact_normalized_name,17271,899418757.7399993,purple_book
+100000321812,"Samsung Bioepis Co., Ltd.",trastuzumab,biosimilar,"Samsung Bioepis Co., Ltd.",Ontruzant,761100,True,Licensed,exact_normalized_name,190,270080.4,purple_book

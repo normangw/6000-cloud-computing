@@ -1,0 +1,7 @@
+class,covered_rows,before_doctors(any yr),after_doctors(any yr),before_share,after_share,before_2024,after_2024
+bevacizumab,10983,1885,1878,0.348,0.347,1014,1014
+filgrastim,3051,17,686,0.006,0.491,15,207
+infliximab,7315,1519,1540,0.517,0.522,766,775
+pegfilgrastim,6340,1355,1355,0.429,0.429,286,286
+rituximab,4264,1073,942,0.488,0.422,370,308
+trastuzumab,494,115,113,0.326,0.322,26,26
