@@ -1,0 +1,47 @@
+paragraph,item,old,new,note
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",bevacizumab,0.653,0.621,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.653
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",filgrastim,0.509,0.443,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.509
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",infliximab,0.478,0.441,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.478
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",pegfilgrastim,0.571,0.487,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.571
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",rituximab,0.578,0.446,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.578
+"zero-payment share (doctor-class-years with $0 from originator side, units>0)",trastuzumab,0.678,0.502,old = 2020-2024 on 20261118_pb; new = 2016-2024; new table restricted to 2020-2024 = 0.678
+zero-payment share,range over classes,0.478 to 0.678,0.441 to 0.621,2020-2024 vs 2016-2024
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2020 top_quartile_nonzero,0.484,0.484,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2020 bottom_quartile_nonzero,0.383,0.383,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2020 zero_payment,0.214,0.214,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2020 top_quartile_nonzero,0.925,0.925,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2020 bottom_quartile_nonzero,0.923,0.923,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2020 zero_payment,0.871,0.871,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2020 top_quartile_nonzero,0.042,0.042,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2020 bottom_quartile_nonzero,0.062,0.062,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2020 zero_payment,0.078,0.078,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2020 top_quartile_nonzero,0.176,0.176,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2020 bottom_quartile_nonzero,0.233,0.233,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2020 zero_payment,0.152,0.152,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2020 top_quartile_nonzero,0.054,0.054,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2020 bottom_quartile_nonzero,0.116,0.116,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2020 zero_payment,0.099,0.099,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2020 top_quartile_nonzero,0.503,0.503,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2020 bottom_quartile_nonzero,0.529,0.529,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2020 zero_payment,0.24,0.24,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2024 top_quartile_nonzero,0.693,0.693,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2024 bottom_quartile_nonzero,0.798,0.798,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),bevacizumab 2024 zero_payment,0.709,0.709,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2024 top_quartile_nonzero,0.994,0.994,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2024 bottom_quartile_nonzero,0.913,0.913,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),filgrastim 2024 zero_payment,0.93,0.93,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2024 top_quartile_nonzero,0.034,0.034,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2024 bottom_quartile_nonzero,0.047,0.047,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),infliximab 2024 zero_payment,0.095,0.095,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2024 top_quartile_nonzero,0.926,0.926,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2024 bottom_quartile_nonzero,0.973,0.973,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),pegfilgrastim 2024 zero_payment,0.836,0.836,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2024 top_quartile_nonzero,0.408,0.408,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2024 bottom_quartile_nonzero,0.393,0.393,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),rituximab 2024 zero_payment,0.451,0.451,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2024 top_quartile_nonzero,0.261,0.261,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2024 bottom_quartile_nonzero,0.909,0.909,20261118 vs 20261120 within-class CSV
+payment-group comparison (unit-weighted biosimilar share),trastuzumab 2024 zero_payment,1.0,1.0,20261118 vs 20261120 within-class CSV
+Amgen / family-rule shift (share of class-years with prior-year originator-side payment > 0),filgrastim,provisional 0.006 -> 20261118_pb 0.491,20261120_pb 2020-2024 0.491; 2016-2024 0.557,before/after of the lookup change exists only for 2020-2024 (the provisional table has no 2016-2019 payments)
+Amgen / family-rule shift (share of class-years with prior-year originator-side payment > 0),rituximab,provisional 0.488 -> 20261118_pb 0.422,20261120_pb 2020-2024 0.422; 2016-2024 0.554,before/after of the lookup change exists only for 2020-2024 (the provisional table has no 2016-2019 payments)
+Payments are widespread (share of class doctors with a payment row),range and years,"79.5% (2020) to 88.7% (2023), 2019-2024","0.795 (2020) to 0.891 (2015), 2015-2024",from qa_match_partb_openpayments_20261120_pb.csv
