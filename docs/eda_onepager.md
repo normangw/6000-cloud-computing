@@ -115,13 +115,13 @@ Every number is taken from `docs/eda_log.md` or `outputs/tables/` (sources liste
 
 **Data.** Medicare Part B drug rows for six drug classes, **2013-2024** (2013 has no filgrastim rows, so filgrastim starts in 2014), individual doctors only (97,666 doctor-class-years, 13,292 doctors). Open Payments general payments for **2015-2024** (5.9 to 15.5 million rows per year). **2013 was not requested and 2014 was skipped because its file has no doctor NPI column.** The 2015 file uses older column names, mapped as: `Physician_NPI` to `Covered_Recipient_NPI`, `Physician_Profile_ID` to `Covered_Recipient_Profile_ID`, `Physician_Specialty` to `Covered_Recipient_Specialty_1`, drug name and NDC columns by pattern; the per-product indicator columns do not exist in 2015 and are null. 392 of the 11,572,091 payment rows in 2015 carry a date outside 2015 (source entry errors, left as is). ASP payment limits: **2021Q1-Q4 plus 2022Q4-2024Q4 (2022Q1-Q3 are absent)**; 2019 and 2020 ASP files are not loaded.
 
-**Exposure window.** Exposure is prior-year payments, so it exists for outcome years **2016-2024** (2013-2015 are null by design, not zero). A biosimilar **launch year is defined here as the first year with at least 11 doctors billing the code** (11 is the Part B suppression floor); it is not the FDA licensure or market launch date. First launch years: filgrastim 2016, infliximab 2018, pegfilgrastim 2018, bevacizumab 2020, rituximab 2020, trastuzumab 2020. Outcome years before launch with exposure: bevacizumab 4, rituximab 4, trastuzumab 4, infliximab 2, pegfilgrastim 2, filgrastim 0 (`launch_year_class_summary_20261120.csv`).
+**Exposure window.** Exposure is prior-year payments, so it exists for outcome years **2016-2024** (2013-2015 are null by design, not zero). A biosimilar **launch year is defined here as the first year with at least 11 doctors billing the code** (11 is the Part B suppression floor); it is not the FDA licensure or market launch date. First launch years: filgrastim 2016, infliximab 2018, pegfilgrastim 2018, bevacizumab 2020, rituximab 2020, trastuzumab 2020. Outcome years before launch with exposure: bevacizumab 4, rituximab 4, trastuzumab 4, infliximab 2, pegfilgrastim 2, filgrastim 0 (counted from `doctor_class_year_20261120_pb`; the `launch_year_class_summary_20261120.csv` columns were written before the 2016-2018 load and show the older windows).
 
 **Core classes for Design 1: bevacizumab and rituximab.** Trastuzumab, filgrastim, infliximab and pegfilgrastim are descriptive only (trastuzumab has only 41 doctors in 2024; infliximab, pegfilgrastim and filgrastim launched in 2016-2018 with 2, 2 and 0 pre-launch outcome years). This choice was made on 2026-11-20 after seeing the launch and exposure tables (see the skeptic section).
 
 **How payers are linked to drug classes.** We use the FDA Purple Book (October 2026 file). Its "applicant" is the **license holder**, which is not always the company that pays doctors. Rule: a payer counts for a class side (originator or biosimilar) if its name equals a license holder or it is in the **same corporate family** (Pfizer, Janssen, Genentech USA, Celltrion, Accord Healthcare, Lupin entities). Commercial partners (Organon, Merck, Teva, Coherus, Mylan) are flagged and appear only in sensitivity columns (`*_incl_partners`), never in the main exposure. **Exposure is manufacturer-level and coarse**: companies such as Pfizer, Janssen and Amgen also pay doctors for unrelated products.
 
-**Amgen.** Originator maker in filgrastim (Neupogen) and pegfilgrastim (Neulasta); biosimilar maker in bevacizumab, infliximab, rituximab and trastuzumab; never both within one class. Identifying Amgen as the filgrastim originator moved doctor-years with prior-year originator-maker payments in filgrastim from 0.6% to 49.1%. In rituximab it fell from 48.8% to 42.2% once unrelated entities (Celgene, Roche AG, Chugai) were dropped. (Both comparisons are over outcome years 2020-2024, the only years the provisional table covers; recomputed on `doctor_class_year_20261120_pb` they are unchanged. Over 2016-2024 the shares with a payment above $0 are 55.7% in filgrastim and 55.4% in rituximab.) Roles are applied to every year (time-invariant), so the main exposure uses the originator side only.
+**Amgen.** Originator maker in filgrastim (Neupogen) and pegfilgrastim (Neulasta); biosimilar maker in bevacizumab, infliximab, rituximab and trastuzumab; never both within one class. Identifying Amgen as the filgrastim originator moved doctor-years with prior-year originator-maker payments in filgrastim from 0.6% to 49.1%. In rituximab it fell from 48.8% to 42.2% once unrelated entities (Celgene, Roche AG, Chugai) were dropped. (All shares here are the **share of doctor-class-year rows with prior-year originator-maker payments above $0**, from `doctor_class_year_20261120_pb`, rows where the previous Open Payments year is loaded. The before/after figures (0.6% to 49.1% and 48.8% to 42.2%) are for outcome years 2020-2024 only, the only years the provisional table covers; on the new table they are unchanged. The 2016-2024 figures (55.7% in filgrastim, 3,832 of 6,883 rows; 55.4% in rituximab, 5,901 of 10,648 rows) are a **different window** and are not comparable with the 2020-2024 figures. Row shares also differ from doctor shares: for 2020-2024, 686 of 1,197 filgrastim doctors (57.3%) had a payment above $0 in at least one year.) Roles are applied to every year (time-invariant), so the main exposure uses the originator side only.
 
 **Biosimilar uptake differs by class (2024 unit share).** Filgrastim 0.94, pegfilgrastim 0.89 (prices low confidence), trastuzumab 0.73 (41 doctors), bevacizumab 0.72, rituximab 0.44, infliximab 0.065. The average doctor can differ: bevacizumab 0.135 per doctor vs 0.72 by units, so a few high-volume doctors dominate.
 
@@ -159,9 +159,9 @@ Share of class doctors with nonzero prior-year payments from the originator's si
 | Association is not causation | Manufacturers may target doctors who already prescribe more of their drug, so payments can follow prescribing | Baseline exposure measured before launch; yearly prior-year version only as robustness; all results worded as associations |
 | Manufacturer matching rules are judgment calls | Purple Book applicant is the license holder, not necessarily the payer; the family list and the exclusion of Fresenius USA and Samsung Medison are choices; roles are time-invariant | Owner decision 2026-11-18 on the family rule; partners (Organon, Merck, Teva, Coherus, Mylan) flagged `partner_added` and only in `*_incl_partners` columns; a sensitivity run with partners included is planned |
 | NPI match is 79.5% to 89% and doctors with no recorded payment are not assumed random | A class doctor with no Open Payments row may differ by specialty or setting; 2020 is lowest (79.5%). In `doctor_class_year` such a doctor is coded **$0, not null**, in every outcome year where the previous Open Payments year is loaded (2016-2024: 8,609 of 8,609 such class rows are 0.0); null appears only for 2013-2015 | Match rate reported per year and class. By specialty (`07_unmatched_doctors_by_specialty.csv`, no recorded payment / class doctors): **2020** ophthalmology 449 / 2,081 (21.6%), hematology-oncology 177 / 1,424 (12.4%), rheumatology 130 / 949 (13.7%), medical oncology 98 / 500 (19.6%), gastroenterology 67 / 268 (25.0%), nurse practitioners 121 / 122 (99.2%), physician assistants 31 / 31 (100%); **2024** ophthalmology 200 / 1,726 (11.6%), hematology-oncology 72 / 870 (8.3%), rheumatology 100 / 818 (12.2%), nurse practitioners 32 / 211 (15.2%), physician assistants 12 / 48 (25.0%). Ophthalmology is 38.2% of all doctors with no recorded payment in 2020 and 38.3% in 2024. 2020's gap is also fewer payments per doctor (74.1% of them were paid in 2019 or 2021). The by-specialty table covers 2019-2024; the non-physician table below extends the NP/PA view to 2016-2018 |
-| Payments to nurse practitioners and physician assistants may not be in Open Payments before program year 2021 (**to verify against the CMS Open Payments documentation**) | If so, a $0 for an NP or PA before 2021 means "not reported", not "no payment", and is not comparable with a $0 for a physician. In the data, 100% of NPs and PAs have no payment row in every year 2016-2019 and 152 of 153 in 2020, then 12% to 25% from 2021 (table below). This is consistent with that reading but does not prove it. Outcome years 2016-2021 use these payments (2021 uses 2020) | Flagged here and not corrected. **Sensitivity plan: physicians only** (drop NPs, PAs and other non-physician clinicians from every model and rerun) |
+| Payments to nurse practitioners and physician assistants may not be in Open Payments before program year 2021 (**to verify against the CMS Open Payments documentation**) | If so, a $0 for an NP or PA before 2021 means "not reported", not "no payment", and is not comparable with a $0 for a physician. In the data, 100% of NPs and PAs have no payment row in every year 2016-2019 and 152 of 153 in 2020, then 12% to 25% from 2021 (table below). This is consistent with that reading but does not prove it. Outcome years 2016-2021 use these payments (2021 uses 2020) | **Proposed, pending the CMS coverage check: the primary Design 1 sample is physicians only (NPs, PAs and certified clinical nurse specialists excluded; optometry kept and reported separately), and NPs and PAs are analysed separately.** The physicians-only filter removes 0.7% of bevacizumab and 2.8% of rituximab doctors (Sample table) |
 | Part B coverage | Excludes hospital-billed claims, hides counts under 11 beneficiaries, fee-for-service only | Stated as a limit; the 11 floor is part of the launch definition; no claim about Medicare Advantage or hospitals |
-| Panel shrink and survivorship | 66.8% of the 13,292 doctors are gone by 2024; exits cluster at the suppression floor; 2013 has no filgrastim rows | Fall read as suppression plus lower volume, not as exit; fixed panel of doctors with at least 2 years before and after launch is planned |
+| Panel shrink and survivorship | 66.8% of the 13,292 doctors are gone by 2024; exits cluster at the suppression floor; 2013 has no filgrastim rows | Fall read as suppression plus lower volume, not as exit; a fixed panel of doctors with at least 2 outcome years before and 2 from launch on is proposed, but **the panel rule is not final until the Sample counts are reviewed**: it keeps only 37% of bevacizumab, 20% of rituximab and 7% of trastuzumab class doctors |
 | Launch is a threshold, not the real launch date | First year with at least 11 doctors billing can lag the true launch; licensure is not US launch | Definition stated; gap to licensure year reported in `launch_year_by_code_20261120.csv` |
 | No acquisition costs; ASP lag; ASP gaps | Margins are inferred from the payment limit; ASP is a lagged average; 2022Q1-Q3 are missing and 2019-2020 are not loaded | Spread defined as limit x 6/106 and labelled inferred; Design 2 stays exploratory; 2022 shown separately |
 | Data timing problems | 2020 payments are COVID-shaped and feed outcome 2021; 2013-2014 payments are missing; the 2015 file was renamed on load; 392 impossible 2015 payment dates | Drop-2021 and two-year-window sensitivity planned; 2015 mapping documented and tested; bad dates left as they are and counted |
@@ -201,6 +201,32 @@ Nurse practitioners alone: 84 (2016), 111 (2019), 153 (2021), 211 (2024). Physic
 
 **What the data can support:** associations, described descriptively.
 
+## Sample for Design 1 (proposed; counts from `doctor_class_year_20261120_pb`)
+
+Window: outcome years 2016-2024 (rows with prior-year payments available). Launch year L = first year with at least 11 doctors billing a biosimilar code: 2020 for all three classes. Counts are in `outputs/tables/sample_filters_20261120.csv`. "Doctor-class-year rows" are billing rows in the window. A doctor is dropped by (b) if any of their rows in the class is a non-physician type. Optometry stays on the physician side (to verify) and is shown on its own line. Trastuzumab is for reference only.
+
+| Class | Filter | Doctors | Doctor-class-year rows | Share of (a): doctors | Share of (a): rows |
+|---|---|---|---|---|---|
+| Bevacizumab | (a) all class doctors with a billing row | 4,886 | 21,719 | 100% | 100% |
+| | (b) physicians only | 4,853 | 21,670 | 99.3% | 99.8% |
+| | (b) of which optometry | 2 | 7 | | |
+| | (c) at least 2 outcome years before L and 2 from L on | 1,825 | 14,075 | 37.4% | 64.8% |
+| | (d) both (b) and (c) | 1,825 | 14,075 | 37.4% | 64.8% |
+| Rituximab | (a) all class doctors with a billing row | 3,297 | 10,648 | 100% | 100% |
+| | (b) physicians only | 3,205 | 10,474 | 97.2% | 98.4% |
+| | (b) of which optometry | 0 | 0 | | |
+| | (c) at least 2 outcome years before L and 2 from L on | 675 | 4,656 | 20.5% | 43.7% |
+| | (d) both (b) and (c) | 674 | 4,652 | 20.4% | 43.7% |
+| Trastuzumab (reference) | (a) all class doctors with a billing row | 843 | 1,818 | 100% | 100% |
+| | (b) physicians only | 840 | 1,814 | 99.6% | 99.8% |
+| | (c) at least 2 outcome years before L and 2 from L on | 61 | 350 | 7.2% | 19.3% |
+| | (d) both (b) and (c) | 61 | 350 | 7.2% | 19.3% |
+
+- **Post** here means t at or after L, as in Post_ct. With post = t strictly after L, filter (d) keeps 1,616 bevacizumab doctors (33.1%), 547 rituximab (16.6%) and 43 trastuzumab (5.1%).
+- **Physicians only is a small cut; the panel rule is the large one.** Non-physician clinicians are 33 bevacizumab, 92 rituximab and 3 trastuzumab doctors (0.7%, 2.8%, 0.4% of (a)).
+- **The panel rule is not final** until these counts are reviewed. It keeps survivors only (doctors who bill the class in at least four of the nine outcome years), so the sample is not the full population of class doctors.
+- Pre-launch outcome years are 2016-2019 and the biosimilar share is zero in every group in them.
+
 ## PLANNED MODELS (PROPOSED, NOT YET ESTIMATED)
 
 Nothing below has been run or estimated. Milestone 1 is descriptive only.
@@ -234,7 +260,7 @@ Design 2 (exploratory)
 | Post2022_t | 1 from October 2022 onward |
 | ε_ict | error term |
 
-**Estimation set-up.** Standard errors clustered by doctor (NPI). Fixed panel of doctors with at least 2 years before and after launch. Classes: bevacizumab and rituximab.
+**Estimation set-up.** Standard errors clustered by doctor (NPI). **Primary sample (proposed, pending the CMS coverage check): physicians only; NPs and PAs analysed separately.** Fixed panel of doctors with at least 2 outcome years before and after launch (rule **not final until the Sample counts above are reviewed**). Classes: bevacizumab and rituximab.
 
 **Identification assumption in plain language:** without the launch, high- and low-exposure doctors would have changed their biosimilar share in parallel.
 
@@ -244,8 +270,15 @@ Design 2 (exploratory)
 - (b) The pre-period outcome is zero for every group, so the event-study pre-coefficients are mechanically zero and the pre-trend check is weak.
 - (c) Outcome 2021 uses 2020 payments, so run drop-2021 and two-year trailing-window versions.
 - (d) Results are associations, not causal effects.
-- (e) Sensitivity: physicians only. Drop nurse practitioners, physician assistants and other non-physician clinicians (whose payments may not be reported before 2021) and rerun each specification.
+- (e) The primary sample is physicians only and NPs, PAs and other non-physician clinicians are analysed separately, because their payments may not be reported before 2021 (**proposed, pending the CMS coverage check**). The all-clinician run is the sensitivity.
 - Design 2 is exploratory. Part B is annual, so 2022 is a mixed year: drop it or show it separately.
 
-**Limits.** Part B excludes hospital-billed claims and suppresses small cells. See `outputs/qa_report_20261118_pb.md` and `docs/DATA_DICTIONARY.md`.
+**Notes on the baseline equation (observations from the data; nothing estimated).**
 
+- **Both core classes launch in 2020**, so Post_ct = 1 for t ≥ 2020 in both and is absorbed by the class-by-year effects λ_ct. β is identified only from the exposure gradient E_ic after launch; there is no staggered launch timing.
+- **The outcome is zero in every group before launch**, so α_ic is close to zero for every doctor and the parallel-trends assumption cannot be checked before launch. In practice β compares post-launch uptake across pre-launch exposure levels (a dose-response with class-by-year controls), not a change relative to a visible pre-trend. Read β as an association.
+- **The launch year is a threshold** (at least 11 doctors billing), so the launch year itself is partly pre-launch; Post_ct = 1 at t = L follows the definition above, and the strict version (post = t > L) is a robustness run.
+- **Launch coincides with 2020.** The baseline E_ic uses 2019 payments (before the COVID-shaped dip), so it is not affected; the yearly prior-year version is (see design choice (c)).
+- **Y_ict needs billing in the class that year**, so the panel rule conditions on staying in Part B (survivors only).
+
+**Limits.** Part B excludes hospital-billed claims and suppresses small cells. See `outputs/qa_report_20261118_pb.md` and `docs/DATA_DICTIONARY.md`.

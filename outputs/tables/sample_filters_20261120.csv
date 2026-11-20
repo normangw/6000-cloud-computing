@@ -1,0 +1,25 @@
+drug_class,launch_year,filter,doctors,doctor_class_year_rows,share_of_a_doctors,share_of_a_rows
+bevacizumab,2020,(a) all class doctors with a billing row,4886,21719,1.0,1.0
+bevacizumab,2020,(b) physicians only,4853,21670,0.9932460090053213,0.9977439108614578
+bevacizumab,2020,(b) of which optometry,2,7,0.00040933278755628325,0.0003222984483631843
+bevacizumab,2020,(c) at least 2 outcome years before and 2 from launch year on,1825,14075,0.37351616864510845,0.6480500943874027
+bevacizumab,2020,(d) both (b) and (c),1825,14075,0.37351616864510845,0.6480500943874027
+bevacizumab,2020,(c-strict) 2 before and 2 after the launch year (t > L),1616,12919,0.3307408923454769,0.5948248077719969
+bevacizumab,2020,(d-strict) (b) and (c-strict),1616,12919,0.3307408923454769,0.5948248077719969
+bevacizumab,2020,"memo: non-physician (NP, PA, CNS) doctors",33,49,0.006753990994678674,0.0022560891385422902
+rituximab,2020,(a) all class doctors with a billing row,3297,10648,1.0,1.0
+rituximab,2020,(b) physicians only,3205,10474,0.9720958447073097,0.9836589030803907
+rituximab,2020,(b) of which optometry,0,0,0.0,0.0
+rituximab,2020,(c) at least 2 outcome years before and 2 from launch year on,675,4656,0.20473157415832574,0.43726521412471825
+rituximab,2020,(d) both (b) and (c),674,4652,0.20442826812253564,0.4368895567242675
+rituximab,2020,(c-strict) 2 before and 2 after the launch year (t > L),547,3976,0.1659084015771914,0.37340345604808417
+rituximab,2020,(d-strict) (b) and (c-strict),547,3976,0.1659084015771914,0.37340345604808417
+rituximab,2020,"memo: non-physician (NP, PA, CNS) doctors",92,174,0.027904155292690323,0.016341096919609315
+trastuzumab,2020,(a) all class doctors with a billing row,843,1818,1.0,1.0
+trastuzumab,2020,(b) physicians only,840,1814,0.99644128113879,0.9977997799779978
+trastuzumab,2020,(b) of which optometry,0,0,0.0,0.0
+trastuzumab,2020,(c) at least 2 outcome years before and 2 from launch year on,61,350,0.07236061684460261,0.1925192519251925
+trastuzumab,2020,(d) both (b) and (c),61,350,0.07236061684460261,0.1925192519251925
+trastuzumab,2020,(c-strict) 2 before and 2 after the launch year (t > L),43,259,0.051008303677342826,0.14246424642464248
+trastuzumab,2020,(d-strict) (b) and (c-strict),43,259,0.051008303677342826,0.14246424642464248
+trastuzumab,2020,"memo: non-physician (NP, PA, CNS) doctors",3,4,0.0035587188612099642,0.0022002200220022
