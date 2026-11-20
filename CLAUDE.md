@@ -19,25 +19,30 @@ Results are **associations, not proven causation**. State assumptions whenever a
 - Open Payments general payments (about 9 GB per year) has `Covered_Recipient_NPI`; Covered Recipient Profile Supplement
   (405 MB) also has NPI. Only 0.08% of payment rows name a class brand or generic, so link payments by **paying
   manufacturer**, not drug name. Exposure is manufacturer-level and coarse (Amgen, Pfizer and Janssen also pay for unrelated
-  products). Open Payments loaded for 2019-2024 (2016-2018 links not found; see "Current state" below and docs/eda_log.md).
-- ASP quarterly payment limit files Oct 2022 to Oct 2024. Notes column holds flags: match substrings
+  products). Open Payments loaded for 2015-2024 (2013 not requested; 2014 skipped because its file has no NPI; see "Current state" below and docs/eda_log.md).
+- ASP quarterly payment limit files: 2021Q1-Q4 plus 2022Q4-2024Q4 (2022Q1-Q3 absent; 2019-2020 not loaded). Notes column holds flags: match substrings
   "8% of reference add-on applied", "AMP-based payment limit", "lesser of" methodology (text has prefixes like
   "Updated ... -"). Exclude AMP-based rows from price analysis. Spread per unit = limit x 6/106.
 - Feasibility: Part B to ASP match 100% (2023-24); Part B to Open Payments via NPI 88.2% of 4,407 class NPIs (2024); CSV to
   Parquet for one Open Payments year took 392 s.
 
-## Current state (as of 2026-11-18; details in docs/eda_log.md, docs/RUNBOOK.md, docs/eda_onepager.md)
+## Current state (as of 2026-11-20; details in docs/eda_log.md, docs/RUNBOOK.md, docs/eda_onepager.md)
 - **Folders:** all code, data and outputs live in `~/6000-cloud-computing`. `~/opan_project` is a stale folder; `configs/paths.yaml`
   still points at it and must not be edited. Runs use env vars (see Environment).
-- **Open Payments 2019-2024** converted to Parquet (`data/interim/op_<year>/`, class-doctor files `op_class_<year>.parquet`).
-  Prior-year exposure therefore exists only for outcome years 2020-2024 (null, not zero, for 2013-2019). A 2019 launch has no
-  clean pre-period; Design 1 is cleanest for launches from 2020 onward. The 2020 file has a COVID-shaped dip (all 12 months
+- **Open Payments 2015-2024** converted to Parquet (`data/interim/op_<year>/`, class-doctor files `op_class_<year>.parquet`).
+  2013-2014 skipped (the 2014 file has no NPI). The 2015 file uses older column names (mapped on load: Physician_NPI to
+  Covered_Recipient_NPI, Physician_Profile_ID to Covered_Recipient_Profile_ID, Physician_Specialty to Covered_Recipient_Specialty_1);
+  392 of its rows have impossible dates (left as is). Prior-year exposure exists for outcome years 2016-2024 (null, not zero, for
+  2013-2015). Part B is 2013-2024 (2013 has no filgrastim rows). **Launch year = first year with at least 11 doctors billing.** Core classes
+  for Design 1: bevacizumab and rituximab (launch 2020, four pre-launch outcome years 2016-2019 but zero biosimilar share in every group);
+  trastuzumab, filgrastim, infliximab and pegfilgrastim are descriptive only. ASP: 2021Q1-Q4 plus 2022Q4-2024Q4 (`asp_quarterly_20261120_pb`);
+  `product_year` and the Design 2 flag are unchanged (2022Q4 and later). Use the `*_20261120_pb` tables. The 2020 file has a COVID-shaped dip (all 12 months
   present, April at 22% of the 2019/2021 average), not truncation; it lowers the 2020 match rate to 79.5%.
 - **Manufacturer link = Purple Book** (`raw/purplebook/`, October 2026 file). Its "Applicant" is the BLA license holder, not
   necessarily the paying company. Main rule (owner decision): exact normalized name OR same corporate family (Pfizer, Janssen,
   Genentech USA, Celltrion, Accord Healthcare, Lupin entities). Not applied: Fresenius USA entities, Samsung Medison. Commercial
   partners (Organon, Merck, Teva, Coherus, Mylan) are flagged `partner_added` and used ONLY in `*_incl_partners` sensitivity
-  columns, never in the main exposure. Use the `*_20261118_pb` tables in `data/analysis/` for exposure; the original tables
+  columns, never in the main exposure. Use the `*_20261120_pb` tables (the `*_20261118_pb` ones are kept) in `data/analysis/` for exposure; the original tables
   (provisional Open Payments-name lookup) are kept, and `sample_1pct` still carries the old payment columns.
 - **Amgen:** originator maker in filgrastim and pegfilgrastim; biosimilar maker in bevacizumab, infliximab, rituximab and
   trastuzumab; never both within one class.
@@ -66,7 +71,7 @@ stop the job. Do not start or connect to workers or a cluster. Do not resize the
 Paths: `configs/paths.yaml` is not edited and still points at the stale `~/opan_project`. Before any run: `. ./env.sh`
 (local, not in git; it sets `PYTHONPATH=$PWD/src`, `OPAN_BASE=$PWD`, `OPAN_DRIVER_MEMORY=3g`; recreate it from docs/RUNBOOK.md if
 missing). The venv's editable install also points at the old folder, hence `PYTHONPATH`. Install:
-`python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"`. Tests: `pytest` (22 pass when the env is set).
+`python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"`. Tests: `pytest` (30 pass when the env is set).
 
 ## Milestones (NOT yet verified against the course page)
 EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 3; slides Dec 6; final presentation Dec 10.

@@ -5,7 +5,7 @@
 - Code, data and outputs: `~/6000-cloud-computing`. `~/opan_project` is a stale folder (it only held the complete 2023 Open Payments CSV).
 - `configs/paths.yaml` still says `base: /home/ubuntu/opan_project` and is not edited. Runs use environment variables (below).
 - Analysis tables: `data/analysis/` locally and `s3://gw341-dsan6000-partb-2026-251214821740-us-east-1-an/analysis/` (verified 2026-11-18).
-- Open Payments Parquet 2019-2024: `s3://.../interim/open_payments/op_<year>/full.parquet` and `op_class_<year>.parquet`.
+- Open Payments Parquet 2015-2024 (2013-2014 skipped; the 2014 file has no NPI): `s3://.../interim/open_payments/op_<year>/full.parquet` and `op_class_<year>.parquet`.
 - Not in S3: raw CSVs, Part B pulls, ASP files. Not in git: any data (Parquet, raw files, doctor-level tables).
 
 ## Restart after the instance was stopped and started
@@ -24,7 +24,7 @@ pytest -q                            # 22 tests; checks that every path resolves
 
 ## Run rules
 
-One Spark job at a time. Launch detached with a log: `setsid nohup python scripts/<job>.py ... > docs/logs/<job>_$(date +%Y%m%d_%H%M).log 2>&1 &`. Stop a job by PID, never `pkill -f`. If free RAM drops under 1 GB, stop the job. Order of the pipeline: see `data/analysis/README.md`.
+One Spark job at a time. Launch detached with a log: `setsid nohup python scripts/<job>.py ... > docs/logs/<job>_$(date +%Y%m%d_%H%M).log 2>&1 &`. Stop a job by PID, never `pkill -f`. If free RAM drops under 1 GB, stop the job. Order of the pipeline: see `data/analysis/README.md`. Data span: Part B 2013-2024 (2013 has no filgrastim rows), Open Payments 2015-2024 (exposure for outcome years 2016-2024), ASP 2021Q1-Q4 plus 2022Q4-2024Q4 (2022Q1-Q3 absent). Rebuild with `OPAN_PB_TAG=20261120_pb python scripts/09_rebuild_pb_family.py` (one Spark job, about 136 s).
 
 ## Switching to S3 (for Milestone 2)
 
@@ -38,8 +38,8 @@ One Spark job at a time. Launch detached with a log: `setsid nohup python script
 
 ```bash
 B=s3://gw341-dsan6000-partb-2026-251214821740-us-east-1-an
-aws s3 ls --recursive --summarize $B/analysis/ | tail -2          # 104 objects, 11,258,456 bytes on 2026-11-18
-aws s3 ls --recursive --summarize $B | tail -2                    # 178 objects, 2,210,261,642 bytes on 2026-11-18
+aws s3 ls --recursive --summarize $B/analysis/ | tail -2          # 242 objects, 41,384,501 bytes on 2026-11-20 (104 and 11,258,456 on 2026-11-18)
+aws s3 ls --recursive --summarize $B | tail -2                    # 356 objects, 3,284,225,274 bytes on 2026-11-20 (178 and 2,210,261,642 on 2026-11-18)
 find data/analysis -type f | wc -l
 ```
 

@@ -1,0 +1,70 @@
++--------------------------------------------------------------------------------------------------+
+| 1. RAW SOURCES                                                                                   |
+|   - Part B by Provider and Service 2013-2024: 99,948 class-code rows (33 codes)                  |
+|   - Open Payments general payments 2015-2024: 117,174,368 rows (sum of 10 yearly files, 91       |
+|     columns each)                                                                                |
+|   - ASP quarterly files: 9,627 rows (2021Q1-Q4 and 2022Q4-2024Q4)                                |
+|   - FDA Purple Book (October 2026 file): 2,256 rows in the full table                            |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  CSV rows = Parquet rows for every year (checked in the job)
+        v
++--------------------------------------------------------------------------------------------------+
+| 2. CONVERT AND CLEAN                                                                             |
+|   - Open Payments CSV to Parquet, 31 of 91 columns kept; 2014 skipped (no NPI); 2015 columns     |
+|     renamed                                                                                      |
+|   - Part B: individual providers only, legacy units converted (J2505 x12, J9310 x10)             |
+|   - ASP: flags read from the Notes text; spread = limit x 6/106                                  |
+|   - S3 copy of analysis/: 242 objects, 41,384,501 bytes, equal to local                          |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  class codes and Purple Book roles, matched to payers
+        v
++--------------------------------------------------------------------------------------------------+
+| 3. LOOKUPS                                                                                       |
+|   - lookup_class_codes: 31 rows                                                                  |
+|   - lookup_manufacturers: 153 maker x class rows (138 + 15 new from 2015-2018)                   |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  keys: HCPCS, NPI, paying manufacturer
+        v
++--------------------------------------------------------------------------------------------------+
+| 4. JOINS                                                                                         |
+|   - Part B to ASP on HCPCS code: 100% of rows, units and spend matched (2021-2024; 2022 is Q4    |
+|     only)                                                                                        |
+|   - Part B to Open Payments on NPI: 79.5% to 89.1% of class doctors have a payment row in the    |
+|     same year (2020 lowest)                                                                      |
+|   - Payments to drug classes by paying manufacturer: only 0.08% of 2024 payment rows name a      |
+|     class drug                                                                                   |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  built from the joins; keys unique, sensitivity columns never below main
+        v
++--------------------------------------------------------------------------------------------------+
+| 5. ANALYSIS TABLES                                                                               |
+|   - doctor_class_year: 97,666 rows (13,292 doctors); payments_doctor_year: 98,365;               |
+|     payments_doctor_class_year: 590,190                                                          |
+|   - product_year: 181; class_year: 71; asp_quarterly: 9,627                                      |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  tables feed the summaries
+        v
++--------------------------------------------------------------------------------------------------+
+| 6. EDA OUTPUTS                                                                                   |
+|   - One-pager, figures, QA report: 22 checks pass, 0 fail; 30 tests pass                         |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  same code, run on a cluster
+        v
++--------------------------------------------------------------------------------------------------+
+| 7. PLANNED SPARK RUN                                                                             |
+|   - Milestone 2 (not yet run): same tables, multi-instance cluster vs timed single machine       |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  tables feed the models
+        v
++--------------------------------------------------------------------------------------------------+
+| 8. DESIGNS (proposed, not estimated)                                                             |
+|   - Design 1: difference-in-differences around biosimilar launches                               |
+|   - Design 2: October 2022 IRA add-on change (exploratory)                                       |
++--------------------------------------------------------------------------------------------------+

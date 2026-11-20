@@ -131,7 +131,7 @@ def payments_tables_pb(spark, lk: pd.DataFrame):
     p_any = spark.createDataFrame(partners[["maker_id"]].drop_duplicates().assign(partner_any=True))
     o = op.join(any_role, "maker_id", "left").join(p_any, "maker_id", "left")
     nature = (o.groupBy("npi", "pay_year", "nature").agg(F.sum("amount").alias("u"))
-                .withColumn("r", F.row_number().over(Window.partitionBy("npi", "pay_year").orderBy(F.desc("u"))))
+                .withColumn("r", F.row_number().over(Window.partitionBy("npi", "pay_year").orderBy(F.desc("u"), F.asc("nature"))))  # nature name breaks ties on dollars (deterministic label)
                 .filter("r = 1").select("npi", "pay_year", F.col("nature").alias("top_nature_of_payment")))
     partner_amt = F.when((F.col("partner_any") == True) & F.col("any_role").isNull(), F.col("amount"))  # noqa: E712
     pdy = (o.groupBy("npi", "pay_year").agg(

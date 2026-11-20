@@ -1,23 +1,233 @@
 # EDA one-pager: Part B biologics, pharma payments and the ASP add-on
 
-*Associations only. Nothing here is an estimate, a test or a causal claim.*
+*Associations only. Nothing here is an estimate, a test or a causal claim. Payments are legal disclosures; nothing here implies wrongdoing by any company or doctor.*
 
-**Data.** Medicare Part B drug rows for six drug classes, 2013-2024, individual doctors only (97,666 doctor-class-years, 13,292 doctors). Open Payments general payments for **2019-2024** (5.9 to 15.5 million rows per year). **2016-2018 were unavailable** (links not found); 2013-2015 were not requested. ASP payment limits, Oct 2022 to Oct 2024.
+## Data processing diagram
 
-**Exposure window.** Exposure is prior-year payments, so it exists only for outcome years **2020-2024**; 2013-2019 are null by design. Launches in 2019 have no clean pre-period (2019 payments serve as baseline exposure measured at launch). Design 1 is cleanest for launches from 2020 onward.
+Every number is taken from `docs/eda_log.md` or `outputs/tables/` (sources listed under the diagram). Figure files: `outputs/figures/11_data_processing_flow.png` and `.mmd` (Mermaid); see `docs/figures_index.md`.
+
+```text
++--------------------------------------------------------------------------------------------------+
+| 1. RAW SOURCES                                                                                   |
+|   - Part B by Provider and Service 2013-2024: 99,948 class-code rows (33 codes)                  |
+|   - Open Payments general payments 2015-2024: 117,174,368 rows (sum of 10 yearly files, 91       |
+|     columns each)                                                                                |
+|   - ASP quarterly files: 9,627 rows (2021Q1-Q4 and 2022Q4-2024Q4)                                |
+|   - FDA Purple Book (October 2026 file): 2,256 rows in the full table                            |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  CSV rows = Parquet rows for every year (checked in the job)
+        v
++--------------------------------------------------------------------------------------------------+
+| 2. CONVERT AND CLEAN                                                                             |
+|   - Open Payments CSV to Parquet, 31 of 91 columns kept; 2014 skipped (no NPI); 2015 columns     |
+|     renamed                                                                                      |
+|   - Part B: individual providers only, legacy units converted (J2505 x12, J9310 x10)             |
+|   - ASP: flags read from the Notes text; spread = limit x 6/106                                  |
+|   - S3 copy of analysis/: 242 objects, 41,384,501 bytes, equal to local                          |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  class codes and Purple Book roles, matched to payers
+        v
++--------------------------------------------------------------------------------------------------+
+| 3. LOOKUPS                                                                                       |
+|   - lookup_class_codes: 31 rows                                                                  |
+|   - lookup_manufacturers: 153 maker x class rows (138 + 15 new from 2015-2018)                   |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  keys: HCPCS, NPI, paying manufacturer
+        v
++--------------------------------------------------------------------------------------------------+
+| 4. JOINS                                                                                         |
+|   - Part B to ASP on HCPCS code: 100% of rows, units and spend matched (2021-2024; 2022 is Q4    |
+|     only)                                                                                        |
+|   - Part B to Open Payments on NPI: 79.5% to 89.1% of class doctors have a payment row in the    |
+|     same year (2020 lowest)                                                                      |
+|   - Payments to drug classes by paying manufacturer: only 0.08% of 2024 payment rows name a      |
+|     class drug                                                                                   |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  built from the joins; keys unique, sensitivity columns never below main
+        v
++--------------------------------------------------------------------------------------------------+
+| 5. ANALYSIS TABLES                                                                               |
+|   - doctor_class_year: 97,666 rows (13,292 doctors); payments_doctor_year: 98,365;               |
+|     payments_doctor_class_year: 590,190                                                          |
+|   - product_year: 181; class_year: 71; asp_quarterly: 9,627                                      |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  tables feed the summaries
+        v
++--------------------------------------------------------------------------------------------------+
+| 6. EDA OUTPUTS                                                                                   |
+|   - One-pager, figures, QA report: 22 checks pass, 0 fail; 30 tests pass                         |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  same code, run on a cluster
+        v
++--------------------------------------------------------------------------------------------------+
+| 7. PLANNED SPARK RUN                                                                             |
+|   - Milestone 2 (not yet run): same tables, multi-instance cluster vs timed single machine       |
++--------------------------------------------------------------------------------------------------+
+        |
+        |  tables feed the models
+        v
++--------------------------------------------------------------------------------------------------+
+| 8. DESIGNS (proposed, not estimated)                                                             |
+|   - Design 1: difference-in-differences around biosimilar launches                               |
+|   - Design 2: October 2022 IRA add-on change (exploratory)                                       |
++--------------------------------------------------------------------------------------------------+
+```
+
+| Number in the diagram | Source |
+|---|---|
+| 99,948 Part B class-code rows | `outputs/tables/01_data_inventory.csv` (sum of the twelve yearly pulls, 33 class codes) |
+| 117,174,368 Open Payments rows | sum of the ten yearly row counts logged in `docs/eda_log.md` (2015: 11,572,091 to 2024: 15,498,687; 2020 is the smallest, 5,851,438) |
+| 9,627 ASP rows; 2,256 Purple Book rows | `docs/eda_log.md` (2026-11-20 ASP entry; Purple Book structure entry) |
+| 31 of 91 columns; CSV rows = Parquet rows | conversion logs; the job stops on a mismatch |
+| 242 objects, 41,384,501 bytes | `docs/logs/s3_20261120.log` |
+| 31 and 153 lookup rows | `docs/eda_log.md` (153 = 138 + 15) |
+| 100% Part B to ASP | `outputs/qa_report_asp21_20261120.md`, `07_partb_to_asp_match_by_year.csv` |
+| 79.5% to 89.1% NPI match | `05_op_summary_by_year.csv`, `op_year_report_<year>_20261120.csv` (2015 89.1%, 2016 88.2%, 2017 87.6%, 2018 87.1%, 2019 86.6%, 2020 79.5%, 2021 85.7%, 2022 87.7%, 2023 88.7%, 2024 88.2%) |
+| 0.08% of 2024 rows name a class drug | `05_op_rows_naming_class_drugs.csv` |
+| 97,666 / 13,292 / 98,365 / 590,190 / 181 / 71 | row counts of the `*_20261120_pb` tables and the unchanged `product_year`, `class_year` |
+| 22 checks pass, 30 tests pass | `outputs/qa_report_20261120_pb.md`, `pytest` |
+
+### How the industry pays for these drugs (illustration only)
+
+**Every dollar figure in this diagram is hypothetical. None is a finding from the data.** Hypothetical example: the originator's average sales price (ASP) is $1,000 per unit and the biosimilar's is $700. It ignores coinsurance, sequestration, discounts and real purchase prices.
+
+```text
+ MANUFACTURER ----- sells the drug at a negotiated price ----> PRACTICE (buys and bills) ----- bills ----> MEDICARE (Part B)
+      |                                                              ^                                         |
+      |  payments to doctors (meals, speaking, consulting,           |                                         |
+      |  research: public in Open Payments)                          +--- pays the payment limit --------------+
+      +------------------------> DOCTOR (chooses the drug)
+
+ Medicare payment limit per unit (all numbers hypothetical):
+   Originator   ASP $1,000 (hypothetical) + 6% of its own ASP ($60, hypothetical)                    = $1,060 (hypothetical)
+   Biosimilar   ASP   $700 (hypothetical) + 6% of the ORIGINATOR's ASP ($60, hypothetical)           =   $760 (hypothetical)
+   Biosimilar   after Oct 2022 IRA, if it qualifies: ASP $700 (hypothetical) + 8% of the originator's ASP ($80, hypothetical) = $780 (hypothetical)
+
+ If the practice bought at ASP (hypothetical): add-on over cost = $60 (originator), $60 (biosimilar, 6% rule), $80 (qualifying biosimilar, 8% rule), all hypothetical.
+ The real acquisition cost is not in the data, so margins are inferred, not observed.
+```
+
+**Data.** Medicare Part B drug rows for six drug classes, **2013-2024** (2013 has no filgrastim rows, so filgrastim starts in 2014), individual doctors only (97,666 doctor-class-years, 13,292 doctors). Open Payments general payments for **2015-2024** (5.9 to 15.5 million rows per year). **2013 was not requested and 2014 was skipped because its file has no doctor NPI column.** The 2015 file uses older column names, mapped as: `Physician_NPI` to `Covered_Recipient_NPI`, `Physician_Profile_ID` to `Covered_Recipient_Profile_ID`, `Physician_Specialty` to `Covered_Recipient_Specialty_1`, drug name and NDC columns by pattern; the per-product indicator columns do not exist in 2015 and are null. 392 of the 11,572,091 payment rows in 2015 carry a date outside 2015 (source entry errors, left as is). ASP payment limits: **2021Q1-Q4 plus 2022Q4-2024Q4 (2022Q1-Q3 are absent)**; 2019 and 2020 ASP files are not loaded.
+
+**Exposure window.** Exposure is prior-year payments, so it exists for outcome years **2016-2024** (2013-2015 are null by design, not zero). A biosimilar **launch year is defined here as the first year with at least 11 doctors billing the code** (11 is the Part B suppression floor); it is not the FDA licensure or market launch date. First launch years: filgrastim 2016, infliximab 2018, pegfilgrastim 2018, bevacizumab 2020, rituximab 2020, trastuzumab 2020. Outcome years before launch with exposure: bevacizumab 4, rituximab 4, trastuzumab 4, infliximab 2, pegfilgrastim 2, filgrastim 0 (`launch_year_class_summary_20261120.csv`).
+
+**Core classes for Design 1: bevacizumab and rituximab.** Trastuzumab, filgrastim, infliximab and pegfilgrastim are descriptive only (trastuzumab has only 41 doctors in 2024; infliximab, pegfilgrastim and filgrastim launched in 2016-2018 with 2, 2 and 0 pre-launch outcome years). This choice was made on 2026-11-20 after seeing the launch and exposure tables (see the skeptic section).
 
 **How payers are linked to drug classes.** We use the FDA Purple Book (October 2026 file). Its "applicant" is the **license holder**, which is not always the company that pays doctors. Rule: a payer counts for a class side (originator or biosimilar) if its name equals a license holder or it is in the **same corporate family** (Pfizer, Janssen, Genentech USA, Celltrion, Accord Healthcare, Lupin entities). Commercial partners (Organon, Merck, Teva, Coherus, Mylan) are flagged and appear only in sensitivity columns (`*_incl_partners`), never in the main exposure. **Exposure is manufacturer-level and coarse**: companies such as Pfizer, Janssen and Amgen also pay doctors for unrelated products.
 
-**Amgen.** Originator maker in filgrastim (Neupogen) and pegfilgrastim (Neulasta); biosimilar maker in bevacizumab, infliximab, rituximab and trastuzumab; never both within one class. Identifying Amgen as the filgrastim originator moved doctor-years with prior-year originator-maker payments in filgrastim from 0.6% to 49.1%. In rituximab it fell from 48.8% to 42.2% once unrelated entities (Celgene, Roche AG, Chugai) were dropped.
+**Amgen.** Originator maker in filgrastim (Neupogen) and pegfilgrastim (Neulasta); biosimilar maker in bevacizumab, infliximab, rituximab and trastuzumab; never both within one class. Identifying Amgen as the filgrastim originator moved doctor-years with prior-year originator-maker payments in filgrastim from 0.6% to 49.1%. In rituximab it fell from 48.8% to 42.2% once unrelated entities (Celgene, Roche AG, Chugai) were dropped. Roles are applied to every year (time-invariant), so the main exposure uses the originator side only.
 
 **Biosimilar uptake differs by class (2024 unit share).** Filgrastim 0.94, pegfilgrastim 0.89 (prices low confidence), trastuzumab 0.73 (41 doctors), bevacizumab 0.72, rituximab 0.44, infliximab 0.065. The average doctor can differ: bevacizumab 0.135 per doctor vs 0.72 by units, so a few high-volume doctors dominate.
 
 **Payments are widespread but rarely name the drug.** 79.5% to 88.7% of class doctors had a payment row each year (88.2% in 2024). Only 0.08% of 2024 payment rows name a class drug. Between 48% and 68% of covered doctor-class-years have $0 from the originator's side (47.8% infliximab to 67.8% trastuzumab; filgrastim 50.9%).
 
-**Payment groups vs biosimilar share.** Within each class, comparing doctors in the top and bottom quartile of nonzero prior-year originator-side payments (zero-payment doctors shown separately; 48% to 68% of doctor-years are zero), unit-weighted biosimilar share in 2024 is lower for the top group in bevacizumab (0.69 vs 0.80), infliximab (0.03 vs 0.05) and pegfilgrastim (0.93 vs 0.97), about equal in rituximab (0.41 vs 0.39) and higher in filgrastim (0.99 vs 0.91). In 2020 the top group was clearly higher only in bevacizumab (filgrastim equal). There is no consistent direction across classes or years, trastuzumab has 7 doctors per group in 2024, and we do not read this as support for or against H3.
+**Payment groups vs biosimilar share.** Within each class, comparing doctors in the top and bottom quartile of nonzero prior-year originator-side payments (zero-payment doctors shown separately; 48% to 68% of doctor-years are zero), unit-weighted biosimilar share in 2024 is lower for the top group in bevacizumab (0.69 vs 0.80), infliximab (0.03 vs 0.05) and pegfilgrastim (0.93 vs 0.97), about equal in rituximab (0.41 vs 0.39) and higher in filgrastim (0.99 vs 0.91). In 2020 the top group was clearly higher only in bevacizumab (filgrastim equal). There is no consistent direction across classes or years, trastuzumab has 7 doctors per group in 2024, and we do not read this as support for or against H3. The same comparison for 2016-2024 is in `10_within_class_payment_comparison_20261120.csv` and the `_20261120` figures: for bevacizumab, rituximab and trastuzumab the biosimilar share is 0 in every payment group in 2016-2018, and 0 or about 0 in 2019.
+
+## What the new years show (descriptive)
+
+Share of class doctors with nonzero prior-year payments from the originator's side, by outcome year (full counts of doctors and class rows: `exposure_by_class_year_20261120.csv`):
+
+| Class | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|
+| Bevacizumab | .499 | .407 | .378 | .369 | .318 | .164 | .271 | .507 | .505 |
+| Filgrastim | .651 | .612 | .594 | .572 | .558 | .438 | .429 | .558 | .473 |
+| Infliximab | .629 | .649 | .585 | .567 | .553 | .449 | .514 | .563 | .529 |
+| Pegfilgrastim | .591 | .581 | .575 | .541 | .511 | .418 | .353 | .426 | .389 |
+| Rituximab | .734 | .641 | .614 | .572 | .575 | .364 | .314 | .401 | .439 |
+| Trastuzumab | .647 | .589 | .525 | .486 | .412 | .212 | .162 | .455 | .634 |
+
+- **(a) Pre-period has no outcome variation.** Bevacizumab and rituximab have four outcome years before launch (2016-2019) with exposure, but the biosimilar share is zero in every payment group in those years, so there is nothing to compare before launch.
+- **(b) 2021 exposure reflects the 2020 COVID-shaped payment dip.** Outcome 2021 uses 2020 payments (all 12 months present; April at 22% of the 2019/2021 average). A two-year trailing window and a drop-2021 sensitivity are planned.
+- **(c) The share of doctors with prior-year payments declines from 2016 to 2020, before COVID affects the exposure measure,** in every class between those two years (not strictly every year: infliximab rises in 2017; for example rituximab .734 to .575, bevacizumab .499 to .318). The cause is not explained by these data.
+- **(d) Amgen's biosimilar-side role is time-invariant,** so the main exposure uses the originator side only. For example, Amgen payments in 2015 count as biosimilar-side for bevacizumab although its biosimilar was licensed in 2017.
 
 **Prices and panel.** Biosimilar limits for infliximab, rituximab and bevacizumab sit mostly below the originator by 2024; pegfilgrastim is excluded from Design 2. 3,059 doctor-class pairs (2,665 doctors) have at least 2 pre-2022 and 2 post-2022 years; trastuzumab has 14.
 
 **Data quality.** All keys unique; unit totals match raw Part B; Part B-ASP match 100% (2022-2024); sensitivity columns never fall below the main ones. Vaccines are 48% of drug rows and organizations 26% in the 2024 full file, so the filters matter. The 2020 Open Payments file has about half the rows of 2021 because of a COVID-shaped dip (all 12 months present; January-February normal, April at 22% of the 2019/2021 average, partial recovery), not truncation; it lowers the 2020 payment match rate to 79.5%. The class doctor count falls from 6,100 (2013) to 4,407 (2024), but 2013 has no filgrastim rows (6,590 in 2014, so -33% to 2024), and exits cluster at the 11-beneficiary suppression threshold (78-80% of recent leavers had all rows under 20 beneficiaries vs 36-38% of stayers); the fall mixes suppression with lower volume per doctor and cannot be read as exit.
 
+## How a skeptic would attack this
+
+| Weakness | Why it matters | What we did or will do |
+|---|---|---|
+| Exposure is manufacturer-level and coarse | Only 0.08% of 2024 payment rows name a class drug; Pfizer, Janssen and Amgen pay for many unrelated products, so exposure measures a company relationship, not promotion of one drug | Link by paying manufacturer through the Purple Book; report the limit; no drug-level claim |
+| Association is not causation | Manufacturers may target doctors who already prescribe more of their drug, so payments can follow prescribing | Baseline exposure measured before launch; yearly prior-year version only as robustness; all results worded as associations |
+| Manufacturer matching rules are judgment calls | Purple Book applicant is the license holder, not necessarily the payer; the family list and the exclusion of Fresenius USA and Samsung Medison are choices; roles are time-invariant | Owner decision 2026-11-18 on the family rule; partners (Organon, Merck, Teva, Coherus, Mylan) flagged `partner_added` and only in `*_incl_partners` columns; a sensitivity run with partners included is planned |
+| NPI match is 79.5% to 89% and unmatched doctors are not assumed random | A class doctor with no payment row may differ by specialty or setting; 2020 is lowest (79.5%) | Match rate reported per year and class; breakdown by specialty in `07_unmatched_doctors_by_specialty.csv`; 2020's gap is fewer payments per doctor (74.1% of the unmatched were paid in 2019 or 2021) |
+| Part B coverage | Excludes hospital-billed claims, hides counts under 11 beneficiaries, fee-for-service only | Stated as a limit; the 11 floor is part of the launch definition; no claim about Medicare Advantage or hospitals |
+| Panel shrink and survivorship | 66.8% of the 13,292 doctors are gone by 2024; exits cluster at the suppression floor; 2013 has no filgrastim rows | Fall read as suppression plus lower volume, not as exit; fixed panel of doctors with at least 2 years before and after launch is planned |
+| Launch is a threshold, not the real launch date | First year with at least 11 doctors billing can lag the true launch; licensure is not US launch | Definition stated; gap to licensure year reported in `launch_year_by_code_20261120.csv` |
+| No acquisition costs; ASP lag; ASP gaps | Margins are inferred from the payment limit; ASP is a lagged average; 2022Q1-Q3 are missing and 2019-2020 are not loaded | Spread defined as limit x 6/106 and labelled inferred; Design 2 stays exploratory; 2022 shown separately |
+| Data timing problems | 2020 payments are COVID-shaped and feed outcome 2021; 2013-2014 payments are missing; the 2015 file was renamed on load; 392 impossible 2015 payment dates | Drop-2021 and two-year-window sensitivity planned; 2015 mapping documented and tested; bad dates left as they are and counted |
+| Choices made after seeing the data | Core classes, the 11-doctor threshold and the top-quartile rule were fixed after looking at the tables, which can bias a specification | Dates in `docs/eda_log.md`: family rule 2026-11-18; top group requires payment above $0, 2026-11-18; core classes bevacizumab and rituximab, 2026-11-20. Plan: fix the primary specification before the models are run and report every specification tried |
+| Bugs found and fixed | The payment-group labelling bug reversed a pattern; a Purple Book comparison used an unanchored pattern and pulled in a non-class product; a quantile bug in the profile; one tied payment-type label was arbitrary | Each fixed and logged; old files kept in `outputs/tables/_prev_20261118/`; log entries are the audit trail; tie-break key added to the builder (not yet rebuilt) |
+| Data versions differ | Files were refreshed on different dates | See the refresh table below |
+| Wording | Payments are legal disclosures, not evidence of misconduct | No wrongdoing implied, no causal language, no doctor-level identifiers in any output (every CSV scanned before commit) |
+
+**Refresh dates by source.**
+
+| Source | Refresh or download date |
+|---|---|
+| Open Payments 2015 | 2023-01-20 |
+| Open Payments 2016 | 2024-01-18 |
+| Open Payments 2017 and 2018 | 2025-01-30 |
+| Open Payments 2019-2024 | 2026 releases (file names in `docs/eda_log.md`) |
+| Part B class-code pulls (API) | downloaded 2026-11-17 |
+| ASP 2021 files | direct CMS files; the October 2021 file was updated 2022-06-09; other dates not recorded |
+| ASP 2022Q4-2024Q4 | downloaded 2026-11-17 (update dates are in the file names) |
+| Purple Book | October 2026 file, downloaded 2026-11-18 |
+
+**What the data can support:** associations, described descriptively.
+
+## PLANNED MODELS (PROPOSED, NOT YET ESTIMATED)
+
+Nothing below has been run or estimated. Milestone 1 is descriptive only.
+
+```text
+Design 1 baseline (continuous-exposure difference-in-differences)
+
+    Y_ict  =  β · ( Post_ct × E_ic )  +  α_ic  +  λ_ct  +  ε_ict
+
+Design 1 event study
+
+    Y_ict  =  Σ_{k ≠ −1}  β_k · ( 1[ t − L_c = k ] × E_ic )  +  α_ic  +  λ_ct  +  ε_ict
+
+Design 2 (exploratory)
+
+    Y_ict  =  β · ( Post2022_t × A_c )  +  α_ic  +  λ_t  +  ε_ict
+```
+
+| Symbol | Meaning |
+|---|---|
+| i, c, t | doctor, drug class, year |
+| Y_ict | doctor i's unit-weighted biosimilar share in class c, year t (robustness: any biosimilar use, 0/1) |
+| L_c | launch year of class c's first biosimilar (first year with at least 11 doctors billing) |
+| Post_ct | 1 if t ≥ L_c |
+| E_ic | exposure: payments from the originator's maker in the year before launch (log(1+$), or top quartile vs none) |
+| α_ic | doctor-by-class fixed effects |
+| λ_ct | class-by-year fixed effects (Design 2: λ_t, year fixed effects) |
+| β | effect of exposure on the change in biosimilar share after launch (an association unless the assumption below holds) |
+| β_k | the same, by years relative to launch |
+| A_c | how much class c's biosimilars gained from the 8% add-on (intensity, `04_design2_intensity_by_class.csv`) |
+| Post2022_t | 1 from October 2022 onward |
+| ε_ict | error term |
+
+**Estimation set-up.** Standard errors clustered by doctor (NPI). Fixed panel of doctors with at least 2 years before and after launch. Classes: bevacizumab and rituximab.
+
+**Identification assumption in plain language:** without the launch, high- and low-exposure doctors would have changed their biosimilar share in parallel.
+
+**Design choices.**
+
+- (a) The baseline uses the pre-launch exposure, because yearly prior-year payments could respond to prescribing (reverse causality); the yearly version is a robustness check.
+- (b) The pre-period outcome is zero for every group, so the event-study pre-coefficients are mechanically zero and the pre-trend check is weak.
+- (c) Outcome 2021 uses 2020 payments, so run drop-2021 and two-year trailing-window versions.
+- (d) Results are associations, not causal effects.
+- Design 2 is exploratory. Part B is annual, so 2022 is a mixed year: drop it or show it separately.
+
 **Limits.** Part B excludes hospital-billed claims and suppresses small cells. See `outputs/qa_report_20261118_pb.md` and `docs/DATA_DICTIONARY.md`.
+

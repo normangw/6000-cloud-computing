@@ -1,0 +1,16 @@
+flowchart TD
+  S0["<b>1. RAW SOURCES</b><br/>Part B by Provider and Service 2013-2024: 99,948 class-code rows (33 codes)<br/>Open Payments general payments 2015-2024: 117,174,368 rows (sum of 10 yearly files, 91 columns each)<br/>ASP quarterly files: 9,627 rows (2021Q1-Q4 and 2022Q4-2024Q4)<br/>FDA Purple Book (October 2026 file): 2,256 rows in the full table"]
+  S1["<b>2. CONVERT AND CLEAN</b><br/>Open Payments CSV to Parquet, 31 of 91 columns kept; 2014 skipped (no NPI); 2015 columns renamed<br/>Part B: individual providers only, legacy units converted (J2505 x12, J9310 x10)<br/>ASP: flags read from the Notes text; spread = limit x 6/106<br/>S3 copy of analysis/: 242 objects, 41,384,501 bytes, equal to local"]
+  S2["<b>3. LOOKUPS</b><br/>lookup_class_codes: 31 rows<br/>lookup_manufacturers: 153 maker x class rows (138 + 15 new from 2015-2018)"]
+  S3["<b>4. JOINS</b><br/>Part B to ASP on HCPCS code: 100% of rows, units and spend matched (2021-2024; 2022 is Q4 only)<br/>Part B to Open Payments on NPI: 79.5% to 89.1% of class doctors have a payment row in the same year (2020 lowest)<br/>Payments to drug classes by paying manufacturer: only 0.08% of 2024 payment rows name a class drug"]
+  S4["<b>5. ANALYSIS TABLES</b><br/>doctor_class_year: 97,666 rows (13,292 doctors); payments_doctor_year: 98,365; payments_doctor_class_year: 590,190<br/>product_year: 181; class_year: 71; asp_quarterly: 9,627"]
+  S5["<b>6. EDA OUTPUTS</b><br/>One-pager, figures, QA report: 22 checks pass, 0 fail; 30 tests pass"]
+  S6["<b>7. PLANNED SPARK RUN</b><br/>Milestone 2 (not yet run): same tables, multi-instance cluster vs timed single machine"]
+  S7["<b>8. DESIGNS (proposed, not estimated)</b><br/>Design 1: difference-in-differences around biosimilar launches<br/>Design 2: October 2022 IRA add-on change (exploratory)"]
+  S0 -->|"CSV rows = Parquet rows for every year (checked in the job)"| S1
+  S1 -->|"class codes and Purple Book roles, matched to payers"| S2
+  S2 -->|"keys: HCPCS, NPI, paying manufacturer"| S3
+  S3 -->|"built from the joins; keys unique, sensitivity columns never below main"| S4
+  S4 -->|"tables feed the summaries"| S5
+  S5 -->|"same code, run on a cluster"| S6
+  S6 -->|"tables feed the models"| S7

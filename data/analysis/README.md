@@ -1,7 +1,8 @@
 # data/analysis: analysis-ready Parquet tables
 
-Built 2026-11-18 from Part B (class-code pulls, 2013-2024), ASP payment limit files (2022Q4-2024Q4) and Open Payments
-general payments (2019-2024). Column meanings: [docs/DATA_DICTIONARY.md](../../docs/DATA_DICTIONARY.md). Checks:
+Built 2026-11-18, extended 2026-11-20, from Part B (class-code pulls, 2013-2024; 2013 has no filgrastim rows, so filgrastim starts in 2014),
+ASP payment limit files (2021Q1-Q4 plus 2022Q4-2024Q4; 2022Q1-Q3 absent) and Open Payments general payments (2015-2024; 2013-2014 skipped,
+the 2014 file has no NPI). Column meanings: [docs/DATA_DICTIONARY.md](../../docs/DATA_DICTIONARY.md). Checks:
 [outputs/qa_report.md](../../outputs/qa_report.md). Schema JSON per table: `schemas/<table>.json`.
 
 Associations only. These tables hold no estimates or tests.
@@ -20,6 +21,18 @@ Associations only. These tables hold no estimates or tests.
 | class_year | 71 | drug_class + year |
 | sample_1pct (`.csv` and `sample_1pct_parquet/`) | 1,096 (151 doctors, seed 42) | npi + drug_class + year |
 
+## Added 2026-11-20: Open Payments 2015-2024, ASP 2021 (new dated folders; the 2026-11-18 tables are kept)
+
+| table | rows | note |
+|---|---|---|
+| asp_quarterly_20261120_pb | 9,627 | original 7,081 rows plus 2021Q1-Q4; no 8% flag in 2021; `product_year` and the Design 2 flag were not rebuilt |
+| lookup_manufacturers_20261120_pb | 153 | 138 old rows unchanged plus 15 from manufacturers seen only in 2015-2018 |
+| payments_doctor_year_20261120_pb | 98,365 | years 2015-2024; 2019-2024 identical to the 2026-11-18 table (one tied label) |
+| payments_doctor_class_year_20261120_pb | 590,190 | same, within class |
+| doctor_class_year_20261120_pb (partitioned by year) | 97,666 | prior-year exposure for outcome years 2016-2024 |
+
+Also `outputs/tables/launch_year_by_code_20261120.csv`. `class_year` and `sample_1pct` were not rebuilt.
+
 ## Added 2026-11-18: Purple Book family-rule tables (new dated folders; the originals above are kept)
 
 | table | rows | note |
@@ -34,10 +47,15 @@ Use the `_pb` tables for exposure. `sample_1pct` still carries the old payment c
 
 ## Read this before using the payment columns
 
-- Open Payments years loaded: **2019-2024**. 2016-2018 links were not found; nothing was loaded for 2013-2015.
-- `payments_prior_year_*` use the previous year's payments, so they are filled only for outcome years **2020-2024**
-  (`payments_prior_year_available = true`). For 2013-2019 they are **null, not zero**.
-- A 2019 launch therefore has no clean pre-period; Design 1 is cleanest for launches from 2020 onward.
+- Open Payments years loaded: **2015-2024** (2013 not requested; 2014 skipped because its file has no recipient NPI). The 2015 file uses
+  older column names, mapped to the 2019+ names on load (`Physician_NPI` to `Covered_Recipient_NPI`, `Physician_Profile_ID` to
+  `Covered_Recipient_Profile_ID`, `Physician_Specialty` to `Covered_Recipient_Specialty_1`, drug name and NDC columns by pattern; indicator columns null).
+  392 payment rows in 2015 have impossible dates (left as is).
+- `payments_prior_year_*` use the previous year's payments, so they are filled for outcome years **2016-2024**
+  (`payments_prior_year_available = true`). For 2013-2015 they are **null, not zero**. Use the `*_20261120_pb` tables for this.
+- **Launch year** = first year with at least 11 doctors billing the code (not the real launch date). Bevacizumab, rituximab and trastuzumab
+  have four outcome years before launch with exposure (2016-2019); the biosimilar share is zero in every payment group then.
+- Outcome 2021 uses 2020 payments, which carry a COVID-shaped dip.
 - Payments are linked by paying manufacturer. The `_pb` tables use the Purple Book (applicants are license holders) with a same-family rule.
   Exposure stays coarse: Amgen is originator in filgrastim and pegfilgrastim and biosimilar maker in four classes (never both within a class).
 - Pegfilgrastim (`low_confidence`) is in descriptive tables and Design 1 but not in Design 2 treatment or intensity.
