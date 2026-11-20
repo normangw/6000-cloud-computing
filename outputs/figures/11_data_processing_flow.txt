@@ -3,7 +3,7 @@
 |   - Part B by Provider and Service 2013-2024: 99,948 class-code rows (33 codes)                  |
 |   - Open Payments general payments 2015-2024: 117,174,368 rows (sum of 10 yearly files, 91       |
 |     columns each)                                                                                |
-|   - ASP quarterly files: 9,627 rows (2021Q1-Q4 and 2022Q4-2024Q4)                                |
+|   - ASP quarterly files: 16,363 rows (2019Q1-2024Q4, 24 quarters, continuous)                    |
 |   - FDA Purple Book (October 2026 file): 2,256 rows in the full table                            |
 +--------------------------------------------------------------------------------------------------+
         |
@@ -15,7 +15,7 @@
 |     renamed                                                                                      |
 |   - Part B: individual providers only, legacy units converted (J2505 x12, J9310 x10)             |
 |   - ASP: flags read from the Notes text; spread = limit x 6/106                                  |
-|   - S3 copy of analysis/: 242 objects, 41,384,501 bytes, equal to local                          |
+|   - S3 copy of analysis/: 246 objects, 41,863,953 bytes, equal to local                          |
 +--------------------------------------------------------------------------------------------------+
         |
         |  class codes and Purple Book roles, matched to payers
@@ -30,8 +30,7 @@
         v
 +--------------------------------------------------------------------------------------------------+
 | 4. JOINS                                                                                         |
-|   - Part B to ASP on HCPCS code: 100% of rows, units and spend matched (2021-2024; 2022 is Q4    |
-|     only)                                                                                        |
+|   - Part B to ASP on HCPCS code: 100% of codes and units matched in every year 2019-2024         |
 |   - Part B to Open Payments on NPI: 79.5% to 89.1% of class doctors have a payment row in the    |
 |     same year (2020 lowest)                                                                      |
 |   - Payments to drug classes by paying manufacturer: only 0.08% of 2024 payment rows name a      |
@@ -44,7 +43,8 @@
 | 5. ANALYSIS TABLES                                                                               |
 |   - doctor_class_year: 97,666 rows (13,292 doctors); payments_doctor_year: 98,365;               |
 |     payments_doctor_class_year: 590,190                                                          |
-|   - product_year: 181; class_year: 71; asp_quarterly: 9,627                                      |
+|   - product_year: 181; class_year: 71; asp_quarterly: 16,363 (earlier ASP tables kept: 9,627 and |
+|     14,416 rows)                                                                                 |
 +--------------------------------------------------------------------------------------------------+
         |
         |  tables feed the summaries

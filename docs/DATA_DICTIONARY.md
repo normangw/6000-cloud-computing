@@ -402,3 +402,11 @@ One row per biosimilar Q-code in the six classes. Summary per class: `launch_yea
 ## asp_quarterly_20261120_pb_2019on
 
 `asp_quarterly_20261120_pb` plus the eight 2019-2020 quarters (key: hcpcs + quarter; 14,416 rows = 9,627 + 4,789). Same 11 columns, same flag, spread and unit rules as `asp_quarterly` (see that section); all 9,627 earlier rows are unchanged. Quarters present: 2019Q1-Q4, 2020Q1-Q4, 2021Q1-Q4 and 2022Q4-2024Q4 (2022Q1-Q3 were not downloaded). Source files: the section 508 CSV in each CMS ASP pricing zip (2019 files have the header on line 10, 2020 files on line 9; file-name update tags are in `docs/eda_log.md`). No row carries the 8% flag before 2022; 69 rows in 2019-2020 are AMP-based. 24 rows have no payment limit (the non-class code A9606, priced by AWP/WAC in the Notes); none is a class code. `product_year` and the Design 2 flag were not rebuilt from this table.
+
+---
+
+# Addendum 2026-11-20 (c): ASP 2022Q1-Q3 and the continuous 2019-2024 series
+
+## asp_quarterly_20261120_pb_2019_2024
+
+`asp_quarterly_20261120_pb_2019on` plus the January, April and July 2022 quarters (key: hcpcs + quarter; 16,363 rows = 14,416 + 1,947). Same 11 columns and rules as `asp_quarterly`; earlier rows are unchanged. 24 quarters, 2019Q1-2024Q4, no gap. The three 2022 files were direct CMS downloads (section 508 CSV in each zip, header on line 9, file-name update tags 060222, 120222 and 060223 in `docs/eda_log.md`). No 8% flag before 2022Q4; 24 AMP-based rows in the three quarters, none on a class code; 6 rows carry a "lesser of" note, none on a class code. Per-unit use: divide `payment_limit` by `unit_multiplier` in `lookup_class_codes` (J2505 is quoted per 6 mg, multiplier 12). `product_year` and the Design 2 flag were not rebuilt from this table.

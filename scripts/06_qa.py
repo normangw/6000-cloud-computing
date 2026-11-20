@@ -139,12 +139,12 @@ if "asp_quarterly" in OVR:
     o2 = orig.sort_values(key).reset_index(drop=True)
     same = len(n2) == len(o2) and n2.equals(o2)
     chk("asp_quarterly: original quarters unchanged", f"{len(o2):,} original rows vs {len(n2):,} rows of the same quarters in the new table; identical = {same}", same,
-        "adding 2021 must not change any existing 2022Q4-2024Q4 value")
+        "adding quarters must not change any row of the quarters already in the original table (2022Q4-2024Q4)")
     nq = sorted(set(new.quarter) - set(orig.quarter))
     n21 = new[new.quarter.isin(nq)]
-    chk("asp_quarterly: added quarters", f"{nq}: {n21.groupby('quarter').size().to_dict()} rows; same 11 columns = {list(new.columns) == list(orig.columns)}; 8%-flag rows {int(n21.flag_8pct.sum())}; AMP-based {int(n21.flag_amp_based.sum())}",
+    chk("asp_quarterly: all added quarters (every quarter not in the original table)", f"{nq}: {n21.groupby('quarter').size().to_dict()} rows; same 11 columns = {list(new.columns) == list(orig.columns)}; 8%-flag rows {int(n21.flag_8pct.sum())}; AMP-based {int(n21.flag_amp_based.sum())}",
         list(new.columns) == list(orig.columns) and int(n21.flag_8pct.sum()) == 0,
-        "same schema as the original; no '8% of reference' flag is expected before the October 2022 rule change")
+        "same schema as the original; no '8% of reference' flag is expected in any added quarter that precedes the October 2022 rule change")
     chk("asp_quarterly: spread rule", f"spread null exactly where AMP-based or limit missing: {bool(((new.spread_per_unit.isna()) == (new.flag_amp_based | new.payment_limit.isna())).all())}; non-null spread = limit x 6/106: {bool(((new.spread_per_unit - new.payment_limit*6/106).abs().dropna() < 1e-9).all())}",
         bool(((new.spread_per_unit.isna()) == (new.flag_amp_based | new.payment_limit.isna())).all()) and bool(((new.spread_per_unit - new.payment_limit*6/106).abs().dropna() < 1e-9).all()),
         "spread per unit follows the same formula in every quarter")

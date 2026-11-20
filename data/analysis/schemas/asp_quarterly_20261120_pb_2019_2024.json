@@ -1,0 +1,49 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "hcpcs",
+      "type": "string"
+    },
+    {
+      "name": "quarter",
+      "type": "string"
+    },
+    {
+      "name": "payment_limit",
+      "type": "double"
+    },
+    {
+      "name": "dosage",
+      "type": "string"
+    },
+    {
+      "name": "notes_raw",
+      "type": "string"
+    },
+    {
+      "name": "flag_8pct",
+      "type": "bool"
+    },
+    {
+      "name": "flag_amp_based",
+      "type": "bool"
+    },
+    {
+      "name": "flag_lesser_of",
+      "type": "bool"
+    },
+    {
+      "name": "spread_per_unit",
+      "type": "double"
+    },
+    {
+      "name": "drug_class",
+      "type": "string"
+    },
+    {
+      "name": "product_type",
+      "type": "string"
+    }
+  ]
+}

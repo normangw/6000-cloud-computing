@@ -20,7 +20,7 @@ Results are **associations, not proven causation**. State assumptions whenever a
   (405 MB) also has NPI. Only 0.08% of payment rows name a class brand or generic, so link payments by **paying
   manufacturer**, not drug name. Exposure is manufacturer-level and coarse (Amgen, Pfizer and Janssen also pay for unrelated
   products). Open Payments loaded for 2015-2024 (2013 not requested; 2014 skipped because its file has no NPI; see "Current state" below and docs/eda_log.md).
-- ASP quarterly payment limit files: 2019Q1-Q4, 2020Q1-Q4, 2021Q1-Q4 plus 2022Q4-2024Q4 (2022Q1-Q3 absent) in `asp_quarterly_20261120_pb_2019on`; `asp_quarterly_20261120_pb` has 2021Q1 onward. Notes column holds flags: match substrings
+- ASP quarterly payment limit files: 2019Q1-2024Q4, 24 quarters with no gap, in `asp_quarterly_20261120_pb_2019_2024` (16,363 rows; earlier tables kept: `_2019on` 14,416 rows, `asp_quarterly_20261120_pb` 9,627 rows). J2505 limits are per 6 mg: divide by 12. Notes column holds flags: match substrings
   "8% of reference add-on applied", "AMP-based payment limit", "lesser of" methodology (text has prefixes like
   "Updated ... -"). Exclude AMP-based rows from price analysis. Spread per unit = limit x 6/106.
 - Feasibility: Part B to ASP match 100% (2023-24); Part B to Open Payments via NPI 88.2% of 4,407 class NPIs (2024); CSV to

@@ -1,7 +1,7 @@
 # data/analysis: analysis-ready Parquet tables
 
 Built 2026-11-18, extended 2026-11-20, from Part B (class-code pulls, 2013-2024; 2013 has no filgrastim rows, so filgrastim starts in 2014),
-ASP payment limit files (2021Q1-Q4 plus 2022Q4-2024Q4; 2022Q1-Q3 absent) and Open Payments general payments (2015-2024; 2013-2014 skipped,
+ASP payment limit files (2019Q1-2024Q4, 24 quarters, no gap) and Open Payments general payments (2015-2024; 2013-2014 skipped,
 the 2014 file has no NPI). Column meanings: [docs/DATA_DICTIONARY.md](../../docs/DATA_DICTIONARY.md). Checks:
 [outputs/qa_report.md](../../outputs/qa_report.md). Schema JSON per table: `schemas/<table>.json`.
 
@@ -25,6 +25,7 @@ Associations only. These tables hold no estimates or tests.
 
 | table | rows | note |
 |---|---|---|
+| asp_quarterly_20261120_pb_2019_2024 | 16,363 | 14,416 rows below plus 2022Q1, Q2, Q3 (1,947 rows; direct CMS downloads); 24 quarters 2019Q1-2024Q4, no gap; no 8% flag before 2022Q4; 93 AMP-based rows in 2019-2020 and 2022Q1-Q3, none on class codes |
 | asp_quarterly_20261120_pb_2019on | 14,416 | 9,627 rows below plus the eight 2019-2020 quarters (4,789 rows); 2019Q1-Q4, 2020Q1-Q4, 2021Q1-Q4, 2022Q4-2024Q4; no 8% flag before 2022; 69 AMP-based rows in 2019-2020 |
 | asp_quarterly_20261120_pb | 9,627 | original 7,081 rows plus 2021Q1-Q4; no 8% flag in 2021; `product_year` and the Design 2 flag were not rebuilt |
 | lookup_manufacturers_20261120_pb | 153 | 138 old rows unchanged plus 15 from manufacturers seen only in 2015-2018 |
