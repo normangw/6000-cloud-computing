@@ -1,0 +1,8 @@
+2021Q1 rows 632 | duplicate hcpcs in quarter: 0 | null payment limit: 1
+2021Q2 rows 635 | duplicate hcpcs in quarter: 0 | null payment limit: 1
+2021Q3 rows 639 | duplicate hcpcs in quarter: 0 | null payment limit: 1
+2021Q4 rows 640 | duplicate hcpcs in quarter: 0 | null payment limit: 1
+
+written asp_quarterly_20261120_pb | rows 9627 (original 7081 + 2021 2546 ) | quarters ['2021Q1', '2021Q2', '2021Q3', '2021Q4', '2022Q4', '2023Q1', '2023Q2', '2023Q3', '2023Q4', '2024Q1', '2024Q2', '2024Q3', '2024Q4']
+2021 rows: class-coded 93 | 8%-flag 0 | AMP-based 22 | lesser-of 4
+{'2021Q1': 22, '2021Q2': 23, '2021Q3': 24, '2021Q4': 24} class codes per 2021 quarter

@@ -1,6 +1,8 @@
 """QA report for the analysis tables -> outputs/qa_report.md (+ outputs/tables/qa_*.csv). Descriptive checks only.
 Self-contained (pandas + pyarrow only) so it can run with `python -I` from another directory.
-Usage: python -I scripts/06_qa.py <project_root> [tag]   (tag, e.g. 20261118_pb, checks the *_<tag> tables and writes qa_report_<tag>.md)
+Usage: python -I scripts/06_qa.py <project_root> [tag] [table=folder ...]
+   tag only (e.g. 20261118_pb): checks the rebuilt *_<tag> tables and writes qa_report_<tag>.md
+   table=folder pairs (e.g. asp_quarterly=asp_quarterly_20261120_pb): check exactly those folders instead (other tables stay original); tag is then only the output suffix
 """
 import sys
 from pathlib import Path
@@ -11,16 +13,18 @@ root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 TAG = sys.argv[2] if len(sys.argv) > 2 else ""
 SUF = f"_{TAG}" if TAG else ""
 REBUILT = {"lookup_manufacturers", "payments_doctor_year", "payments_doctor_class_year", "doctor_class_year"}
+OVR = dict(a.split("=", 1) for a in sys.argv[3:])
 A = root / "data/analysis"
 OUT = root / "outputs"
 if (OUT / f"qa_report{SUF}.md").exists():
     sys.exit(f"{OUT/('qa_report'+SUF+'.md')} exists; refusing to overwrite (move it or pass a new root)")
 
-T = {t: pd.read_parquet(A / (t + SUF if (TAG and t in REBUILT) else t)) for t in ["lookup_class_codes", "lookup_manufacturers", "asp_quarterly", "product_year",
+T = {t: pd.read_parquet(A / (OVR[t] if t in OVR else (t + SUF if (TAG and not OVR and t in REBUILT) else t))) for t in ["lookup_class_codes", "lookup_manufacturers", "asp_quarterly", "product_year",
                                          "payments_doctor_year", "payments_doctor_class_year", "doctor_class_year", "class_year"]}
 dcy = T["doctor_class_year"].copy()
 dcy["year"] = dcy["year"].astype(int)
 T["doctor_class_year"] = dcy
+HAS_SENS = "payments_from_biosimilar_makers_incl_partners" in T["payments_doctor_year"].columns
 rows = []
 
 
@@ -61,9 +65,13 @@ chk("Part B years in doctor_class_year", f"{pb_years[0]}-{pb_years[-1]} ({len(pb
 op_years = sorted(T["payments_doctor_year"].year.unique())
 miss_op = [y for y in range(2013, 2025) if y not in op_years]
 chk("Open Payments years loaded", ", ".join(map(str, op_years)), None,
-    f"missing {miss_op}: 2016-2018 links were not found; 2013-2015 were never requested (Open Payments starts 2013 but payments before 2019 are not loaded)")
+    (f"not loaded: {miss_op}. 2013 was not requested and 2014 was skipped because the 2014 file has no NPI column; see docs/eda_log.md" if 2015 in op_years
+     else f"missing {miss_op}: 2016-2018 links were not found; 2013-2015 were never requested (Open Payments starts 2013 but payments before 2019 are not loaded)"))
 aspq = sorted(T["asp_quarterly"].quarter.unique())
-chk("ASP quarters", f"{aspq[0]} to {aspq[-1]} ({len(aspq)} quarters)", None, "ASP files exist only from Oct 2022; no ASP price before 2022Q4")
+_all = [f"{y}Q{q}" for y in range(int(aspq[0][:4]), int(aspq[-1][:4]) + 1) for q in range(1, 5) if aspq[0] <= f"{y}Q{q}" <= aspq[-1]]
+_gap = [q for q in _all if q not in aspq]
+chk("ASP quarters", f"{aspq[0]} to {aspq[-1]} ({len(aspq)} quarters)", None,
+    "ASP files exist only from " + ("Oct 2022; no ASP price before 2022Q4" if aspq[0] == "2022Q4" else f"{aspq[0]}") + (f"; quarters not downloaded between them: {_gap}" if _gap else ""))
 
 # 4. negatives and shares
 neg = {}
@@ -71,9 +79,9 @@ for t, cols in {"doctor_class_year": ["units_originator", "units_biosimilar", "u
                 "product_year": ["doctors", "units_original", "units", "spend_estimate"],
                 "class_year": ["doctors", "units_total", "spend_estimate"],
                 "payments_doctor_year": ["total_payments", "payments_from_originator_maker", "payments_from_biosimilar_makers",
-                                         *(["payments_from_biosimilar_makers_incl_partners"] if TAG else []),
+                                         *(["payments_from_biosimilar_makers_incl_partners"] if HAS_SENS else []),
                                          "payments_from_both_role_makers", "payments_other"],
-                "payments_doctor_class_year": ["total_payments", *(["payments_from_biosimilar_makers_incl_partners"] if TAG else [])]}.items():
+                "payments_doctor_class_year": ["total_payments", *(["payments_from_biosimilar_makers_incl_partners"] if HAS_SENS else [])]}.items():
     for c in cols:
         neg[f"{t}.{c}"] = int((T[t][c] < 0).sum())
 bad = {k: v for k, v in neg.items() if v}
@@ -91,7 +99,7 @@ chk("shares within 0-1", f"{sum(len(v) for v in SH.values())} columns, {sum(oor.
     "share columns are valid proportions" if sum(oor.values()) == 0 else f"OUT OF RANGE: { {k:v for k,v in oor.items() if v} }")
 
 # 4b. rebuilt-table checks: sensitivity column vs main, partner rows kept out of main roles
-if TAG:
+if HAS_SENS:
     for t, a, b in [("payments_doctor_class_year", "payments_from_biosimilar_makers_incl_partners", "payments_from_biosimilar_makers"),
                     ("payments_doctor_year", "payments_from_biosimilar_makers_incl_partners", "payments_from_biosimilar_makers"),
                     ("doctor_class_year", "payments_prior_year_from_biosimilar_makers_incl_partners", "payments_prior_year_from_biosimilar_makers")]:
@@ -107,20 +115,39 @@ if TAG:
 # 5. match rates per year
 py = T["product_year"]
 asp_codes = set(T["asp_quarterly"].dropna(subset=["drug_class"]).hcpcs)
+_a = T["asp_quarterly"].dropna(subset=["drug_class"]).assign(y=lambda x: x.quarter.str[:4].astype(int))
+ASP_Y0 = int(T["asp_quarterly"].quarter.str[:4].astype(int).min())
+asp_year = {y: set(g.hcpcs) for y, g in _a.groupby("y")}
 m = []
 for y in sorted(py.year.unique()):
     p = py[(py.year == y) & (py.units > 0)]
-    if y < 2022:
-        m.append({"year": y, "hcpcs_with_units": len(p), "in_asp": None, "code_match": None, "unit_weighted_match": None})
+    if y < ASP_Y0:
+        m.append({"year": y, "hcpcs_with_units": len(p), "in_asp": None, "code_match": None, "unit_weighted_match": None, "code_match_same_year": None})
         continue
-    hit = p.hcpcs.isin(asp_codes)
+    hit = p.hcpcs.isin(asp_codes); hy = p.hcpcs.isin(asp_year.get(y, set()))
     m.append({"year": y, "hcpcs_with_units": len(p), "in_asp": int(hit.sum()), "code_match": round(hit.mean(), 4),
-              "unit_weighted_match": round(p.units[hit].sum() / p.units.sum(), 4)})
+              "unit_weighted_match": round(p.units[hit].sum() / p.units.sum(), 4), "code_match_same_year": round(hy.mean(), 4)})
 m = pd.DataFrame(m)
 m.to_csv(OUT / f"tables/qa_match_partb_asp{SUF}.csv", index=False)
-mm = m[m.year >= 2022]
-chk("Part B to ASP match on HCPCS (2022-2024)", "; ".join(f"{r.year}: {r.code_match:.0%} codes, {r.unit_weighted_match:.1%} units" for r in mm.itertuples()),
-    bool((mm.code_match >= 0.99).all()), "every billed class code has an ASP price in the years ASP files exist; 2013-2021 have no ASP file (not applicable)")
+mm = m[m.year >= ASP_Y0]
+chk(f"Part B to ASP match on HCPCS ({ASP_Y0}-2024)", "; ".join(f"{r.year}: {r.code_match:.0%} codes, {r.unit_weighted_match:.1%} units (same-year codes {r.code_match_same_year:.0%})" for r in mm.itertuples()),
+    bool((mm.code_match >= 0.99).all()), f"every billed class code has an ASP price in some quarter of the ASP files; Part B years before {ASP_Y0} have no ASP file (not applicable)")
+if "asp_quarterly" in OVR:
+    orig = pd.read_parquet(A / "asp_quarterly"); new = T["asp_quarterly"]
+    key = ["hcpcs", "quarter"]
+    n2 = new[new.quarter.isin(orig.quarter.unique())].sort_values(key).reset_index(drop=True)[list(orig.columns)]
+    o2 = orig.sort_values(key).reset_index(drop=True)
+    same = len(n2) == len(o2) and n2.equals(o2)
+    chk("asp_quarterly: original quarters unchanged", f"{len(o2):,} original rows vs {len(n2):,} rows of the same quarters in the new table; identical = {same}", same,
+        "adding 2021 must not change any existing 2022Q4-2024Q4 value")
+    nq = sorted(set(new.quarter) - set(orig.quarter))
+    n21 = new[new.quarter.isin(nq)]
+    chk("asp_quarterly: added quarters", f"{nq}: {n21.groupby('quarter').size().to_dict()} rows; same 11 columns = {list(new.columns) == list(orig.columns)}; 8%-flag rows {int(n21.flag_8pct.sum())}; AMP-based {int(n21.flag_amp_based.sum())}",
+        list(new.columns) == list(orig.columns) and int(n21.flag_8pct.sum()) == 0,
+        "same schema as the original; no '8% of reference' flag is expected before the October 2022 rule change")
+    chk("asp_quarterly: spread rule", f"spread null exactly where AMP-based or limit missing: {bool(((new.spread_per_unit.isna()) == (new.flag_amp_based | new.payment_limit.isna())).all())}; non-null spread = limit x 6/106: {bool(((new.spread_per_unit - new.payment_limit*6/106).abs().dropna() < 1e-9).all())}",
+        bool(((new.spread_per_unit.isna()) == (new.flag_amp_based | new.payment_limit.isna())).all()) and bool(((new.spread_per_unit - new.payment_limit*6/106).abs().dropna() < 1e-9).all()),
+        "spread per unit follows the same formula in every quarter")
 pdy = T["payments_doctor_year"]
 npi_m = []
 for y in sorted(dcy.year.unique()):
@@ -133,7 +160,7 @@ npi_m.to_csv(OUT / f"tables/qa_match_partb_openpayments{SUF}.csv", index=False)
 mo = npi_m.dropna(subset=["match_rate"])
 chk("Part B NPI to Open Payments (share of class doctors with any payment row that year)",
     "; ".join(f"{r.year}: {r.match_rate:.1%}" for r in mo.itertuples()), None,
-    "years 2013-2018 not applicable (no Open Payments file). Earlier feasibility check found 88.2% for 2024; compare")
+    f"years without an Open Payments file ({sorted(set(dcy.year) - set(op_years))}) are not applicable. Earlier feasibility check found 88.2% for 2024; compare")
 
 # 6. reconcile with raw Part B class pulls
 lk = T["lookup_class_codes"][["hcpcs", "drug_class", "unit_multiplier"]]
@@ -173,7 +200,7 @@ consistent = bool((cov.prior_available.isin([0.0, 1.0])).all() and ((cov.prior_a
                   and ((cov.prior_total_null == 1.0) == (cov.prior_available == 0.0)).all())
 chk("prior-year payment columns: null exactly when the prior Open Payments year is missing",
     f"available outcome years: {avail[0]}-{avail[-1]}; null (not zero) for {sorted(set(cov.year) - set(avail))}", consistent,
-    "payment columns for 2013-2019 are null because Open Payments 2012-2018 were not loaded; nulls are not zeros. "
+    f"payment columns are null for outcome years {sorted(set(cov.year) - set(avail))} because the previous year's Open Payments file is not loaded; nulls are not zeros. "
     "payments_prior_year_available flags it")
 # manufacturer evidence in prior-year columns
 chk("zero-fill inside covered years", f"{int((dcy.loc[dcy.payments_prior_year_available, 'payments_prior_year_total'] == 0).sum()):,} doctor-class-years have 0 (no payment row in the prior year)",

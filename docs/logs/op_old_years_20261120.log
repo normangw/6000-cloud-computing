@@ -1,0 +1,309 @@
+=== 2026-11-20 17:06:32 Open Payments 2018-2013 conversion; env sourced
+/dev/root        96G   50G   47G  52% /
+Mem:           7.6Gi       1.8Gi       4.4Gi       2.7Mi       1.8Gi       5.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+2018 | HTTP/2 200  | content-length: 631903549 | last-modified: Wed, 22 Jan 2025 17:27:34 GMT | https://download.cms.gov/openpayments/PGYR2018_P01302025_01212025.zip
+2017 | HTTP/2 200  | content-length: 650254850 | last-modified: Wed, 22 Jan 2025 17:19:51 GMT | https://download.cms.gov/openpayments/PGYR2017_P01302025_01212025.zip
+2016 | HTTP/2 200  | content-length: 792450569 | last-modified: Wed, 03 Jan 2024 17:25:14 GMT | https://download.cms.gov/openpayments/PGYR16_P011824.ZIP
+2015 | HTTP/2 200  | content-length: 726217014 | last-modified: Wed, 04 Jan 2023 16:13:32 GMT | https://download.cms.gov/openpayments/PGYR15_P012023.ZIP
+2014 | HTTP/2 200  | content-length: 789045302 | last-modified: Fri, 07 Jan 2022 23:20:06 GMT | https://download.cms.gov/openpayments/PGYR14_P012122.ZIP
+2013 | HTTP/2 200  | content-length: 318228426 | last-modified: Wed, 06 Jan 2021 00:48:33 GMT | https://download.cms.gov/openpayments/PGYR13_P012221.ZIP
+/dev/root        96G   50G   47G  52% /
+curl exit=0 seconds=10
+zip bytes: 631903549 (expected 631903549)
+  OP_PGYR2018_README_P01302025.txt  compressed=2,187  uncompressed=6,562
+  OP_DTL_OWNRSHP_PGYR2018_P01302025_01212025.csv  compressed=285,259  uncompressed=1,512,363
+  OP_DTL_GNRL_PGYR2018_P01302025_01212025.csv  compressed=563,796,867  uncompressed=6,184,453,664
+  OP_DTL_RSRCH_PGYR2018_P01302025_01212025.csv  compressed=67,809,311  uncompressed=765,234,745
+  OP_REMOVED_DELETED_PGYR2018_P01302025_01212025.csv  compressed=9,053  uncompressed=97,617
+unsafe names: []
+extracted ONLY: OP_DTL_GNRL_PGYR2018_P01302025_01212025.csv 6184453664 bytes (expected 6184453664 )
+extract seconds=44
+/dev/root        96G   56G   41G  58% /
+91 columns in header:
+    1 Change_Type
+    2 Covered_Recipient_Type
+    3 Teaching_Hospital_CCN
+    4 Teaching_Hospital_ID
+    5 Teaching_Hospital_Name
+    6 Covered_Recipient_Profile_ID
+    7 Covered_Recipient_NPI
+    8 Covered_Recipient_First_Name
+    9 Covered_Recipient_Middle_Name
+   10 Covered_Recipient_Last_Name
+   11 Covered_Recipient_Name_Suffix
+   12 Recipient_Primary_Business_Street_Address_Line1
+   13 Recipient_Primary_Business_Street_Address_Line2
+   14 Recipient_City
+   15 Recipient_State
+   16 Recipient_Zip_Code
+   17 Recipient_Country
+   18 Recipient_Province
+   19 Recipient_Postal_Code
+   20 Covered_Recipient_Primary_Type_1
+   21 Covered_Recipient_Primary_Type_2
+   22 Covered_Recipient_Primary_Type_3
+   23 Covered_Recipient_Primary_Type_4
+   24 Covered_Recipient_Primary_Type_5
+   25 Covered_Recipient_Primary_Type_6
+   26 Covered_Recipient_Specialty_1
+   27 Covered_Recipient_Specialty_2
+   28 Covered_Recipient_Specialty_3
+   29 Covered_Recipient_Specialty_4
+   30 Covered_Recipient_Specialty_5
+   31 Covered_Recipient_Specialty_6
+   32 Covered_Recipient_License_State_code1
+   33 Covered_Recipient_License_State_code2
+   34 Covered_Recipient_License_State_code3
+   35 Covered_Recipient_License_State_code4
+   36 Covered_Recipient_License_State_code5
+   37 Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name
+   38 Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID
+   39 Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name
+   40 Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_State
+   41 Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Country
+   42 Total_Amount_of_Payment_USDollars
+   43 Date_of_Payment
+   44 Number_of_Payments_Included_in_Total_Amount
+   45 Form_of_Payment_or_Transfer_of_Value
+   46 Nature_of_Payment_or_Transfer_of_Value
+   47 City_of_Travel
+   48 State_of_Travel
+   49 Country_of_Travel
+   50 Physician_Ownership_Indicator
+   51 Third_Party_Payment_Recipient_Indicator
+   52 Name_of_Third_Party_Entity_Receiving_Payment_or_Transfer_of_Value
+   53 Charity_Indicator
+   54 Third_Party_Equals_Covered_Recipient_Indicator
+   55 Contextual_Information
+   56 Delay_in_Publication_Indicator
+   57 Record_ID
+   58 Dispute_Status_for_Publication
+   59 Related_Product_Indicator
+   60 Covered_or_Noncovered_Indicator_1
+   61 Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1
+   62 Product_Category_or_Therapeutic_Area_1
+   63 Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1
+   64 Associated_Drug_or_Biological_NDC_1
+   65 Associated_Device_or_Medical_Supply_PDI_1
+   66 Covered_or_Noncovered_Indicator_2
+   67 Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2
+   68 Product_Category_or_Therapeutic_Area_2
+   69 Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2
+   70 Associated_Drug_or_Biological_NDC_2
+   71 Associated_Device_or_Medical_Supply_PDI_2
+   72 Covered_or_Noncovered_Indicator_3
+   73 Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3
+   74 Product_Category_or_Therapeutic_Area_3
+   75 Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3
+   76 Associated_Drug_or_Biological_NDC_3
+   77 Associated_Device_or_Medical_Supply_PDI_3
+   78 Covered_or_Noncovered_Indicator_4
+   79 Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4
+   80 Product_Category_or_Therapeutic_Area_4
+   81 Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4
+   82 Associated_Drug_or_Biological_NDC_4
+   83 Associated_Device_or_Medical_Supply_PDI_4
+   84 Covered_or_Noncovered_Indicator_5
+   85 Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5
+   86 Product_Category_or_Therapeutic_Area_5
+   87 Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5
+   88 Associated_Drug_or_Biological_NDC_5
+   89 Associated_Device_or_Medical_Supply_PDI_5
+   90 Program_Year
+   91 Payment_Publication_Date
+- 2026-11-20 17:08 2018: header identical to 2019+ (91 columns, all 14 key/fixed source columns present, no mapping needed). Patched openpayments.process_year to download only when no CSV exists. Launched scripts/03_openpayments.py --years 2018 --delete-csv, driver 3g. Log docs/logs/op_2018_20261120_1708.log
+year: 2018
+parquet_rows: 10937801
+parquet_bytes: 248812402
+columns: 31
+months_present: 1,2,3,4,5,6,7,8,9,10,11,12
+n_months: 12
+rows_by_month: 1:831048;2:901661;3:991151;4:993989;5:1036544;6:902441;7:805817;8:966325;9:889150;10:1031137;11:912102;12:676436
+pay_date_years: 2018:10937801
+null_pay_date_rows: 0
+npi_nonnull_rows: 10881148
+npi_nonnull_share: 0.9948
+distinct_maker_ids: 1659
+distinct_maker_names: 1708
+total_amount_usd: 3119803936.32
+negative_amount_rows: 0
+partb_class_doctors: 6143
+partb_class_doctors_with_payment: 5348
+match_rate_to_partb: 0.8706
+df before delete: /dev/root        96G   50G   46G  53% /
+| path | size | why it is safe |
+|---|---|---|
+| raw/op_general_2018/PGYR2018_P01302025_01212025.zip | 631,903,549 B | CSV rows (10,937,801) = Parquet rows verified in the job; CSV already deleted; zip re-downloadable from download.cms.gov |
+deleted zip
+total 8
+drwxrwxr-x  2 ubuntu ubuntu 4096 Nov 20 17:14 .
+drwxrwxr-x 31 ubuntu ubuntu 4096 Nov 20 17:06 ..
+df after delete: /dev/root        96G   50G   47G  52% /
+sync exit 0/0
+op_2018 full | local 4 files 250756266 B | s3 4 objs 250756266 B | MATCH
+op_class_2018 | local 6 files 8240019 B | s3 6 objs 8240019 B | MATCH
+=== 2017 2026-11-20 17:14:43
+/dev/root        96G   50G   47G  52% /
+free 49841905664 B; need >= 3x zip = 1950764550 B -> OK
+curl exit=0 5s zip=650254850 expected=650254850
+  OP_PGYR2017_README_P01302025.txt  uncompressed=7,050
+  OP_DTL_OWNRSHP_PGYR2017_P01302025_01212025.csv  uncompressed=1,214,432
+  OP_DTL_GNRL_PGYR2017_P01302025_01212025.csv  uncompressed=6,476,942,288
+  OP_DTL_RSRCH_PGYR2017_P01302025_01212025.csv  uncompressed=792,423,979
+  OP_REMOVED_DELETED_PGYR2017_P01302025_01212025.csv  uncompressed=48
+extracted ONLY: OP_DTL_GNRL_PGYR2017_P01302025_01212025.csv 6476942288 bytes (expected 6476942288 )
+91 columns; missing required: [] | Contextual_Information: True
+drug-name cols: 5 | NDC cols: 5 | indicator cols: 5
+/dev/root        96G   57G   40G  59% /
+- 2026-11-20 17:15 2017: zip 650,254,850 B (refreshed 2025-01-30 per name), CSV 6,476,942,288 B, header identical to 2019+ (91 columns, none missing). Launched conversion, PID 9974, driver 3g. Log docs/logs/op_2017_20261120_1715.log
+year: 2017
+parquet_rows: 11426731
+parquet_bytes: 260789036
+columns: 31
+months_present: 1,2,3,4,5,6,7,8,9,10,11,12
+n_months: 12
+rows_by_month: 1:857912;2:960364;3:1100849;4:978259;5:1085676;6:1002646;7:802134;8:1010610;9:918786;10:1054170;11:963641;12:691684
+pay_date_years: 2017:11426731
+null_pay_date_rows: 0
+npi_nonnull_rows: 11371973
+npi_nonnull_share: 0.9952
+distinct_maker_ids: 1577
+distinct_maker_names: 1618
+total_amount_usd: 2964700222.32
+negative_amount_rows: 0
+partb_class_doctors: 6288
+partb_class_doctors_with_payment: 5507
+match_rate_to_partb: 0.8758
+df before: /dev/root        96G   51G   46G  53% /
+| raw/op_general_2017/PGYR2017_P01302025_01212025.zip | 650254850 B | job verified CSV rows = Parquet rows (11,426,731); CSV already deleted; zip re-downloadable |
+deleted zip
+df after: /dev/root        96G   50G   47G  52% /
+sync exit 0/0
+op_2017 full | local 4 files 262826468 B | s3 4 objs 262826468 B | MATCH
+op_class_2017 | local 6 files 8213525 B | s3 6 objs 8213525 B | MATCH
+=== 2016 2026-11-20 17:22:38
+/dev/root        96G   50G   47G  52% /
+free 49570574336 B; need >= 3x zip = 2377351707 B -> OK
+curl exit=0 3s zip=792450569 expected=792450569
+  OP_DTL_GNRL_PGYR2016_P01182024.csv  uncompressed=7,520,101,539
+  OP_DTL_OWNRSHP_PGYR2016_P01182024.csv  uncompressed=1,767,485
+  OP_DTL_RSRCH_PGYR2016_P01182024.csv  uncompressed=865,128,539
+  OP_REMOVED_DELETED_PGYR2016_P01182024.csv  uncompressed=529
+  OP_PGYR2016_README_P01182024.txt  uncompressed=6,828
+extracted ONLY: OP_DTL_GNRL_PGYR2016_P01182024.csv 7520101539 bytes (expected 7520101539 )
+91 columns; missing required: [] | Contextual_Information: True
+identical to 2017 header: True
+only in 2016: [] | only in 2017: []
+drug-name cols: 5 | NDC cols: 5 | indicator cols: 5
+/dev/root        96G   58G   39G  60% /
+- 2026-11-20 17:23 2016: zip 792,450,569 B (refreshed 2024-01-18 per name), CSV 7,520,101,539 B, header identical to 2017 (91 columns, none missing). Launched conversion PID 12725, driver 3g. Log docs/logs/op_2016_20261120_1723.log
+year: 2016
+parquet_rows: 11713831
+parquet_bytes: 254030363
+columns: 31
+months_present: 1,2,3,4,5,6,7,8,9,10,11,12
+n_months: 12
+rows_by_month: 1:869944;2:1040476;3:1100503;4:1074605;5:1063243;6:1027565;7:833025;8:1031968;9:993243;10:998305;11:962344;12:718610
+pay_date_years: 2016:11713831
+null_pay_date_rows: 0
+npi_nonnull_rows: 11660409
+npi_nonnull_share: 0.9954
+distinct_maker_ids: 1576
+distinct_maker_names: 1618
+total_amount_usd: 2932057786.81
+negative_amount_rows: 0
+partb_class_doctors: 6321
+partb_class_doctors_with_payment: 5577
+match_rate_to_partb: 0.8823
+df before: /dev/root        96G   51G   46G  53% /
+| raw/op_general_2016/PGYR16_P011824.ZIP | 792450569 B | job verified CSV rows = Parquet rows (11,713,831); CSV already deleted; zip re-downloadable |
+deleted zip
+df after: /dev/root        96G   50G   46G  53% /
+sync exit 0/0
+op_2016 full | local 4 files 256014995 B | s3 4 objs 256014995 B | MATCH
+op_class_2016 | local 6 files 7891897 B | s3 6 objs 7891897 B | MATCH
+=== 2015 2026-11-20 17:31:04
+/dev/root        96G   50G   46G  53% /
+free 49306365952 B; need >= 3x zip = 2178651042 B -> OK
+curl exit=0 12s zip=726217014 expected=726217014
+  OP_DTL_GNRL_PGYR2015_P01202023.csv  uncompressed=6,409,783,272
+  OP_DTL_OWNRSHP_PGYR2015_P01202023.csv  uncompressed=2,092,867
+  OP_DTL_RSRCH_PGYR2015_P01202023.csv  uncompressed=796,705,279
+  OP_PGYR2015_README_P01202023.txt  uncompressed=6,854
+extracted ONLY: OP_DTL_GNRL_PGYR2015_P01202023.csv 6409783272 bytes (expected 6409783272 )
+66 columns; missing required: ['Covered_Recipient_NPI', 'Covered_Recipient_Profile_ID', 'Covered_Recipient_Specialty_1'] | Contextual_Information: True
+identical to 2016 header: False
+only in 2015: ['Physician_Profile_ID', 'Physician_NPI', 'Physician_First_Name', 'Physician_Middle_Name', 'Physician_Last_Name', 'Physician_Name_Suffix', 'Physician_Primary_Type', 'Physician_Specialty', 'Physician_License_State_code1', 'Physician_License_State_code2', 'Physician_License_State_code3', 'Physician_License_State_code4', 'Physician_License_State_code5', 'Product_Indicator', 'Name_of_Associated_Covered_Drug_or_Biological1', 'Name_of_Associated_Covered_Drug_or_Biological2', 'Name_of_Associated_Covered_Drug_or_Biological3', 'Name_of_Associated_Covered_Drug_or_Biological4', 'Name_of_Associated_Covered_Drug_or_Biological5', 'NDC_of_Associated_Covered_Drug_or_Biological1', 'NDC_of_Associated_Covered_Drug_or_Biological2', 'NDC_of_Associated_Covered_Drug_or_Biological3', 'NDC_of_Associated_Covered_Drug_or_Biological4', 'NDC_of_Associated_Covered_Drug_or_Biological5', 'Name_of_Associated_Covered_Device_or_Medical_Supply1', 'Name_of_Associated_Covered_Device_or_Medical_Supply2', 'Name_of_Associated_Covered_Device_or_Medical_Supply3', 'Name_of_Associated_Covered_Device_or_Medical_Supply4', 'Name_of_Associated_Covered_Device_or_Medical_Supply5'] | only in 2016: ['Covered_Recipient_Profile_ID', 'Covered_Recipient_NPI', 'Covered_Recipient_First_Name', 'Covered_Recipient_Middle_Name', 'Covered_Recipient_Last_Name', 'Covered_Recipient_Name_Suffix', 'Covered_Recipient_Primary_Type_1', 'Covered_Recipient_Primary_Type_2', 'Covered_Recipient_Primary_Type_3', 'Covered_Recipient_Primary_Type_4', 'Covered_Recipient_Primary_Type_5', 'Covered_Recipient_Primary_Type_6', 'Covered_Recipient_Specialty_1', 'Covered_Recipient_Specialty_2', 'Covered_Recipient_Specialty_3', 'Covered_Recipient_Specialty_4', 'Covered_Recipient_Specialty_5', 'Covered_Recipient_Specialty_6', 'Covered_Recipient_License_State_code1', 'Covered_Recipient_License_State_code2', 'Covered_Recipient_License_State_code3', 'Covered_Recipient_License_State_code4', 'Covered_Recipient_License_State_code5', 'Related_Product_Indicator', 'Covered_or_Noncovered_Indicator_1', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Product_Category_or_Therapeutic_Area_1', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Associated_Drug_or_Biological_NDC_1', 'Associated_Device_or_Medical_Supply_PDI_1', 'Covered_or_Noncovered_Indicator_2', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Product_Category_or_Therapeutic_Area_2', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Associated_Drug_or_Biological_NDC_2', 'Associated_Device_or_Medical_Supply_PDI_2', 'Covered_or_Noncovered_Indicator_3', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Product_Category_or_Therapeutic_Area_3', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Associated_Drug_or_Biological_NDC_3', 'Associated_Device_or_Medical_Supply_PDI_3', 'Covered_or_Noncovered_Indicator_4', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Product_Category_or_Therapeutic_Area_4', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Associated_Drug_or_Biological_NDC_4', 'Associated_Device_or_Medical_Supply_PDI_4', 'Covered_or_Noncovered_Indicator_5', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Product_Category_or_Therapeutic_Area_5', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Associated_Drug_or_Biological_NDC_5', 'Associated_Device_or_Medical_Supply_PDI_5']
+drug-name cols: 0 | NDC cols: 5 | indicator cols: 0
+/dev/root        96G   57G   40G  60% /
+- 2026-11-20 17:33 2015: zip 726,217,014 B (refreshed 2023-01-20 per name), CSV 6,409,783,272 B, 66 columns, older naming. Renames applied (2019+ name <- file name): Covered_Recipient_NPI <- Physician_NPI (KEY), Covered_Recipient_Profile_ID <- Physician_Profile_ID, Covered_Recipient_Specialty_1 <- Physician_Specialty; drug names/NDC via the existing pattern (Name_of_Associated_Covered_Drug_or_Biological1..5, NDC_of_Associated_Covered_Drug_or_Biological1..5); indicator_1..5 absent -> null. All key columns present. Converter updated (explicit alias map, KEY columns stop the run if missing). Launched PID 15601, driver 3g. Log docs/logs/op_2015_20261120_1733.log
+COLUMN_MAP 2015 renamed (2019+ name <- file name): {'Covered_Recipient_Profile_ID': 'Physician_Profile_ID', 'Covered_Recipient_NPI': 'Physician_NPI', 'Covered_Recipient_Specialty_1': 'Physician_Specialty'} | null-filled: [] | drug-name cols 5 ndc cols 5 indicator cols 0 | Contextual_Information present: True
+year: 2015
+parquet_rows: 11572091
+parquet_bytes: 241326969
+columns: 31
+months_present: 1,2,3,4,5,6,7,8,9,10,11,12
+n_months: 12
+rows_by_month: 1:826531;2:962559;3:1099341;4:1066730;5:981135;6:1000559;7:904803;8:940594;9:1009292;10:1073366;11:925690;12:781491
+pay_date_years: 0215:1;2012:2;2013:2;2014:343;2015:11571699;2016:29;2018:2;2020:1;2022:1;2101:1;2105:8;2232:1;3015:1
+null_pay_date_rows: 0
+npi_nonnull_rows: 11524066
+npi_nonnull_share: 0.9958
+distinct_maker_ids: 1561
+distinct_maker_names: 1602
+total_amount_usd: 2755529454.08
+negative_amount_rows: 0
+partb_class_doctors: 6386
+partb_class_doctors_with_payment: 5690
+match_rate_to_partb: 0.891
+NPI sanity: non-null 11524066 | 10-digit share of non-null: 1.0 | sample length set: [10]
+profile_id non-null share: 0.9961 | specialty non-null: 0.9952 | recipient_type: {'Covered Recipient Physician': 11526971, 'Covered Recipient Teaching Hospital': 45120}
+program_year values: [('2015', 11572091)] | indicator_1 all null (padded): True | name_1 non-null: 8807374
+df before: /dev/root        96G   51G   46G  54% /
+| raw/op_general_2015/PGYR15_P012023.ZIP | 726217014 B | job verified CSV rows = Parquet rows (11,572,091); CSV already deleted; zip re-downloadable |
+deleted zip
+df after: /dev/root        96G   51G   46G  53% /
+sync exit 0/0
+op_2015 full | local 4 files 243212353 B | s3 4 objs 243212353 B | MATCH
+op_class_2015 | local 6 files 6682064 B | s3 6 objs 6682064 B | MATCH
+=== 2014 2026-11-20 17:39:41
+/dev/root        96G   51G   46G  53% /
+free 49056059392 B; need >= 3x zip = 2367135906 B -> OK
+curl exit=0 8s zip=789045302 expected=789045302
+  OP_DTL_GNRL_PGYR2014_P01212022.csv  uncompressed=6,072,250,931
+  OP_DTL_OWNRSHP_PGYR2014_P01212022.csv  uncompressed=2,178,148
+  OP_DTL_RSRCH_PGYR2014_P01212022.csv  uncompressed=631,292,526
+  OP_PGYR2014_README_P01212022.txt  uncompressed=6,891
+extracted ONLY: OP_DTL_GNRL_PGYR2014_P01212022.csv 6072250931 bytes (expected 6072250931 )
+65 columns; required columns missing under both names: ['Covered_Recipient_NPI'] | renamed ones present: {'Covered_Recipient_Profile_ID': 'Physician_Profile_ID', 'Covered_Recipient_Specialty_1': 'Physician_Specialty'} | Contextual_Information: True
+identical to 2015 header: False
+only in 2014: [] | only in 2015: ['Physician_NPI']
+/dev/root        96G   57G   40G  59% /
+first 100,000 rows: Physician_Profile_ID non-empty 0.992 | Teaching_Hospital_ID non-empty 0.008 (counts only; no values printed)
+- 2026-11-20 17:40 2014: STOPPED. Zip 789,045,302 B (refreshed 2022-01-21 per name), CSV 6,072,250,931 B, 65 columns: KEY column recipient NPI is missing under both names (no Covered_Recipient_NPI, no Physician_NPI, no column containing 'NPI'). Not converted. Zip and CSV kept in raw/op_general_2014/ pending owner decision. Disk 40 GB free.
+df before: /dev/root        96G   57G   40G  59% /
+| path | size | why it is safe |
+|---|---|---|
+| raw/op_general_2014/PGYR14_P012122.ZIP | 789045302 B | owner decision (option B): 2014 is skipped because the file has no NPI; zip is re-downloadable from download.cms.gov |
+| raw/op_general_2014/OP_DTL_GNRL_PGYR2014_P01212022.csv | 6072250931 B | extracted copy of the same file; not converted, not needed |
+| raw/supp_header/head.bin | 8001 B | first 8 KB of the supplement file (names and addresses); header text is kept in raw/supp_header/h.txt |
+deleted raw/op_general_2014/PGYR14_P012122.ZIP
+deleted raw/op_general_2014/OP_DTL_GNRL_PGYR2014_P01212022.csv
+deleted raw/supp_header/head.bin
+GONE  raw/op_general_2014/PGYR14_P012122.ZIP
+GONE  raw/op_general_2014/OP_DTL_GNRL_PGYR2014_P01212022.csv
+GONE  raw/supp_header/head.bin
+raw/op_general_2014:
+total 8
+drwxrwxr-x  2 ubuntu ubuntu 4096 Nov 20 17:46 .
+drwxrwxr-x 35 ubuntu ubuntu 4096 Nov 20 17:39 ..
+
+raw/supp_header:
+total 12
+drwxrwxr-x  2 ubuntu ubuntu 4096 Nov 20 17:46 .
+drwxrwxr-x 35 ubuntu ubuntu 4096 Nov 20 17:39 ..
+-rw-rw-r--  1 ubuntu ubuntu  429 Nov 17 21:16 h.txt
+df after: /dev/root        96G   51G   46G  53% /
+free: 49.1 GB
+- 2026-11-20 17:47 Option B (owner): 2014 and 2013 skipped (2014 file has no NPI); deleted raw/op_general_2014 zip + CSV (6.86 GB) and raw/supp_header/head.bin; confirmed gone; free disk 46 GB (49.1 GB by bytes). Rebuild launched: OPAN_PB_TAG=20261120_pb scripts/09_rebuild_pb_family.py (lookup recomputed against manufacturers of 2015-2024; payments_doctor_year, payments_doctor_class_year, doctor_class_year into *_20261120_pb), driver 3g, PID 19233. Log docs/logs/rebuild_pb_20261120_1747.log

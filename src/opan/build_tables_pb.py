@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import glob
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -21,7 +22,7 @@ from pyspark.sql import DataFrame, Window, functions as F
 
 from . import build_tables as bt, config
 
-TAG = "20261118_pb"
+TAG = os.environ.get("OPAN_PB_TAG", "20261118_pb")   # dated suffix of the output folders; the 2026-11-20 rebuild sets OPAN_PB_TAG=20261120_pb
 DROP = {"inc", "llc", "ltd", "limited", "co", "corp", "corporation", "company", "sa", "ag", "lp", "the", "a", "an"}
 # family name -> (regex on the normalized Open Payments name, prefixes of normalized Purple Book applicants that define its class sides)
 FAMILIES = {
@@ -51,24 +52,35 @@ def _out(name: str) -> Path:
     return p
 
 
-def _op_makers() -> pd.DataFrame:
+def _op_makers():
+    """Open Payments manufacturers summed over every loaded year. Returns (table, sorted years)."""
     T = Path(config.base()) / "outputs/tables"
-    mk = pd.concat([pd.read_csv(f, dtype={"maker_id": str}) for f in glob.glob(str(T / "op_20*_manufacturers_all.csv"))])
+    files = sorted(glob.glob(str(T / "op_20*_manufacturers_all.csv")))
+    years = sorted(int(Path(f).name.split("_")[1]) for f in files)
+    mk = pd.concat([pd.read_csv(f, dtype={"maker_id": str}) for f in files])
     mk = mk.groupby("maker_id").agg(maker_name=("maker_name", lambda s: s.value_counts().index[0]), rows=("rows", "sum"), usd=("usd", "sum")).reset_index()
     mk["norm"] = mk.maker_name.map(norm)
-    return mk
+    return mk, years
 
 
 def build_lookup() -> pd.DataFrame:
     """Strict (exact name) + same-family rows + partner-flag rows. Returns the lookup and writes the dated Parquet folder."""
     root = Path(config.base())
     ar = pd.read_csv(root / "outputs/tables/pb_applicant_roles_20261118.csv")
-    strict = pd.read_parquet(root / "data/analysis/lookup_manufacturers_purplebook_20261118")
     prov = pd.read_parquet(root / "data/analysis/lookup_manufacturers")
-    mk = _op_makers()
-    strict = strict.assign(partner_added=False)
-    fam_rows = []
+    mk, years = _op_makers()
+    RC, UC = f"op_rows_{years[0]}_{years[-1]}", f"op_usd_{years[0]}_{years[-1]}"     # labelled with the years actually loaded
+    PB_FILE = "purplebook-search-October-data-download_20261118.csv"
     ar["norm"] = ar.Applicant.map(norm)
+    # strict rule recomputed here (exact normalized name of a Purple Book applicant) so manufacturers that only appear in newly loaded years are found
+    strict_rows = []
+    for s_ in ar.itertuples():
+        for e in mk[mk.norm == s_.norm].itertuples():
+            strict_rows.append({"maker_id": e.maker_id, "maker_name": e.maker_name, "drug_class": s_.drug_class, "role": s_.role, "pb_applicant": s_.Applicant,
+                                "pb_brands": s_.brands, "pb_bla_numbers": s_.bla, "pb_brand_in_class_config": bool(s_.in_config), "pb_licensure": s_.status,
+                                "match_rule": "exact_normalized_name", "partner_added": False, RC: int(e.rows), UC: float(e.usd), "source": "purple_book", "pb_file": PB_FILE})
+    strict = pd.DataFrame(strict_rows)
+    fam_rows = []
     for fam, (rx, prefixes) in FAMILIES.items():
         sides = ar[ar.norm.str.startswith(prefixes)]
         ents = mk[mk.norm.str.match(rx)]
@@ -76,8 +88,8 @@ def build_lookup() -> pd.DataFrame:
             for e in ents.itertuples():
                 fam_rows.append({"maker_id": e.maker_id, "maker_name": e.maker_name, "drug_class": s.drug_class, "role": s.role, "pb_applicant": s.Applicant,
                                  "pb_brands": s.brands, "pb_bla_numbers": s.bla, "pb_brand_in_class_config": bool(s.in_config), "pb_licensure": s.status,
-                                 "match_rule": f"same_corporate_family:{fam}", "partner_added": False, "op_rows_2019_2024": int(e.rows),
-                                 "op_usd_2019_2024": float(e.usd), "source": "purple_book", "pb_file": strict.pb_file.iloc[0]})
+                                 "match_rule": f"same_corporate_family:{fam}", "partner_added": False, RC: int(e.rows),
+                                 UC: float(e.usd), "source": "purple_book", "pb_file": PB_FILE})
     fam_df = pd.DataFrame(fam_rows)
     main = pd.concat([strict, fam_df], ignore_index=True)
     # one row per maker x class; keep the strict row if both rules hit; several applicants of one family merge their brand lists
@@ -86,7 +98,7 @@ def build_lookup() -> pd.DataFrame:
         pb_applicant=("pb_applicant", lambda s: "; ".join(sorted(set(s)))), pb_brands=("pb_brands", lambda s: "; ".join(sorted(set("; ".join(s).split("; "))))),
         pb_bla_numbers=("pb_bla_numbers", lambda s: "; ".join(sorted(set("; ".join(s).split("; "))))), pb_brand_in_class_config=("pb_brand_in_class_config", "max"),
         pb_licensure=("pb_licensure", lambda s: "; ".join(sorted(set(s)))), match_rule=("match_rule", "first"), partner_added=("partner_added", "max"),
-        op_rows_2019_2024=("op_rows_2019_2024", "first"), op_usd_2019_2024=("op_usd_2019_2024", "first"), source=("source", "first"), pb_file=("pb_file", "first"))
+        **{RC: (RC, "first"), UC: (UC, "first")}, source=("source", "first"), pb_file=("pb_file", "first"))
     assert not (main.role == "both").any(), "an entity is on both sides of one class"
     # partner flag rows: company names from the provisional lookup, class pairs from its payment evidence; never in main columns
     pv = prov[prov.maker_name.map(norm).str.startswith(PARTNER_PREFIXES)][["maker_id", "maker_name", "drug_class"]].drop_duplicates()
@@ -95,10 +107,10 @@ def build_lookup() -> pd.DataFrame:
     partners = pd.DataFrame({"maker_id": pv.maker_id, "maker_name": pv.maker_name, "drug_class": pv.drug_class, "role": "biosimilar", "pb_applicant": None,
                              "pb_brands": None, "pb_bla_numbers": None, "pb_brand_in_class_config": None, "pb_licensure": None,
                              "match_rule": "commercial_partner (general knowledge; not in Purple Book)", "partner_added": True,
-                             "op_rows_2019_2024": pv.rows.astype("Int64"), "op_usd_2019_2024": pv.usd, "source": "open_payments_names_partner_flag",
-                             "pb_file": strict.pb_file.iloc[0]})
+                             RC: pv.rows.astype("Int64"), UC: pv.usd, "source": "open_payments_names_partner_flag",
+                             "pb_file": PB_FILE})
     lk = pd.concat([main, partners], ignore_index=True)
-    lk["op_rows_2019_2024"] = lk.op_rows_2019_2024.astype("Int64")
+    lk[RC] = lk[RC].astype("Int64")
     d = _out(f"lookup_manufacturers_{TAG}")
     d.mkdir(parents=True)
     tbl = pa.Table.from_pandas(lk, preserve_index=False)

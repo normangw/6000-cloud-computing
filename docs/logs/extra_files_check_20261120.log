@@ -1,0 +1,605 @@
+== https://www.cms.gov/files/zip/october-2021-asp-pricing-file.zip
+HEAD final_status=200 type=application/zip size=0 url=https://www.cms.gov/files/zip/october-2021-asp-pricing-file.zip
+GET-range status=206 type=application/zip bytes=1501
+/tmp/claude-1000/-home-ubuntu-6000-cloud-computing/d3a6badd-6b43-4ca3-9d0c-83d1a1b3225b/scratchpad/a1.bin: Zip archive data, at least v2.0 to extract, compression method=deflate
+== https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-pricing-file.zip
+HEAD final_status=503 type=text/html size=0 url=https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-pricing-file.zip
+GET-range status=206 type=text/html; charset=utf-8 bytes=1501
+/tmp/claude-1000/-home-ubuntu-6000-cloud-computing/d3a6badd-6b43-4ca3-9d0c-83d1a1b3225b/scratchpad/a2.bin: gzip compressed data, from Unix, original size modulo 2^32 211605735 gzip compressed data, reserved method, extra field, from FAT filesystem (MS-DOS, OS/2, NT), original size modulo 2^32 211605735
+== zip size via range headers
+HTTP/2 206 
+content-disposition: inline; filename=October_2021_ASP_Pricing_File_updated_060222.zip
+last-modified: Thu, 09 Jun 2022 20:06:22 GMT
+content-range: bytes 0-0/71566
+content-length: 1
+== license page (decoded, NOT accepted)
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 30010
+184990 /tmp/claude-1000/-home-ubuntu-6000-cloud-computing/d3a6badd-6b43-4ca3-9d0c-83d1a1b3225b/scratchpad/lic.html
+title: ['License Agreement | CMS']
+forms: 4 | buttons/inputs: ['<button id="js-navbar-toggle" class="navbar-toggle navbar-toggle-primary-menu ds', '<input data-drupal-selector="edit-keys" class="form-autocomplete form-search ds-', '<button class="cms-clear-button ds-u-display--none" type="button" aria-controls=', '<input data-drupal-selector="edit-submit" data-region="cms_header_secondary" typ', '<button id="js-searchbar-toggle" class="searchbar-toggle ds-u-lg-display--none" ', '<input type="hidden" name="ReferURL" value="https://www.google.com/">']
+AMA -> a registered trademark of the American Medical Association (AMA). You, your employees and agents are authorized to use CPT only as contained in the following authorized materials of Centers for Medica
+CPT -> for Use of Current Procedural Terminology, Fourth Edition ("CPT®") End User Point and Click Agreement: CPT codes, descriptions and other data only are copyright 1995 - 2025 American Medical Associatio
+license -> y way of limitation, making copies of CPT for resale and/or license, transferring copies of CPT to any party not bound by this agreement, creating any modified or derivative work of CPT, or making any
+agree -> Planning & establishing a Marketplace Territory cooperative agreements Early innovator program State flexibility to stabilize the Market Exchange establishment grants Pre-existing condition insurance 
+accept -> n or material. Should the foregoing terms and conditions be acceptable to you, please indicate your agreement and acceptance by clicking below on the button labeled "accept". Get email updates Sign up
+== https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files
+status=200 type=text/html; charset=utf-8 bytes=34182 final=https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files
+== https://www.cms.gov/medicare/medicare-part-b-drug-average-sales-price/2021-asp-drug-pricing-files
+status=404 type=text/html bytes=16842 final=https://www.cms.gov/medicare/medicare-part-b-drug-average-sales-price/2021-asp-drug-pricing-files
+title: ['Page Not Found | CMS']
+9 links; 0 asp/pricing links
+landing status=200 bytes=34182
+title: ['Medicare Part B Drug Payment Limit File | CMS']
+596 anchors; 265 relevant
+  Medicare Coverage Database | https://www.cms.gov/medicare-coverage-database/search.aspx
+  Physician bonuses in Health Professional Shortage Areas (HPSAs) | /medicare/payment/physician-bonuses-health-professional-shortage-areas-hpsas
+  Drug Data, Pricing & Rebate Review | /marketplace-private-insurance/health-plans-issuers/drug-data-pricing-rebate-review
+  ASP Reporting | /medicare/payment/part-b-drugs/asp-reporting
+  ASP Pricing Files | /medicare/payment/part-b-drugs/asp-pricing-files
+  ASP Billing Resources | /medicare/payment/part-b-drugs/asp-billing-resources
+  Vaccine Pricing | /medicare/payment/part-b-drugs/vaccine-pricing
+  ASP Regulations & Policy | /medicare/payment/part-b-drugs/asp-regulations-policy
+  ASP Education & Outreach | /medicare/payment/part-b-drugs/asp-education-outreach
+  ASP Events | /medicare/payment/medicare-part-b-drug-average-sales-price/asp-events
+  ASP Reporting | https://www.cms.gov/medicare/payment/part-b-drugs/asp-reporting
+  October 2026 Medicare Part B Payment Limit Files | /files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip
+  October 2026 NDC-HCPCS Crosswalk | /files/zip/october-2026-ndc-hcpcs-crosswalk-final.zip
+  2026-2027 Seasonal Vaccine Price File | /files/zip/2026-2027-seasonal-vaccine-price-file.zip
+  2026-2027 NDC-HCPCS Crosswalk for Seasonal Vaccines | /files/zip/2026-2027-ndc-hcpcs-crosswalk-seasonal-vaccines.zip
+  July 2026 Medicare Part B Payment Limit Files | /files/zip/july-2026-medicare-part-b-payment-limit-files.zip
+  July 2026 NDC-HCPCS Crosswalk | /files/zip/july-2026-ndc-hcpcs-crosswalk.zip
+  April 2026 Medicare Part B Payment Limit Files | /files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip
+  April 2026 NDC-HCPCS Crosswalk | /files/zip/april-2026-ndc-hcpcs-crosswalk-03-30-2026-final-file.zip
+  January 2026 Medicare Part B Payment Limit Files | /files/zip/january-2026-medicare-part-b-payment-limit-files.zip
+  January 2026 NDC-HCPCS Crosswalk | /files/zip/january-2026-ndc-hcpcs-crosswalk.zip
+  October 2025 ASP Pricing File | /files/zip/october-2025-asp-pricing-final-file.zip
+  October 2025 NOC Pricing File | /files/zip/october-2025-noc-pricing-final-file.zip
+  October 2025 ASP NDC-HCPCS Crosswalk | /files/zip/october-2025-asp-ndc-hcpcs-crosswalk-final-file.zip
+  July 2025 ASP Pricing File | /files/zip/july-2025-asp-pricing-file.zip
+  July 2025 NOC Pricing File | /files/zip/july-2025-noc-pricing-file-06/23/25-final-file.zip
+  July 2025 ASP NDC-HCPCS Crosswalk | /files/zip/july-2025-asp-ndc-hcpcs-crosswalk-06/30/25-final-file.zip
+  April 2025 ASP Pricing File | /files/zip/april-2025-asp-pricing-file.zip
+  April 2025 NOC Pricing File | /files/zip/apr2025nocpricingfile030725.zip
+  April 2025 ASP NDC-HCPCS Crosswalk | /files/zip/april-2025-asp-ndc-hcpcs-crosswalk.zip
+  January 2025 ASP Pricing File | /files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip
+  January 2025 NOC Pricing File | /files/zip/january-2025-noc-pricing-file-03/11/25-final-file.zip
+  January 2025 ASP NDC-HCPCS Crosswalks | /files/zip/january-2025-asp-ndc-hcpcps-crosswalks-06/11/25-final-file.zip
+  October 2024 ASP Pricing File (ZIP) | /files/zip/october-2024-asp-pricing-file.zip
+  October 2024 NOC Pricing File (ZIP) | /files/zip/october-2024-noc-pricing-file.zip
+  October 2024 ASP NDC-HCPCS Crosswalks (ZIP) | /files/zip/october-2024-asp-ndc-hcpcs-crosswalks.zip
+  July 2024 ASP Pricing File (ZIP) | /files/zip/july-2024-asp-pricing-file.zip
+  July 2024 NOC Pricing File (ZIP) | /files/zip/july-2024-noc-pricing-file.zip
+  July 2024 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/july-2024-asp-ndc-hcpcs-crosswalk.zip
+  April 2024 ASP Pricing File (ZIP) | /files/zip/april-2024-asp-pricing-file.zip
+  April 2024 NOC Pricing File (ZIP) | /files/zip/april-2024-noc-pricing-file.zip
+  April 2024 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/april-2024-asp-ndc-hcpcs-crosswalk.zip
+  January 2024 ASP Pricing File (ZIP) | /files/zip/january-2024-asp-pricing-file.zip
+  January 2024 NOC Pricing File (ZIP) | /files/zip/january-2024-noc-pricing-file.zip
+  January 2024 ASP NDC-HCPCS Crosswalks (ZIP) | /files/zip/january-2024-ndc-hcpcs-crosswalk.zip
+  October 2023 ASP Pricing File (ZIP) | /files/zip/october-2023-asp-pricing-file.zip
+  October 2023 NOC Pricing File - Final file 090623 (ZIP) | /files/zip/october-2023-noc-pricing-file.zip
+  October 2023 ASP NDC-HCPCS Crosswalks - Final file 092023 (ZIP) | /files/zip/october-2023-ndc-hcpcs-crosswalks.zip
+  July 2023 ASP Pricing File – Final file (ZIP) | /files/zip/july-2023-asp-pricing-file.zip
+  July 2023 NOC Pricing File – Final file (ZIP) | /files/zip/july-2023-noc-pricing-file-final-file.zip
+  July 2023 ASP NDC-HCPCS Crosswalks – Final file (ZIP) | /files/zip/july-2023-asp-ndc-hcpcs-crosswalks.zip
+  April 2023 ASP Pricing File (ZIP) | /files/zip/april-2023-asp-pricing-file.zip
+  April 2023 NOC Pricing File (ZIP) | /files/zip/april-2023-noc-pricing-file.zip
+  April 2023 ASP NDC-HCPCS Crosswalks (ZIP) | /files/zip/april-2023-asp-ndc-hcpcs-crosswalks.zip
+  January 2023 ASP Pricing File (ZIP) | /files/zip/january-2023-asp-pricing-file.zip
+  January 2023 NOC Pricing File (ZIP) | /files/zip/january-2023-noc-pricing-file.zip
+  January 2023 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/january-2023-asp-ndc-hcpcs-crosswalk.zip
+  October 2022 ASP Pricing File (ZIP) | /files/zip/october-2022-asp-pricing-file.zip
+  October 2022 NOC Pricing File (ZIP) | /files/zip/october-2022-noc-pricing-file.zip
+  October 2022 ASP NDC-HCPCS Crosswalks (ZIP) | /files/zip/october-2022-asp-ndc-hcpcs-crosswalks.zip
+  July 2022 ASP Pricing File (ZIP) | /files/zip/july-2022-asp-pricing-file.zip
+  July 2022 NOC Pricing File (ZIP) | /files/zip/july-2022-noc-pricing-file.zip
+  July 2022 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/july-2022-asp-ndc-hcpcs-crosswalk.zip
+  April 2022 ASP Pricing File (ZIP) | /files/zip/april-2022-asp-pricing-file.zip
+  April 2022 NOC Pricing File (ZIP) | /files/zip/april-2022-noc-pricing-file.zip
+  April 2022 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/april-2022-asp-ndc-hcpcs-crosswalk.zip
+  January 2022 ASP Pricing File (ZIP) | /files/zip/january-2022-asp-pricing-file.zip
+  January 2022 NOC Pricing File (ZIP) | /files/zip/january-2022-noc-pricing-file.zip
+  January 2022 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/january-2022-asp-ndc-hcpcs-crosswalk.zip
+  October 2021 ASP Pricing File (ZIP) | /files/zip/october-2021-asp-pricing-file.zip
+  October 2021 NOC Pricing File (ZIP) | /files/zip/october-2021-noc-pricing-file.zip
+  October 2021 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/october-2021-asp-ndc-hcpcs-crosswalk.zip
+  July 2021 ASP Pricing File (ZIP) | /files/zip/july-2021-asp-pricing-file.zip
+  July 2021 NOC Pricing File (ZIP) | /files/zip/july-2021-noc-pricing-file.zip
+  July 2021 ASP NDC HCPCS Crosswalk (ZIP) | /files/zip/july-2021-asp-ndc-hcpcs-crosswalk.zip
+  April 2021 ASP Pricing File (ZIP) | /files/zip/april-2021-asp-pricing-file.zip
+  April 2021 NOC Pricing File (ZIP) | /files/zip/april-2021-noc-pricing-file.zip
+  April 2021 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/april-2021-asp-ndc-hcpcs-crosswalk.zip
+  January 2021 ASP Pricing File (ZIP) | /files/zip/january-2021-asp-pricing-file.zip
+  January 2021 NOC Pricing File (ZIP) | /files/zip/january-2021-noc-pricing-file.zip
+  January 2021 ASP NDC-HCPCS Crosswalk (ZIP) | /files/zip/january-2021-asp-ndc-hcpcs-crosswalk.zip
+  October 2020 ASP Pricing File | https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-pricing-file.zip
+  October 2020 NOC Pricing File | https://www.cms.gov/license/ama?file=/files/zip/october-2020-noc-pricing-file.zip
+  October 2020 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-ndc-hcpcs-crosswalk.zip
+  July 2020 ASP Pricing File - Updated 06/01/2021 | https://www.cms.gov/license/ama?file=/files/zip/july-2020-asp-pricing-file-updated-06012020.zip
+  July 2020 NOC Pricing File | https://www.cms.gov/license/ama?file=/files/zip/july-2020-noc-pricing-file.zip
+  July 2020 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/license/ama?file=/files/zip/july-2020-asp-ndc-hcpcs-crosswalk.zip
+  April 2020 ASP Pricing File - Updated 03/04/2021 | https://www.cms.gov/license/ama?file=/files/zip/april-2020-asp-pricing-file.zip
+  April 2020 NDC-HCPCS Crosswalk | https://www.cms.gov/license/ama?file=/files/zip/april-2020-asp-ndc-hcpcs-crosswalk.zip
+  April 2020 NOC Pricing File | https://www.cms.gov/license/ama?file=/files/zip/april-2020-noc-pricing-file.zip
+  January 2020 ASP Pricing File - Updated 12/03/2020 | https://www.cms.gov/license/ama?file=/files/zip/january-2020-asp-pricing-file.zip
+  January 2020 ASP NDC-HCPCS Crosswalk - Updated 02/13/2020 | https://www.cms.gov/license/ama?file=/files/zip/january-2020-asp-ndc-hcpcs-crosswalk.zip
+  January 2020 NOC Pricing File - Updated 02/13/2020 | https://www.cms.gov/license/ama?file=/files/zip/january-2020-noc-pricing-file.zip
+  October 2019 ASP Pricing File - Updated 05/29/2020 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-ASP-Pricing-File.zip
+  October 2019 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-NOC-Pricing-File.zip
+  October 2019 ASP NDC-HCPCS Crosswalk - Updated 09/30/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-NDC-HCPCS-Crosswalk.zip
+  July 2019 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-July-NOC-Pricing-File.zip
+  July 2019 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-July-ASP-NDC-HCPCS-Crosswalk.zip
+  July 2019 ASP Pricing File - Updated 05/29/2020 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-July-ASP-Pricing-File.zip
+  April 2019 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2019-NOC-Pricing-File.zip
+  April 2019 ASP NDC-HCPCS Crosswalk - Updated 03/14/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-April-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2019 ASP Pricing File - Updated 02/28/2020 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2019-ASP-Pricing-File.zip
+  January 2019 ASP Pricing File - Updated 11/27/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-January-ASP-Pricing-File.zip
+  January 2019 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/January-2019-NOC-Pricing-File.zip
+  January 2019 ASP NDC HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-January-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2018 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-Oct-NDC-HCPCS-Crosswalk.zip
+  July 2018 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-July-NOC-Pricing-File.zip
+  January 2018 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-January-NOC-Pricing-File.zip
+  April 2018 ASP Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-April-ASP-Pricing-File.zip
+  July 2018 ASP NDC-HCPCS Crosswalk - Updated 06/13/2018 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-July-NDC-HCPCS-Crosswalk.zip
+  July 2018 ASP Pricing File - Updated 05/29/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-July-ASP-Pricing-File.zip
+  January 2018 ASP Pricing File - Updated 03/02/2018 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-January-ASP-Pricing-File.zip
+  April 2018 NOC Pricing File - Updated 05/02/2018 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-April-NOC-Pricing-File.zip
+  January 2018 ASP NDC-HCPCS Crosswalk - Updated 12/12/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-January-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2018 NOC Pricing File - Updated 03/04/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-Oct-NOC-Pricing-File.zip
+  April 2018 ASP NDC-HCPCS Crosswalk - Updated 04/05/2018 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-April-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2018 ASP Pricing File - Updated 05/29/2019 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-Oct-ASP-Pricing-File.zip
+  April 2017 ASP Pricing File - Updated 09/05/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-April-ASP-Pricing.zip
+  October 2017 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-October-ASP-NDC-HCPCS-Crosswalk.zip
+  January 2017 NOC Pricing File - Updated 05/30/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-January-NOC-Pricing-File.zip
+  April 2017 ASP NDC-HCPCS Crosswalk - Updated 3/20/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-April-ASP-NDC-HCPCS-Crosswalk.zip
+  July 2017 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-July-ASP-NDC-HCPCS-Crosswalk.zip
+  January 2017 ASP NDC-HCPCS Crosswalk - Updated 12/15/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-January-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2017 NOC Pricing File - updated 06/02/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-April-NOC-Pricing-File.zip
+  October 2017 ASP Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-October-ASP-Pricing-File.zip
+  January 2017 ASP Pricing File - Updated 12/12/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-January-ASP-Pricing-Files.zip
+  July 2017 ASP Pricing File - Updated 09/05/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-July-ASP-Pricing-File.zip
+  July 2017 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-July-NOC-Pricing-File.zip
+  October 2017 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-October-NOC-Pricing-File.zip
+  October 2016 ASP Pricing File - updated 09/05/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-October-ASP-Pricing-File.zip
+  January 2016 ASP Pricing File 05/31/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-January-ASP-Pricing-File.zip
+  April 2016 ASP Pricing File 09/06/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-April-ASP-Pricing-File.zip
+  July 2016 ASP Pricing File - updated 05/30/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-July-ASP-Pricing-File.zip
+  April 2016 NOC Pricing File 03/07/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-April-NOC-Pricing-File.zip
+  April 2016 ASP NDC-HCPCS Crosswalk 05/10/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-April-ASP-NDC-HCPCS-Crosswalk-File.zip
+  October 2016 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-October-ASP-NDC-HCPCS-Crosswalk.zip
+  July 2016 NOC Pricing File - updated 05/30/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-July-NOC-Pricing-File.zip
+  July 2016 ASP NDC-HCPCS Crosswalk 09/06/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-July-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2016 NOC Pricing File - updated 05/30/17 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2016-October-NOC-Pricing-File.zip
+  January 2016 NOC Pricing File 12/09/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-January-NOC-Pricing-File.zip
+  January 2016 ASP NDC-HCPCS Crosswalk 12/15/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-January-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2015 ASP Pricing File 12/09/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-October-ASP-Pricing-File.zip
+  October 2015 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-October-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2015 NDC HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-April-NDC-HCPCS-Crosswalk.zip
+  April 2015 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-April-NOC-Pricing-File.zip
+  January 2015 ASP NDC-HCPCS Crosswalk 12/04/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-January-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2015 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-October-NOC-Pricing-File.zip
+  January 2015 NOC Pricing File 02/26/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-January-NOC-Pricing-File.zip
+  July 2015 ASP Pricing File 09/01/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-July-ASP-Pricing-File.zip
+  April 2015 ASP Pricing File 09/01/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-April-ASP-Pricing-File.zip
+  July 2015 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-July-NOC-Pricing-File.zip
+  July 2015 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-July-ASP-NDC-HCPCS-Crosswalk.zip
+  January 2015 ASP Pricing File 12/09/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-January-ASP-Pricing-File.zip
+  October 2014 ASP Pricing File 09/01/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2014-October-ASP-Pricing-File.zip
+  April 2014 ASP Pricing File 02/26/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-14-ASP-Pricing-File.zip
+  April 2014 ASP NDC HCPCS Crosswalk 02/27/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2014-NDC-HCPCS-Crosswalk.zip
+  April 2014 NOC Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-2014-NOC-Pricing-File.zip
+  January 2014 ASP Pricing File 12/05/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan-14-ASP-Pricing-File.zip
+  July 2014 ASP NDC-HCPCS Crosswalk 06/17/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July-2014-ASP-NDC-HCPCS-Crosswalk.zip
+  October 2014 ASP NDC HCPCS Crosswalk 09/30/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2014-October-ASP-NDC-HCPCS-Crosswalk.zip
+  January 2014 NOC Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan-2014-NOC-Pricing-File.zip
+  July 2014 ASP Pricing File 02/26/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jul-2014-ASP-Pricing-File.zip
+  January 2014 ASP NDC HCPCS Crosswalk 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January-2014-NDC-HCPCS-Crosswalk.zip
+  October 2014 NOC Pricing File 09/09/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2014-October-NOC-Pricing-File.zip
+  July 2014 NOC Pricing File 06/10/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jul-2014-NOC-Pricing-File.zip
+  July 2013 ASP Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2013-July-ASP-Pricing-File.zip
+  April 2013 ASP Pricing File 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-13-ASP-Pricing-file.zip
+  October 2013 ASP NDC HCPCS Crosswalk File 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October-2013-NDC-HCPCS-Crosswalk.zip
+  October 2013 ASP Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2013-October-ASP-Pricing-File.zip
+  January 2013 ASP Pricing File 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan-2013-ASP-Pricing-File.zip
+  July 2013 NOC Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2013-July-NOC-Pricing-File.zip
+  January 2013 NOC Pricing File 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan-2013-NOC-Pricing-File.zip
+  April 2013 ASP NDC HCPCS Crosswalk 08/30/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-13-ASP-NDC-HCPCS-Crosswalk-updated-083013.zip
+  July 2013 ASP NDC HCPCS Crosswalk 08/30/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July-2013-ASP-NDC-HCPCS-Crosswalk-updated-083013.zip
+  January 2013 ASP NDC-HCPCS Crosswalk 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January-2013-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2013 NOC Pricing File 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-2013-NOC-Pricing-File.zip
+  October 2013 NOC Pricing File 06/06/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2013-October-NOC-Pricing-File.zip
+  October 2012 ASP Pricing File 06/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October-2012-ASP-Pricing-File.zip
+  January 2012 ASP NDC-HCPCS Crosswalk 12/09/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan_2012_ASP_NDC-HCPCS_Crosswalk.zip
+  October 2012 ASP NDC-HCPCS Crosswalk Revised 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October-2012-ASP-NDC-HCPCS-Crosswalk.zip
+  July 2012 NOC Pricing File 06/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July-2012-NOC-Pricing-File.zip
+  July 2012 ASP NDC-HCPCS Crosswalk Revised 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July-2012-ASP-NDC-HCPCS-Crosswalk.zip
+  January 2012 ASP Pricing File 12/09/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan_2012_ASP_Pricing_File.zip
+  October 2012 NOC Pricing File 06/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October-2012-NOC-Pricing-File.zip
+  April 2012 ASP Pricing File Revised 03/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2012-ASP-Pricing-file-revised030513.zip
+  April 2012 NOC Pricing File 03/15/2012 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/APR-2012-NOC-Pricing-File.zip
+  January 2012 NOC Pricing File 12/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan_2012_NOC_Pricing_File.zip
+  April 2012 ASP NDC-HCPCS Crosswalk Revised 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2012-ASP-NDC-HCPCS-Crosswalk.zip
+  July 2012 ASP Pricing File 06/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July-2012-ASP-Pricing-File.zip
+  July 2011 NOC Pricing File-Revised 12/14/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2011_NOC_Pricing_File.zip
+  October 2011 NOC Pricing File-Revised 12/09/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Oct_2011_NOC_Pricing_File.zip
+  July 2011 ASP NDC-HCPCS Crosswalk – Revised 12/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2011_ASP_NDC-HCPCS_Crosswalk.zip
+  January 2011 ASP Pricing File - Revised 09/20/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January2011_ASP_PricingFile.zip
+  January 2011 NOC Pricing File - Revised 03/17/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January2011_NOC_PricingFile.zip
+  July 2011 ASP Pricing File-Revised 12/14/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2011_ASP_Pricing_File.zip
+  April 2011 ASP NDC-HCPCS Crosswalk - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2011_ASP_NDC-HCPCS_Crosswalk.zip
+  October 2011 ASP Pricing File-Revised 12/14/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Oct_2011_ASP_Pricing_File.zip
+  April 2011 ASP Pricing File - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2011_ASP_Pricing_File.zip
+  October 2011 ASP NDC-HCPCS Crosswalk-Revised 12/09/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Oct_2011_ASP_NDC-HCPCS_Crosswalk.zip
+  April 2011 NOC Pricing File - Revised 03/17/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2011_NOC_Pricing_File.zip
+  January 2011 ASP NDC-HCPCS - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January2011_ASP_NDC-HCPCS.zip
+  October 2010 ASP Pricing File - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2010_ASP_Pricing_File.zip
+  January 2010 ASP NDC-HCPCS Crosswalk - Revised 09/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January_2010_ASP_NDC-HCPCS_Crosswalk.zip
+  July 2010 ASP NDC-HCPCS Crosswalk - Revised 06/16/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2010_ASP_NDC_HCPCS_Crosswalk.zip
+  April 2010 NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2010_NOC_Pricing_File.zip
+  October 2010 NOC Pricing File - Revised 03/18/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2010_NOC_Pricing_File.zip
+  July 2010 ASP Pricing File - Revised 06/16/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2010_ASP_Pricing_File.zip
+  July 2010 NOC Pricing File - Revised 06/16/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2010_NOC_Pricing_File.zip
+  April 2010 ASP Pricing File - Revised 03/18/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2010_ASP_Pricing_File.zip
+  April 2010 ASP NDC-HCPCS Crosswalk - Revised 09/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2010_ASP_NDC_HCPCS_Crosswalk.zip
+  January 2010 NOC Pricing File - Revised 12/15/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January_2010_ASP_NOC_Pricing_File.zip
+  October 2010 ASP NDC-HCPCS Crosswalk - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2010_ASP_NDC_HCPCS_Crosswalk.zip
+  January 2010 ASP Pricing File - Revised 09/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/January_2010_ASP_Pricing_File.zip
+  July 2009 ASP NDC-HCPCS Crosswalk - Updated 9/14/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2009_ASP_NDC_HCPCS_Crosswalk.zip
+  April 2009 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2009_ASP_Crosswalk.zip
+  October 2009 ASP Pricing File – Revised 09/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2009_ASP_Pricing_File.zip
+  October 2009 ASP NDC-HCPCS Crosswalk - 9/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2009_ASP_NDC-HCPCS_Crosswalk.zip
+  July 2009 ASP Pricing File – Revised 06/18/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2009_ASP_Pricing_File.zip
+  January 2009 ASP NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/JAN_2009_ASP_NOC_Pricing_File.zip
+  January 2009 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/JAN_2009_NDC_HCPCS_Crosswalk_Files.zip
+  October 2009 NOC Pricing File – Updated 10/1/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October_2009_NOC_Pricing_File.zip
+  July 2009 NOC Pricing File – Updated 9/14/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July_2009_ASP_NOC_Pricing_File.zip
+  January 2009 ASP Pricing File by HCPCS - Updated 12/14/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/JAN_2009_ASP_Pricing_File_by_HCPCS.zip
+  April 2009 ASP NOC Pricing File - Revised 9/14/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2009_ASP_NOC_Pricing_File.zip
+  April 2009 ASP Pricing File - Revised 03/18/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2009_ASP_Pricing_File_by_HCPCS.zip
+  July 2008 ASP Pricing File - Updated 03/27/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July2008ASPPricingFilebyHCPCS.zip
+  July 2008 NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July2008ASPNDC-HCPCSCrosswalkFiles.zip
+  October 2008 ASP NOC Pricing File - Updated 09/17/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October2008ASPNOCFile.zip
+  April 2008 ASP Pricing File - Updated 03/27/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April08ASPbyHCPCS.zip
+  January 2008 ASP Pricing File - Updated 06/18/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan08ASPbyHCPCS.zip
+  January 2008 ASP NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan_08_NOC_ASP_Pricing_File_121307.zip
+  April 2008 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2008_ASP_NDC-HCPCS_Crosswalk_032008.zip
+  October 2008 ASP Pricing File - Updated 03/27/2009 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October2008ASPPricingFilebyHCPCS.zip
+  October 2008 ASP NDC-HCPCS Crosswalk - Updated 09/17/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October2008NDC-HCPCSCrosswalkFiles.zip
+  July 2008 ASP NOC Pricing File - Updated 09/23/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July2008ASPNOCPricingFile.zip
+  January 2008 NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/NDC-HCPCS_Crosswalk_Introduction_Text_121407.zip
+  April 2008 ASP NOC Pricing File - Updated 09/23/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April2008NOCASPPricingFile.zip
+  October 2007 ASP Pricing File - Updated 03/21/2008 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October07ASPbyHCPCS.zip
+  October 2007 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October2007ASP_NDC-HCPCS.zip
+  April 2007 ASP Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April07ASPbyHCPCS_121707.zip
+  January 2007 ASP Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan07ASPbyHCPCS_121707.zip
+  January 2007 ASP NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/jan07_asp_noc.zip
+  July 2007 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July07ASPNDC-HCPCSCrosswalk061907.zip
+  April 2007 ASP NOC Pricing File | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/April_2007_ASP_NOC_File_031607.zip
+  October 2007 ASP NOC Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/October2007ASPNOCPricingFile_121407.zip
+  July 2007 ASP Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July07ASPbyHCPCS_121707.zip
+  April 2007 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April07NDC.zip
+  January 2007 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/jan07_asp_cross.zip
+  July 2007 ASP NOC Pricing File - Updated 06/21/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/July07ASPNOCfile062107.zip
+  July 2006 ASP NDC-HCPCS Crosswalk - Updated 9/27/2006 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/july06_asp_cross.zip
+  January 2006 ASP Pricing File/ASP NOC Pricing File/ASP NDC-HCPCS Cross | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Jan06pricing.zip
+  July 2006 ASP Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/july06asp_hcpcs.zip
+  October 2006 ASP NOC Pricing File - Updated 2/13/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/oct06_aspnoc.zip
+  October 2006 ASP Pricing File - Updated 12/19/2007 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/oct06asp_hcpcs.zip
+  October 2006 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/oct06_asp_cross.zip
+  July 2006 ASP NOC Pricing File - Updated 12/21/2006 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/july06_aspnoc.zip
+  April 2006 ASP Pricing File/ASP NOC Pricing File/ASP NDC-HCPCS Crosswa | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/apr06pricing.zip
+  Jan 2005 ASP Pricing File and ASP NOC Pricing File - Updated 03/31/200 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/jan05aspbyhcpcsv6_033106.zip
+  Jan 2005 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/HCPCSCrosswalk0105.zip
+  July 2005 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/hcpcscrosswalk_062005.zip
+  October 2005 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/oct05_asp_cross_1028.zip
+  April 2005 ASP Pricing File and ASP NOC Pricing File - Updated 03/31/2 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/apr05aspbyhcpcsv8_033106.zip
+  April 2005 ASP NDC-HCPCS Crosswalk | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/apr05_cross_51205.zip
+  October 2005 ASP Pricing File and ASP NOC Pricing File - Updated 03/31 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/oct05aspbyhcpcs033106v2.zip
+  July 2005 ASP Pricing File and ASP NOC Pricing File - Updated 03/31/06 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/jul05aspbyhcpcs_032906.zip
+39 links for 2019-2021 on the landing page
+October 2021 ASP Pricing File (ZIP)                          | /files/zip/october-2021-asp-pricing-file.zip
+October 2021 NOC Pricing File (ZIP)                          | /files/zip/october-2021-noc-pricing-file.zip
+October 2021 ASP NDC-HCPCS Crosswalk (ZIP)                   | /files/zip/october-2021-asp-ndc-hcpcs-crosswalk.zip
+July 2021 ASP Pricing File (ZIP)                             | /files/zip/july-2021-asp-pricing-file.zip
+July 2021 NOC Pricing File (ZIP)                             | /files/zip/july-2021-noc-pricing-file.zip
+July 2021 ASP NDC HCPCS Crosswalk (ZIP)                      | /files/zip/july-2021-asp-ndc-hcpcs-crosswalk.zip
+April 2021 ASP Pricing File (ZIP)                            | /files/zip/april-2021-asp-pricing-file.zip
+April 2021 NOC Pricing File (ZIP)                            | /files/zip/april-2021-noc-pricing-file.zip
+April 2021 ASP NDC-HCPCS Crosswalk (ZIP)                     | /files/zip/april-2021-asp-ndc-hcpcs-crosswalk.zip
+January 2021 ASP Pricing File (ZIP)                          | /files/zip/january-2021-asp-pricing-file.zip
+January 2021 NOC Pricing File (ZIP)                          | /files/zip/january-2021-noc-pricing-file.zip
+January 2021 ASP NDC-HCPCS Crosswalk (ZIP)                   | /files/zip/january-2021-asp-ndc-hcpcs-crosswalk.zip
+October 2020 ASP Pricing File                                | https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-pricing-file.zip
+October 2020 NOC Pricing File                                | https://www.cms.gov/license/ama?file=/files/zip/october-2020-noc-pricing-file.zip
+October 2020 ASP NDC-HCPCS Crosswalk                         | https://www.cms.gov/license/ama?file=/files/zip/october-2020-asp-ndc-hcpcs-crosswalk.zip
+July 2020 ASP Pricing File - Updated 06/01/2021              | https://www.cms.gov/license/ama?file=/files/zip/july-2020-asp-pricing-file-updated-06012020.zip
+July 2020 NOC Pricing File                                   | https://www.cms.gov/license/ama?file=/files/zip/july-2020-noc-pricing-file.zip
+July 2020 ASP NDC-HCPCS Crosswalk                            | https://www.cms.gov/license/ama?file=/files/zip/july-2020-asp-ndc-hcpcs-crosswalk.zip
+April 2020 ASP Pricing File - Updated 03/04/2021             | https://www.cms.gov/license/ama?file=/files/zip/april-2020-asp-pricing-file.zip
+April 2020 NDC-HCPCS Crosswalk                               | https://www.cms.gov/license/ama?file=/files/zip/april-2020-asp-ndc-hcpcs-crosswalk.zip
+April 2020 NOC Pricing File                                  | https://www.cms.gov/license/ama?file=/files/zip/april-2020-noc-pricing-file.zip
+January 2020 ASP Pricing File - Updated 12/03/2020           | https://www.cms.gov/license/ama?file=/files/zip/january-2020-asp-pricing-file.zip
+January 2020 ASP NDC-HCPCS Crosswalk - Updated 02/13/2020    | https://www.cms.gov/license/ama?file=/files/zip/january-2020-asp-ndc-hcpcs-crosswalk.zip
+January 2020 NOC Pricing File - Updated 02/13/2020           | https://www.cms.gov/license/ama?file=/files/zip/january-2020-noc-pricing-file.zip
+October 2019 ASP Pricing File - Updated 05/29/2020           | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-ASP-Pricing-File.zip
+October 2019 NOC Pricing File                                | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-NOC-Pricing-File.zip
+October 2019 ASP NDC-HCPCS Crosswalk - Updated 09/30/2019    | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-Oct-NDC-HCPCS-Crosswalk.zip
+July 2019 NOC Pricing File                                   | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-July-NOC-Pricing-File.zip
+July 2019 ASP NDC-HCPCS Crosswalk                            | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2019-July-ASP-NDC-HCPCS-Crosswalk.zip
+July 2019 ASP Pricing File - Updated 05/29/2020              | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-July-ASP-Pricing-File.zip
+April 2019 NOC Pricing File                                  | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2019-NOC-Pricing-File.zip
+April 2019 ASP NDC-HCPCS Crosswalk - Updated 03/14/2019      | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-April-ASP-NDC-HCPCS-Crosswalk.zip
+April 2019 ASP Pricing File - Updated 02/28/2020             | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2019-ASP-Pricing-File.zip
+January 2019 ASP Pricing File - Updated 11/27/2019           | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-January-ASP-Pricing-File.zip
+January 2019 NOC Pricing File                                | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/January-2019-NOC-Pricing-File.zip
+January 2019 ASP NDC HCPCS Crosswalk                         | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2019-January-ASP-NDC-HCPCS-Crosswalk.zip
+July 2018 ASP Pricing File - Updated 05/29/2019              | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-July-ASP-Pricing-File.zip
+October 2018 NOC Pricing File - Updated 03/04/2019           | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-Oct-NOC-Pricing-File.zip
+October 2018 ASP Pricing File - Updated 05/29/2019           | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2018-Oct-ASP-Pricing-File.zip
+
+archive-like links:
+  April 2010 ASP NDC-HCPCS Crosswalk - Revised 09/20/2010 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2010_ASP_NDC_HCPCS_Crosswalk.zip
+  April 2010 ASP Pricing File - Revised 03/18/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2010_ASP_Pricing_File.zip
+  April 2011 ASP NDC-HCPCS Crosswalk - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2011_ASP_NDC-HCPCS_Crosswalk.zip
+  April 2011 ASP Pricing File - Revised 09/15/2011 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April_2011_ASP_Pricing_File.zip
+  April 2012 ASP NDC-HCPCS Crosswalk Revised 03/13/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2012-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2012 ASP Pricing File Revised 03/05/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2012-ASP-Pricing-file-revised030513.zip
+  April 2013 ASP NDC HCPCS Crosswalk 08/30/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-13-ASP-NDC-HCPCS-Crosswalk-updated-083013.zip
+  April 2013 ASP Pricing File 12/04/2013 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-13-ASP-Pricing-file.zip
+  April 2014 ASP NDC HCPCS Crosswalk 02/27/2014 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/April-2014-NDC-HCPCS-Crosswalk.zip
+  April 2014 ASP Pricing File 02/26/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/Apr-14-ASP-Pricing-File.zip
+  April 2015 ASP Pricing File 09/01/2015 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2015-April-ASP-Pricing-File.zip
+  April 2016 ASP NDC-HCPCS Crosswalk 05/10/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-April-ASP-NDC-HCPCS-Crosswalk-File.zip
+  April 2016 ASP Pricing File 09/06/2016 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/downloads/2016-April-ASP-Pricing-File.zip
+  April 2017 ASP NDC-HCPCS Crosswalk - Updated 3/20/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-April-ASP-NDC-HCPCS-Crosswalk.zip
+  April 2017 ASP Pricing File - Updated 09/05/2017 | https://www.cms.gov/apps/ama/license.asp?file=/Medicare/Medicare-Fee-for-Service-Part-B-Drugs/McrPartBDrugAvgSalesPrice/Downloads/2017-April-ASP-Pricing.zip
+/dev/root        96G   50G   47G  52% /
+january 2021 | HTTP/2 206  | size=49650 | file=January_2021_ASP_Pricing_File_updated_112321.zip
+  saved data/raw/asp_extra/2021_january/January_2021_ASP_Pricing_File_updated_112321.zip 49650 B (expected 49650)
+april 2021 | HTTP/2 206  | size=49848 | file=April_2021_ASP_Pricing_File_updated_030122.zip
+  saved data/raw/asp_extra/2021_april/April_2021_ASP_Pricing_File_updated_030122.zip 49848 B (expected 49848)
+july 2021 | HTTP/2 206  | size=49966 | file=July_2021_ASP_Pricing_File_updated_060222.zip
+  saved data/raw/asp_extra/2021_july/July_2021_ASP_Pricing_File_updated_060222.zip 49966 B (expected 49966)
+october 2021 | HTTP/2 206  | size=71566 | file=October_2021_ASP_Pricing_File_updated_060222.zip
+  saved data/raw/asp_extra/2021_october/October_2021_ASP_Pricing_File_updated_060222.zip 71566 B (expected 71566)
+49848 data/raw/asp_extra/2021_april/April_2021_ASP_Pricing_File_updated_030122.zip
+49650 data/raw/asp_extra/2021_january/January_2021_ASP_Pricing_File_updated_112321.zip
+49966 data/raw/asp_extra/2021_july/July_2021_ASP_Pricing_File_updated_060222.zip
+71566 data/raw/asp_extra/2021_october/October_2021_ASP_Pricing_File_updated_060222.zip
+/dev/root        96G   50G   47G  52% /
+== existing 2022-2024 folder example: ['October 2022 ASP Pricing File updated 062223xls.xls', 'october-2022-asp-pricing-file.zip', 'section 508 version of October 2022 ASP Pricing File updated 062223xls.csv']
+
+== january 2021: members=[('January 2021 ASP Pricing File updated 112321.xls', 121344), ('section 508 version of January 2021 ASP Pricing File updated 112321.csv', 34976)] unsafe=[]
+
+== april 2021: members=[('April 2021 ASP Pricing File updated 030122.xls', 121344), ('section 508 version of April 2021 ASP Pricing File updated 030122.csv', 35121)] unsafe=[]
+
+== july 2021: members=[('July 2021 ASP Pricing File updated 060222.xls', 121856), ('section 508 version of July 2021 ASP Pricing File updated 060222.csv', 35081)] unsafe=[]
+
+== october 2021: members=[('October 2021 ASP Pricing File updated 060222.xlsx', 62463), ('section 508 version of October 2021 ASP Pricing File updated 060222.csv', 35225)] unsafe=[]
+
+REFERENCE Oct 2022 columns: ['Note 2: The absence or presence of a HCPCS code and the payment allowance limits in this table does not indicate whether Medicare covers a drug.  These determinations shall be made by the local Medicare contractor processing the claim.', '', '', '', '', '', '', '', '', '']
+  preamble lines: 5 | rows: 664
+
+== january 2021: preamble lines=5 rows=633 cols=10 identical_to_Oct2022=True
+   payment-limit col: [] | notes col: [] | class codes present: 22/31 missing: ['Q5126', 'Q5129', 'J9310', 'Q5123', 'Q5125', 'J2506', 'Q5122', 'Q5127', 'Q5130']
+Traceback (most recent call last):
+  File "<stdin>", line 26, in <module>
+  File "<stdin>", line 26, in <genexpr>
+TypeError: '>' not supported between instances of 'int' and 'NoneType'
+REFERENCE Oct 2022: header at line 9 | rows 664 
+  columns: ['HCPCS Code', 'Short Description', 'HCPCS Code Dosage', 'Payment Limit', 'Vaccine AWP%', 'Vaccine Limit', 'Blood AWP%', 'Blood limit', 'Clotting Factor', 'Notes']
+
+== january 2021: header line 9 | rows=633 | cols=10 | columns identical to Oct 2022: True
+   HCPCS col: HCPCS Code | payment limit cols: ['Payment Limit'] | notes col: Notes
+   class codes present 22/31; absent: ['Q5126', 'Q5129', 'J9310', 'Q5123', 'Q5125', 'J2506', 'Q5122', 'Q5127', 'Q5130']
+   8%-flag rows: 0 | AMP-based rows: 6 | 'lesser of' rows: 0
+   sample: [('J1745', '44.902', ''), ('Q5103', '43.059', ''), ('J9035', '75.748', 'Updated July 2021')]
+
+== april 2021: header line 9 | rows=636 | cols=10 | columns identical to Oct 2022: True
+   HCPCS col: HCPCS Code | payment limit cols: ['Payment Limit'] | notes col: Notes
+   class codes present 23/31; absent: ['Q5126', 'Q5129', 'J9310', 'Q5123', 'Q5125', 'J2506', 'Q5127', 'Q5130']
+   8%-flag rows: 0 | AMP-based rows: 7 | 'lesser of' rows: 0
+   sample: [('J1745', '41.952', ''), ('Q5103', '40.611', ''), ('J9035', '72.514', '')]
+
+== july 2021: header line 9 | rows=640 | cols=10 | columns identical to Oct 2022: True
+   HCPCS col: HCPCS Code | payment limit cols: ['Payment Limit'] | notes col: Notes
+   class codes present 24/31; absent: ['Q5126', 'Q5129', 'J9310', 'Q5125', 'J2506', 'Q5127', 'Q5130']
+   8%-flag rows: 0 | AMP-based rows: 3 | 'lesser of' rows: 2
+   sample: [('J1745', '41.319', ''), ('Q5103', '40.052', ''), ('J9035', '70.595', '')]
+
+== october 2021: header line 9 | rows=641 | cols=10 | columns identical to Oct 2022: True
+   HCPCS col: HCPCS Code | payment limit cols: ['Payment Limit'] | notes col: Notes
+   class codes present 24/31; absent: ['Q5126', 'Q5129', 'J9310', 'Q5125', 'J2506', 'Q5127', 'Q5130']
+   8%-flag rows: 0 | AMP-based rows: 6 | 'lesser of' rows: 2
+   sample: [('J1745', '39.532', ''), ('Q5103', '41.188', ''), ('J9035', '70.412', '')]
+== B.1
+-- https://openpaymentsdata.cms.gov/datasets/archived
+status=403 type=text/html bytes=399
+HTTP/2 403 
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;openpaymentsdata&#46;cms&#46;gov&#47;datasets&#47;archived" on this server.<P> Reference&#32;&#35;18&#46;a889cc17&#46;1795193632&#46;23cdebc5 <P>https&#58;&#47;&#4
+
+-- https://openpaymentsdata.cms.gov/api/1/metastore/schemas/dataset/items?show-reference-ids=false&limit=3
+status=403 type=text/html bytes=440
+HTTP/2 403 
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;openpaymentsdata&#46;cms&#46;gov&#47;api&#47;1&#47;metastore&#47;schemas&#47;dataset&#47;items&#63;" on this server.<P> Reference&#32;&#35;18&#46;a889cc17&#46;1795
+
+== B.3 supplement header
+HTTP/2 206 
+last-modified: Tue, 02 Jun 2026 09:57:12 GMT
+content-range: bytes 0-0/404839303
+content-length: 1
+content-type: application/octet-stream
+range GET status=206 bytes=8192
+32 columns:
+['Covered_Recipient_Profile_Type', 'Covered_Recipient_Profile_ID', 'Associated_Covered_Recipient_Profile_ID_1', 'Associated_Covered_Recipient_Profile_ID_2', 'Covered_Recipient_NPI', 'Covered_Recipient_Profile_First_Name', 'Covered_Recipient_Profile_Middle_Name', 'Covered_Recipient_Profile_Last_Name', 'Covered_Recipient_Profile_Suffix', 'Covered_Recipient_Profile_Alternate_First_Name', 'Covered_Recipient_Profile_Alternate_Middle_Name', 'Covered_Recipient_Profile_Alternate_Last_Name', 'Covered_Recipient_Profile_Alternate_Suffix', 'Covered_Recipient_Profile_Address_Line_1', 'Covered_Recipient_Profile_Address_Line_2', 'Covered_Recipient_Profile_City', 'Covered_Recipient_Profile_State', 'Covered_Recipient_Profile_Zipcode', 'Covered_Recipient_Profile_Country_Name', 'Covered_Recipient_Profile_Province_Name', 'Covered_Recipient_Profile_Primary_Specialty', 'Covered_Recipient_Profile_OPS_Taxonomy_1', 'Covered_Recipient_Profile_OPS_Taxonomy_2', 'Covered_Recipient_Profile_OPS_Taxonomy_3', 'Covered_Recipient_Profile_OPS_Taxonomy_4', 'Covered_Recipient_Profile_OPS_Taxonomy_5', 'Covered_Recipient_Profile_OPS_Taxonomy_6', 'Covered_Recipient_Profile_License_State_Code_1', 'Covered_Recipient_Profile_License_State_Code_2', 'Covered_Recipient_Profile_License_State_Code_3', 'Covered_Recipient_Profile_License_State_Code_4', 'Covered_Recipient_Profile_License_State_Code_5']
+payment-like columns: []
+NPI-like: ['Covered_Recipient_NPI'] | specialty-like: ['Covered_Recipient_Profile_Primary_Specialty']
+data lines in first 8 KB: 30
+== C.1 Purple Book monthly pattern probes (range 0-0, header only)
+2026 January | FINAL 200 application/octet-stream | size=-
+2026 February | FINAL 200 application/octet-stream | size=-
+2026 March | FINAL 200 application/octet-stream | size=-
+2026 April | FINAL 200 application/octet-stream | size=-
+2026 May | FINAL 200 application/octet-stream | size=-
+2026 June | FINAL 200 application/octet-stream | size=-
+2026 July | FINAL 200 application/octet-stream | size=-
+2026 August | FINAL 200 application/octet-stream | size=-
+2026 September | FINAL 200 application/octet-stream | size=-
+2021 January | FINAL 200 application/octet-stream | size=-
+2021 February | FINAL 200 application/octet-stream | size=-
+2021 March | FINAL 200 application/octet-stream | size=-
+2021 April | FINAL 200 application/octet-stream | size=-
+2021 May | FINAL 200 application/octet-stream | size=-
+2021 June | FINAL 200 application/octet-stream | size=-
+2021 July | FINAL 200 application/octet-stream | size=-
+2021 August | FINAL 200 application/octet-stream | size=-
+2021 September | FINAL 200 application/octet-stream | size=-
+2021 October | FINAL 200 application/octet-stream | size=-
+2021 November | FINAL 200 application/octet-stream | size=-
+2021 December | FINAL 200 application/octet-stream | size=-
+2020 January | FINAL 404 text/html | size=-
+2020 February | FINAL 200 application/octet-stream | size=-
+2020 March | FINAL 200 application/octet-stream | size=-
+2020 April | FINAL 200 application/octet-stream | size=-
+2020 May | FINAL 200 application/octet-stream | size=-
+2020 June | FINAL 200 application/octet-stream | size=-
+2020 July | FINAL 200 application/octet-stream | size=-
+2020 August | FINAL 200 application/octet-stream | size=-
+2020 September | FINAL 200 application/octet-stream | size=-
+2020 October | FINAL 200 application/octet-stream | size=-
+2020 November | FINAL 200 application/octet-stream | size=-
+2020 December | FINAL 200 application/octet-stream | size=-
+2019 January | FINAL 404 text/html | size=-
+2019 February | FINAL 404 text/html | size=-
+2019 March | FINAL 404 text/html | size=-
+2019 April | FINAL 404 text/html | size=-
+2019 May | FINAL 404 text/html | size=-
+2019 June | FINAL 404 text/html | size=-
+2019 July | FINAL 404 text/html | size=-
+2019 August | FINAL 404 text/html | size=-
+2019 September | FINAL 404 text/html | size=-
+2019 October | FINAL 404 text/html | size=-
+2019 November | FINAL 404 text/html | size=-
+2019 December | FINAL 404 text/html | size=-
+== C.1b sizes (Content-Length from HEAD) and a content sniff
+2026 January | content-length: 435324 | last-modified: Tue, 10 Feb 2026 17:57:03 GMT
+   first line: ﻿Purple Book Monthly Historical Data Changes Report - January 2026,,,,,,,,,,,,,,,,,,,,,,,,
+2026 September | content-length: 487303 | last-modified: Wed, 30 Sep 2026 17:32:54 GMT
+   first line: Purple Book Monthly Historical Data Changes Report - September 2026,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2021 January | content-length: 325252 | last-modified: Thu, 06 Nov 2025 21:11:35 GMT
+   first line: ﻿Purple Book Monthly Historical Data Changes Report - January 2021,,,,,,,,,,,,,,,,,,,,,,,,
+2021 December |  | last-modified: Thu, 06 Nov 2025 21:15:37 GMT
+   first line: ﻿Purple Book Monthly Historical Data Changes Report - December 2021,,,,,,,,,,,,,,,,,,,,,,,,,
+2020 February | content-length: 19629 | last-modified: Thu, 06 Nov 2025 21:16:36 GMT
+   first line: "Applicant","Proprietary Name","Proper Name","BLA Type","Strength","Dosage Form","Route of Administration","Pr
+2020 December |  | last-modified: Thu, 06 Nov 2025 21:20:46 GMT
+   first line: ﻿Purple Book Monthly Historical Data Changes Report - December 2020,,,,,,,,,,,,,,,,,,,,,,,,
+--- 404 check on a made-up month (does the server 200 everything?)
+Smarch 2021 -> 404 text/html
+== C.1c 2020 months: size (bytes via full GET to /dev/null) and first line type
+2020 February | 19629 B | lines=89 | "Applicant","Proprietary Name","Proper Name","BLA Type","Strength","Do
+2020 March | 17088 B | lines=102 | Purple Book Monthly Historical Data Changes Report - March 2020,,,,,,,
+2020 April | 16983 B | lines=98 | Purple Book Monthly Historical Data Changes Report - April 2020,,,,,,,
+2020 May | 243464 B | lines=1379 | Purple Book Monthly Historical Data Changes Report - May 2020,,,,,,,,,
+2020 June | 137273 B | lines=768 | Purple Book Monthly Historical Data Changes Report - June 2020,,,,,,,,
+2020 July | 137229 B | lines=766 | Purple Book Monthly Historical Data Changes Report - July 2020,,,,,,,,
+2020 August | 529173 B | lines=2693 | Purple Book Monthly Historical Data Changes Report - August 2020,,,,,,
+2020 September | 318406 B | lines=1649 | Purple Book Monthly Historical Data Changes Report - September 2020,,,
+2020 October | 331267 B | lines=1720 | Purple Book Monthly Historical Data Changes Report - October 2020,,,,,
+2020 November | 323597 B | lines=1626 | Purple Book Monthly Historical Data Changes Report - November 2020,,,,
+2020 December | 323496 B | lines=1623 | Purple Book Monthly Historical Data Changes Report - December 2020,,,,
+<stdin>:10: SyntaxWarning: invalid escape sequence '\w'
+<stdin>:11: SyntaxWarning: invalid escape sequence '\w'
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+<stdin>:13: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+month2020  lines                                      structure  class_rows  class_brands
+ February     90         headers at [1]; table rows 89; cols 20          41            24
+    March    103                                 no table found           0             0
+    April     99      headers at [4, 8]; table rows 90; cols 21          41            24
+      May   1380   headers at [4, 649]; table rows 730; cols 21          47            27
+     June    769    headers at [4, 27]; table rows 741; cols 21          48            28
+     July    767    headers at [4, 16]; table rows 750; cols 21          48            28
+   August   2694 headers at [4, 1099]; table rows 1595; cols 21          48            28
+September   1650   headers at [4, 52]; table rows 1598; cols 21          48            28
+  October   1721  headers at [4, 116]; table rows 1605; cols 21          48            28
+ November   1627   headers at [4, 22]; table rows 1605; cols 25          49            28
+ December   1624   headers at [4, 17]; table rows 1607; cols 25          51            29
+- saved older Purple Book file: raw/purplebook/purplebook-search-August-2020-data-download_dl20261120.csv
+old columns: ['N/R/U', 'Applicant', 'BLA Number', 'Proprietary Name', 'Proper Name', 'BLA Type', 'Strength', 'Dosage Form', 'Route of Administration', 'Product Presentation', 'Status', 'Licensure', 'Approval Date', 'Ref. Product Proper Name', 'Ref. Product Proprietary Name', 'Supplement Number', 'Submission Type', 'License Number', 'Product Number', 'Center', 'Date of First Licensure']
+new columns: ['N/R/U', 'Applicant', 'BLA Number', 'Proprietary Name', 'Proper Name', 'License Type', 'Strength', 'Dosage Form', 'Route of Administration', 'Product Presentation', 'Marketing Status', 'Licensure', 'Approval Date', 'Inter. Approval Date', 'Ref. Product Proper Name', 'Ref. Product Proprietary Name', 'Supplement Number', 'Submission Type', 'Inter. Supplement Number', 'License Number', 'Product Number', 'Center', 'Date of First Licensure', 'Exclusivity Expiration Date', 'First Interchangeable Exclusivity Exp. Date', 'Ref. Product Exclusivity Exp. Date', 'Orphan Exclusivity Exp. Date', 'Patent List Provided']
+same columns: False | rows old 1595 new 2256
+
+class (BLA, brand) pairs: Aug 2020 29 | Oct 2026 46 | in Aug 2020 but NOT in Oct 2026: 0 | new since: 17
+
+PRESENT IN AUG 2020, ABSENT IN OCT 2026 (delisted from the file):
+  none
+Traceback (most recent call last):
+  File "<stdin>", line 24, in <module>
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/frame.py", line 4119, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/ubuntu/6000-cloud-computing/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6264, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['Marketing Status'] not in index"
+Aug 2020 license types: {'351(k) Biosimilar': 30, '351(a)': 27} | Oct 2026: {'351(k) Biosimilar': 60, '351(a)': 30, '351(k) Interchangeable': 2}
+delisted (in Aug 2020, not in Oct 2026): [] | new since Aug 2020: 17
+
+status differences, products in both files (2020 -> 2026):
+        cls BLA Number Proprietary Name Marketing Status_2020 Licensure_2020 Marketing Status_2026 Licensure_2026
+trastuzumab     103792        Herceptin                    Rx       Licensed                 Disc*       Licensed
+ filgrastim     125294           Granix                    Rx       Licensed                  Disc       Licensed
+ filgrastim     125553           Zarxio                    Rx       Licensed                  Disc       Licensed
+
+Oct 2026 biosimilar rows in six classes: 62 | Submission Type: {'Original': 52, 'Supplement': 10} | non-empty Date of First Licensure: 0
+
+BIOSIMILARS by initial (Original) approval date:
+initial_approval           cls Proprietary Name BLA Number                                        Applicant   status  mkt earliest_any_row  before_2020
+      2015-03-06    filgrastim           Zarxio     125553                                      Sandoz Inc. Licensed   Rx       2015-03-06         True
+      2016-04-05    infliximab        Inflectra     125544                                  CELLTRION, Inc. Licensed   Rx       2016-04-05         True
+      2017-04-21    infliximab        Renflexis     761054                        Samsung Bioepis Co., Ltd. Licensed   Rx       2017-04-21         True
+      2017-09-14   bevacizumab            Mvasi     761028                                       Amgen Inc. Licensed   Rx       2017-09-14         True
+      2017-12-01   trastuzumab           Ogivri     761074                            Biocon Biologics Inc. Licensed   Rx       2017-12-01         True
+      2017-12-13    infliximab            Ixifi     761072 Pfizer Ireland Pharmaceuticals Unlimited Company Licensed Disc       2017-12-13         True
+      2018-06-04 pegfilgrastim         Fulphila     761075                            Biocon Biologics Inc. Licensed   Rx       2018-06-04         True
+      2018-07-20    filgrastim         Nivestym     761080                   Hospira Inc., a Pfizer Company Licensed   Rx       2018-07-20         True
+      2018-11-02 pegfilgrastim          Udenyca     761039                            Accord BioPharma Inc. Licensed   Rx       2018-11-02         True
+      2018-11-28     rituximab          Truxima     761088                                  CELLTRION, Inc. Licensed   Rx       2018-11-28         True
+      2018-12-14   trastuzumab          Herzuma     761091                                  CELLTRION, Inc. Licensed   Rx       2018-12-14         True
+      2019-01-18   trastuzumab        Ontruzant     761100                        Samsung Bioepis Co., Ltd. Licensed   Rx       2019-01-18         True
+      2019-03-11   trastuzumab        Trazimera     761081 Pfizer Ireland Pharmaceuticals Unlimited Company Licensed   Rx       2019-03-11         True
+      2019-06-13   trastuzumab         Kanjinti     761073                                       Amgen Inc. Licensed   Rx       2019-06-13         True
+      2019-06-27   bevacizumab          Zirabev     761099                                      Pfizer Inc. Licensed   Rx       2019-06-27         True
+      2019-07-23     rituximab         Ruxience     761103 Pfizer Ireland Pharmaceuticals Unlimited Company Licensed   Rx       2019-07-23         True
+      2019-11-04 pegfilgrastim        Ziextenzo     761045                                      Sandoz Inc. Licensed   Rx       2019-11-04         True
+      2019-12-06    infliximab           Avsola     761086                                       Amgen Inc. Licensed   Rx       2019-12-06         True
+      2020-06-10 pegfilgrastim         Nyvepria     761111                   Hospira Inc., a Pfizer Company Licensed   Rx       2020-06-10        False
+      2020-12-17     rituximab           Riabni     761140                                       Amgen Inc. Licensed   Rx       2020-12-17        False
+      2022-02-25    filgrastim          Releuko     761082                          Kashiv BioSciences, LLC Licensed   Rx       2022-02-25        False
+      2022-04-13   bevacizumab          Alymsys     761231                       Amneal Pharmaceuticals LLC Licensed   Rx       2022-04-13        False
+      2022-05-26 pegfilgrastim         Fylnetra     761084                          Kashiv BioSciences, LLC Licensed   Rx       2022-05-26        False
+      2022-09-01 pegfilgrastim        Stimufend     761173                          Fresenius Kabi USA, LLC Licensed   Rx       2022-09-01        False
+      2022-09-27   bevacizumab         Vegzelma     761268                                  CELLTRION, Inc. Licensed   Rx       2022-09-27        False
+      2023-12-06   bevacizumab           Avzivi     761198                        Bio-Thera Solutions, Ltd. Licensed   Rx       2023-12-06        False
+      2024-04-25   trastuzumab         Hercessi     761346                            Accord BioPharma Inc. Licensed   Rx       2024-04-25        False
+      2024-06-28    filgrastim           Nypozi     761126                       Tanvex BioPharma USA, Inc. Licensed   Rx       2024-06-28        False
+      2025-04-09   bevacizumab          Jobevne     761175                            Biocon Biologics Inc. Licensed   Rx       2025-04-09        False
+      2025-11-28 pegfilgrastim         Armlupeg     761212                 Lupin Limited (Biotech Division) Licensed   Rx       2025-11-28        False
+      2026-01-15    filgrastim           Filkri     761027                            Accord BioPharma Inc. Licensed   Rx       2026-01-15        False
+      2026-05-07 pegfilgrastim           Ennumo     761147                            Accord BioPharma Inc. Licensed   Rx       2026-05-07        False
+      2026-07-31     rituximab         Zimrixby     761376                      Dr. Reddy's Laboratories SA Licensed   Rx       2026-07-31        False
+             NaT           NaN   Udenyca Onbody     761039                                              NaN      NaN  NaN       2023-12-22        False
+
+before 2020: 18 of 34 | by class: {'bevacizumab': 2, 'filgrastim': 2, 'infliximab': 4, 'pegfilgrastim': 3, 'rituximab': 2, 'trastuzumab': 5} | after 2020-01-01: 16
+- 2026-11-20 17:05 owner-authorized deletion: scratch folder /tmp/claude-1000/-home-ubuntu-6000-cloud-computing/d3a6badd-6b43-4ca3-9d0c-83d1a1b3225b/scratchpad (4,836,393 B, contained 8 KB of supplement rows with names/addresses): deleted, confirmed gone. NOT deleted (not authorized): raw/supp_header/head.bin (8,001 B, also supplement rows) - flagged to owner.

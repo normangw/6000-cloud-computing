@@ -1,0 +1,11 @@
+local analysis: 242 files 41384501 B
+sync exit=0
+analysis/ (whole prefix) | local 242 files 41384501 B | s3 242 objs 41384501 B | MATCH
+asp_quarterly_20261120_pb | local 1 files 161754 B | s3 1 objs 161754 B | MATCH
+lookup_manufacturers_20261120_pb | local 1 files 13318 B | s3 1 objs 13318 B | MATCH
+payments_doctor_year_20261120_pb | local 6 files 2798802 B | s3 6 objs 2798802 B | MATCH
+payments_doctor_class_year_20261120_pb | local 6 files 11249725 B | s3 6 objs 11249725 B | MATCH
+doctor_class_year_20261120_pb | local 50 files 4396200 B | s3 50 objs 4396200 B | MATCH
+schemas | local 18 files 26765 B | s3 18 objs 26765 B | MATCH
+Total Objects: 356
+   Total Size: 3284225274

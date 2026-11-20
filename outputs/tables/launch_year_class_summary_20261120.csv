@@ -1,0 +1,7 @@
+class,first_biosimilar_in_partb(>=11 doctors),first_biosimilar_code(s),pb_first_licensure,partb_years_before_launch,years_before_launch_with_exposure_outcome_2020+,which,at_least_2?,if_exposure_from_outcome_2014+ (after 2013-2018 load)
+bevacizumab,2020,Mvasi,2017-09-14,7,0,-,no,6
+filgrastim,2016,Zarxio,2015-03-06,2,0,-,no,2
+infliximab,2018,"Inflectra, Renflexis",2016-04-05,5,0,-,no,4
+pegfilgrastim,2018,Fulphila,2018-06-04,5,0,-,no,4
+rituximab,2020,"Truxima, Ruxience",2018-11-28,7,0,-,no,6
+trastuzumab,2020,Kanjinti,2017-12-01,7,0,-,no,6

@@ -1,0 +1,41 @@
+outcome years covered: [np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]
+
+== SHARE of class rows with nonzero prior-year originator-side payments
+outcome_year     2016    2017    2018    2019    2020    2021    2022    2023    2024
+drug_class                                                                           
+bevacizumab    0.4992  0.4065  0.3780  0.3690  0.3180  0.1636  0.2712  0.5067  0.5047
+filgrastim     0.6507  0.6122  0.5942  0.5723  0.5578  0.4380  0.4293  0.5584  0.4726
+infliximab     0.6289  0.6486  0.5847  0.5667  0.5533  0.4485  0.5141  0.5625  0.5294
+pegfilgrastim  0.5910  0.5813  0.5745  0.5411  0.5106  0.4180  0.3533  0.4261  0.3891
+rituximab      0.7343  0.6412  0.6144  0.5723  0.5746  0.3644  0.3141  0.4008  0.4394
+trastuzumab    0.6469  0.5893  0.5247  0.4862  0.4122  0.2119  0.1619  0.4545  0.6341
+
+== DOCTORS with exposure (nonzero prior-year originator-side payments)
+outcome_year   2016  2017  2018  2019  2020  2021  2022  2023  2024
+drug_class                                                         
+bevacizumab    1319  1094  1024   994   765   370   600  1061  1014
+filgrastim      680   611   549   495   439   318   270   263   207
+infliximab      900   932   842   850   820   649   749   824   775
+pegfilgrastim  1458  1341  1203  1040   917   632   460   424   286
+rituximab      1213  1058   980   851   574   340   278   299   308
+trastuzumab     229   188   170   159    54    32    17    30    26
+
+== CLASS ROWS (doctor-class-year rows with the prior-year file available)
+outcome_year   2016  2017  2018  2019  2020  2021  2022  2023  2024
+drug_class                                                         
+bevacizumab    2642  2691  2709  2694  2406  2262  2212  2094  2009
+filgrastim     1045   998   924   865   787   726   629   471   438
+infliximab     1431  1437  1440  1500  1482  1447  1457  1465  1464
+pegfilgrastim  2467  2307  2094  1922  1796  1512  1302   995   735
+rituximab      1652  1650  1595  1487   999   933   885   746   701
+trastuzumab     354   319   324   327   131   151   105    66    41
+
+== UNIT-WEIGHTED biosimilar share (all doctors)
+outcome_year     2016    2017    2018    2019    2020    2021    2022    2023    2024
+drug_class                                                                           
+bevacizumab    0.0000  0.0000  0.0000  0.0049  0.3190  0.5759  0.6435  0.6154  0.7200
+filgrastim     0.3534  0.5288  0.7274  0.8331  0.9052  0.9347  0.9435  0.9396  0.9416
+infliximab     0.0000  0.0000  0.0375  0.0590  0.0675  0.0722  0.0905  0.0991  0.0647
+pegfilgrastim  0.0000  0.0000  0.0050  0.1257  0.1751  0.3026  0.4406  0.4882  0.8867
+rituximab      0.0000  0.0000  0.0000  0.0000  0.0842  0.3848  0.4836  0.4708  0.4387
+trastuzumab    0.0000  0.0000  0.0000  0.0000  0.3592  0.7987  0.9754  0.9174  0.7307

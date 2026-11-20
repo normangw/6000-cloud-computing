@@ -4,7 +4,8 @@ Groups per class-year: payment = 0 (own row, never mixed into quartiles); among 
 nonzero payments), top quartile (>= p75); the middle half is counted but not shown.
 Measures: (1) unit-weighted biosimilar share = sum(biosimilar units) / sum(class units), i.e. doctor shares weighted by doctor units;
 (2) simple mean of doctor shares; (3) any biosimilar use = share of doctors with biosimilar units > 0.
-Writes NEW files only. Usage: python -I scripts/13_payment_within_class.py <project_root> <date>"""
+Writes NEW files only. Usage: python -I scripts/13_payment_within_class.py <project_root> <date> [table_folder]
+   default table = doctor_class_year_20261118_pb (outcome years 2020-2024); e.g. doctor_class_year_20261120_pb covers outcome years 2016-2024; then figure files get a _<date> suffix"""
 import sys
 from pathlib import Path
 
@@ -16,17 +17,19 @@ import numpy as np
 import pandas as pd
 
 root, date = Path(sys.argv[1]).resolve(), sys.argv[2]
+TAB = sys.argv[3] if len(sys.argv) > 3 else "doctor_class_year_20261118_pb"
+FS = f"_{date}" if len(sys.argv) > 3 else ""
 out_csv = root / f"outputs/tables/10_within_class_payment_comparison_{date}.csv"
-figs = {"w": root / "outputs/figures/10_within_class_unit_weighted_share_by_payment_group.png",
-        "a": root / "outputs/figures/10_within_class_any_biosimilar_use_by_payment_group.png"}
+figs = {"w": root / f"outputs/figures/10_within_class_unit_weighted_share_by_payment_group{FS}.png",
+        "a": root / f"outputs/figures/10_within_class_any_biosimilar_use_by_payment_group{FS}.png"}
 for p in [out_csv, *figs.values()]:
     if p.exists():
         sys.exit(f"{p} exists; refusing to overwrite")
-d = pd.read_parquet(root / "data/analysis/doctor_class_year_20261118_pb")
+d = pd.read_parquet(root / "data/analysis" / TAB)
 d["year"] = d["year"].astype(int)
 P = "payments_prior_year_from_originator_maker"
 d = d[d.payments_prior_year_available & (d.units_total > 0)].copy()
-print("rows used (covered years 2020-2024, units > 0):", len(d), "| years", sorted(d.year.unique()))
+print(f"rows used (covered outcome years {int(d.year.min())}-{int(d.year.max())}, units > 0):", len(d), "| years", [int(y) for y in sorted(d.year.unique())])
 CLASSES = ["infliximab", "trastuzumab", "bevacizumab", "rituximab", "filgrastim", "pegfilgrastim"]
 SMALL = 30
 rows = []
@@ -50,7 +53,7 @@ r.to_csv(out_csv, index=False)
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 200)
 drop = r.drop_duplicates(["drug_class", "year"]).groupby("drug_class")[["class_year_doctors", "class_year_nonzero_doctors", "class_year_zero_doctors_dropped_from_quartiles", "class_year_middle_half_not_shown"]].sum()
 drop["share_zero_dropped"] = (drop.class_year_zero_doctors_dropped_from_quartiles / drop.class_year_doctors).round(3)
-print("\n=== doctor-class-years by class (2020-2024): total / nonzero / zero (dropped from quartiles) / middle half"); print(drop.to_string())
+print(f"\n=== doctor-class-years by class ({int(d.year.min())}-{int(d.year.max())}): total / nonzero / zero (dropped from quartiles) / middle half"); print(drop.to_string())
 for yr in (2020, 2024):
     t = r[r.year == yr].pivot(index="drug_class", columns="group", values=["doctors", "unit_weighted_biosimilar_share", "any_biosimilar_use"]).round(3)
     print(f"\n=== {yr}"); print(t.to_string())
@@ -75,7 +78,7 @@ def fig(metric, ylabel, title, path):
             ax.scatter(big.year, big[metric], color=col, marker=mk, s=28, zorder=3, edgecolor=SURFACE, linewidth=0.8)
             ax.scatter(sm.year, sm[metric], facecolor=SURFACE, edgecolor=col, marker=mk, s=30, zorder=3, linewidth=1.3)
         ax.set_title(cls, loc="left", fontsize=10, fontweight="bold", color=INK)
-        ax.set_xticks([2020, 2021, 2022, 2023, 2024]); ax.set_ylim(-0.02, 1.02)
+        ax.set_xticks(sorted(r.year.unique())); ax.set_ylim(-0.02, 1.02)
         ax.tick_params(colors=INK2, labelsize=8); ax.grid(axis="y", color=GRID, lw=0.7); ax.set_axisbelow(True)
         for sp in ("top", "right", "left"):
             ax.spines[sp].set_visible(False)

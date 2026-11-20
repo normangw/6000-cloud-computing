@@ -1,0 +1,31 @@
+maker_id,maker_name,matched,rows,usd
+100000000329,"Janssen Biotech, Inc.",remicade,27452,836235.4099999993
+100000000226,"Genentech USA, Inc.",rituxan,19785,892933.889999986
+100000000226,"Genentech USA, Inc.",avastin,16170,3182286.330000009
+100000000203,Amgen Inc.,neulasta,8921,467041.46000000153
+100000000286,PFIZER INC.,inflectra,7461,375886.8900000009
+100000000226,"Genentech USA, Inc.",herceptin,3673,376609.3700000017
+100000000332,"Janssen Scientific Affairs, LLC",remicade,2883,1753159.39
+100000000089,"Genentech, Inc.",rituxan,301,52645506.74999999
+100000000294,PFIZER PHARMACEUTICALS LLC,inflectra,201,4636.090000000003
+100000005656,F. Hoffmann-La Roche AG,avastin,146,180546.00999999998
+100000005656,F. Hoffmann-La Roche AG,herceptin,139,113931.2400000002
+100000000062,Sandoz Inc.,zarxio,138,6100.77
+100000005445,"HOSPIRA, INC.",inflectra,133,2935.239999999997
+100000000053,Merck Sharp & Dohme Corporation,renflexis,88,2008.8899999999996
+100000000089,"Genentech, Inc.",avastin,85,31269905.3
+100000005656,F. Hoffmann-La Roche AG,rituxan,84,64108.23999999996
+100000000262,Johnson & Johnson Health Care Systems Inc.,remicade,68,17992.650000000005
+100000010434,"Chugai Pharmaceutical Co., Ltd.",avastin,41,168016.38999999998
+100000196823,"Celltrion Healthcare Co., Ltd",inflectra,27,24272.5
+100000000089,"Genentech, Inc.",herceptin,17,33405418.720000006
+100000000193,"Biogen, Inc.",rituxan,15,727.8299999999999
+100000000232,"Janssen Pharmaceuticals, Inc",remicade,13,1253.0900000000001
+100000000203,Amgen Inc.,neupogen,8,1630.2499999999995
+100000071360,Hexal AG,zarxio,5,23038.0
+100000010434,"Chugai Pharmaceutical Co., Ltd.",herceptin,4,1563.13
+100000010364,Roche Products Limited,rituxan,3,195.0
+100000000286,Pfizer Inc.,inflectra,2,20.29
+100000005726,Hoffmann-La Roche Limited,rituxan,1,10.56
+100000010434,"Chugai Pharmaceutical Co., Ltd.",rituxan,1,1130.0
+100000005726,Hoffmann-La Roche Limited,herceptin,1,1518.76

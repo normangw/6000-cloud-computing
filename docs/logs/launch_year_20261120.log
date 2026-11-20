@@ -1,0 +1,32 @@
+        class hcpcs     brand pb_licensure_date  first_year_any_doctors  first_year_11plus_doctors  doctors_that_year  gap_years_partb_minus_licensure
+  bevacizumab Q5107     Mvasi        2017-09-14                    2019                     2020.0              154.0                              3.0
+  bevacizumab Q5118   Zirabev        2019-06-27                    2020                     2021.0               98.0                              2.0
+  bevacizumab Q5126   Alymsys        2022-04-13                    2023                     2023.0               29.0                              1.0
+  bevacizumab Q5129  Vegzelma        2022-09-27                    2023                     2024.0               88.0                              2.0
+   filgrastim Q5101    Zarxio        2015-03-06                    2015                     2016.0              440.0                              1.0
+   filgrastim Q5110  Nivestym        2018-07-20                    2019                     2019.0               37.0                              1.0
+   filgrastim Q5125   Releuko        2022-02-25                    2023                     2023.0               43.0                              1.0
+   infliximab Q5103 Inflectra        2016-04-05                    2018                     2018.0               68.0                              2.0
+   infliximab Q5104 Renflexis        2017-04-21                    2018                     2018.0               14.0                              1.0
+   infliximab Q5121    Avsola        2019-12-06                    2020                     2021.0               18.0                              2.0
+pegfilgrastim Q5108  Fulphila        2018-06-04                    2018                     2018.0               18.0                              0.0
+pegfilgrastim Q5111   Udenyca        2018-11-02                    2019                     2019.0              137.0                              1.0
+pegfilgrastim Q5120 Ziextenzo        2019-11-04                    2020                     2020.0               36.0                              1.0
+pegfilgrastim Q5122  Nyvepria        2020-06-10                    2021                     2021.0               87.0                              1.0
+pegfilgrastim Q5127 Stimufend        2022-09-01                    2023                     2023.0               30.0                              1.0
+pegfilgrastim Q5130  Fylnetra        2022-05-26                    2023                     2024.0               57.0                              2.0
+    rituximab Q5115   Truxima        2018-11-28                    2020                     2020.0               83.0                              2.0
+    rituximab Q5119  Ruxience        2019-07-23                    2020                     2020.0               39.0                              1.0
+    rituximab Q5123    Riabni        2020-12-17                    2021                     2022.0               38.0                              2.0
+  trastuzumab Q5117  Kanjinti        2019-06-13                    2020                     2020.0               41.0                              1.0
+  trastuzumab Q5114    Ogivri        2017-12-01                    2020                     2021.0               18.0                              4.0
+  trastuzumab Q5116 Trazimera        2019-03-11                    2020                     2021.0               32.0                              2.0
+  trastuzumab Q5112 Ontruzant        2019-01-18                    2021                        NaN                NaN                              NaN
+
+        class  first_biosimilar_in_partb(>=11 doctors) first_biosimilar_code(s) pb_first_licensure  partb_years_before_launch  years_before_launch_with_exposure_outcome_2020+ which at_least_2?  if_exposure_from_outcome_2014+ (after 2013-2018 load)
+  bevacizumab                                     2020                    Mvasi         2017-09-14                          7                                                0     -          no                                                      6
+   filgrastim                                     2016                   Zarxio         2015-03-06                          2                                                0     -          no                                                      2
+   infliximab                                     2018     Inflectra, Renflexis         2016-04-05                          5                                                0     -          no                                                      4
+pegfilgrastim                                     2018                 Fulphila         2018-06-04                          5                                                0     -          no                                                      4
+    rituximab                                     2020        Truxima, Ruxience         2018-11-28                          7                                                0     -          no                                                      6
+  trastuzumab                                     2020                 Kanjinti         2017-12-01                          7                                                0     -          no                                                      6

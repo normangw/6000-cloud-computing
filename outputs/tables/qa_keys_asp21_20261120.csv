@@ -1,0 +1,9 @@
+table,key,rows,distinct_keys
+lookup_class_codes,hcpcs,31,31
+lookup_manufacturers,maker_id+drug_class,55,55
+asp_quarterly,hcpcs+quarter,9627,9627
+product_year,hcpcs+year,181,181
+payments_doctor_year,npi+year,58329,58329
+payments_doctor_class_year,npi+drug_class+year,349974,349974
+doctor_class_year,npi+drug_class+year,97666,97666
+class_year,drug_class+year,71,71

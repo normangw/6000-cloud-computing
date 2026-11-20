@@ -1,0 +1,35 @@
+cls,Proprietary Name,BLA Number,Applicant,initial_approval,first_licensure,status,mkt,earliest_any_row,before_2020
+filgrastim,Zarxio,125553,Sandoz Inc.,2015-03-06,,Licensed,Rx,2015-03-06,True
+infliximab,Inflectra,125544,"CELLTRION, Inc.",2016-04-05,,Licensed,Rx,2016-04-05,True
+infliximab,Renflexis,761054,"Samsung Bioepis Co., Ltd.",2017-04-21,,Licensed,Rx,2017-04-21,True
+bevacizumab,Mvasi,761028,Amgen Inc.,2017-09-14,,Licensed,Rx,2017-09-14,True
+trastuzumab,Ogivri,761074,Biocon Biologics Inc.,2017-12-01,,Licensed,Rx,2017-12-01,True
+infliximab,Ixifi,761072,Pfizer Ireland Pharmaceuticals Unlimited Company,2017-12-13,,Licensed,Disc,2017-12-13,True
+pegfilgrastim,Fulphila,761075,Biocon Biologics Inc.,2018-06-04,,Licensed,Rx,2018-06-04,True
+filgrastim,Nivestym,761080,"Hospira Inc., a Pfizer Company",2018-07-20,,Licensed,Rx,2018-07-20,True
+pegfilgrastim,Udenyca,761039,Accord BioPharma Inc.,2018-11-02,,Licensed,Rx,2018-11-02,True
+rituximab,Truxima,761088,"CELLTRION, Inc.",2018-11-28,,Licensed,Rx,2018-11-28,True
+trastuzumab,Herzuma,761091,"CELLTRION, Inc.",2018-12-14,,Licensed,Rx,2018-12-14,True
+trastuzumab,Ontruzant,761100,"Samsung Bioepis Co., Ltd.",2019-01-18,,Licensed,Rx,2019-01-18,True
+trastuzumab,Trazimera,761081,Pfizer Ireland Pharmaceuticals Unlimited Company,2019-03-11,,Licensed,Rx,2019-03-11,True
+trastuzumab,Kanjinti,761073,Amgen Inc.,2019-06-13,,Licensed,Rx,2019-06-13,True
+bevacizumab,Zirabev,761099,Pfizer Inc.,2019-06-27,,Licensed,Rx,2019-06-27,True
+rituximab,Ruxience,761103,Pfizer Ireland Pharmaceuticals Unlimited Company,2019-07-23,,Licensed,Rx,2019-07-23,True
+pegfilgrastim,Ziextenzo,761045,Sandoz Inc.,2019-11-04,,Licensed,Rx,2019-11-04,True
+infliximab,Avsola,761086,Amgen Inc.,2019-12-06,,Licensed,Rx,2019-12-06,True
+pegfilgrastim,Nyvepria,761111,"Hospira Inc., a Pfizer Company",2020-06-10,,Licensed,Rx,2020-06-10,False
+rituximab,Riabni,761140,Amgen Inc.,2020-12-17,,Licensed,Rx,2020-12-17,False
+filgrastim,Releuko,761082,"Kashiv BioSciences, LLC",2022-02-25,,Licensed,Rx,2022-02-25,False
+bevacizumab,Alymsys,761231,Amneal Pharmaceuticals LLC,2022-04-13,,Licensed,Rx,2022-04-13,False
+pegfilgrastim,Fylnetra,761084,"Kashiv BioSciences, LLC",2022-05-26,,Licensed,Rx,2022-05-26,False
+pegfilgrastim,Stimufend,761173,"Fresenius Kabi USA, LLC",2022-09-01,,Licensed,Rx,2022-09-01,False
+bevacizumab,Vegzelma,761268,"CELLTRION, Inc.",2022-09-27,,Licensed,Rx,2022-09-27,False
+bevacizumab,Avzivi,761198,"Bio-Thera Solutions, Ltd.",2023-12-06,,Licensed,Rx,2023-12-06,False
+trastuzumab,Hercessi,761346,Accord BioPharma Inc.,2024-04-25,,Licensed,Rx,2024-04-25,False
+filgrastim,Nypozi,761126,"Tanvex BioPharma USA, Inc.",2024-06-28,,Licensed,Rx,2024-06-28,False
+bevacizumab,Jobevne,761175,Biocon Biologics Inc.,2025-04-09,,Licensed,Rx,2025-04-09,False
+pegfilgrastim,Armlupeg,761212,Lupin Limited (Biotech Division),2025-11-28,,Licensed,Rx,2025-11-28,False
+filgrastim,Filkri,761027,Accord BioPharma Inc.,2026-01-15,,Licensed,Rx,2026-01-15,False
+pegfilgrastim,Ennumo,761147,Accord BioPharma Inc.,2026-05-07,,Licensed,Rx,2026-05-07,False
+rituximab,Zimrixby,761376,Dr. Reddy's Laboratories SA,2026-07-31,,Licensed,Rx,2026-07-31,False
+,Udenyca Onbody,761039,,,,,,2023-12-22,False

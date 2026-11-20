@@ -1,0 +1,79 @@
+rows used (covered years 2020-2024, units > 0): 69321 | years [np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]
+
+=== doctor-class-years by class (2020-2024): total / nonzero / zero (dropped from quartiles) / middle half
+               class_year_doctors  class_year_nonzero_doctors  class_year_zero_doctors_dropped_from_quartiles  class_year_middle_half_not_shown  share_zero_dropped
+drug_class                                                                                                                                                         
+bevacizumab                 21719                        8241                                           13478                              4062               0.621
+filgrastim                   6883                        3832                                            3051                              1907               0.443
+infliximab                  13123                        7341                                            5782                              3664               0.441
+pegfilgrastim               15130                        7761                                            7369                              3875               0.487
+rituximab                   10648                        5901                                            4747                              2944               0.446
+trastuzumab                  1818                         905                                             913                               425               0.502
+
+=== 2020
+                              doctors                                   unit_weighted_biosimilar_share                                        any_biosimilar_use                                  
+group         bottom_quartile_nonzero top_quartile_nonzero zero_payment        bottom_quartile_nonzero top_quartile_nonzero zero_payment bottom_quartile_nonzero top_quartile_nonzero zero_payment
+drug_class                                                                                                                                                                                        
+bevacizumab                     192.0                192.0       1641.0                          0.383                0.484        0.214                   0.089                0.182        0.035
+filgrastim                      110.0                110.0        348.0                          0.923                0.925        0.871                   0.918                0.909        0.819
+infliximab                      205.0                205.0        662.0                          0.062                0.042        0.078                   0.078                0.039        0.101
+pegfilgrastim                   230.0                230.0        879.0                          0.233                0.176        0.152                   0.283                0.230        0.156
+rituximab                       144.0                144.0        425.0                          0.116                0.054        0.099                   0.167                0.083        0.132
+trastuzumab                      14.0                 14.0         77.0                          0.529                0.503        0.240                   0.643                0.429        0.221
+
+=== 2024
+                              doctors                                   unit_weighted_biosimilar_share                                        any_biosimilar_use                                  
+group         bottom_quartile_nonzero top_quartile_nonzero zero_payment        bottom_quartile_nonzero top_quartile_nonzero zero_payment bottom_quartile_nonzero top_quartile_nonzero zero_payment
+drug_class                                                                                                                                                                                        
+bevacizumab                     254.0                254.0        995.0                          0.798                0.693        0.709                   0.157                0.079        0.157
+filgrastim                       52.0                 52.0        231.0                          0.913                0.994        0.930                   0.942                1.000        0.944
+infliximab                      194.0                194.0        689.0                          0.047                0.034        0.095                   0.072                0.062        0.147
+pegfilgrastim                    72.0                 72.0        449.0                          0.973                0.926        0.836                   0.958                0.903        0.840
+rituximab                        77.0                 77.0        393.0                          0.393                0.408        0.451                   0.494                0.494        0.565
+trastuzumab                       7.0                  7.0         15.0                          0.909                0.261        1.000                   0.857                0.143        1.000
+
+wrote 10_within_class_payment_comparison_20261120.csv ['10_within_class_unit_weighted_share_by_payment_group_20261120.png', '10_within_class_any_biosimilar_use_by_payment_group_20261120.png']
+
+== bevacizumab: unit-weighted biosimilar share by outcome year
+year                     2016  2017  2018   2019   2020   2021   2022   2023   2024
+group                                                                              
+bottom_quartile_nonzero   0.0   0.0   0.0  0.000  0.383  0.730  0.678  0.579  0.798
+top_quartile_nonzero      0.0   0.0   0.0  0.000  0.484  0.777  0.692  0.488  0.693
+zero_payment              0.0   0.0   0.0  0.003  0.214  0.517  0.623  0.691  0.709
+ALL doctors (class)       0.0   0.0   0.0  0.005  0.319  0.576  0.644  0.615  0.720
+   doctors per group:
+year                     2016  2017  2018  2019  2020  2021  2022  2023  2024
+group                                                                        
+bottom_quartile_nonzero   353   302   256   249   192    93   150   266   254
+top_quartile_nonzero      330   274   256   249   192    93   150   266   254
+zero_payment             1323  1597  1685  1700  1641  1892  1612  1033   995
+
+== rituximab: unit-weighted biosimilar share by outcome year
+year                     2016  2017  2018  2019   2020   2021   2022   2023   2024
+group                                                                             
+bottom_quartile_nonzero   0.0   0.0   0.0   0.0  0.116  0.467  0.350  0.501  0.393
+top_quartile_nonzero      0.0   0.0   0.0   0.0  0.054  0.264  0.301  0.526  0.408
+zero_payment              0.0   0.0   0.0   0.0  0.099  0.430  0.543  0.508  0.451
+ALL doctors (class)       0.0   0.0   0.0   0.0  0.084  0.385  0.484  0.471  0.439
+   doctors per group:
+year                     2016  2017  2018  2019  2020  2021  2022  2023  2024
+group                                                                        
+bottom_quartile_nonzero   304   265   245   213   144    85    70    75    77
+top_quartile_nonzero      305   265   245   213   144    85    70    75    77
+zero_payment              439   592   615   636   425   593   607   447   393
+
+== trastuzumab: unit-weighted biosimilar share by outcome year
+year                     2016  2017  2018  2019   2020   2021   2022   2023   2024
+group                                                                             
+bottom_quartile_nonzero   0.0   0.0   0.0   0.0  0.529  1.000  1.000  1.000  0.909
+top_quartile_nonzero      0.0   0.0   0.0   0.0  0.503  0.771  1.000  0.719  0.261
+zero_payment              0.0   0.0   0.0   0.0  0.240  0.777  0.970  0.949  1.000
+ALL doctors (class)       0.0   0.0   0.0   0.0  0.359  0.799  0.975  0.917  0.731
+   doctors per group:
+year                     2016  2017  2018  2019  2020  2021  2022  2023  2024
+group                                                                        
+bottom_quartile_nonzero    78    47    43    40    14     8     5     8     7
+top_quartile_nonzero       58    47    43    40    14     8     5     8     7
+zero_payment              125   131   154   168    77   119    88    36    15
+
+small groups (<30 doctors) in the three classes: {'trastuzumab': 11} of {'bevacizumab': 27, 'rituximab': 27, 'trastuzumab': 27}

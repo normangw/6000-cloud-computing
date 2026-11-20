@@ -1,0 +1,2 @@
+year,parquet_rows,parquet_bytes,columns,months_present,n_months,rows_by_month,pay_date_years,null_pay_date_rows,npi_nonnull_rows,npi_nonnull_share,distinct_maker_ids,distinct_maker_names,total_amount_usd,negative_amount_rows,partb_class_doctors,partb_class_doctors_with_payment,match_rate_to_partb
+2017,11426731,260789036,31,"1,2,3,4,5,6,7,8,9,10,11,12",12,1:857912;2:960364;3:1100849;4:978259;5:1085676;6:1002646;7:802134;8:1010610;9:918786;10:1054170;11:963641;12:691684,2017:11426731,0,11371973,0.9952,1577,1618,2964700222.32,0,6288,5507,0.8758

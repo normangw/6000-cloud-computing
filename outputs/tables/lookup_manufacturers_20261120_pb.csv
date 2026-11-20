@@ -1,0 +1,154 @@
+maker_id,drug_class,maker_name,role,pb_applicant,pb_brands,pb_bla_numbers,pb_brand_in_class_config,pb_licensure,match_rule,partner_added,op_rows_2015_2024,op_usd_2015_2024,source
+100000000062,filgrastim,Sandoz Inc.,biosimilar,Sandoz Inc.,Zarxio,125553,True,Licensed,exact_normalized_name,False,58830,4146886.3199999984,purple_book
+100000000062,pegfilgrastim,Sandoz Inc.,biosimilar,Sandoz Inc.,Ziextenzo,761045,True,Licensed,exact_normalized_name,False,58830,4146886.3199999984,purple_book
+100000000089,bevacizumab,"Genentech, Inc.",originator,"Genentech, Inc.",Avastin,125085,True,Licensed,exact_normalized_name,False,36522,2481424186.250004,purple_book
+100000000089,rituximab,"Genentech, Inc.",originator,"Genentech, Inc.",Rituxan,103705,True,Licensed,exact_normalized_name,False,36522,2481424186.250004,purple_book
+100000000089,trastuzumab,"Genentech, Inc.",originator,"Genentech, Inc.",Herceptin,103792,True,Licensed,exact_normalized_name,False,36522,2481424186.250004,purple_book
+100000000159,infliximab,"Janssen Supply Group, LLC",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,3,33606.61,purple_book
+100000000167,bevacizumab,PFIZER INTERNATIONAL LLC,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000167,filgrastim,PFIZER INTERNATIONAL LLC,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000167,infliximab,PFIZER INTERNATIONAL LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000167,pegfilgrastim,PFIZER INTERNATIONAL LLC,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000167,rituximab,PFIZER INTERNATIONAL LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000167,trastuzumab,PFIZER INTERNATIONAL LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,1960,3458504.5300000003,purple_book
+100000000203,bevacizumab,Amgen Inc.,biosimilar,Amgen Inc.,Mvasi,761028,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000203,filgrastim,Amgen Inc.,originator,Amgen Inc.,Neupogen,103353,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000203,infliximab,Amgen Inc.,biosimilar,Amgen Inc.,Avsola,761086,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000203,pegfilgrastim,Amgen Inc.,originator,Amgen Inc.,Neulasta; Neulasta Onpro,125031,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000203,rituximab,Amgen Inc.,biosimilar,Amgen Inc.,Riabni,761140,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000203,trastuzumab,Amgen Inc.,biosimilar,Amgen Inc.,Kanjinti,761073,True,Licensed,exact_normalized_name,False,3575766,333416113.35999954,purple_book
+100000000226,bevacizumab,"Genentech USA, Inc.",originator,"Genentech, Inc.",Avastin,125085,True,Licensed,same_corporate_family:genentech,False,927552,156130156.95000017,purple_book
+100000000226,rituximab,"Genentech USA, Inc.",originator,"Genentech, Inc.",Rituxan,103705,True,Licensed,same_corporate_family:genentech,False,927552,156130156.95000017,purple_book
+100000000226,trastuzumab,"Genentech USA, Inc.",originator,"Genentech, Inc.",Herceptin,103792,True,Licensed,same_corporate_family:genentech,False,927552,156130156.95000017,purple_book
+100000000232,infliximab,"Janssen Pharmaceuticals, Inc",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,3412297,290388251.4800004,purple_book
+100000000286,bevacizumab,Pfizer Inc.,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,exact_normalized_name,False,4669895,656951577.7599992,purple_book
+100000000286,filgrastim,Pfizer Inc.,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,4669895,656951577.7599992,purple_book
+100000000286,infliximab,Pfizer Inc.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,4669895,656951577.7599992,purple_book
+100000000286,pegfilgrastim,Pfizer Inc.,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,4669895,656951577.7599992,purple_book
+100000000286,rituximab,Pfizer Inc.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,4669895,656951577.7599992,purple_book
+100000000286,trastuzumab,Pfizer Inc.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,4669895,656951577.7599992,purple_book
+100000000287,bevacizumab,Pfizer Pharmaceuticals Korea Limited,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000287,filgrastim,Pfizer Pharmaceuticals Korea Limited,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000287,infliximab,Pfizer Pharmaceuticals Korea Limited,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000287,pegfilgrastim,Pfizer Pharmaceuticals Korea Limited,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000287,rituximab,Pfizer Pharmaceuticals Korea Limited,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000287,trastuzumab,Pfizer Pharmaceuticals Korea Limited,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,3,78.21000000000001,purple_book
+100000000294,bevacizumab,PFIZER PHARMACEUTICALS LLC,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000294,filgrastim,PFIZER PHARMACEUTICALS LLC,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000294,infliximab,PFIZER PHARMACEUTICALS LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000294,pegfilgrastim,PFIZER PHARMACEUTICALS LLC,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000294,rituximab,PFIZER PHARMACEUTICALS LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000294,trastuzumab,PFIZER PHARMACEUTICALS LLC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,13347,935965.7000000003,purple_book
+100000000323,bevacizumab,PFIZER LIMITED,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,exact_normalized_name,False,75,394868.60000000003,purple_book
+100000000323,filgrastim,PFIZER LIMITED,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,75,394868.60000000003,purple_book
+100000000323,infliximab,PFIZER LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,75,394868.60000000003,purple_book
+100000000323,pegfilgrastim,PFIZER LIMITED,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,75,394868.60000000003,purple_book
+100000000323,rituximab,PFIZER LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,75,394868.60000000003,purple_book
+100000000323,trastuzumab,PFIZER LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,75,394868.60000000003,purple_book
+100000000325,infliximab,"Janssen Products, LP",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,31925,16407158.379999941,purple_book
+100000000329,infliximab,"Janssen Biotech, Inc.",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,exact_normalized_name,False,1650205,101900163.86000074,purple_book
+100000000332,infliximab,"Janssen Scientific Affairs, LLC",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,119910,95288861.96000022,purple_book
+100000000334,bevacizumab,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000000334,filgrastim,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000000334,infliximab,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000000334,pegfilgrastim,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000000334,rituximab,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000000334,trastuzumab,PFIZER CORPORATION HONG KONG LIMITED,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,33,1394.87,purple_book
+100000005388,rituximab,"Dr.Reddy's Laboratories,Inc.",biosimilar,Dr. Reddy's Laboratories SA,Zimrixby,761376,False,Licensed,exact_normalized_name,False,1891,2912233.6900000004,purple_book
+100000005445,filgrastim,"HOSPIRA, INC.",biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,exact_normalized_name,False,9147,4702119.23,purple_book
+100000005445,pegfilgrastim,"HOSPIRA, INC.",biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,exact_normalized_name,False,9147,4702119.23,purple_book
+100000005592,infliximab,"Janssen Research & Development, LLC",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,18568,41212529.330000006,purple_book
+100000005595,infliximab,"Janssen Global Services, LLC",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,6641,10244032.57,purple_book
+100000005596,infliximab,"Janssen Diagnostics, LLC",originator,"Janssen Biotech, Inc.",Remicade,103772,True,Licensed,same_corporate_family:janssen,False,294,330785.48000000004,purple_book
+100000010399,pegfilgrastim,"Lupin Pharmaceuticals, Inc",biosimilar,Lupin Limited (Biotech Division),Armlupeg,761212,False,Licensed,same_corporate_family:lupin,False,15919,585327.4999999998,purple_book
+100000010706,pegfilgrastim,"Fresenius Kabi USA, LLC",biosimilar,"Fresenius Kabi USA, LLC",Stimufend,761173,True,Licensed,exact_normalized_name,False,22283,6422201.769999999,purple_book
+100000061400,bevacizumab,PFIZER PHARMA GMBH,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061400,filgrastim,PFIZER PHARMA GMBH,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061400,infliximab,PFIZER PHARMA GMBH,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061400,pegfilgrastim,PFIZER PHARMA GMBH,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061400,rituximab,PFIZER PHARMA GMBH,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061400,trastuzumab,PFIZER PHARMA GMBH,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,7,2029.89,purple_book
+100000061402,bevacizumab,"Pfizer, S.L.",biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000061402,filgrastim,"Pfizer, S.L.",biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000061402,infliximab,"Pfizer, S.L.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000061402,pegfilgrastim,"Pfizer, S.L.",biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000061402,rituximab,"Pfizer, S.L.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000061402,trastuzumab,"Pfizer, S.L.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,1,4000.0,purple_book
+100000066356,bevacizumab,Pfizer AG,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,exact_normalized_name,False,1,140.02,purple_book
+100000066356,filgrastim,Pfizer AG,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,1,140.02,purple_book
+100000066356,infliximab,Pfizer AG,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,1,140.02,purple_book
+100000066356,pegfilgrastim,Pfizer AG,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,1,140.02,purple_book
+100000066356,rituximab,Pfizer AG,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,1,140.02,purple_book
+100000066356,trastuzumab,Pfizer AG,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,1,140.02,purple_book
+100000071378,bevacizumab,PFIZER CANADA INC,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000071378,filgrastim,PFIZER CANADA INC,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000071378,infliximab,PFIZER CANADA INC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000071378,pegfilgrastim,PFIZER CANADA INC,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000071378,rituximab,PFIZER CANADA INC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000071378,trastuzumab,PFIZER CANADA INC,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,3,2035.71,purple_book
+100000126368,bevacizumab,Amneal Pharmaceuticals LLC,biosimilar,Amneal Pharmaceuticals LLC,Alymsys,761231,True,Licensed,exact_normalized_name,False,90112,8967317.009999998,purple_book
+100000136505,bevacizumab,"Pfizer Investment Co., Ltd",biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000136505,filgrastim,"Pfizer Investment Co., Ltd",biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000136505,infliximab,"Pfizer Investment Co., Ltd",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000136505,pegfilgrastim,"Pfizer Investment Co., Ltd",biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000136505,rituximab,"Pfizer Investment Co., Ltd",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000136505,trastuzumab,"Pfizer Investment Co., Ltd",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,10,269.41999999999996,purple_book
+100000191764,bevacizumab,"Celltrion, Inc.",biosimilar,"CELLTRION, Inc.",Vegzelma,761268,True,Licensed,exact_normalized_name,False,164,633089.51,purple_book
+100000191764,infliximab,"Celltrion, Inc.",biosimilar,"CELLTRION, Inc.",Inflectra,125544,True,Licensed,exact_normalized_name,False,164,633089.51,purple_book
+100000191764,rituximab,"Celltrion, Inc.",biosimilar,"CELLTRION, Inc.",Truxima,761088,True,Licensed,exact_normalized_name,False,164,633089.51,purple_book
+100000191764,trastuzumab,"Celltrion, Inc.",biosimilar,"CELLTRION, Inc.",Herzuma,761091,False,Licensed,exact_normalized_name,False,164,633089.51,purple_book
+100000196823,bevacizumab,"Celltrion Healthcare Co., Ltd",biosimilar,"CELLTRION, Inc.",Vegzelma,761268,True,Licensed,same_corporate_family:celltrion,False,67,77545.28,purple_book
+100000196823,infliximab,"Celltrion Healthcare Co., Ltd",biosimilar,"CELLTRION, Inc.",Inflectra,125544,True,Licensed,same_corporate_family:celltrion,False,67,77545.28,purple_book
+100000196823,rituximab,"Celltrion Healthcare Co., Ltd",biosimilar,"CELLTRION, Inc.",Truxima,761088,True,Licensed,same_corporate_family:celltrion,False,67,77545.28,purple_book
+100000196823,trastuzumab,"Celltrion Healthcare Co., Ltd",biosimilar,"CELLTRION, Inc.",Herzuma,761091,False,Licensed,same_corporate_family:celltrion,False,67,77545.28,purple_book
+100000291821,pegfilgrastim,Lupin Inc.,biosimilar,Lupin Limited (Biotech Division),Armlupeg,761212,False,Licensed,same_corporate_family:lupin,False,31153,1489759.4499999997,purple_book
+100000321812,infliximab,"Samsung Bioepis Co., Ltd.",biosimilar,"Samsung Bioepis Co., Ltd.",Renflexis,761054,True,Licensed,exact_normalized_name,False,224,301112.57,purple_book
+100000321812,trastuzumab,"Samsung Bioepis Co., Ltd.",biosimilar,"Samsung Bioepis Co., Ltd.",Ontruzant,761100,True,Licensed,exact_normalized_name,False,224,301112.57,purple_book
+100000841821,bevacizumab,PFIZER CHILE S.A.,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841821,filgrastim,PFIZER CHILE S.A.,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841821,infliximab,PFIZER CHILE S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841821,pegfilgrastim,PFIZER CHILE S.A.,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841821,rituximab,PFIZER CHILE S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841821,trastuzumab,PFIZER CHILE S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,27,78355.11,purple_book
+100000841822,bevacizumab,PFIZER S.A.,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000841822,filgrastim,PFIZER S.A.,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000841822,infliximab,PFIZER S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000841822,pegfilgrastim,PFIZER S.A.,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000841822,rituximab,PFIZER S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000841822,trastuzumab,PFIZER S.A.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,7,18542.98,purple_book
+100000846821,bevacizumab,"PFIZER ZONA FRANCA, S.A.",biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846821,filgrastim,"PFIZER ZONA FRANCA, S.A.",biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846821,infliximab,"PFIZER ZONA FRANCA, S.A.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846821,pegfilgrastim,"PFIZER ZONA FRANCA, S.A.",biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846821,rituximab,"PFIZER ZONA FRANCA, S.A.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846821,trastuzumab,"PFIZER ZONA FRANCA, S.A.",biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,3,1395.45,purple_book
+100000846822,bevacizumab,PFIZER S.A.S.,biosimilar,Pfizer Inc.,Zirabev,761099,True,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000846822,filgrastim,PFIZER S.A.S.,biosimilar,"Hospira Inc., a Pfizer Company",Nivestym,761080,True,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000846822,infliximab,PFIZER S.A.S.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ixifi,761072,False,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000846822,pegfilgrastim,PFIZER S.A.S.,biosimilar,"Hospira Inc., a Pfizer Company",Nyvepria,761111,True,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000846822,rituximab,PFIZER S.A.S.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Ruxience,761103,True,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000846822,trastuzumab,PFIZER S.A.S.,biosimilar,Pfizer Ireland Pharmaceuticals Unlimited Company,Trazimera,761081,True,Licensed,same_corporate_family:pfizer,False,16,19740.809999999998,purple_book
+100000956826,filgrastim,"ACCORD HEALTHCARE, INC.",biosimilar,Accord BioPharma Inc.,Filkri,761027,False,Licensed,same_corporate_family:accord,False,9298,466228.19000000006,purple_book
+100000956826,pegfilgrastim,"ACCORD HEALTHCARE, INC.",biosimilar,Accord BioPharma Inc.,Ennumo; Udenyca; Udenyca Onbody,761039; 761147,True,Licensed,same_corporate_family:accord,False,9298,466228.19000000006,purple_book
+100000956826,trastuzumab,"ACCORD HEALTHCARE, INC.",biosimilar,Accord BioPharma Inc.,Hercessi,761346,False,Licensed,same_corporate_family:accord,False,9298,466228.19000000006,purple_book
+100001351954,bevacizumab,Celltrion USA Inc.,biosimilar,"CELLTRION, Inc.",Vegzelma,761268,True,Licensed,same_corporate_family:celltrion,False,12313,923217.2399999993,purple_book
+100001351954,infliximab,Celltrion USA Inc.,biosimilar,"CELLTRION, Inc.",Inflectra,125544,True,Licensed,same_corporate_family:celltrion,False,12313,923217.2399999993,purple_book
+100001351954,rituximab,Celltrion USA Inc.,biosimilar,"CELLTRION, Inc.",Truxima,761088,True,Licensed,same_corporate_family:celltrion,False,12313,923217.2399999993,purple_book
+100001351954,trastuzumab,Celltrion USA Inc.,biosimilar,"CELLTRION, Inc.",Herzuma,761091,False,Licensed,same_corporate_family:celltrion,False,12313,923217.2399999993,purple_book
+100001351968,bevacizumab,Biocon Biologics Inc,biosimilar,Biocon Biologics Inc.,Jobevne,761175,False,Licensed,exact_normalized_name,False,903,30495.75,purple_book
+100001351968,pegfilgrastim,Biocon Biologics Inc,biosimilar,Biocon Biologics Inc.,Fulphila,761075,True,Licensed,exact_normalized_name,False,903,30495.75,purple_book
+100001351968,trastuzumab,Biocon Biologics Inc,biosimilar,Biocon Biologics Inc.,Ogivri,761074,True,Licensed,exact_normalized_name,False,903,30495.75,purple_book
+100001449460,bevacizumab,Celltrion Healthcare Canada Ltd.,biosimilar,"CELLTRION, Inc.",Vegzelma,761268,True,Licensed,same_corporate_family:celltrion,False,6,14670.999999999998,purple_book
+100001449460,infliximab,Celltrion Healthcare Canada Ltd.,biosimilar,"CELLTRION, Inc.",Inflectra,125544,True,Licensed,same_corporate_family:celltrion,False,6,14670.999999999998,purple_book
+100001449460,rituximab,Celltrion Healthcare Canada Ltd.,biosimilar,"CELLTRION, Inc.",Truxima,761088,True,Licensed,same_corporate_family:celltrion,False,6,14670.999999999998,purple_book
+100001449460,trastuzumab,Celltrion Healthcare Canada Ltd.,biosimilar,"CELLTRION, Inc.",Herzuma,761091,False,Licensed,same_corporate_family:celltrion,False,6,14670.999999999998,purple_book
+100000000053,infliximab,Merck Sharp & Dohme Corporation,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,2699980,311822386.05000055,open_payments_names_partner_flag
+100000000053,trastuzumab,Merck Sharp & Dohme Corporation,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,2699980,311822386.05000055,open_payments_names_partner_flag
+100000000141,rituximab,"Teva Pharmaceuticals USA, Inc.",biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,1219936,139690035.39000002,open_payments_names_partner_flag
+100000005518,trastuzumab,Mylan Inc.,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,975,1204528.79,open_payments_names_partner_flag
+100000005572,pegfilgrastim,Mylan Pharmaceuticals Inc.,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,31127,1099572.5699999996,open_payments_names_partner_flag
+100000005575,pegfilgrastim,Mylan Institutional Inc.,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,4276,384358.77999999985,open_payments_names_partner_flag
+100000005575,trastuzumab,Mylan Institutional Inc.,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,4276,384358.77999999985,open_payments_names_partner_flag
+100000506819,pegfilgrastim,Coherus Biosciences Inc.,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,13222,2476928.3700000006,open_payments_names_partner_flag
+100000866821,infliximab,Organon LLC,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,148206,19611692.9,open_payments_names_partner_flag
+100000866821,trastuzumab,Organon LLC,biosimilar,,,,,,commercial_partner (general knowledge; not in Purple Book),True,148206,19611692.9,open_payments_names_partner_flag

@@ -1,0 +1,24 @@
+class,hcpcs,brand,first_year_any_doctors,first_year_11plus_doctors,doctors_that_year,BLA Number,Applicant,pb_licensure_date,pb_licensure_year,gap_years_partb_minus_licensure
+bevacizumab,Q5107,Mvasi,2019,2020.0,154.0,761028,Amgen Inc.,2017-09-14,2017,3.0
+bevacizumab,Q5118,Zirabev,2020,2021.0,98.0,761099,Pfizer Inc.,2019-06-27,2019,2.0
+bevacizumab,Q5126,Alymsys,2023,2023.0,29.0,761231,Amneal Pharmaceuticals LLC,2022-04-13,2022,1.0
+bevacizumab,Q5129,Vegzelma,2023,2024.0,88.0,761268,"CELLTRION, Inc.",2022-09-27,2022,2.0
+filgrastim,Q5101,Zarxio,2015,2016.0,440.0,125553,Sandoz Inc.,2015-03-06,2015,1.0
+filgrastim,Q5110,Nivestym,2019,2019.0,37.0,761080,"Hospira Inc., a Pfizer Company",2018-07-20,2018,1.0
+filgrastim,Q5125,Releuko,2023,2023.0,43.0,761082,"Kashiv BioSciences, LLC",2022-02-25,2022,1.0
+infliximab,Q5103,Inflectra,2018,2018.0,68.0,125544,"CELLTRION, Inc.",2016-04-05,2016,2.0
+infliximab,Q5104,Renflexis,2018,2018.0,14.0,761054,"Samsung Bioepis Co., Ltd.",2017-04-21,2017,1.0
+infliximab,Q5121,Avsola,2020,2021.0,18.0,761086,Amgen Inc.,2019-12-06,2019,2.0
+pegfilgrastim,Q5108,Fulphila,2018,2018.0,18.0,761075,Biocon Biologics Inc.,2018-06-04,2018,0.0
+pegfilgrastim,Q5111,Udenyca,2019,2019.0,137.0,761039,Accord BioPharma Inc.,2018-11-02,2018,1.0
+pegfilgrastim,Q5120,Ziextenzo,2020,2020.0,36.0,761045,Sandoz Inc.,2019-11-04,2019,1.0
+pegfilgrastim,Q5122,Nyvepria,2021,2021.0,87.0,761111,"Hospira Inc., a Pfizer Company",2020-06-10,2020,1.0
+pegfilgrastim,Q5127,Stimufend,2023,2023.0,30.0,761173,"Fresenius Kabi USA, LLC",2022-09-01,2022,1.0
+pegfilgrastim,Q5130,Fylnetra,2023,2024.0,57.0,761084,"Kashiv BioSciences, LLC",2022-05-26,2022,2.0
+rituximab,Q5115,Truxima,2020,2020.0,83.0,761088,"CELLTRION, Inc.",2018-11-28,2018,2.0
+rituximab,Q5119,Ruxience,2020,2020.0,39.0,761103,Pfizer Ireland Pharmaceuticals Unlimited Company,2019-07-23,2019,1.0
+rituximab,Q5123,Riabni,2021,2022.0,38.0,761140,Amgen Inc.,2020-12-17,2020,2.0
+trastuzumab,Q5117,Kanjinti,2020,2020.0,41.0,761073,Amgen Inc.,2019-06-13,2019,1.0
+trastuzumab,Q5114,Ogivri,2020,2021.0,18.0,761074,Biocon Biologics Inc.,2017-12-01,2017,4.0
+trastuzumab,Q5116,Trazimera,2020,2021.0,32.0,761081,Pfizer Ireland Pharmaceuticals Unlimited Company,2019-03-11,2019,2.0
+trastuzumab,Q5112,Ontruzant,2021,,,761100,"Samsung Bioepis Co., Ltd.",2019-01-18,2019,

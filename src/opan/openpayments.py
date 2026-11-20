@@ -117,22 +117,40 @@ def convert(year: int, spark) -> dict:
     names = _pick(cols, r"^Name_of_(?:Associated_Covered_)?Drug_or_Biological(?:_or_Device_or_Medical_Supply_)?(\d)$")
     ndcs = _pick(cols, r"^(?:Associated_Drug_or_Biological_NDC_|NDC_of_Associated_Covered_Drug_or_Biological)(\d)$")
     inds = _pick(cols, r"^Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_(\d)$")
-    missing = [c for c in FIXED if c not in cols]
-    if missing:
-        raise RuntimeError(f"{year}: expected columns missing: {missing}")
+    # Column resolution. PY2013-2015 files use older names; only these renames are applied (explicit, logged). A KEY column that is
+    # absent under both names stops the run (never guessed); other absent columns are filled with nulls and reported.
+    ALIAS = {"Covered_Recipient_Profile_ID": ["Physician_Profile_ID"], "Covered_Recipient_NPI": ["Physician_NPI"],
+             "Covered_Recipient_Specialty_1": ["Physician_Specialty"]}
+    KEY = {"Covered_Recipient_NPI", "Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name", "Total_Amount_of_Payment_USDollars",
+           "Date_of_Payment", "Nature_of_Payment_or_Transfer_of_Value"}
+    resolved, renamed, null_filled = {}, {}, []
+    for c in FIXED:
+        if c in cols:
+            resolved[c] = c
+            continue
+        alt = [x for x in ALIAS.get(c, []) if x in cols]
+        if alt:
+            resolved[c], renamed[c] = alt[0], alt[0]
+        elif c in KEY:
+            raise RuntimeError(f"{year}: KEY column missing under every known name: {c}")
+        else:
+            resolved[c] = None
+            null_filled.append(c)
+    print("COLUMN_MAP", year, "renamed (2019+ name <- file name):", renamed, "| null-filled:", null_filled,
+          "| drug-name cols", len(names), "ndc cols", len(ndcs), "indicator cols", len(inds), "| Contextual_Information present:", "Contextual_Information" in cols, flush=True)
     t0 = time.time()
     df = (spark.read.option("header", True).option("multiLine", True)
           .option("escape", '"').option("quote", '"').csv(str(csv_path)))
-    sel = [F.col(c).alias(a) for c, a in FIXED.items()]
-    sel[[a for a in FIXED.values()].index("amount")] = F.col(
-        "Total_Amount_of_Payment_USDollars").cast("double").alias("amount")
-    for i, c in names.items():
-        sel.append(F.col(c).alias(f"name_{i}"))
-    for i, c in ndcs.items():
-        sel.append(F.col(c).alias(f"ndc_{i}"))
-    for i, c in inds.items():
-        sel.append(F.col(c).alias(f"indicator_{i}"))
-    ctx = F.trim(F.col("Contextual_Information"))
+    nul = lambda: F.lit(None).cast("string")
+    sel = [(F.col(resolved[c]) if resolved[c] else nul()).alias(a_) for c, a_ in FIXED.items()]
+    sel[[a_ for a_ in FIXED.values()].index("amount")] = F.col(resolved["Total_Amount_of_Payment_USDollars"]).cast("double").alias("amount")
+    for i in range(1, 6):
+        sel.append((F.col(names[i]) if i in names else nul()).alias(f"name_{i}"))
+    for i in range(1, 6):
+        sel.append((F.col(ndcs[i]) if i in ndcs else nul()).alias(f"ndc_{i}"))
+    for i in range(1, 6):
+        sel.append((F.col(inds[i]) if i in inds else nul()).alias(f"indicator_{i}"))
+    ctx = F.trim(F.col("Contextual_Information")) if "Contextual_Information" in cols else F.lit(None).cast("string")
     redacted = F.regexp_replace(F.regexp_replace(ctx, r"[A-Z][A-Za-z'\-\.]*", "[X]"), r"[0-9]", "#")
     sel.append(F.coalesce(F.length(ctx), F.lit(0)).alias("contextual_len"))
     sel.append(F.when((F.rand(42) < 0.0005) & (F.length(ctx) > 0), redacted).alias("contextual_redacted_sample"))
@@ -146,7 +164,7 @@ def convert(year: int, spark) -> dict:
     log_runtime(year, "csv_to_parquet", sec, csv_path.stat().st_size, f"rows={n_pq}")
     if n_csv != n_pq:
         raise RuntimeError(f"{year}: row count mismatch csv={n_csv} parquet={n_pq}")
-    return {"rows": n_pq, "seconds": sec, "name_cols": len(names), "ndc_cols": len(ndcs)}
+    return {"rows": n_pq, "seconds": sec, "name_cols": len(names), "ndc_cols": len(ndcs), "renamed": renamed, "null_filled": null_filled}
 
 
 def redact(text: str) -> str:
@@ -228,7 +246,8 @@ def class_filter(year: int, spark) -> int:
 def process_year(year: int, spark, keep_csv: bool = True) -> dict:
     t0 = time.time()
     res = {"year": year}
-    download(year) if not list(dirs(year)["csv"].glob("*.csv")) or not dirs(year)["full"].exists() else None
+    if not list(dirs(year)["csv"].glob("*.csv")):   # download only when no CSV is on disk (2013-2018 CSVs are extracted from the zips by hand)
+        download(year)
     res["convert"] = convert(year, spark)
     res["summary"] = summarize(year, spark)
     res["class_rows"] = class_filter(year, spark)

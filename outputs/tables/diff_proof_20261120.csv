@@ -1,0 +1,6 @@
+table,scope,rows_old,rows_new,mismatching_rows_or_cells,result,note
+payments_doctor_year,"years 2019-2024, all columns",58329,58329,1,DIFFERENT,rows present in only one table: 0; differing cells: 1
+payments_doctor_class_year,"years 2019-2024, all columns",349974,349974,0,IDENTICAL,rows in only one table: 0; differing cells: 0
+doctor_class_year,"outcome years 2020-2024, all columns incl. prior-year payments",32447,32447,0,IDENTICAL,rows in only one table: 0; differing cells: 0
+doctor_class_year,"outcome years 2013-2019, units/shares/spend only (payment columns are meant to change)",65219,65219,0,IDENTICAL,rows in only one table: 0; differing cells: 0
+lookup_manufacturers,every old row (maker_id x drug_class),138,153,0,IDENTICAL,old rows missing in new: 0; changed role/applicant/brands/BLA/licensure/rule/partner flag/source: 0; display spelling of maker_name differs in 18 rows (most frequent spelling shifts with more years); new-only rows: 15

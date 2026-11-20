@@ -1,0 +1,32 @@
+payments_doctor_year: old 58,329 rows (years 2019-2024), new 98,365 rows (years 2015-2024); 2019-2024 rows old 58,329 new 58,329; mismatches 1
+  new rows by year: {2015: 9979, 2016: 10049, 2017: 9990, 2018: 10018, 2019: 9923, 2020: 8737, 2021: 9873, 2022: 9989, 2023: 10016, 2024: 9791}
+payments_doctor_class_year 2019-2024: old 349,974 new 349,974 mismatches 0
+doctor_class_year 2020-2024: old 32,447 new 32,447 mismatches 0
+doctor_class_year 2013-2019 units/shares: mismatches 0
+prior-year availability share by outcome year, old: {2013: 0.0, 2014: 0.0, 2015: 0.0, 2016: 0.0, 2017: 0.0, 2018: 0.0, 2019: 0.0, 2020: 1.0, 2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0}
+                                              new: {2013: 0.0, 2014: 0.0, 2015: 0.0, 2016: 1.0, 2017: 1.0, 2018: 1.0, 2019: 1.0, 2020: 1.0, 2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0}
+null share of payments_prior_year_total, new: {2013: 1.0, 2014: 1.0, 2015: 1.0, 2016: 0.0, 2017: 0.0, 2018: 0.0, 2019: 0.0, 2020: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0}
+lookup: old 138 rows, new 153 rows; old rows missing 0; changed rule fields 0; maker_name spelling differs 18; new-only rows 15
+new-only lookup rows:                 maker_name    drug_class       role                    match_rule  partner_added  op_rows_2015_2024
+ Janssen Supply Group, LLC    infliximab originator same_corporate_family:janssen          False                  3
+  Janssen Diagnostics, LLC    infliximab originator same_corporate_family:janssen          False                294
+Lupin Pharmaceuticals, Inc pegfilgrastim biosimilar   same_corporate_family:lupin          False              15919
+              Pfizer, S.L.   bevacizumab biosimilar  same_corporate_family:pfizer          False                  1
+              Pfizer, S.L.    filgrastim biosimilar  same_corporate_family:pfizer          False                  1
+              Pfizer, S.L.    infliximab biosimilar  same_corporate_family:pfizer          False                  1
+              Pfizer, S.L. pegfilgrastim biosimilar  same_corporate_family:pfizer          False                  1
+              Pfizer, S.L.     rituximab biosimilar  same_corporate_family:pfizer          False                  1
+              Pfizer, S.L.   trastuzumab biosimilar  same_corporate_family:pfizer          False                  1
+                 Pfizer AG   bevacizumab biosimilar         exact_normalized_name          False                  1
+                 Pfizer AG    filgrastim biosimilar  same_corporate_family:pfizer          False                  1
+                 Pfizer AG    infliximab biosimilar  same_corporate_family:pfizer          False                  1
+                 Pfizer AG pegfilgrastim biosimilar  same_corporate_family:pfizer          False                  1
+                 Pfizer AG     rituximab biosimilar  same_corporate_family:pfizer          False                  1
+                 Pfizer AG   trastuzumab biosimilar  same_corporate_family:pfizer          False                  1
+
+                     table                                                                                  scope  rows_old  rows_new  mismatching_rows_or_cells    result
+      payments_doctor_year                                                           years 2019-2024, all columns     58329     58329                          1 DIFFERENT
+payments_doctor_class_year                                                           years 2019-2024, all columns    349974    349974                          0 IDENTICAL
+         doctor_class_year                         outcome years 2020-2024, all columns incl. prior-year payments     32447     32447                          0 IDENTICAL
+         doctor_class_year outcome years 2013-2019, units/shares/spend only (payment columns are meant to change)     65219     65219                          0 IDENTICAL
+      lookup_manufacturers                                                  every old row (maker_id x drug_class)       138       153                          0 IDENTICAL
