@@ -1,0 +1,106 @@
+maker_id,maker_name,rows,rows_null_npi,distinct_recipients,usd,year,in_lookup_by_id,family_hit,lookup_roles
+100000956826,"ACCORD HEALTHCARE, INC.",5,0,5,1034.75,2022,True,accord,filgrastim:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000956826,"ACCORD HEALTHCARE, INC.",3433,0,1797,225439.64999999988,2023,True,accord,filgrastim:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000956826,"ACCORD HEALTHCARE, INC.",4160,0,1980,180980.13000000024,2024,True,accord,filgrastim:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000956826,"Accord Healthcare, Inc.",1677,0,1040,51258.560000000005,2022,True,accord,filgrastim:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000956826,"Accord Healthcare, Inc.",2,0,2,116.18,2023,True,accord,filgrastim:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000000203,Amgen Inc.,403270,167,99638,25840931.62000021,2022,True,amgen,bevacizumab:biosimilar; filgrastim:originator; infliximab:biosimilar; pegfilgrastim:originator; rituximab:biosimilar; trastuzumab:biosimilar
+100000000203,Amgen Inc.,376215,78,101041,26813891.669999987,2023,True,amgen,bevacizumab:biosimilar; filgrastim:originator; infliximab:biosimilar; pegfilgrastim:originator; rituximab:biosimilar; trastuzumab:biosimilar
+100000000203,Amgen Inc.,474864,161,118927,44921708.08999919,2024,True,amgen,bevacizumab:biosimilar; filgrastim:originator; infliximab:biosimilar; pegfilgrastim:originator; rituximab:biosimilar; trastuzumab:biosimilar
+100001449460,Celltrion Healthcare Canada Ltd.,6,0,2,14670.999999999998,2024,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000196823,"Celltrion Healthcare Co., Ltd",5,0,5,2950.0,2022,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100001351954,Celltrion USA Inc.,2094,5,1619,78603.41000000003,2023,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100001351954,Celltrion USA Inc.,10219,16,5198,844613.8299999979,2024,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000191764,"Celltrion, Inc.",9,1,8,20342.5,2022,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000191764,"Celltrion, Inc.",15,0,15,41597.67,2023,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000191764,"Celltrion, Inc.",31,0,23,185511.62,2024,True,celltrion,bevacizumab:biosimilar; infliximab:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000226,"Genentech USA, Inc.",58665,389,22128,10189217.010000067,2022,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000000226,"Genentech USA, Inc.",55100,273,20157,9540660.649999965,2023,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000000226,"Genentech USA, Inc.",55859,207,21611,8490818.06000001,2024,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000000089,"Genentech, Inc.",2844,175,1614,56275597.73999994,2022,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000000089,"Genentech, Inc.",3320,139,1973,58363768.679999985,2023,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000000089,"Genentech, Inc.",2544,141,1697,59375035.42999996,2024,True,genentech,bevacizumab:originator; rituximab:originator; trastuzumab:originator
+100000005445,"HOSPIRA, INC.",365,0,267,6961.799999999998,2022,True,hospira,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000005445,"HOSPIRA, INC.",435,1,240,8992.020000000002,2023,True,hospira,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000005445,"HOSPIRA, INC.",1203,0,588,21600.379999999986,2024,True,hospira,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000000329,"Janssen Biotech, Inc.",229396,139,40254,10956351.180000138,2022,True,janssen,infliximab:originator
+100000000329,"Janssen Biotech, Inc.",257833,161,45755,23113450.629999988,2023,True,janssen,infliximab:originator
+100000000329,"Janssen Biotech, Inc.",298174,336,49803,30912537.85000035,2024,True,janssen,infliximab:originator
+100000005595,"Janssen Global Services, LLC",810,1,284,959229.27,2022,True,janssen,infliximab:originator
+100000005595,"Janssen Global Services, LLC",714,7,201,1042309.0700000001,2023,True,janssen,infliximab:originator
+100000005595,"Janssen Global Services, LLC",1190,5,238,1831536.9800000002,2024,True,janssen,infliximab:originator
+100000000232,"Janssen Pharmaceuticals, Inc",292290,174,82735,24743735.070000485,2022,True,janssen,infliximab:originator
+100000000232,"Janssen Pharmaceuticals, Inc",209118,132,66719,15911529.380000142,2023,True,janssen,infliximab:originator
+100000000232,"Janssen Pharmaceuticals, Inc",169360,138,59745,16109201.740000086,2024,True,janssen,infliximab:originator
+100000000325,"Janssen Products, LP",2250,0,999,1231335.2199999972,2022,True,janssen,infliximab:originator
+100000000325,"Janssen Products, LP",1047,0,387,728274.9399999995,2023,True,janssen,infliximab:originator
+100000000325,"Janssen Products, LP",7,0,2,473.97,2024,True,janssen,infliximab:originator
+100000005592,"Janssen Research & Development, LLC",1704,34,448,4727077.84,2022,True,janssen,infliximab:originator
+100000005592,"Janssen Research & Development, LLC",2529,54,485,4306505.23,2023,True,janssen,infliximab:originator
+100000005592,"Janssen Research & Development, LLC",1588,76,410,4701557.879999996,2024,True,janssen,infliximab:originator
+100000000332,"Janssen Scientific Affairs, LLC",16785,70,6694,13325072.450000044,2022,True,janssen,infliximab:originator
+100000000332,"Janssen Scientific Affairs, LLC",7880,63,4924,6180045.600000006,2023,True,janssen,infliximab:originator
+100000000332,"Janssen Scientific Affairs, LLC",9610,54,5977,5710669.409999986,2024,True,janssen,infliximab:originator
+100000291821,Lupin Inc.,9,0,8,11415.57,2022,True,lupin,pegfilgrastim:biosimilar
+100000291821,Lupin Inc.,8,0,7,6210.0,2023,True,lupin,pegfilgrastim:biosimilar
+100000291821,Lupin Inc.,12,0,11,30382.0,2024,True,lupin,pegfilgrastim:biosimilar
+100000066360,LABORATORIOS PFIZER LDA.,8,0,2,24535.32,2022,False,pfizer,
+100000841821,PFIZER CHILE S.A.,15,0,5,46743.62,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000841821,PFIZER CHILE S.A.,5,0,4,16889.92,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000334,PFIZER CORPORATION HONG KONG LIMITED,5,0,4,625.98,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,PFIZER INC.,287706,478,103054,267943675.01000002,2022,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,PFIZER INC.,515135,614,147302,36770295.23999947,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,PFIZER INC.,570284,888,149613,43510172.08999916,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000167,PFIZER INTERNATIONAL LLC,69,0,23,174769.97,2022,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000167,PFIZER INTERNATIONAL LLC,27,0,16,108976.76,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000167,PFIZER INTERNATIONAL LLC,69,0,19,197488.44,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000136505,"PFIZER INVESTMENT CO., LTD",4,0,1,71.10999999999999,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000323,PFIZER LIMITED,4,0,2,18866.91,2022,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000323,PFIZER LIMITED,10,0,3,22572.050000000003,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000061400,PFIZER PHARMA GMBH,1,0,1,116.29,2022,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000061400,PFIZER PHARMA GMBH,1,0,1,60.68,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000287,PFIZER PHARMACEUTICALS KOREA LIMITED,2,0,2,58.129999999999995,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000841822,PFIZER S.A.,3,0,3,11940.0,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000846822,PFIZER S.A.S.,1,0,1,4522.0,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000846822,PFIZER S.A.S.,1,0,1,2975.0,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000846821,"PFIZER ZONA FRANCA, S.A.",1,0,1,534.74,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,Pfizer Inc.,838,3,302,1595190.38,2022,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,Pfizer Inc.,3,0,2,58.98,2023,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000000286,Pfizer Inc.,11,0,7,279.56,2024,True,pfizer,bevacizumab:biosimilar; filgrastim:biosimilar; infliximab:biosimilar; pegfilgrastim:biosimilar; rituximab:biosimilar; trastuzumab:biosimilar
+100000126368,Amneal Pharmaceuticals LLC,17084,33,6237,1315279.2000000018,2022,True,,bevacizumab:biosimilar
+100000126368,Amneal Pharmaceuticals LLC,19714,29,7241,945031.31,2023,True,,bevacizumab:biosimilar
+100000126368,Amneal Pharmaceuticals LLC,20418,28,6742,1943241.5900000036,2024,True,,bevacizumab:biosimilar
+100001351968,Biocon Biologics Inc,185,0,178,3958.3099999999995,2023,True,,bevacizumab:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100001351968,Biocon Biologics Inc,718,0,616,26537.44,2024,True,,bevacizumab:biosimilar; pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000506819,Coherus Biosciences Inc.,2513,0,1644,306284.05000000016,2022,True,,pegfilgrastim:biosimilar
+100000506819,Coherus Biosciences Inc.,3994,0,2213,673277.1600000001,2023,True,,pegfilgrastim:biosimilar
+100000506819,Coherus Biosciences Inc.,2945,3,2009,361768.7900000001,2024,True,,pegfilgrastim:biosimilar
+100000005388,"Dr.Reddy's Laboratories,Inc.",31,4,24,242040.80999999997,2022,True,,rituximab:biosimilar
+100000005388,"Dr.Reddy's Laboratories,Inc.",91,5,48,563742.6099999999,2023,True,,rituximab:biosimilar
+100000005388,"Dr.Reddy's Laboratories,Inc.",68,16,44,406337.0,2024,True,,rituximab:biosimilar
+100000010706,"Fresenius Kabi USA, LLC",594,7,255,385348.6800000001,2022,True,,pegfilgrastim:biosimilar
+100000010706,"Fresenius Kabi USA, LLC",10629,16,5991,1372731.0499999996,2023,True,,pegfilgrastim:biosimilar
+100000010706,"Fresenius Kabi USA, LLC",8126,20,4086,1305587.1399999992,2024,True,,pegfilgrastim:biosimilar
+100000000053,Merck Sharp & Dohme LLC,226930,283,91381,16943245.05000019,2022,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000000053,Merck Sharp & Dohme LLC,243910,421,99733,23355829.999999955,2023,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000000053,Merck Sharp & Dohme LLC,216602,446,96253,23231676.38999999,2024,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000005518,Mylan Inc.,41,7,28,249146.43,2022,True,,trastuzumab:biosimilar
+100000005518,Mylan Inc.,173,1,35,140811.11000000002,2023,True,,trastuzumab:biosimilar
+100000005518,Mylan Inc.,305,0,40,367359.73,2024,True,,trastuzumab:biosimilar
+100000005575,Mylan Institutional Inc.,371,0,317,10851.820000000003,2022,True,,pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000005575,Mylan Institutional Inc.,1749,0,1382,36509.06999999999,2023,True,,pegfilgrastim:biosimilar; trastuzumab:biosimilar
+100000005572,Mylan Pharmaceuticals Inc.,4984,0,3040,100439.14999999966,2022,True,,pegfilgrastim:biosimilar
+100000005572,Mylan Pharmaceuticals Inc.,8,0,6,379.7,2024,True,,pegfilgrastim:biosimilar
+100000866821,Organon LLC,45230,57,21608,6726503.6199999945,2022,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000866821,Organon LLC,39278,144,20763,4716549.099999974,2023,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000866821,Organon LLC,193,0,43,201756.97000000003,2024,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000866821,Organon Llc,45758,126,23655,4515241.17,2024,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000321812,"Samsung Bioepis Co., Ltd.",10,0,10,15325.0,2022,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000321812,"Samsung Bioepis Co., Ltd.",21,0,12,41930.45,2023,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000321812,"Samsung Bioepis Co., Ltd.",55,0,32,85219.76000000001,2024,True,,infliximab:biosimilar; trastuzumab:biosimilar
+100000000062,Sandoz Inc.,303,0,245,24518.73999999999,2022,True,,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000000062,Sandoz Inc.,4499,1,3148,116621.21999999993,2023,True,,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000000062,Sandoz Inc.,6035,3,3690,239283.12999999983,2024,True,,filgrastim:biosimilar; pegfilgrastim:biosimilar
+100000000141,"Teva Pharmaceuticals USA, Inc.",108514,19,29226,9317781.710000033,2022,True,,rituximab:biosimilar
+100000000141,"Teva Pharmaceuticals USA, Inc.",137090,17,29714,12469990.990000006,2023,True,,rituximab:biosimilar
+100000000141,"Teva Pharmaceuticals USA, Inc.",141158,19,30305,13893191.720000189,2024,True,,rituximab:biosimilar

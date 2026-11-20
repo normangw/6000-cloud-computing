@@ -1,0 +1,82 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 18:59:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 2) / 3][Stage 1:=======================================>                   (2 + 1) / 3][Stage 3:>                                                          (0 + 2) / 3][Stage 3:===================>                                       (1 + 2) / 3]                                                                                [Stage 7:>                                                          (0 + 2) / 3][Stage 7:=======================================>                   (2 + 1) / 3][Stage 9:>                                                          (0 + 2) / 3][Stage 9:=======================================>                   (2 + 1) / 3]                                                                                [Stage 14:>                                                         (0 + 2) / 4][Stage 14:=============================>                            (2 + 2) / 4][Stage 14:===========================================>              (3 + 1) / 4][Stage 16:>                                                         (0 + 2) / 2][Stage 16:=============================>                            (1 + 1) / 2]                                                                                [Stage 20:>                                                         (0 + 2) / 4][Stage 20:==============>                                           (1 + 2) / 4][Stage 20:=============================>                            (2 + 2) / 4][Stage 20:===========================================>              (3 + 1) / 4][Stage 22:>                                                         (0 + 2) / 3][Stage 22:===================>                                      (1 + 2) / 3][Stage 22:======================================>                   (2 + 1) / 3]                                                                                [Stage 27:>                                                         (0 + 2) / 4][Stage 27:=============================>                            (2 + 2) / 4][Stage 27:===========================================>              (3 + 1) / 4][Stage 29:>                                                         (0 + 2) / 3][Stage 29:===================>                                      (1 + 2) / 3]                                                                                [Stage 33:>                                                         (0 + 2) / 4][Stage 33:==============>                                           (1 + 2) / 4][Stage 33:=============================>                            (2 + 2) / 4][Stage 33:===========================================>              (3 + 1) / 4][Stage 35:>                                                         (0 + 2) / 3][Stage 35:===================>                                      (1 + 2) / 3]                                                                                 year     rows  rows_null_npi  share_null_npi  distinct_npis    total_usd
+ 2022 13322266          51728        0.003883         863747 3.845496e+09
+ 2023 14734121          45567        0.003093         935088 3.328079e+09
+ 2024 15498687          51278        0.003309         984069 3.424344e+09
+family_hit     maker_id                           maker_name  year   rows  rows_null_npi  distinct_recipients         usd  in_lookup_by_id
+    accord 100000956826              ACCORD HEALTHCARE, INC.  2022      5              0                    5      1035.0             True
+    accord 100000956826              ACCORD HEALTHCARE, INC.  2023   3433              0                 1797    225440.0             True
+    accord 100000956826              ACCORD HEALTHCARE, INC.  2024   4160              0                 1980    180980.0             True
+    accord 100000956826              Accord Healthcare, Inc.  2022   1677              0                 1040     51259.0             True
+    accord 100000956826              Accord Healthcare, Inc.  2023      2              0                    2       116.0             True
+     amgen 100000000203                           Amgen Inc.  2022 403270            167                99638  25840932.0             True
+     amgen 100000000203                           Amgen Inc.  2023 376215             78               101041  26813892.0             True
+     amgen 100000000203                           Amgen Inc.  2024 474864            161               118927  44921708.0             True
+ celltrion 100001449460     Celltrion Healthcare Canada Ltd.  2024      6              0                    2     14671.0             True
+ celltrion 100000196823        Celltrion Healthcare Co., Ltd  2022      5              0                    5      2950.0             True
+ celltrion 100001351954                   Celltrion USA Inc.  2023   2094              5                 1619     78603.0             True
+ celltrion 100001351954                   Celltrion USA Inc.  2024  10219             16                 5198    844614.0             True
+ celltrion 100000191764                      Celltrion, Inc.  2022      9              1                    8     20342.0             True
+ celltrion 100000191764                      Celltrion, Inc.  2023     15              0                   15     41598.0             True
+ celltrion 100000191764                      Celltrion, Inc.  2024     31              0                   23    185512.0             True
+ genentech 100000000226                  Genentech USA, Inc.  2022  58665            389                22128  10189217.0             True
+ genentech 100000000226                  Genentech USA, Inc.  2023  55100            273                20157   9540661.0             True
+ genentech 100000000226                  Genentech USA, Inc.  2024  55859            207                21611   8490818.0             True
+ genentech 100000000089                      Genentech, Inc.  2022   2844            175                 1614  56275598.0             True
+ genentech 100000000089                      Genentech, Inc.  2023   3320            139                 1973  58363769.0             True
+ genentech 100000000089                      Genentech, Inc.  2024   2544            141                 1697  59375035.0             True
+   hospira 100000005445                        HOSPIRA, INC.  2022    365              0                  267      6962.0             True
+   hospira 100000005445                        HOSPIRA, INC.  2023    435              1                  240      8992.0             True
+   hospira 100000005445                        HOSPIRA, INC.  2024   1203              0                  588     21600.0             True
+   janssen 100000000329                Janssen Biotech, Inc.  2022 229396            139                40254  10956351.0             True
+   janssen 100000000329                Janssen Biotech, Inc.  2023 257833            161                45755  23113451.0             True
+   janssen 100000000329                Janssen Biotech, Inc.  2024 298174            336                49803  30912538.0             True
+   janssen 100000005595         Janssen Global Services, LLC  2022    810              1                  284    959229.0             True
+   janssen 100000005595         Janssen Global Services, LLC  2023    714              7                  201   1042309.0             True
+   janssen 100000005595         Janssen Global Services, LLC  2024   1190              5                  238   1831537.0             True
+   janssen 100000000232         Janssen Pharmaceuticals, Inc  2022 292290            174                82735  24743735.0             True
+   janssen 100000000232         Janssen Pharmaceuticals, Inc  2023 209118            132                66719  15911529.0             True
+   janssen 100000000232         Janssen Pharmaceuticals, Inc  2024 169360            138                59745  16109202.0             True
+   janssen 100000000325                 Janssen Products, LP  2022   2250              0                  999   1231335.0             True
+   janssen 100000000325                 Janssen Products, LP  2023   1047              0                  387    728275.0             True
+   janssen 100000000325                 Janssen Products, LP  2024      7              0                    2       474.0             True
+   janssen 100000005592  Janssen Research & Development, LLC  2022   1704             34                  448   4727078.0             True
+   janssen 100000005592  Janssen Research & Development, LLC  2023   2529             54                  485   4306505.0             True
+   janssen 100000005592  Janssen Research & Development, LLC  2024   1588             76                  410   4701558.0             True
+   janssen 100000000332      Janssen Scientific Affairs, LLC  2022  16785             70                 6694  13325072.0             True
+   janssen 100000000332      Janssen Scientific Affairs, LLC  2023   7880             63                 4924   6180046.0             True
+   janssen 100000000332      Janssen Scientific Affairs, LLC  2024   9610             54                 5977   5710669.0             True
+     lupin 100000291821                           Lupin Inc.  2022      9              0                    8     11416.0             True
+     lupin 100000291821                           Lupin Inc.  2023      8              0                    7      6210.0             True
+     lupin 100000291821                           Lupin Inc.  2024     12              0                   11     30382.0             True
+    pfizer 100000066360             LABORATORIOS PFIZER LDA.  2022      8              0                    2     24535.0            False
+    pfizer 100000841821                    PFIZER CHILE S.A.  2023     15              0                    5     46744.0             True
+    pfizer 100000841821                    PFIZER CHILE S.A.  2024      5              0                    4     16890.0             True
+    pfizer 100000000334 PFIZER CORPORATION HONG KONG LIMITED  2023      5              0                    4       626.0             True
+    pfizer 100000000286                          PFIZER INC.  2022 287706            478               103054 267943675.0             True
+    pfizer 100000000286                          PFIZER INC.  2023 515135            614               147302  36770295.0             True
+    pfizer 100000000286                          PFIZER INC.  2024 570284            888               149613  43510172.0             True
+    pfizer 100000000167             PFIZER INTERNATIONAL LLC  2022     69              0                   23    174770.0             True
+    pfizer 100000000167             PFIZER INTERNATIONAL LLC  2023     27              0                   16    108977.0             True
+    pfizer 100000000167             PFIZER INTERNATIONAL LLC  2024     69              0                   19    197488.0             True
+    pfizer 100000136505           PFIZER INVESTMENT CO., LTD  2024      4              0                    1        71.0             True
+    pfizer 100000000323                       PFIZER LIMITED  2022      4              0                    2     18867.0             True
+    pfizer 100000000323                       PFIZER LIMITED  2023     10              0                    3     22572.0             True
+    pfizer 100000061400                   PFIZER PHARMA GMBH  2022      1              0                    1       116.0             True
+    pfizer 100000061400                   PFIZER PHARMA GMBH  2023      1              0                    1        61.0             True
+    pfizer 100000000287 PFIZER PHARMACEUTICALS KOREA LIMITED  2023      2              0                    2        58.0             True
+    pfizer 100000841822                          PFIZER S.A.  2024      3              0                    3     11940.0             True
+    pfizer 100000846822                        PFIZER S.A.S.  2023      1              0                    1      4522.0             True
+    pfizer 100000846822                        PFIZER S.A.S.  2024      1              0                    1      2975.0             True
+    pfizer 100000846821             PFIZER ZONA FRANCA, S.A.  2023      1              0                    1       535.0             True
+    pfizer 100000000286                          Pfizer Inc.  2022    838              3                  302   1595190.0             True
+    pfizer 100000000286                          Pfizer Inc.  2023      3              0                    2        59.0             True
+    pfizer 100000000286                          Pfizer Inc.  2024     11              0                    7       280.0             True
+
+family-pattern makers NOT in lookup by id:
+    maker_id               maker_name  year  rows     usd
+100000066360 LABORATORIOS PFIZER LDA.  2022     8 24535.0
