@@ -1,0 +1,32 @@
+drug_class,hcpcs,product_type,brand_name,Applicant,entity
+infliximab,J1745,originator,Remicade,"Janssen Biotech, Inc.",Janssen
+infliximab,Q5103,biosimilar,Inflectra,"CELLTRION, Inc.",Celltrion
+infliximab,Q5104,biosimilar,Renflexis,"Samsung Bioepis Co., Ltd.",Samsung Bioepis
+infliximab,Q5121,biosimilar,Avsola,Amgen Inc.,Amgen
+trastuzumab,J9355,originator,Herceptin,"Genentech, Inc.",Genentech
+trastuzumab,Q5112,biosimilar,Ontruzant,"Samsung Bioepis Co., Ltd.",Samsung Bioepis
+trastuzumab,Q5114,biosimilar,Ogivri,Biocon Biologics Inc.,Biocon
+trastuzumab,Q5116,biosimilar,Trazimera,Pfizer Ireland Pharmaceuticals Unlimited Company,Pfizer
+trastuzumab,Q5117,biosimilar,Kanjinti,Amgen Inc.,Amgen
+bevacizumab,J9035,originator,Avastin,"Genentech, Inc.",Genentech
+bevacizumab,Q5107,biosimilar,Mvasi,Amgen Inc.,Amgen
+bevacizumab,Q5118,biosimilar,Zirabev,Pfizer Inc.,Pfizer
+bevacizumab,Q5126,biosimilar,Alymsys,Amneal Pharmaceuticals LLC,Amneal
+bevacizumab,Q5129,biosimilar,Vegzelma,"CELLTRION, Inc.",Celltrion
+rituximab,J9312,originator,Rituxan,"Genentech, Inc.",Genentech
+rituximab,J9310,originator,Rituxan,"Genentech, Inc.",Genentech
+rituximab,Q5115,biosimilar,Truxima,"CELLTRION, Inc.",Celltrion
+rituximab,Q5119,biosimilar,Ruxience,Pfizer Ireland Pharmaceuticals Unlimited Company,Pfizer
+rituximab,Q5123,biosimilar,Riabni,Amgen Inc.,Amgen
+filgrastim,J1442,originator,Neupogen,Amgen Inc.,Amgen
+filgrastim,Q5101,biosimilar,Zarxio,Sandoz Inc.,Sandoz
+filgrastim,Q5110,biosimilar,Nivestym,"Hospira Inc., a Pfizer Company",Pfizer
+filgrastim,Q5125,biosimilar,Releuko,"Kashiv BioSciences, LLC",Kashiv
+pegfilgrastim,J2506,originator,Neulasta,Amgen Inc.,Amgen
+pegfilgrastim,J2505,originator,Neulasta,Amgen Inc.,Amgen
+pegfilgrastim,Q5108,biosimilar,Fulphila,Biocon Biologics Inc.,Biocon
+pegfilgrastim,Q5111,biosimilar,Udenyca,Accord BioPharma Inc.,Accord
+pegfilgrastim,Q5120,biosimilar,Ziextenzo,Sandoz Inc.,Sandoz
+pegfilgrastim,Q5122,biosimilar,Nyvepria,"Hospira Inc., a Pfizer Company",Pfizer
+pegfilgrastim,Q5127,biosimilar,Stimufend,"Fresenius Kabi USA, LLC",Fresenius Kabi
+pegfilgrastim,Q5130,biosimilar,Fylnetra,"Kashiv BioSciences, LLC",Kashiv
