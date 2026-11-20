@@ -10,7 +10,7 @@ DSAN 6000 final project. We ask whether Medicare Part B drug choices are associa
 
 ## View the results
 
-- One-pager: [docs/eda_onepager.md](docs/eda_onepager.md)
+- One-pager: [docs/eda_onepager.qmd](docs/eda_onepager.qmd)
 - Figures: [outputs/figures/](outputs/figures/) (index: [docs/figures_index.md](docs/figures_index.md))
 - Checks: [outputs/qa_report.md](outputs/qa_report.md); column meanings: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - Summary tables: [outputs/tables/](outputs/tables/); run log: [docs/eda_log.md](docs/eda_log.md); how to run and restart: [docs/RUNBOOK.md](docs/RUNBOOK.md)
