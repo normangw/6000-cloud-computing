@@ -25,6 +25,7 @@ Associations only. These tables hold no estimates or tests.
 
 | table | rows | note |
 |---|---|---|
+| asp_quarterly_20261120_pb_2019on | 14,416 | 9,627 rows below plus the eight 2019-2020 quarters (4,789 rows); 2019Q1-Q4, 2020Q1-Q4, 2021Q1-Q4, 2022Q4-2024Q4; no 8% flag before 2022; 69 AMP-based rows in 2019-2020 |
 | asp_quarterly_20261120_pb | 9,627 | original 7,081 rows plus 2021Q1-Q4; no 8% flag in 2021; `product_year` and the Design 2 flag were not rebuilt |
 | lookup_manufacturers_20261120_pb | 153 | 138 old rows unchanged plus 15 from manufacturers seen only in 2015-2018 |
 | payments_doctor_year_20261120_pb | 98,365 | years 2015-2024; 2019-2024 identical to the 2026-11-18 table (one tied label) |

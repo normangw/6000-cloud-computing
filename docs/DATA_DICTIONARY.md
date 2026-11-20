@@ -394,3 +394,11 @@ One row per biosimilar Q-code in the six classes. Summary per class: `launch_yea
 | pb_licensure_date | Purple Book (Oct 2026 file) | earliest 'Approval Date' of the Original submission | Date of initial licensure (the 'Date of First Licensure' column is empty for biosimilars) |
 | pb_licensure_year | derived | year of pb_licensure_date | Licensure year |
 | gap_years_partb_minus_licensure | derived | first_year_11plus_doctors - pb_licensure_year | Years between licensure and the first year with at least 11 doctors (licensure is not US launch) |
+
+---
+
+# Addendum 2026-11-20 (b): ASP 2019-2020
+
+## asp_quarterly_20261120_pb_2019on
+
+`asp_quarterly_20261120_pb` plus the eight 2019-2020 quarters (key: hcpcs + quarter; 14,416 rows = 9,627 + 4,789). Same 11 columns, same flag, spread and unit rules as `asp_quarterly` (see that section); all 9,627 earlier rows are unchanged. Quarters present: 2019Q1-Q4, 2020Q1-Q4, 2021Q1-Q4 and 2022Q4-2024Q4 (2022Q1-Q3 were not downloaded). Source files: the section 508 CSV in each CMS ASP pricing zip (2019 files have the header on line 10, 2020 files on line 9; file-name update tags are in `docs/eda_log.md`). No row carries the 8% flag before 2022; 69 rows in 2019-2020 are AMP-based. 24 rows have no payment limit (the non-class code A9606, priced by AWP/WAC in the Notes); none is a class code. `product_year` and the Design 2 flag were not rebuilt from this table.
