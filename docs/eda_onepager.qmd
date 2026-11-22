@@ -7,6 +7,9 @@ format:
     toc: true
     toc-depth: 3
     embed-resources: true
+  typst:
+    from: markdown-tex_math_dollars+tex_math_single_backslash   # same math settings for the PDF
+    toc: true
 ---
 
 *Associations only. Nothing here is an estimate, a test or a causal claim. Payments are legal disclosures; nothing here implies wrongdoing by any company or doctor.*
@@ -279,6 +282,35 @@ Window: outcome years 2016-2024 (rows with prior-year payments available). Launc
 - **The panel rule is not final** until these counts are reviewed. It keeps survivors only (doctors who bill the class in at least four of the nine outcome years), so the sample is not the full population of class doctors.
 - Pre-launch outcome years are 2016-2019 and the biosimilar share is zero in every group in them.
 
+### Further sample filters (e), (f), (g)
+
+Physicians only; rows are billing rows with \(t \ge L\) (\(L = 2020\)); counts from `outputs/tables/sample_filters_efg_20261120.csv`. Filters (e) and (f) require a row in \(L-1\) (2019) and at least two outcome years with \(t \ge L\) (e) or \(t > L\) (f).
+
+| Class | Filter | Doctors | Rows with \(t \ge L\) | Share of (a) doctors |
+|---|---|---|---|---|
+| Bevacizumab | (a) all physicians with a billing row | 4,853 | 10,961 | 100% |
+| | (e) billed in 2019 and at least 2 outcome years, \(t \ge L\) | 1,925 | 7,913 | 39.7% |
+| | (f) the same with \(t > L\) | 1,691 | 7,445 | 34.8% |
+| Rituximab | (a) | 3,205 | 4,153 | 100% |
+| | (e) | 719 | 2,485 | 22.4% |
+| | (f) | 584 | 2,215 | 18.2% |
+| Trastuzumab (reference) | (a) | 840 | 493 | 100% |
+| | (e) | 76 | 202 | 9.0% |
+| | (f) | 55 | 160 | 6.5% |
+
+**Filter (g), proposed specialty restriction:** bevacizumab restricted to hematology-oncology and medical oncology; rituximab as two strata, oncology (the same two specialties) and rheumatology. Other oncology-related specialties present are reported but not included: bevacizumab gynecological oncology 60 doctors, hematology 29, radiation oncology 5; rituximab hematology 59, radiation oncology 12, gynecological oncology 12.
+
+| Stratum | Doctors (rows with \(t \ge L\)) | Rows | Share of (a) doctors | Exposure group at the 2019 baseline: none / low / high |
+|---|---|---|---|---|
+| Bevacizumab, oncology | 643 | 1,314 | 13.2% | 187 / 79 / 140 |
+| Rituximab, oncology | 1,109 | 2,313 | 34.6% | 472 / 282 / 257 |
+| Rituximab, rheumatology | 554 | 1,568 | 17.3% | 122 / 115 / 131 |
+| Trastuzumab, oncology (reference) | 286 | 465 | 34.0% | 164 / 72 / 72 |
+
+- **No stratum has fewer than 100 doctors**, but the low-exposure group in bevacizumab oncology has 79 doctors (under 100), and the exposure-group counts cover only doctors who billed the class in 2019 (bevacizumab oncology 406 of 643).
+- Exposure groups use the same cut-offs as the earlier diagnostics (none = $0; low and high = below and at or above the median positive 2019 originator-maker payment of all physicians in the class: $76.15 bevacizumab, $113.79 rituximab).
+- Filter (g) is **proposed**; physicians only is decided (2026-11-20).
+
 ## PLANNED MODELS (PROPOSED, NOT YET ESTIMATED)
 
 Nothing below has been run or estimated. Milestone 1 is descriptive only. The first design is called the **exposure-gradient comparison** (it was called Design 1 or a difference-in-differences; see the concerns table below for why).
@@ -375,6 +407,21 @@ Every planned check below is **not run**. No causal claim is made.
   In bevacizumab the high group is missing at least one post year more often than the none group (64.6% against 58.6%); in rituximab the groups differ little (82% to 88%) and attrition is heavy in all of them. Because most doctors lose a post-launch row, a rule that requires two post years selects survivors (concern 3).
 - **(c) Specialty by exposure group.** In bevacizumab, ophthalmology is 88.1% of the none group, 78.9% of the low group and 65.9% of the high group (82.9% overall), while hematology-oncology is 7.0%, 14.4% and 24.2% (11.1% overall). In rituximab, hematology-oncology is 50.6%, 55.5% and 47.4% of none, low and high, rheumatology 19.2%, 28.0% and 31.6%, and medical oncology 23.3%, 12.7% and 15.3%. Exposure is therefore strongly related to specialty in bevacizumab, which is the targeting problem of concern 2 and means a specialty-by-year control is needed.
 
+**Specialty findings** (all class doctors, `doctor_class_year_20261120_pb`; 2024 unless stated):
+
+| Class | Specialty | Share of doctors | Share of class units | Biosimilar unit share |
+|---|---|---|---|---|
+| Bevacizumab | Ophthalmology | 85.9% | 25.5% | 0.000 |
+| | Hematology-oncology | 9.8% | 52.3% | 0.979 |
+| | Medical oncology | 2.1% | 10.3% | 1.000 |
+| Rituximab | Rheumatology | 37.5% | 46.4% | 0.080 |
+| | Hematology-oncology | 42.1% | 34.2% | 0.834 |
+| | Medical oncology | 9.0% | 7.9% | 0.849 |
+
+- In bevacizumab, the high-exposure group (2019 baseline) is 24.2% hematology-oncology against 7.0% in the none group (and 65.9% ophthalmology against 88.1%; diagnostic c above).
+- **Specialty-by-year effects are required in every specification** (the symbol \(\mu_{s(i),t}\) in the equations below), because biosimilar adoption is almost entirely a specialty pattern and exposure differs by specialty.
+- **Ophthalmologists are essentially outside the originator-versus-biosimilar choice for bevacizumab**: their biosimilar unit share is 0.000 in 2024 while they are 85.9% of the doctors, so a doctor-level gradient in bevacizumab mixes a population that never chooses a biosimilar with oncologists who nearly always do. This motivates the specialty restriction (filter g) in the Sample section.
+
 ### Within-doctor, across-manufacturer design (proposed, not estimated)
 
 A second specification compares the same doctor's biosimilar share across classes whose originator makers differ, using the maker of each class:
@@ -391,7 +438,7 @@ with \(E_{i,m(c),\tau} = \ln(1 + \text{payments to doctor } i \text{ from the or
 
 | Challenge | Mitigation (not run) | Where it enters the specification |
 |---|---|---|
-| Class-specific targeting | Baseline units times year, lagged payments, a leads check with \(\varphi\) near 0 | \(\gamma_t \ln U_{ic,\mathrm{base}}\); \(E_{i,m(c),t-1}\); \(\varphi E_{i,m(c),t+1}\) |
+| Class-specific targeting | Baseline units times year, lagged payments, a leads check with \(\varphi\) near 0; **for the Amgen classes the \(t+1\) lead for 2023 outcomes uses the broken 2024 Amgen series (the share of filgrastim and pegfilgrastim billers paid falls to 0.058 and 0.061), so 2023 outcomes are excluded from the leads check in those classes** | \(\gamma_t \ln U_{ic,\mathrm{base}}\); \(E_{i,m(c),t-1}\); \(\varphi E_{i,m(c),t+1}\) |
 | Doctor-specific class preferences | Doctor-by-class effects | \(\alpha_{ic}\) |
 | The Genentech triad (three classes share one maker, so one payment series) | Leave-one-maker-out: drop Genentech, then Amgen, then Janssen, and rerun | Sample definition; \(m(c)\) |
 | Few identifying doctors | Report the count of doctors with two or more makers and compare them with the full sample | Sample table below |

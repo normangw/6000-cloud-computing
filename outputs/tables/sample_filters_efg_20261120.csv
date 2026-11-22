@@ -1,0 +1,16 @@
+class,stratum,filter,doctors,rows_t_ge_L,share_of_a_doctors,none_2019,low_2019,high_2019
+bevacizumab,all physicians,(a) all physicians with a billing row,4853,10961.0,1.0,,,
+bevacizumab,all physicians,(e) billed in L-1 and at least 2 outcome years with t >= L,1925,7913.0,0.39666185864413767,,,
+bevacizumab,all physicians,(f) billed in L-1 and at least 2 outcome years with t > L,1691,7445.0,0.34844426128168143,,,
+bevacizumab,oncology (hematology-oncology + medical oncology),"(g) specialty restriction, rows with t >= L",643,1314.0,0.1324953636925613,187.0,79.0,140.0
+bevacizumab,other oncology-related specialties present (Gynecological Oncology: 60; Hematology: 29; Radiation Oncology: 5),memo,94,,0.01936946218833711,,,
+rituximab,all physicians,(a) all physicians with a billing row,3205,4153.0,1.0,,,
+rituximab,all physicians,(e) billed in L-1 and at least 2 outcome years with t >= L,719,2485.0,0.22433697347893916,,,
+rituximab,all physicians,(f) billed in L-1 and at least 2 outcome years with t > L,584,2215.0,0.18221528861154446,,,
+rituximab,oncology (hematology-oncology + medical oncology),"(g) specialty restriction, rows with t >= L",1109,2313.0,0.34602184087363497,472.0,282.0,257.0
+rituximab,rheumatology,"(g) specialty restriction, rows with t >= L",554,1568.0,0.17285491419656787,122.0,115.0,131.0
+rituximab,other oncology-related specialties present (Hematology: 59; Radiation Oncology: 12; Gynecological Oncology: 12),memo,83,,0.025897035881435257,,,
+trastuzumab,all physicians,(a) all physicians with a billing row,840,493.0,1.0,,,
+trastuzumab,all physicians,(e) billed in L-1 and at least 2 outcome years with t >= L,76,202.0,0.09047619047619047,,,
+trastuzumab,all physicians,(f) billed in L-1 and at least 2 outcome years with t > L,55,160.0,0.06547619047619048,,,
+trastuzumab,oncology (hematology-oncology + medical oncology),"(g) specialty restriction, rows with t >= L",286,465.0,0.3404761904761905,164.0,72.0,72.0
