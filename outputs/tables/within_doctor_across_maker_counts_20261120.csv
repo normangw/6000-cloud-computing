@@ -1,0 +1,6 @@
+maker_set,doctors_any_years,doctors_same_year,doctor_years_same_year,doctor_class_year_rows_same_year,doctors_same_year_payment_varies_over_time,doctors_same_year_E_differs_across_makers,doctors_with_both_variation_types
+any two makers,1984,1791,4203,10445,1342,1153,1114
+Genentech + Amgen,1385,1212,2568,7101,861,711,682
+Genentech + Janssen,631,579,1532,3214,494,450,443
+Amgen + Janssen,142,128,267,756,94,89,86
+all three makers,87,51,82,313,42,40,40

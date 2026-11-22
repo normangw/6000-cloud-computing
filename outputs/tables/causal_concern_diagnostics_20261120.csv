@@ -1,0 +1,67 @@
+drug_class,item,group,n_doctors,value,note
+bevacizumab,a_correlation,all,2689,0.19680560810334954,Spearman rank corr of 2019 payment with 2019 originator units; Pearson raw 0.026; Pearson on ln(1+x) 0.187; median positive payment $76.15
+bevacizumab,b_missing_post_rows,high,446,0.6457399103139013,share with at least one of 2020-2024 missing; share with none of the five years present 0.177; mean years present 2.83 of 5
+bevacizumab,b_missing_post_rows,low,436,0.5963302752293578,share with at least one of 2020-2024 missing; share with none of the five years present 0.151; mean years present 3.01 of 5
+bevacizumab,b_missing_post_rows,none,1807,0.586054233536248,share with at least one of 2020-2024 missing; share with none of the five years present 0.156; mean years present 3.14 of 5
+bevacizumab,b_missing_post_rows,all,2689,0.5976199330606173,share with at least one of 2020-2024 missing; share with none of the five years present 0.158; mean years present 3.07 of 5
+bevacizumab,c_specialty_share,high,446,0.6591928251121076,Ophthalmology
+bevacizumab,c_specialty_share,high,446,0.242152466367713,Hematology-Oncology
+bevacizumab,c_specialty_share,high,446,0.07174887892376682,Medical Oncology
+bevacizumab,c_specialty_share,high,446,0.006726457399103139,Gynecological Oncology
+bevacizumab,c_specialty_share,high,446,0.011210762331838564,Hematology
+bevacizumab,c_specialty_share,high,446,0.004484304932735426,Internal Medicine
+bevacizumab,c_specialty_share,high,446,0.004484304932735426,all other
+bevacizumab,c_specialty_share,low,436,0.7889908256880734,Ophthalmology
+bevacizumab,c_specialty_share,low,436,0.1444954128440367,Hematology-Oncology
+bevacizumab,c_specialty_share,low,436,0.03669724770642202,Medical Oncology
+bevacizumab,c_specialty_share,low,436,0.013761467889908258,Gynecological Oncology
+bevacizumab,c_specialty_share,low,436,0.0045871559633027525,Hematology
+bevacizumab,c_specialty_share,low,436,0.009174311926605505,Internal Medicine
+bevacizumab,c_specialty_share,low,436,0.0022935779816513763,all other
+bevacizumab,c_specialty_share,none,1807,0.8810182623132263,Ophthalmology
+bevacizumab,c_specialty_share,none,1807,0.07028223574986164,Hematology-Oncology
+bevacizumab,c_specialty_share,none,1807,0.03320420586607637,Medical Oncology
+bevacizumab,c_specialty_share,none,1807,0.008301051466519093,Gynecological Oncology
+bevacizumab,c_specialty_share,none,1807,0.003320420586607637,Hematology
+bevacizumab,c_specialty_share,none,1807,0.002213613724405091,Internal Medicine
+bevacizumab,c_specialty_share,none,1807,0.0016602102933038186,all other
+bevacizumab,c_specialty_share,all,2689,0.8293045741911491,Ophthalmology
+bevacizumab,c_specialty_share,all,2689,0.11082186686500557,Hematology-Oncology
+bevacizumab,c_specialty_share,all,2689,0.04016362960208256,Medical Oncology
+bevacizumab,c_specialty_share,all,2689,0.008925251022685012,Gynecological Oncology
+bevacizumab,c_specialty_share,all,2689,0.004834510970621049,Hematology
+bevacizumab,c_specialty_share,all,2689,0.003718854592785422,Internal Medicine
+bevacizumab,c_specialty_share,all,2689,0.002231312755671253,all other
+rituximab,a_correlation,all,1458,0.22581235067696803,Spearman rank corr of 2019 payment with 2019 originator units; Pearson raw 0.029; Pearson on ln(1+x) 0.210; median positive payment $113.79
+rituximab,b_missing_post_rows,high,411,0.8467153284671532,share with at least one of 2020-2024 missing; share with none of the five years present 0.253; mean years present 2.20 of 5
+rituximab,b_missing_post_rows,low,411,0.8394160583941606,share with at least one of 2020-2024 missing; share with none of the five years present 0.316; mean years present 1.90 of 5
+rituximab,b_missing_post_rows,none,636,0.8820754716981132,share with at least one of 2020-2024 missing; share with none of the five years present 0.303; mean years present 1.75 of 5
+rituximab,b_missing_post_rows,all,1458,0.8600823045267489,share with at least one of 2020-2024 missing; share with none of the five years present 0.293; mean years present 1.92 of 5
+rituximab,c_specialty_share,high,411,0.4744525547445255,Hematology-Oncology
+rituximab,c_specialty_share,high,411,0.31630170316301703,Rheumatology
+rituximab,c_specialty_share,high,411,0.15328467153284672,Medical Oncology
+rituximab,c_specialty_share,high,411,0.029197080291970802,Internal Medicine
+rituximab,c_specialty_share,high,411,0.024330900243309004,Hematology
+rituximab,c_specialty_share,high,411,0.0,Hematopoietic Cell Transplantation and Cellular Therapy
+rituximab,c_specialty_share,high,411,0.0024330900243309003,all other
+rituximab,c_specialty_share,low,411,0.5547445255474452,Hematology-Oncology
+rituximab,c_specialty_share,low,411,0.2798053527980535,Rheumatology
+rituximab,c_specialty_share,low,411,0.12652068126520682,Medical Oncology
+rituximab,c_specialty_share,low,411,0.021897810218978103,Internal Medicine
+rituximab,c_specialty_share,low,411,0.009732360097323601,Hematology
+rituximab,c_specialty_share,low,411,0.004866180048661801,Hematopoietic Cell Transplantation and Cellular Therapy
+rituximab,c_specialty_share,low,411,0.0024330900243309003,all other
+rituximab,c_specialty_share,none,636,0.5062893081761006,Hematology-Oncology
+rituximab,c_specialty_share,none,636,0.1918238993710692,Rheumatology
+rituximab,c_specialty_share,none,636,0.23270440251572327,Medical Oncology
+rituximab,c_specialty_share,none,636,0.012578616352201259,Internal Medicine
+rituximab,c_specialty_share,none,636,0.0220125786163522,Hematology
+rituximab,c_specialty_share,none,636,0.009433962264150943,Hematopoietic Cell Transplantation and Cellular Therapy
+rituximab,c_specialty_share,none,636,0.025157232704402517,all other
+rituximab,c_specialty_share,all,1458,0.5109739368998628,Hematology-Oncology
+rituximab,c_specialty_share,all,1458,0.25171467764060357,Rheumatology
+rituximab,c_specialty_share,all,1458,0.1803840877914952,Medical Oncology
+rituximab,c_specialty_share,all,1458,0.019890260631001373,Internal Medicine
+rituximab,c_specialty_share,all,1458,0.019204389574759947,Hematology
+rituximab,c_specialty_share,all,1458,0.0054869684499314125,Hematopoietic Cell Transplantation and Cellular Therapy
+rituximab,c_specialty_share,all,1458,0.012345679012345678,all other

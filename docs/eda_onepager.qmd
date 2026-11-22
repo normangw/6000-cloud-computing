@@ -2,7 +2,8 @@
 title: "EDA one-pager: Part B biologics, pharma payments and the ASP add-on"
 format:
   html:
-    from: markdown-tex_math_dollars   # dollar signs in the text are not math
+    from: markdown-tex_math_dollars+tex_math_single_backslash   # dollar signs are plain text; math is written \( ... \) and \[ ... \]
+    html-math-method: mathjax
     toc: true
     toc-depth: 3
     embed-resources: true
@@ -247,7 +248,7 @@ Figures: `11_concentration_hhi_family_vs_brand_20261120.png`, ASP 2019Q1-2024Q4:
 
 The bevacizumab mean rises from 0.49 in 2022Q4 to 0.54 in 2024Q4 because two higher-limit codes (Q5126, Q5129) enter the average; the two older codes continue to fall. Originator limit per unit for reference, 2019Q4 / 2020Q4 / 2021Q4 / 2022Q4 / 2024Q4: bevacizumab $81.18 / $76.36 / $70.41 / $69.72 / $72.70; rituximab $94.67 / $92.56 / $86.94 / $82.25 / $77.31; trastuzumab $106.62 / $99.68 / $89.81 / $84.40 / $77.94; infliximab $63.28 / $47.62 / $39.53 / $35.02 / $32.22; filgrastim $0.96 / $0.92 / $0.97 / $0.99 / $1.00; pegfilgrastim $369.14 / $297.64 / $185.14 / $131.41 / $31.14.
 
-## Sample for Design 1 (proposed; counts from `doctor_class_year_20261120_pb`)
+## Sample for the exposure-gradient comparison (Design 1; proposed; counts from `doctor_class_year_20261120_pb`)
 
 Window: outcome years 2016-2024 (rows with prior-year payments available). Launch year L = first year with at least 11 doctors billing a biosimilar code: 2020 for all three classes. Counts are in `outputs/tables/sample_filters_20261120.csv`. "Doctor-class-year rows" are billing rows in the window. A doctor is dropped by (b) if any of their rows in the class is a non-physician type. **"Physician" is defined as every provider type except the non-physician types that became Open Payments covered recipients with program year 2021: physician assistants, nurse practitioners, clinical nurse specialists, certified registered nurse anesthetists and anesthesiologist assistants, and certified nurse midwives. Optometry stays in** (the glossary includes optometry in "physician") and is shown on its own line. Of the six non-physician types, only nurse practitioner, physician assistant and certified clinical nurse specialist appear among the provider types in the class pulls (individual providers, 2013-2024); no certified registered nurse anesthetist, anesthesiologist assistant or certified nurse midwife appears ("Anesthesiology" is a physician specialty), so the exclusion set and every count below are unchanged. Trastuzumab is for reference only.
 
@@ -273,47 +274,51 @@ Window: outcome years 2016-2024 (rows with prior-year payments available). Launc
 | | (c) at least 2 outcome years before L and 2 from L on | 61 | 350 | 7.2% | 19.3% |
 | | (d) both (b) and (c) | 61 | 350 | 7.2% | 19.3% |
 
-- **Post** here means t at or after L, as in Post_ct. With post = t strictly after L, filter (d) keeps 1,616 bevacizumab doctors (33.1%), 547 rituximab (16.6%) and 43 trastuzumab (5.1%).
+- **Post** here means t at or after L, as in \(\mathrm{Post}_{ct}\). With post = t strictly after L, filter (d) keeps 1,616 bevacizumab doctors (33.1%), 547 rituximab (16.6%) and 43 trastuzumab (5.1%).
 - **Physicians only is a small cut; the panel rule is the large one.** Non-physician clinicians are 33 bevacizumab, 92 rituximab and 3 trastuzumab doctors (0.7%, 2.8%, 0.4% of (a)).
 - **The panel rule is not final** until these counts are reviewed. It keeps survivors only (doctors who bill the class in at least four of the nine outcome years), so the sample is not the full population of class doctors.
 - Pre-launch outcome years are 2016-2019 and the biosimilar share is zero in every group in them.
 
 ## PLANNED MODELS (PROPOSED, NOT YET ESTIMATED)
 
-Nothing below has been run or estimated. Milestone 1 is descriptive only.
+Nothing below has been run or estimated. Milestone 1 is descriptive only. The first design is called the **exposure-gradient comparison** (it was called Design 1 or a difference-in-differences; see the concerns table below for why).
 
-```text
-Design 1 baseline (continuous-exposure difference-in-differences)
+**Exposure-gradient comparison (Design 1), baseline (continuous exposure):**
 
-    Y_ict  =  β · ( Post_ct × E_ic )  +  α_ic  +  λ_ct  +  ε_ict
+\[
+Y_{ict} = \beta\,(\mathrm{Post}_{ct}\times E_{ic}) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}
+\]
 
-Design 1 event study
+**Exposure-gradient comparison (Design 1), event study:**
 
-    Y_ict  =  Σ_{k ≠ −1}  β_k · ( 1[ t − L_c = k ] × E_ic )  +  α_ic  +  λ_ct  +  ε_ict
+\[
+Y_{ict} = \sum_{k\neq -1}\beta_k\,\big(\mathbf{1}[t-L_c=k]\times E_{ic}\big) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}
+\]
 
-Design 2 (exploratory)
+**Design 2 (exploratory):**
 
-    Y_ict  =  β · ( Post2022_t × A_c )  +  α_ic  +  λ_t  +  ε_ict
-```
+\[
+Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \varepsilon_{ict}
+\]
 
 | Symbol | Meaning |
 |---|---|
-| i, c, t | doctor, drug class, year |
-| Y_ict | doctor i's unit-weighted biosimilar share in class c, year t (robustness: any biosimilar use, 0/1) |
-| L_c | launch year of class c's first biosimilar (first year with at least 11 doctors billing) |
-| Post_ct | 1 if t ≥ L_c |
-| E_ic | exposure: payments from the originator's maker in the year before launch (log(1+$), or top quartile vs none) |
-| α_ic | doctor-by-class fixed effects |
-| λ_ct | class-by-year fixed effects (Design 2: λ_t, year fixed effects) |
-| β | effect of exposure on the change in biosimilar share after launch (an association unless the assumption below holds) |
-| β_k | the same, by years relative to launch |
-| A_c | how much class c's biosimilars gained from the 8% add-on (intensity, `04_design2_intensity_by_class.csv`) |
-| Post2022_t | 1 from October 2022 onward |
-| ε_ict | error term |
+| \(i, c, t\) | doctor, drug class, year |
+| \(Y_{ict}\) | doctor \(i\)'s unit-weighted biosimilar share in class \(c\), year \(t\) (robustness: any biosimilar use, 0/1) |
+| \(L_c\) | launch year of class \(c\)'s first biosimilar (first year with at least 11 doctors billing) |
+| \(\mathrm{Post}_{ct}\) | 1 if \(t \ge L_c\) |
+| \(E_{ic}\) | exposure: payments from the originator's maker in the year before launch (log(1+$), or top quartile vs none) |
+| \(\alpha_{ic}\) | doctor-by-class fixed effects |
+| \(\lambda_{ct}\) | class-by-year fixed effects (Design 2: \(\lambda_t\), year fixed effects) |
+| \(\beta\) | effect of exposure on the change in biosimilar share after launch (an association unless the assumption below holds) |
+| \(\beta_k\) | the same, by years relative to launch |
+| \(A_c\) | how much class \(c\)'s biosimilars gained from the 8% add-on (intensity, `04_design2_intensity_by_class.csv`) |
+| \(\mathrm{Post2022}_t\) | 1 from October 2022 onward |
+| \(\varepsilon_{ict}\) | error term |
 
 **Estimation set-up.** Standard errors clustered by doctor (NPI). **Primary sample (proposed; the CMS coverage check is done, 2026-11-20): physicians only; NPs and PAs analysed separately.** Fixed panel of doctors with at least 2 outcome years before and after launch (rule **not final until the Sample counts above are reviewed**). Classes: bevacizumab and rituximab.
 
-**Hypothesis H3 (CLAUDE.md):** high-payment doctors adopt biosimilars more slowly, so β < 0 for originator-side exposure; in the event study expect β_k < 0 in early post-launch years. Association only.
+**Hypothesis H3 (CLAUDE.md):** high-payment doctors adopt biosimilars more slowly, so \(\beta < 0\) for originator-side exposure; in the event study expect \(\beta_k < 0\) in early post-launch years. Association only.
 
 **Identification assumption in plain language:** without the launch, high- and low-exposure doctors would have changed their biosimilar share in parallel.
 
@@ -328,10 +333,85 @@ Design 2 (exploratory)
 
 **Notes on the baseline equation (observations from the data; nothing estimated).**
 
-- **Both core classes launch in 2020**, so Post_ct = 1 for t ≥ 2020 in both and is absorbed by the class-by-year effects λ_ct. β is identified only from the exposure gradient E_ic after launch; there is no staggered launch timing.
-- **The outcome is zero in every group before launch**, so α_ic is close to zero for every doctor and the parallel-trends assumption cannot be checked before launch. In practice β compares post-launch uptake across pre-launch exposure levels (a dose-response with class-by-year controls), not a change relative to a visible pre-trend. Read β as an association.
-- **The launch year is a threshold** (at least 11 doctors billing), so the launch year itself is partly pre-launch; Post_ct = 1 at t = L follows the definition above, and the strict version (post = t > L) is a robustness run.
-- **Launch coincides with 2020.** The baseline E_ic uses 2019 payments (before the COVID-shaped dip), so it is not affected; the yearly prior-year version is (see design choice (c)).
-- **Y_ict needs billing in the class that year**, so the panel rule conditions on staying in Part B (survivors only).
+- **Both core classes launch in 2020**, so \(\mathrm{Post}_{ct} = 1\) for \(t \ge 2020\) in both and is absorbed by the class-by-year effects \(\lambda_{ct}\). \(\beta\) is identified only from the exposure gradient \(E_{ic}\) after launch; there is no staggered launch timing.
+- **The outcome is zero in every group before launch**, so \(\alpha_{ic}\) is close to zero for every doctor and the parallel-trends assumption cannot be checked before launch. In practice \(\beta\) compares post-launch uptake across pre-launch exposure levels (a dose-response with class-by-year controls), not a change relative to a visible pre-trend. Read \(\beta\) as an association.
+- **The launch year is a threshold** (at least 11 doctors billing), so the launch year itself is partly pre-launch; \(\mathrm{Post}_{ct} = 1\) at \(t = L\) follows the definition above, and the strict version (post = \(t > L\)) is a robustness run.
+- **Launch coincides with 2020.** The baseline \(E_{ic}\) uses 2019 payments (before the COVID-shaped dip), so it is not affected; the yearly prior-year version is (see design choice (c)).
+- **\(Y_{ict}\) needs billing in the class that year**, so the panel rule conditions on staying in Part B (survivors only).
+
+### Concerns with the causal reading of the exposure-gradient comparison (Design 1)
+
+Every planned check below is **not run**. No causal claim is made.
+
+| # | Concern | Why it matters | Planned check (not run) |
+|---|---|---|---|
+| 1 | Not identified as a difference-in-differences | The outcome is zero before launch and both core classes launch in 2020, so the fixed effects do no work and \(\beta\) is a post-launch gradient | Call it an exposure-gradient comparison; report the post-launch gradient with controls; no pre-trend claim |
+| 2 | Targeting | Payments follow volume and loyalty, so exposure proxies for who prescribes more | Interact Post with baseline volume deciles, specialty and state; use a multi-year baseline exposure |
+| 3 | Conditioning on the future | The 2+ post-year panel rule and the Part B under-11 suppression select on post-launch outcomes and correlate with volume | Define the sample from baseline only; model attrition with inverse-probability weights |
+| 4 | Exposure measure | Manufacturer-level and noisy; \(\ln(1+\$)\) is scale-dependent with 44-62% zeros | Extensive and intensive margins; a 3-year average; an inverse-hyperbolic-sine check |
+| 5 | Omitted competing exposure | Biosimilar-side payments and other manufacturers' payments may move with originator payments | Add them as controls and run a horse race |
+| 6 | H3 is about speed | A level gradient does not measure how fast doctors adopt | Discrete-time hazard of first biosimilar use as the main H3 specification |
+| 7 | Launch year is a threshold | At least 11 doctors billing is not the real launch date | Rerun with external launch dates (dates not verified) |
+| 8 | COVID coincides with the 2020 launch | 2020 payments and billing are both disturbed | Specialty-by-year effects |
+| 9 | Bounded, noisy shares | Shares in [0, 1] from small volumes | Weight by baseline units; fractional-logit check |
+| 10 | Correlated doctors in the same region | Standard errors clustered by doctor may be too small | Cluster by state as a sensitivity |
+
+**Descriptive diagnostics** (physicians only, bevacizumab and rituximab, doctors billing the class in 2019; `outputs/tables/causal_concern_diagnostics_20261120.csv`; nothing estimated):
+
+- **(a) Baseline exposure and baseline volume.** The rank correlation between 2019 originator-maker payments and 2019 originator units is 0.197 in bevacizumab (2,689 doctors) and 0.226 in rituximab (1,458); the raw (Pearson) correlations are 0.026 and 0.029 and the correlations of \(\ln(1+x)\) are 0.187 and 0.210. Payments rise with volume in rank terms, so concern 2 is visible in the data.
+- **(b) Missing post-launch rows, by exposure group** (none = $0, low and high = below and at or above the median positive 2019 payment; a missing row means the doctor did not bill the class that year or was suppressed):
+
+| Class | Group | Doctors | At least one of 2020-2024 missing | None of 2020-2024 present |
+|---|---|---|---|---|
+| Bevacizumab | none | 1,807 | 58.6% | 15.6% |
+| | low | 436 | 59.6% | 15.1% |
+| | high | 446 | 64.6% | 17.7% |
+| | all | 2,689 | 59.8% | 15.8% |
+| Rituximab | none | 636 | 88.2% | 30.3% |
+| | low | 411 | 83.9% | 31.6% |
+| | high | 411 | 84.7% | 25.3% |
+| | all | 1,458 | 86.0% | 29.3% |
+
+  In bevacizumab the high group is missing at least one post year more often than the none group (64.6% against 58.6%); in rituximab the groups differ little (82% to 88%) and attrition is heavy in all of them. Because most doctors lose a post-launch row, a rule that requires two post years selects survivors (concern 3).
+- **(c) Specialty by exposure group.** In bevacizumab, ophthalmology is 88.1% of the none group, 78.9% of the low group and 65.9% of the high group (82.9% overall), while hematology-oncology is 7.0%, 14.4% and 24.2% (11.1% overall). In rituximab, hematology-oncology is 50.6%, 55.5% and 47.4% of none, low and high, rheumatology 19.2%, 28.0% and 31.6%, and medical oncology 23.3%, 12.7% and 15.3%. Exposure is therefore strongly related to specialty in bevacizumab, which is the targeting problem of concern 2 and means a specialty-by-year control is needed.
+
+### Within-doctor, across-manufacturer design (proposed, not estimated)
+
+A second specification compares the same doctor's biosimilar share across classes whose originator makers differ, using the maker of each class:
+
+\[
+Y_{ict} = \beta\,E_{i,m(c),t-1} + \alpha_{it} + \alpha_{ic} + \lambda_{ct} + \gamma_t \ln U_{ic,\mathrm{base}} + \varepsilon_{ict}, \quad t \ge L_c
+\]
+
+\[
+Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha_{ic} + \lambda_{ct} + \gamma_t \ln U_{ic,\mathrm{base}} + \varepsilon_{ict}
+\]
+
+with \(E_{i,m(c),\tau} = \ln(1 + \text{payments to doctor } i \text{ from the originator maker of class } c \text{ in year } \tau)\); \(\alpha_{it}\) doctor-by-year effects; \(\alpha_{ic}\) doctor-by-class effects; \(\lambda_{ct}\) class-by-year effects; \(U_{ic,\mathrm{base}}\) the doctor's baseline class units; and \(m(c)\) the originator maker of class \(c\) under the Purple Book family rule: Genentech (bevacizumab, rituximab, trastuzumab), Amgen (filgrastim, pegfilgrastim) and Janssen (infliximab). The second equation adds a lead \(E_{i,m(c),t+1}\) as a check (\(\varphi\) near 0 if payments do not respond to future prescribing). Because \(\alpha_{it}\) absorbs everything common to a doctor in a year, identification comes only from doctor-years with classes of at least two makers. Association only; no causal claim.
+
+| Challenge | Mitigation (not run) | Where it enters the specification |
+|---|---|---|
+| Class-specific targeting | Baseline units times year, lagged payments, a leads check with \(\varphi\) near 0 | \(\gamma_t \ln U_{ic,\mathrm{base}}\); \(E_{i,m(c),t-1}\); \(\varphi E_{i,m(c),t+1}\) |
+| Doctor-specific class preferences | Doctor-by-class effects | \(\alpha_{ic}\) |
+| The Genentech triad (three classes share one maker, so one payment series) | Leave-one-maker-out: drop Genentech, then Amgen, then Janssen, and rerun | Sample definition; \(m(c)\) |
+| Few identifying doctors | Report the count of doctors with two or more makers and compare them with the full sample | Sample table below |
+| Class-years before a biosimilar exists | Restrict to \(t \ge L_c\) | Sample condition \(t \ge L_c\) |
+| Coarse exposure | Label \(E\) a company-relationship gradient, not drug-specific promotion | Definition of \(E\) |
+| Scale dependence of \(\ln(1+\$)\) | Inverse hyperbolic sine; extensive (any payment) and intensive (dollars among paid) margins | Definition of \(E\) |
+
+**Who can identify it** (`outputs/tables/within_doctor_across_maker_counts_20261120.csv`; physicians only; class-years with \(t \ge L_c\); 8,993 physicians and 41,779 doctor-class-year rows in all). "Same year" means the doctor bills classes of both makers in one year, the case a doctor-by-year effect needs.
+
+| Maker set | Doctors, any years | Doctors, same year | Doctor-years, same year | Doctor-class-year rows | Payment from some maker varies over time | Payment differs across makers within a doctor-year | Both |
+|---|---|---|---|---|---|---|---|
+| At least two makers | 1,984 | 1,791 | 4,203 | 10,445 | 1,342 | 1,153 | 1,114 |
+| Genentech + Amgen | 1,385 | 1,212 | 2,568 | 7,101 | 861 | 711 | 682 |
+| Genentech + Janssen | 631 | 579 | 1,532 | 3,214 | 494 | 450 | 443 |
+| Amgen + Janssen | 142 | 128 | 267 | 756 | 94 | 89 | 86 |
+| All three makers | 87 | 51 | 82 | 313 | 42 | 40 | 40 |
+
+- **(a) Doctors with two or more makers.** 1,984 of 8,993 physicians (22.1%) bill classes of at least two makers, 1,791 of them in the same year, and 87 bill all three (51 in the same year).
+- **(b) Contribution.** The same-year doctors contribute 4,203 doctor-years and 10,445 of the 41,779 doctor-class-year rows (25.0%).
+- **(c) Variation that survives \(\alpha_{ic}\).** Of the 1,791 same-year doctors, 1,342 have a payment from some maker that changes between years and 1,153 have different payments from different makers within a doctor-year; 1,114 have both.
+- **(d) Pairs.** The Genentech-Amgen pair carries most of the sample (1,212 same-year doctors), Genentech-Janssen 579 and Amgen-Janssen only 128, so a leave-one-maker-out run that drops Genentech leaves about 128 doctors with two makers.
 
 **Limits.** Part B excludes hospital-billed claims and suppresses small cells. See `outputs/qa_report_20261118_pb.md` and `docs/DATA_DICTIONARY.md`.
