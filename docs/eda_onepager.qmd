@@ -231,6 +231,62 @@ Nurse practitioners alone: 84 (2016), 111 (2019), 153 (2021), 211 (2024). Physic
 
 Four descriptive market-structure questions follow from how the drugs are paid for (see the illustration above). All are descriptive; none is a test, and none supports a causal reading. **Definitions below were written in this build** (they were stated in one line each in the request): concentration is measured across manufacturer families (and, for comparison, across brands), and "payments after entry" is the originator maker's payments per class doctor by **payment year** 2015-2024, physicians only, relative to the launch year (launch year = first year with at least 11 doctors billing a biosimilar; 2020 for bevacizumab, rituximab and trastuzumab, 2018 for infliximab and pegfilgrastim, 2016 for filgrastim).
 
+### Stylized profit function (STYLIZED, NOT ESTIMATED)
+
+**Practice side.** A practice \(i\) choosing between an originator \(o\) and a biosimilar \(b\) earns a margin on each unit equal to the Medicare payment limit minus its acquisition cost:
+
+\[
+m_{ij} = L_j - c_{ij}, \qquad L_o = (1+\tau)\,\mathrm{ASP}_o,\ \ \tau = 0.06, \qquad L_b = \mathrm{ASP}_b + \tau_b\,\mathrm{ASP}_o,\ \ \tau_b = 0.06 \text{ (0.08 after Oct 2022 if qualifying)}, \qquad c_{ij} = \mathrm{ASP}_j\,(1-d_{ij})
+\]
+
+\[
+u_{ij} = (1 - 0.2\,\delta)\,m_{ij} + \theta\,T_{i,m(j)} + \psi_{ij} + \varepsilon_{ij}, \qquad \Pr(\text{biosimilar}) = \Lambda\big(\alpha\,\Delta m + \theta\,(T_b - T_o) + \dots\big)
+\]
+
+\[
+\Delta m = (\tau_b-\tau)\,\mathrm{ASP}_o + d_{ib}\,\mathrm{ASP}_b - d_{io}\,\mathrm{ASP}_o
+\]
+
+| Symbol | Meaning |
+|---|---|
+| \(j \in \{o, b\}\) | originator or biosimilar |
+| \(L_j\), \(\mathrm{ASP}_j\), \(c_{ij}\) | payment limit, average sales price and practice \(i\)'s acquisition cost for product \(j\) |
+| \(\tau\), \(\tau_b\) | add-on rates (6% for the originator; 6%, or 8% after October 2022 if the biosimilar qualifies) |
+| \(d_{ij}\) | practice's discount below the average price (unobserved; baseline volume is a proxy; doctor fixed effects absorb stable differences) |
+| \(\delta\) | share of the 20% coinsurance not collected (not observed) |
+| \(T_{i,m(j)}\) | payments to doctor \(i\) from the maker of product \(j\) |
+| \(\theta\) | value placed on a payment dollar |
+| \(\psi_{ij}\) | clinical judgment and habit |
+| \(\Lambda\) | link function of the choice model (proposed: logistic) |
+
+If the practice's cost equals the product's own ASP (\(d = 0\)), the dollar margin per unit is:
+
+| Product | Margin per unit if cost = own ASP | Hypothetical example (originator ASP of $1,000, hypothetical) |
+|---|---|---|
+| Originator | \(0.06\,\mathrm{ASP}_o\) | $60 (hypothetical) |
+| Biosimilar, before Oct 2022 | \(0.06\,\mathrm{ASP}_o\) | $60 (hypothetical) |
+| Qualifying biosimilar, after Oct 2022 | \(0.08\,\mathrm{ASP}_o\) | $80 (hypothetical) |
+
+Under that assumption the observed part of the margin gap, \((\tau_b-\tau)\,\mathrm{ASP}_o\), is zero before October 2022 and \(0.02\,\mathrm{ASP}_o\) after. This rests on the ASP proxying cost. A falling biosimilar price does not cut the practice's dollar margin under that assumption, but it lowers the patient's coinsurance and Medicare spending.
+
+**Manufacturer side.**
+
+\[
+\max_{p,\,T}\ \Pi_o = (p - mc)\,Q_o(p, T; p_b) - \sum_i T_i
+\]
+
+If payments raise the originator's share, entry can raise or lower the originator's optimal spending \(T\); which one is an empirical question, addressed descriptively by the originator-maker payments around launch (Reading 1 below).
+
+| Parameter | How it could be identified | Status |
+|---|---|---|
+| \(\alpha\) (response to the margin gap) | Design 2, the October 2022 add-on change | exploratory, not run |
+| \(\theta\) (value of a payment dollar) | the exposure gradient and the within-doctor, across-manufacturer design | not run |
+| \(\psi\) (judgment and habit) | controls and fixed effects (specialty-by-year, doctor-by-class) | not run |
+| \(d\) (practice discount) | baseline volume as a proxy; otherwise a limitation | limitation |
+| Entry response of the originator's payments | originator-maker payments around launch (descriptive) | built (Reading 1) |
+
+**Assumptions.** (i) The ASP proxies the practice's acquisition cost. (ii) \(\delta\) is unobserved. (iii) The 6% and 8% add-on terms and the qualification rule are **to verify against CMS documentation**. (iv) The model is stylized: it has no explicit patient, payer, formulary or contracting side, and nothing in it is estimated.
+
 ### MARKET-STRUCTURE PREDICTIONS
 
 | Question | Measure | Data | Status |
