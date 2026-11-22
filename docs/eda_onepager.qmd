@@ -362,6 +362,73 @@ Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \va
 | \(\mathrm{Post2022}_t\) | 1 from October 2022 onward |
 | \(\varepsilon_{ict}\) | error term |
 
+### Proposed estimating equations (not estimated)
+
+Numbered equations; every check and specification here is **not run**. Notation as in the symbol table above plus the symbols listed below.
+
+(1) Post-launch exposure gradient (main specification):
+
+\[
+Y_{ict} = \lambda_{ct} + \mu_{s(i),t} + \beta\,E_{ic} + X_{ic}'\gamma + \varepsilon_{ict}, \quad t \ge L_c
+\]
+
+(2) Event study over the first five post-launch years:
+
+\[
+Y_{ict} = \sum_{k=0}^{4} \beta_k\,\big(\mathbf{1}[t-L_c=k]\times E_{ic}\big) + \lambda_{ct} + \mu_{s(i),t} + X_{ic}'\gamma + \varepsilon_{ict}
+\]
+
+(3) The difference-in-differences form above (baseline equation), kept as a **robustness** check:
+
+\[
+Y_{ict} = \beta\,(\mathrm{Post}_{ct}\times E_{ic}) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}
+\]
+
+(4) Pre-trend test on volume (the outcome \(Y\) is zero before launch, so volume is the only outcome with a pre-period to test):
+
+\[
+\ln U_{ict} = \sum_{k=-4}^{-2} \delta_k\,\big(\mathbf{1}[t-L_c=k]\times E_{ic}\big) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}, \quad t < L_c, \; k=-1 \text{ omitted}
+\]
+
+(5) Discrete-time hazard of first biosimilar use (**the main H3 specification**):
+
+\[
+h_{ict} = \Pr(\text{first biosimilar use in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}'\gamma\big)
+\]
+
+Design 2 event study (exploratory):
+
+\[
+Y_{ict} = \sum_{k\neq 2021}\theta_k\,\big(\mathbf{1}[t=k]\times A_c\big) + \alpha_{ic} + \lambda_t + \varepsilon_{ict}, \qquad A_c = \mathbf{1}[\text{qualifies}]\times 0.02\,\mathrm{ASP}_{o}/L_{b}
+\]
+
+| Symbol | Meaning |
+|---|---|
+| \(\mu_{s(i),t}\) | specialty-by-year effects (\(s(i)\) is doctor \(i\)'s specialty); required in every specification |
+| \(X_{ic}\) | controls: baseline class units (ln), baseline total Part B drug units (ln), state effects, \(\ln(1+\)payments from all other manufacturers\()\), biosimilar-side payments |
+| \(E_{ic}\) | \(\ln(1+\text{dollars from originator-side makers in } L_c-1)\); alternatives: any payment (0/1), top quartile among payees, inverse hyperbolic sine, 3-year average |
+| \(U_{ict}\) | doctor \(i\)'s units in class \(c\), year \(t\) |
+| \(h_{ict}\) | hazard: probability of first biosimilar use in year \(t\) given none before |
+| \(\Lambda\) | link function of the hazard model (proposed: logistic) |
+| \(\delta_k\), \(\theta_k\) | pre-trend (volume) and Design 2 event-study coefficients |
+| \(A_c\) | Design 2 intensity: \(\mathrm{ASP}_o\) is the originator's average sales price and \(L_b\) the biosimilar's payment limit; qualification comes from the ASP Notes flag ("8% of reference add-on applied"); **not yet computed, and the qualification rule is to verify against CMS documentation** |
+
+**What identifies \(\beta\).** The outcome is zero before launch, so (3) is approximately (1) in a balanced panel, parallel trends on \(Y\) cannot be tested, and only (4) tests a pre-trend, on volume. H3 (CLAUDE.md): high-payment doctors adopt biosimilars more slowly, so \(\beta < 0\) and \(\beta_k < 0\) in the early post-launch years; the hazard (5) is the direct test of "more slowly". Association only.
+
+**Estimation choices (proposed, not run).**
+
+- Primary sample: physicians only (decided 2026-11-20); proposed specialty-restricted version (filter g in the Sample section).
+- Weights: baseline units; unweighted as a robustness check.
+- Standard errors clustered by doctor (NPI).
+- Design 2: wild-cluster bootstrap because there are only six classes; also a proposed product-level version of Design 2 (qualifying against non-qualifying biosimilars within a class, qualification fixed from pre-2022 pricing, about 20 products), exploratory.
+
+**Extra checks (all not run).**
+
+- Horse race: does \(E\) survive the control for payments from all other manufacturers?
+- Reverse direction: does the biosimilar share in \(t\) predict originator payments in \(t+1\)?
+- Attrition: does \(E\) predict still billing the class?
+- Sensitivity to unobserved confounding: coefficient stability and omitted-variable bounds (Oster 2019; Cinelli and Hazlett 2020; **verify citations**).
+
 **Estimation set-up.** Standard errors clustered by doctor (NPI). **Primary sample (decided 2026-11-20, after the CMS coverage check): physicians only; NPs and PAs analysed separately.** Fixed panel of doctors with at least 2 outcome years before and after launch (rule **not final until the Sample counts above are reviewed**). Classes: bevacizumab and rituximab.
 
 **Hypothesis H3 (CLAUDE.md):** high-payment doctors adopt biosimilars more slowly, so \(\beta < 0\) for originator-side exposure; in the event study expect \(\beta_k < 0\) in early post-launch years. Association only.
@@ -474,5 +541,9 @@ with \(E_{i,m(c),\tau} = \ln(1 + \text{payments to doctor } i \text{ from the or
 - **(b) Contribution.** The same-year doctors contribute 4,203 doctor-years and 10,445 of the 41,779 doctor-class-year rows (25.0%).
 - **(c) Variation that survives \(\alpha_{ic}\).** Of the 1,791 same-year doctors, 1,342 have a payment from some maker that changes between years and 1,153 have different payments from different makers within a doctor-year; 1,114 have both.
 - **(d) Pairs.** The Genentech-Amgen pair carries most of the sample (1,212 same-year doctors), Genentech-Janssen 579 and Amgen-Janssen only 128, so a leave-one-maker-out run that drops Genentech leaves about 128 doctors with two makers.
+
+### Designs considered and rejected: regression discontinuity in time
+
+Not planned (and not run). Reasons: Part B is annual, so there are only about nine time points; the 2020 launch coincides with COVID; the outcome is mechanically zero before launch, so a jump at launch would measure availability, not the effect of payments; the October 2022 cutoff falls in the middle of a year in annual data; and exposure is not a function of time. Reference for the method: Hausman and Rapson (2018) (**verify citation**). A regression discontinuity on the biosimilar-to-reference price ratio at the 8% qualification cutoff is also not feasible: few products lie near the cutoff, the ASP is manufacturer-reported so manipulation is plausible, and the rule wording has not been verified against CMS documentation.
 
 **Limits.** Part B excludes hospital-billed claims and suppresses small cells. See `outputs/qa_report_20261118_pb.md` and `docs/DATA_DICTIONARY.md`.
