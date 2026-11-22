@@ -33,8 +33,8 @@ STAGES = [
                          "product_year: 181; class_year: 71; asp_quarterly: 16,363 (earlier ASP tables kept: 9,627 and 14,416 rows)"]),
  ("6. EDA OUTPUTS", ["One-pager, figures, QA report: 22 checks pass, 0 fail; 30 tests pass"]),
  ("7. PLANNED SPARK RUN", ["Milestone 2 (not yet run): same tables, multi-instance cluster vs timed single machine"]),
- ("8. DESIGNS (proposed, not estimated)", ["Design 1: difference-in-differences around biosimilar launches",
-                                           "Design 2: October 2022 IRA add-on change (exploratory)"]),
+ ("8. DESIGNS (proposed, not estimated)", ["H3: discrete-time hazard (main) and exposure-gradient comparison (robustness)",
+                                           "H2/H4: descriptive analysis of the Oct 2022 add-on change (no causal design)"]),
 ]
 ARROWS = ["CSV rows = Parquet rows for every year (checked in the job)", "class codes and Purple Book roles, matched to payers",
           "keys: HCPCS, NPI, paying manufacturer", "built from the joins; keys unique, sensitivity columns never below main",

@@ -65,6 +65,6 @@
         v
 +--------------------------------------------------------------------------------------------------+
 | 8. DESIGNS (proposed, not estimated)                                                             |
-|   - Design 1: difference-in-differences around biosimilar launches                               |
-|   - Design 2: October 2022 IRA add-on change (exploratory)                                       |
+|   - H3: discrete-time hazard (main) and exposure-gradient comparison (robustness)                |
+|   - H2/H4: descriptive analysis of the Oct 2022 add-on change (no causal design)                 |
 +--------------------------------------------------------------------------------------------------+

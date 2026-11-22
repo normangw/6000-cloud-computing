@@ -6,7 +6,7 @@ flowchart TD
   S4["<b>5. ANALYSIS TABLES</b><br/>doctor_class_year: 97,666 rows (13,292 doctors); payments_doctor_year: 98,365; payments_doctor_class_year: 590,190<br/>product_year: 181; class_year: 71; asp_quarterly: 16,363 (earlier ASP tables kept: 9,627 and 14,416 rows)"]
   S5["<b>6. EDA OUTPUTS</b><br/>One-pager, figures, QA report: 22 checks pass, 0 fail; 30 tests pass"]
   S6["<b>7. PLANNED SPARK RUN</b><br/>Milestone 2 (not yet run): same tables, multi-instance cluster vs timed single machine"]
-  S7["<b>8. DESIGNS (proposed, not estimated)</b><br/>Design 1: difference-in-differences around biosimilar launches<br/>Design 2: October 2022 IRA add-on change (exploratory)"]
+  S7["<b>8. DESIGNS (proposed, not estimated)</b><br/>H3: discrete-time hazard (main) and exposure-gradient comparison (robustness)<br/>H2/H4: descriptive analysis of the Oct 2022 add-on change (no causal design)"]
   S0 -->|"CSV rows = Parquet rows for every year (checked in the job)"| S1
   S1 -->|"class codes and Purple Book roles, matched to payers"| S2
   S2 -->|"keys: HCPCS, NPI, paying manufacturer"| S3
