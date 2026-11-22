@@ -1,0 +1,17 @@
+item,subset,rows,E,Y
+A(i) share of variance within doctor-year,all rows,31860,0.06668117534824537,0.21928094922288216
+A(i) share of variance within doctor-year,doctor-years with at least 2 classes,14293,0.1591735051930461,0.4491586178473296
+A(i) share of variance within doctor-year,doctor-years with at least 2 makers,9774,0.232458119290059,0.3737804961980675
+A(ii) doctor-years with at least 2 makers,count,3927,0.7004142095894013,0.586707410236822
+A(iii) doctors with variation in both E and Y,Genentech+Amgen,422,,
+A(iii) doctors with variation in both E and Y,Genentech+Janssen,119,,
+A(iii) doctors with variation in both E and Y,Amgen+Janssen,63,,
+A(iii) doctors with variation in both E and Y,ANY,541,,
+"A(iv) same, class pairs within 0.3 in 2024 biosimilar share",Genentech+Amgen,246,,
+"A(iv) same, class pairs within 0.3 in 2024 biosimilar share",Genentech+Janssen,0,,
+"A(iv) same, class pairs within 0.3 in 2024 biosimilar share",Amgen+Janssen,0,,
+"A(iv) same, class pairs within 0.3 in 2024 biosimilar share",ANY,246,,
+"A(v) baseline-fixed exposure, both variations",Genentech+Amgen,509,,
+"A(v) baseline-fixed exposure, both variations",Genentech+Janssen,117,,
+"A(v) baseline-fixed exposure, both variations",Amgen+Janssen,54,,
+"A(v) baseline-fixed exposure, both variations",ANY,621,,

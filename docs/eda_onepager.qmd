@@ -616,6 +616,61 @@ with \(E_{i,m(c),\tau} = \ln(1 + \text{payments to doctor } i \text{ from the or
 - **Verdict rule:** feasible = at or above the threshold; thin = at least half of the threshold; not feasible = below half.
 - No threshold is set for (C) and (D): they are supplements and diagnostics, and only their counts are reported. The choice of design remains the owner's.
 
+**Feasibility counts, computed 2026-11-22 after the thresholds above were committed** (physicians only, \(t \ge L_c\); filter (g) applied to bevacizumab and rituximab; aggregates in `outputs/tables/feasibility_A_20261120.csv`, `feasibility_B_20261120.csv`, `feasibility_B_first_row_benes_20261120.csv`, `feasibility_D_20261120.csv`, `feasibility_E_20261120.csv`, `feasibility_E_by_code_20261120.csv`; nothing estimated).
+
+**(A) Within-doctor, across-manufacturer design**
+
+| Measure | Count | Threshold | Verdict |
+|---|---|---|---|
+| (i) share of the variance that lies within doctor-year across classes: \(E\) / \(Y\) | all 31,860 rows: 6.7% / 21.9%; doctor-years with 2+ classes (14,293 rows): 15.9% / 44.9%; with 2+ makers (9,774 rows): 23.2% / 37.4% | none | descriptive |
+| (ii) doctor-years with classes of 2+ makers | 3,927; mean within-doctor-year SD of \(E\) 0.70 (median 0.18); \(E\) differs across classes in 58.7% | none | descriptive |
+| (iii) doctors with within-doctor-year variation in both \(E\) and \(Y\) (time-varying exposure) | any pair 541: Genentech+Amgen 422, Genentech+Janssen 119, Amgen+Janssen 63 | 500 | **feasible** (541; thin margin, driven by one maker pair) |
+| (iv) the same restricted to class pairs whose 2024 biosimilar shares differ by less than 0.3 | 246 (Genentech+Amgen 246; the other pairs 0) | 500 (half = 250) | **not feasible** (246 is below half) |
+| (v) baseline-fixed exposure (cross-class variation only) | any pair 621: Genentech+Amgen 509, Genentech+Janssen 117, Amgen+Janssen 54 | 500 | **feasible** |
+
+The class pairs within 0.3 are bevacizumab or trastuzumab with filgrastim or pegfilgrastim (2024 biosimilar unit shares: filgrastim 0.942, pegfilgrastim 0.887, trastuzumab 0.731, bevacizumab 0.720, rituximab 0.439, infliximab 0.065). Only 6.7% of the variance in \(E\) lies within doctor-year, so identification rests on a small part of the data.
+
+**(B) Discrete-time hazard of first biosimilar use** (events = first year with biosimilar share at least 50% of class units; at risk = billed the originator in \(L_c-1\))
+
+| Class (sample) | At-risk doctors | Events: 50% definition | Events: first biosimilar row | Right-censored (50%) | Threshold | Verdict |
+|---|---|---|---|---|---|---|
+| Bevacizumab, oncology (filter g) | 387 | 220 | 222 | 43.2% | 200 | **feasible** (margin 10%) |
+| Rituximab, both strata (filter g) | 1,349 | 517 | 527 | 61.7% | 200 | **feasible** |
+| Bevacizumab, all physicians (reference) | 2,688 | 262 | 268 | 90.3% | n/a | ophthalmology has 4 events among 2,230 at risk |
+| Trastuzumab (reference) | 327 | 113 | 115 | 65.4% | 200 | thin (113 is above half) |
+| Infliximab (reference) | 1,370 | 126 | 192 | 90.8% | 200 | thin |
+| Pegfilgrastim (reference) | 2,280 | 759 | 821 | 66.7% | 200 | feasible |
+| Filgrastim (reference) | 1,144 | 692 | 699 | 39.5% | 200 | feasible |
+
+At-risk doctors by launch cohort: 2016 filgrastim 1,144; 2018 infliximab 1,370 and pegfilgrastim 2,280; 2020 bevacizumab 2,688, rituximab 1,458 and trastuzumab 327. By specialty (50% definition, events among at risk): bevacizumab oncology 253 of 440, ophthalmology 4 of 2,230; rituximab oncology 508 of 1,044, rheumatology 25 of 367 (the rheumatology stratum alone is **not feasible**). Events per year, filter (g): bevacizumab 84 (2020), 84, 32, 18, 2 (2024); rituximab 65 (2020), 261, 100, 56, 35. On the doctor's largest first-year biosimilar row (all physicians), the median is 13 beneficiaries, 86.9% (bevacizumab) and 88.3% (rituximab) are under 20, and 19.0% and 26.1% are exactly 11, the suppression floor: the event year tracks volume, which is the challenge in the table. **Overall verdict for B: feasible**, the weaker core class being bevacizumab (220 against 200).
+
+**(C) Sensitivity to unobserved confounding.** No threshold. Python packages present (nothing was installed): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.
+
+**(D) Leads and placebo checks.** No threshold.
+
+| Measure | Count |
+|---|---|
+| Rows with lag and lead payments available (\(L_c \le t \le 2023\)) | 28,579 rows, 5,938 doctors |
+| Excluding Amgen-class outcomes in 2023 | 27,138 rows (1,441 dropped), 5,857 doctors |
+| Correlation of \(E_{t-1}\) with \(E_{t+1}\) (\(\ln(1+\$)\)) | 0.595 (Spearman 0.586); by class: bevacizumab 0.467, rituximab 0.445, trastuzumab 0.476, infliximab 0.654, pegfilgrastim 0.567, filgrastim 0.578 |
+| Makers with no product in any class paying class physicians | 1,092 in 2015-2024 (427 in 2019) |
+| Class physicians paid by at least one such maker | 6,945 any year; 5,630 in 2019 (of 6,184 in the sample) |
+
+Lag and lead payments are highly correlated (about 0.6), so a lead coefficient is hard to separate from the lag, and the placebo exposure is available for almost every doctor.
+
+**(E) Product-level difference-in-differences around Oct 2022**
+
+| Measure | Count |
+|---|---|
+| Biosimilar codes in the 2022Q4 file without the 8% flag | 6: Q5104 and Q5121 (infliximab), Q5108, Q5111, Q5120, Q5122 (pegfilgrastim) |
+| Same, excluding pegfilgrastim (the pre-committed count) | 2, in 1 class |
+| Threshold | 5 non-qualifying products across at least 2 classes (half = 2.5 products) |
+| Verdict | **not feasible** (2 products in one class) |
+
+The flag status is not fixed at 2022Q4: by 2023Q4 all three infliximab codes are flagged, bevacizumab Q5129 is unflagged in 2023Q4, and filgrastim Q5101 and Q5125 lose the flag in 2024Q4 (Q5101 and Q5125 are AMP-based in 2024Q3). All six non-qualifying codes had units in 2019-2021, so pre-trends are testable for them. At 2022Q3 the limit ratio to the originator is 0.989 to 1.435 for the six non-qualifying codes and 0.268 to 0.931 for the qualifying codes: **qualification separates perfectly on price**, so qualifiers and non-qualifiers have no common support, which is the challenge in the table. The class-level event study stays the descriptive fallback.
+
+**Which design looks most feasible by these rules:** (B) the hazard of first biosimilar use is feasible in both core classes (220 and 517 events), (A) is feasible on 541 doctors but thin and driven by the Genentech-Amgen pair and fails the comparable-maturity restriction (246), and (E) is not feasible. The choice of design remains the owner's.
+
 ### Designs considered and rejected: regression discontinuity in time
 
 Not planned (and not run). Reasons: Part B is annual, so there are only about nine time points; the 2020 launch coincides with COVID; the outcome is mechanically zero before launch, so a jump at launch would measure availability, not the effect of payments; the October 2022 cutoff falls in the middle of a year in annual data; and exposure is not a function of time. Reference for the method: Hausman and Rapson (2018) (**verify citation**). A regression discontinuity on the biosimilar-to-reference price ratio at the 8% qualification cutoff is also not feasible: few products lie near the cutoff, the ASP is manufacturer-reported so manipulation is plausible, and the rule wording has not been verified against CMS documentation.

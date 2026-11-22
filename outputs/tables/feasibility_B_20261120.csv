@@ -1,0 +1,57 @@
+class,sample,launch_cohort,definition,at_risk_doctors,events,right_censored_share,events_by_year
+bevacizumab,all physicians,2020,50% of class units,2688,262,0.9025297619047619,"{2020: 94, 2021: 98, 2022: 42, 2023: 23, 2024: 5}"
+bevacizumab,all physicians,2020,first observed biosimilar row,2688,268,0.9002976190476191,"{2020: 100, 2021: 101, 2022: 38, 2023: 24, 2024: 5}"
+bevacizumab,all physicians / specialty group,2020,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",440,253,0.42500000000000004,
+bevacizumab,all physicians / specialty group,2020,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",440,255,0.4204545454545454,
+bevacizumab,all physicians / specialty group,2020,50% of class units | ophthalmology,2230,4,0.9982062780269059,
+bevacizumab,all physicians / specialty group,2020,first observed biosimilar row | ophthalmology,2230,8,0.9964125560538116,
+bevacizumab,all physicians / specialty group,2020,50% of class units | other,18,5,0.7222222222222222,
+bevacizumab,all physicians / specialty group,2020,first observed biosimilar row | other,18,5,0.7222222222222222,
+bevacizumab,filter g,2020,50% of class units,387,220,0.4315245478036176,"{2020: 84, 2021: 84, 2022: 32, 2023: 18, 2024: 2}"
+bevacizumab,filter g,2020,first observed biosimilar row,387,222,0.4263565891472868,"{2020: 89, 2021: 83, 2022: 30, 2023: 18, 2024: 2}"
+bevacizumab,filter g / specialty group,2020,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",387,220,0.4315245478036176,
+bevacizumab,filter g / specialty group,2020,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",387,222,0.4263565891472868,
+rituximab,all physicians,2020,50% of class units,1458,553,0.620713305898491,"{2020: 67, 2021: 277, 2022: 110, 2023: 63, 2024: 36}"
+rituximab,all physicians,2020,first observed biosimilar row,1458,563,0.6138545953360768,"{2020: 98, 2021: 257, 2022: 109, 2023: 62, 2024: 37}"
+rituximab,all physicians / specialty group,2020,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",1044,508,0.5134099616858238,
+rituximab,all physicians / specialty group,2020,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",1044,512,0.5095785440613028,
+rituximab,all physicians / specialty group,2020,50% of class units | other,47,20,0.574468085106383,
+rituximab,all physicians / specialty group,2020,first observed biosimilar row | other,47,20,0.574468085106383,
+rituximab,all physicians / specialty group,2020,50% of class units | rheumatology,367,25,0.9318801089918256,
+rituximab,all physicians / specialty group,2020,first observed biosimilar row | rheumatology,367,31,0.9155313351498637,
+rituximab,filter g,2020,50% of class units,1349,517,0.6167531504818384,"{2020: 65, 2021: 261, 2022: 100, 2023: 56, 2024: 35}"
+rituximab,filter g,2020,first observed biosimilar row,1349,527,0.6093402520385471,"{2020: 95, 2021: 241, 2022: 98, 2023: 57, 2024: 36}"
+rituximab,filter g / specialty group,2020,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",982,492,0.49898167006109984,
+rituximab,filter g / specialty group,2020,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",982,496,0.49490835030549896,
+rituximab,filter g / specialty group,2020,50% of class units | rheumatology,367,25,0.9318801089918256,
+rituximab,filter g / specialty group,2020,first observed biosimilar row | rheumatology,367,31,0.9155313351498637,
+trastuzumab,all physicians,2020,50% of class units,327,113,0.654434250764526,"{2020: 26, 2021: 60, 2022: 17, 2023: 6, 2024: 4}"
+trastuzumab,all physicians,2020,first observed biosimilar row,327,115,0.6483180428134556,"{2020: 28, 2021: 61, 2022: 16, 2023: 6, 2024: 4}"
+trastuzumab,all physicians / specialty group,2020,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",316,107,0.6613924050632911,
+trastuzumab,all physicians / specialty group,2020,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",316,109,0.6550632911392404,
+trastuzumab,all physicians / specialty group,2020,50% of class units | other,11,6,0.4545454545454546,
+trastuzumab,all physicians / specialty group,2020,first observed biosimilar row | other,11,6,0.4545454545454546,
+infliximab,all physicians,2018,50% of class units,1370,126,0.908029197080292,"{2018: 45, 2019: 22, 2020: 17, 2021: 13, 2022: 8, 2023: 17, 2024: 4}"
+infliximab,all physicians,2018,first observed biosimilar row,1370,192,0.8598540145985402,"{2018: 64, 2019: 34, 2020: 17, 2021: 25, 2022: 19, 2023: 25, 2024: 8}"
+infliximab,all physicians / specialty group,2018,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",91,9,0.9010989010989011,
+infliximab,all physicians / specialty group,2018,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",91,9,0.9010989010989011,
+infliximab,all physicians / specialty group,2018,50% of class units | other,324,21,0.9351851851851852,
+infliximab,all physicians / specialty group,2018,first observed biosimilar row | other,324,23,0.9290123456790124,
+infliximab,all physicians / specialty group,2018,50% of class units | rheumatology,955,96,0.8994764397905759,
+infliximab,all physicians / specialty group,2018,first observed biosimilar row | rheumatology,955,160,0.8324607329842932,
+pegfilgrastim,all physicians,2018,50% of class units,2280,759,0.6671052631578948,"{2019: 180, 2020: 99, 2021: 145, 2022: 116, 2023: 61, 2024: 158}"
+pegfilgrastim,all physicians,2018,first observed biosimilar row,2280,821,0.6399122807017543,"{2018: 16, 2019: 211, 2020: 125, 2021: 157, 2022: 114, 2023: 63, 2024: 135}"
+pegfilgrastim,all physicians / specialty group,2018,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",2208,739,0.6653079710144927,
+pegfilgrastim,all physicians / specialty group,2018,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",2208,800,0.6376811594202898,
+pegfilgrastim,all physicians / specialty group,2018,50% of class units | other,70,20,0.7142857142857143,
+pegfilgrastim,all physicians / specialty group,2018,first observed biosimilar row | other,70,21,0.7,
+pegfilgrastim,all physicians / specialty group,2018,50% of class units | rheumatology,2,0,1.0,
+pegfilgrastim,all physicians / specialty group,2018,first observed biosimilar row | rheumatology,2,0,1.0,
+filgrastim,all physicians,2016,50% of class units,1144,692,0.3951048951048951,"{2016: 266, 2017: 125, 2018: 150, 2019: 62, 2020: 35, 2021: 29, 2022: 13, 2023: 7, 2024: 5}"
+filgrastim,all physicians,2016,first observed biosimilar row,1144,699,0.38898601398601396,"{2016: 324, 2017: 121, 2018: 115, 2019: 56, 2020: 30, 2021: 28, 2022: 14, 2023: 7, 2024: 4}"
+filgrastim,all physicians / specialty group,2016,"50% of class units | oncology (hem-onc, med onc, other oncology, hematology)",1112,675,0.39298561151079137,
+filgrastim,all physicians / specialty group,2016,"first observed biosimilar row | oncology (hem-onc, med onc, other oncology, hematology)",1112,682,0.3866906474820144,
+filgrastim,all physicians / specialty group,2016,50% of class units | other,31,16,0.4838709677419355,
+filgrastim,all physicians / specialty group,2016,first observed biosimilar row | other,31,16,0.4838709677419355,
+filgrastim,all physicians / specialty group,2016,50% of class units | rheumatology,1,1,0.0,
+filgrastim,all physicians / specialty group,2016,first observed biosimilar row | rheumatology,1,1,0.0,

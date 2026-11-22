@@ -2315,7 +2315,8 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#data-processing-diagram" id="toc-data-processing-diagram" class="nav-link active" data-scroll-target="#data-processing-diagram">Data processing diagram</a>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#data-processing-diagram" id="toc-data-processing-diagram" class="nav-link" data-scroll-target="#data-processing-diagram">Data processing diagram</a>
   <ul class="collapse">
   <li><a href="#how-the-industry-pays-for-these-drugs-illustration-only" id="toc-how-the-industry-pays-for-these-drugs-illustration-only" class="nav-link" data-scroll-target="#how-the-industry-pays-for-these-drugs-illustration-only">How the industry pays for these drugs (illustration only)</a></li>
   </ul></li>
@@ -2323,6 +2324,7 @@ window.Quarto = {
   <li><a href="#how-a-skeptic-would-attack-this" id="toc-how-a-skeptic-would-attack-this" class="nav-link" data-scroll-target="#how-a-skeptic-would-attack-this">How a skeptic would attack this</a></li>
   <li><a href="#economic-framework" id="toc-economic-framework" class="nav-link" data-scroll-target="#economic-framework">Economic framework</a>
   <ul class="collapse">
+  <li><a href="#stylized-profit-function-stylized-not-estimated" id="toc-stylized-profit-function-stylized-not-estimated" class="nav-link" data-scroll-target="#stylized-profit-function-stylized-not-estimated">Stylized profit function (STYLIZED, NOT ESTIMATED)</a></li>
   <li><a href="#market-structure-predictions" id="toc-market-structure-predictions" class="nav-link" data-scroll-target="#market-structure-predictions">MARKET-STRUCTURE PREDICTIONS</a></li>
   </ul></li>
   <li><a href="#sample-for-the-exposure-gradient-comparison-design-1-proposed-counts-from-doctor_class_year_20261120_pb" id="toc-sample-for-the-exposure-gradient-comparison-design-1-proposed-counts-from-doctor_class_year_20261120_pb" class="nav-link" data-scroll-target="#sample-for-the-exposure-gradient-comparison-design-1-proposed-counts-from-doctor_class_year_20261120_pb">Sample for the exposure-gradient comparison (Design 1; proposed; counts from <code>doctor_class_year_20261120_pb</code>)</a>
@@ -2331,11 +2333,14 @@ window.Quarto = {
   </ul></li>
   <li><a href="#planned-models-proposed-not-yet-estimated" id="toc-planned-models-proposed-not-yet-estimated" class="nav-link" data-scroll-target="#planned-models-proposed-not-yet-estimated">PLANNED MODELS (PROPOSED, NOT YET ESTIMATED)</a>
   <ul class="collapse">
+  <li><a href="#proposed-estimating-equations-not-estimated" id="toc-proposed-estimating-equations-not-estimated" class="nav-link" data-scroll-target="#proposed-estimating-equations-not-estimated">Proposed estimating equations (not estimated)</a></li>
   <li><a href="#concerns-with-the-causal-reading-of-the-exposure-gradient-comparison-design-1" id="toc-concerns-with-the-causal-reading-of-the-exposure-gradient-comparison-design-1" class="nav-link" data-scroll-target="#concerns-with-the-causal-reading-of-the-exposure-gradient-comparison-design-1">Concerns with the causal reading of the exposure-gradient comparison (Design 1)</a></li>
   <li><a href="#within-doctor-across-manufacturer-design-proposed-not-estimated" id="toc-within-doctor-across-manufacturer-design-proposed-not-estimated" class="nav-link" data-scroll-target="#within-doctor-across-manufacturer-design-proposed-not-estimated">Within-doctor, across-manufacturer design (proposed, not estimated)</a></li>
+  <li><a href="#opposing-experts-challenges-and-planned-mitigations" id="toc-opposing-experts-challenges-and-planned-mitigations" class="nav-link" data-scroll-target="#opposing-experts-challenges-and-planned-mitigations">Opposing expert’s challenges and planned mitigations</a></li>
+  <li><a href="#designs-considered-and-rejected-regression-discontinuity-in-time" id="toc-designs-considered-and-rejected-regression-discontinuity-in-time" class="nav-link" data-scroll-target="#designs-considered-and-rejected-regression-discontinuity-in-time">Designs considered and rejected: regression discontinuity in time</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="eda_onepager.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
 </div>
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -2359,6 +2364,20 @@ window.Quarto = {
 
 
 <p><em>Associations only. Nothing here is an estimate, a test or a causal claim. Payments are legal disclosures; nothing here implies wrongdoing by any company or doctor.</em></p>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li><strong>Question.</strong> Are choices between an originator biologic and its biosimilars in Medicare Part B associated with manufacturer payments to doctors (H1 and H3) or with the ASP add-on (H2 and H4)? Associations only, no causal claim.</li>
+<li><strong>Data.</strong> Part B by Provider and Service for six drug classes, 2013-2024 (97,666 doctor-class-years, 13,292 doctors); Open Payments general payments 2015-2024 (2014 has no NPI; 2013 not requested); ASP payment limits 2019Q1-2024Q4; the FDA Purple Book (October 2026) to link payers to the originator and biosimilar sides.</li>
+<li><strong>Uptake differs by class</strong> (2024 biosimilar unit share): filgrastim 0.94, pegfilgrastim 0.89, trastuzumab 0.73, bevacizumab 0.72, rituximab 0.44, infliximab 0.065.</li>
+<li><strong>Payments are widespread but rarely name the drug:</strong> 79.5% to 89.1% of class doctors have a payment row in a year, yet only 0.08% of 2024 payment rows name a class drug, so exposure is measured at the manufacturer level.</li>
+<li><strong>Payments declined before biosimilar entry:</strong> the share of class doctors with a prior-year originator-side payment fell from 2016 to 2020 in every class (rituximab 0.734 to 0.575); 2020 payments are COVID-shaped.</li>
+<li><strong>No consistent direction within classes:</strong> comparing top and bottom payment groups gives no consistent sign across classes or years; this is not evidence for or against H3.</li>
+<li><strong>Prices:</strong> the originator’s allowed amount per unit fell after biosimilar entry in five of six classes, and biosimilar payment limits fell relative to the originator’s limit well before the October 2022 add-on change (for example bevacizumab 0.86 in 2019Q4 to 0.49 in 2022Q4).</li>
+<li><strong>Specialty is the dominant pattern in adoption:</strong> in 2024 bevacizumab doctors are 85.9% ophthalmology (biosimilar unit share 0.000) while hematology-oncology is at 0.979; rituximab rheumatology is at 0.080 against 0.834 for hematology-oncology. Specialty-by-year effects are required in every planned specification.</li>
+<li><strong>Design and main limits.</strong> The planned analysis is an exposure-gradient comparison around biosimilar launches (physicians only, decided 2026-11-20; proposed, not estimated), with an exploratory look at the October 2022 add-on change. Main limits: manufacturer-level exposure, no acquisition costs, Part B excludes hospital-billed claims and hides counts under 11, panel shrinkage, and attrition that correlates with volume.</li>
+</ul>
+</section>
 <section id="data-processing-diagram" class="level2">
 <h2 class="anchored" data-anchor-id="data-processing-diagram">Data processing diagram</h2>
 <p>Every number is taken from <code>docs/eda_log.md</code> or <code>outputs/tables/</code> (sources listed under the diagram). Figure files: <code>outputs/figures/11_data_processing_flow.png</code> and <code>.mmd</code> (Mermaid); see <code>docs/figures_index.md</code>.</p>
@@ -2446,7 +2465,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>99,948 Part B class-code rows</td>
-<td><code>outputs/tables/01_data_inventory.csv</code> (sum of the twelve yearly pulls, 33 class codes)</td>
+<td><code>outputs/tables/01_data_inventory.csv</code> (sum of the twelve yearly pulls; 33 class codes were requested and 31 are in <code>lookup_class_codes</code> because Q5113 (Herzuma) and Q5146 (Hercessi) returned zero Part B rows and were dropped, <code>configs/classes.yaml</code>)</td>
 </tr>
 <tr class="even">
 <td>117,174,368 Open Payments rows</td>
@@ -2628,7 +2647,7 @@ window.Quarto = {
 <li><strong>(d) Amgen’s biosimilar-side role is time-invariant,</strong> so the main exposure uses the originator side only. For example, Amgen payments in 2015 count as biosimilar-side for bevacizumab although its biosimilar was licensed in 2017.</li>
 </ul>
 <p><strong>Prices and panel.</strong> Biosimilar limits for infliximab, rituximab and bevacizumab sit mostly below the originator by 2024; pegfilgrastim is excluded from Design 2. 3,059 doctor-class pairs (2,665 doctors) have at least 2 pre-2022 and 2 post-2022 years; trastuzumab has 14.</p>
-<p><strong>Data quality.</strong> All keys unique; unit totals match raw Part B; Part B-ASP match 100% (2022-2024); sensitivity columns never fall below the main ones. Vaccines are 48% of drug rows and organizations 26% in the 2024 full file, so the filters matter. The 2020 Open Payments file has about half the rows of 2021 because of a COVID-shaped dip (all 12 months present; January-February normal, April at 22% of the 2019/2021 average, partial recovery), not truncation; it lowers the 2020 payment match rate to 79.5%. The class doctor count falls from 6,100 (2013) to 4,407 (2024), but 2013 has no filgrastim rows (6,590 in 2014, so -33% to 2024), and exits cluster at the 11-beneficiary suppression threshold (78-80% of recent leavers had all rows under 20 beneficiaries vs 36-38% of stayers); the fall mixes suppression with lower volume per doctor and cannot be read as exit.</p>
+<p><strong>Data quality.</strong> All keys unique; unit totals match raw Part B; Part B-ASP match 100% (2019-2024); sensitivity columns never fall below the main ones. Vaccines are 48% of drug rows and organizations 26% in the 2024 full file, so the filters matter. The 2020 Open Payments file has about half the rows of 2021 because of a COVID-shaped dip (all 12 months present; January-February normal, April at 22% of the 2019/2021 average, partial recovery), not truncation; it lowers the 2020 payment match rate to 79.5%. The class doctor count falls from 6,100 (2013) to 4,407 (2024), but 2013 has no filgrastim rows (6,590 in 2014, so -33% to 2024), and exits cluster at the 11-beneficiary suppression threshold (78-80% of recent leavers had all rows under 20 beneficiaries vs 36-38% of stayers); the fall mixes suppression with lower volume per doctor and cannot be read as exit.</p>
 </section>
 <section id="how-a-skeptic-would-attack-this" class="level2">
 <h2 class="anchored" data-anchor-id="how-a-skeptic-would-attack-this">How a skeptic would attack this</h2>
@@ -2669,7 +2688,7 @@ window.Quarto = {
 <tr class="odd">
 <td>Payments to nurse practitioners, physician assistants and the other non-physician types are not in Open Payments before program year 2021 (<strong>verified against CMS sources, 2026-11-20; see the Sample section</strong>)</td>
 <td>A $0 for such a clinician before 2021 therefore means “not reported”, not “no payment”, and is not comparable with a $0 for a physician. In the data, 100% of NPs and PAs have no payment row in every year 2016-2019 and 152 of 153 in 2020, then 12% to 25% from 2021 (table below). The data agree with the CMS statement. Outcome years 2016-2021 use these payments (2021 uses 2020)</td>
-<td><strong>The CMS coverage check is done (2026-11-20). Proposed: the primary Design 1 sample is physicians only (NPs, PAs and certified clinical nurse specialists excluded; optometry kept and reported separately), and NPs and PAs are analysed separately.</strong> The physicians-only filter removes 0.7% of bevacizumab and 2.8% of rituximab doctors (Sample table)</td>
+<td><strong>Decided 2026-11-20 (after the CMS coverage check): the primary Design 1 sample is physicians only (NPs, PAs and certified clinical nurse specialists excluded; optometry kept and reported separately), and NPs and PAs are analysed separately.</strong> The physicians-only filter removes 0.7% of bevacizumab and 2.8% of rituximab doctors (Sample table)</td>
 </tr>
 <tr class="even">
 <td>Heavy-tailed payments</td>
@@ -2704,7 +2723,7 @@ window.Quarto = {
 <tr class="even">
 <td>Choices made after seeing the data</td>
 <td>Core classes, the 11-doctor threshold and the top-quartile rule were fixed after looking at the tables, which can bias a specification</td>
-<td>Dates in <code>docs/eda_log.md</code>: family rule 2026-11-18; top group requires payment above $0, 2026-11-18; core classes bevacizumab and rituximab, 2026-11-20. Plan: fix the primary specification before the models are run and report every specification tried</td>
+<td>Dates in <code>docs/eda_log.md</code>: family rule 2026-11-18; top group requires payment above $0, 2026-11-18; core classes bevacizumab and rituximab, 2026-11-20; physicians-only primary sample, 2026-11-20, decided after seeing the NP/PA pattern (no payment rows before 2021). Plan: fix the primary specification before the models are run and report every specification tried</td>
 </tr>
 <tr class="odd">
 <td>Bugs found and fixed</td>
@@ -2871,6 +2890,149 @@ window.Quarto = {
 <section id="economic-framework" class="level2">
 <h2 class="anchored" data-anchor-id="economic-framework">Economic framework</h2>
 <p>Four descriptive market-structure questions follow from how the drugs are paid for (see the illustration above). All are descriptive; none is a test, and none supports a causal reading. <strong>Definitions below were written in this build</strong> (they were stated in one line each in the request): concentration is measured across manufacturer families (and, for comparison, across brands), and “payments after entry” is the originator maker’s payments per class doctor by <strong>payment year</strong> 2015-2024, physicians only, relative to the launch year (launch year = first year with at least 11 doctors billing a biosimilar; 2020 for bevacizumab, rituximab and trastuzumab, 2018 for infliximab and pegfilgrastim, 2016 for filgrastim).</p>
+<section id="stylized-profit-function-stylized-not-estimated" class="level3">
+<h3 class="anchored" data-anchor-id="stylized-profit-function-stylized-not-estimated">Stylized profit function (STYLIZED, NOT ESTIMATED)</h3>
+<p><strong>Practice side.</strong> A practice <span class="math inline">\(i\)</span> choosing between an originator <span class="math inline">\(o\)</span> and a biosimilar <span class="math inline">\(b\)</span> earns a margin on each unit equal to the Medicare payment limit minus its acquisition cost:</p>
+<p><span class="math display">\[
+m_{ij} = L_j - c_{ij}, \qquad L_o = (1+\tau)\,\mathrm{ASP}_o,\ \ \tau = 0.06, \qquad L_b = \mathrm{ASP}_b + \tau_b\,\mathrm{ASP}_o,\ \ \tau_b = 0.06 \text{ (0.08 after Oct 2022 if qualifying)}, \qquad c_{ij} = \mathrm{ASP}_j\,(1-d_{ij})
+\]</span></p>
+<p><span class="math display">\[
+u_{ij} = (1 - 0.2\,\delta)\,m_{ij} + \theta\,T_{i,m(j)} + \psi_{ij} + \varepsilon_{ij}, \qquad \Pr(\text{biosimilar}) = \Lambda\big(\alpha\,\Delta m + \theta\,(T_b - T_o) + \dots\big)
+\]</span></p>
+<p><span class="math display">\[
+\Delta m = (\tau_b-\tau)\,\mathrm{ASP}_o + d_{ib}\,\mathrm{ASP}_b - d_{io}\,\mathrm{ASP}_o
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(j \in \{o, b\}\)</span></td>
+<td>originator or biosimilar</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L_j\)</span>, <span class="math inline">\(\mathrm{ASP}_j\)</span>, <span class="math inline">\(c_{ij}\)</span></td>
+<td>payment limit, average sales price and practice <span class="math inline">\(i\)</span>’s acquisition cost for product <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\tau\)</span>, <span class="math inline">\(\tau_b\)</span></td>
+<td>add-on rates (6% for the originator; 6%, or 8% after October 2022 if the biosimilar qualifies)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d_{ij}\)</span></td>
+<td>practice’s discount below the average price (unobserved; baseline volume is a proxy; doctor fixed effects absorb stable differences)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\delta\)</span></td>
+<td>share of the 20% coinsurance not collected (not observed)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(T_{i,m(j)}\)</span></td>
+<td>payments to doctor <span class="math inline">\(i\)</span> from the maker of product <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\theta\)</span></td>
+<td>value placed on a payment dollar</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\psi_{ij}\)</span></td>
+<td>clinical judgment and habit</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Lambda\)</span></td>
+<td>link function of the choice model (proposed: logistic)</td>
+</tr>
+</tbody>
+</table>
+<p>If the practice’s cost equals the product’s own ASP (<span class="math inline">\(d = 0\)</span>), the dollar margin per unit is:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Margin per unit if cost = own ASP</th>
+<th>Hypothetical example (originator ASP of $1,000, hypothetical)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Originator</td>
+<td><span class="math inline">\(0.06\,\mathrm{ASP}_o\)</span></td>
+<td>$60 (hypothetical)</td>
+</tr>
+<tr class="even">
+<td>Biosimilar, before Oct 2022</td>
+<td><span class="math inline">\(0.06\,\mathrm{ASP}_o\)</span></td>
+<td>$60 (hypothetical)</td>
+</tr>
+<tr class="odd">
+<td>Qualifying biosimilar, after Oct 2022</td>
+<td><span class="math inline">\(0.08\,\mathrm{ASP}_o\)</span></td>
+<td>$80 (hypothetical)</td>
+</tr>
+</tbody>
+</table>
+<p>Under that assumption the observed part of the margin gap, <span class="math inline">\((\tau_b-\tau)\,\mathrm{ASP}_o\)</span>, is zero before October 2022 and <span class="math inline">\(0.02\,\mathrm{ASP}_o\)</span> after. This rests on the ASP proxying cost. A falling biosimilar price does not cut the practice’s dollar margin under that assumption, but it lowers the patient’s coinsurance and Medicare spending.</p>
+<p><strong>Manufacturer side.</strong></p>
+<p><span class="math display">\[
+\max_{p,\,T}\ \Pi_o = (p - mc)\,Q_o(p, T; p_b) - \sum_i T_i
+\]</span></p>
+<p>If payments raise the originator’s share, entry can raise or lower the originator’s optimal spending <span class="math inline">\(T\)</span>; which one is an empirical question, addressed descriptively by the originator-maker payments around launch (Reading 1 below).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>How it could be identified</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\alpha\)</span> (response to the margin gap)</td>
+<td>Design 2, the October 2022 add-on change</td>
+<td>exploratory, not run</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta\)</span> (value of a payment dollar)</td>
+<td>the exposure gradient and the within-doctor, across-manufacturer design</td>
+<td>not run</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\psi\)</span> (judgment and habit)</td>
+<td>controls and fixed effects (specialty-by-year, doctor-by-class)</td>
+<td>not run</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d\)</span> (practice discount)</td>
+<td>baseline volume as a proxy; otherwise a limitation</td>
+<td>limitation</td>
+</tr>
+<tr class="odd">
+<td>Entry response of the originator’s payments</td>
+<td>originator-maker payments around launch (descriptive)</td>
+<td>built (Reading 1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assumptions.</strong> (i) The ASP proxies the practice’s acquisition cost. (ii) <span class="math inline">\(\delta\)</span> is unobserved. (iii) The 6% and 8% add-on terms and the qualification rule are <strong>to verify against CMS documentation</strong>. (iv) The model is stylized: it has no explicit patient, payer, formulary or contracting side, and nothing in it is estimated.</p>
+</section>
 <section id="market-structure-predictions" class="level3">
 <h3 class="anchored" data-anchor-id="market-structure-predictions">MARKET-STRUCTURE PREDICTIONS</h3>
 <table class="caption-top table">
@@ -3003,10 +3165,11 @@ window.Quarto = {
 <section id="sample-for-the-exposure-gradient-comparison-design-1-proposed-counts-from-doctor_class_year_20261120_pb" class="level2">
 <h2 class="anchored" data-anchor-id="sample-for-the-exposure-gradient-comparison-design-1-proposed-counts-from-doctor_class_year_20261120_pb">Sample for the exposure-gradient comparison (Design 1; proposed; counts from <code>doctor_class_year_20261120_pb</code>)</h2>
 <p>Window: outcome years 2016-2024 (rows with prior-year payments available). Launch year L = first year with at least 11 doctors billing a biosimilar code: 2020 for all three classes. Counts are in <code>outputs/tables/sample_filters_20261120.csv</code>. “Doctor-class-year rows” are billing rows in the window. A doctor is dropped by (b) if any of their rows in the class is a non-physician type. <strong>“Physician” is defined as every provider type except the non-physician types that became Open Payments covered recipients with program year 2021: physician assistants, nurse practitioners, clinical nurse specialists, certified registered nurse anesthetists and anesthesiologist assistants, and certified nurse midwives. Optometry stays in</strong> (the glossary includes optometry in “physician”) and is shown on its own line. Of the six non-physician types, only nurse practitioner, physician assistant and certified clinical nurse specialist appear among the provider types in the class pulls (individual providers, 2013-2024); no certified registered nurse anesthetist, anesthesiologist assistant or certified nurse midwife appears (“Anesthesiology” is a physician specialty), so the exclusion set and every count below are unchanged. Trastuzumab is for reference only.</p>
-<p><strong>Sources, verified 2026-11-20</strong> (statements supplied by the owner from the CMS pages; not independently fetched by Claude):</p>
+<p><strong>Sources, read from the CMS pages on 2026-11-20</strong> (by the owner; the quoted statements were re-checked against the pages by Claude on 2026-11-22):</p>
 <ul>
 <li>CMS news alert, June 30, 2022: the SUPPORT Act added five provider types as covered recipients, starting with program year 2021 data: physician assistants, nurse practitioners, clinical nurse specialists, certified registered nurse anesthetists and anesthesiologist assistants, and certified nurse midwives. <a href="https://cms.gov/newsroom/news-alert/cms-publishes-program-year-2021-open-payments-data-health-care-providers" class="uri">https://cms.gov/newsroom/news-alert/cms-publishes-program-year-2021-open-payments-data-health-care-providers</a></li>
 <li>Open Payments glossary: “physician” includes doctors of medicine or osteopathy, dentistry, podiatry, optometry and chiropractors. <a href="https://www.cms.gov/priorities/key-initiatives/open-payments/glossary-acronyms" class="uri">https://www.cms.gov/priorities/key-initiatives/open-payments/glossary-acronyms</a></li>
+<li><strong>Dating note:</strong> the glossary says Open Payments “expanded in January 2021 to include five new provider types”, while the news alert gives program year 2021 (“the inaugural year of the program expansion”). The two are consistent with each other and with the data (no payment rows for nurse practitioners and physician assistants before 2021 reporting); the sample uses program year 2021 as the first year with these types.</li>
 </ul>
 <table class="caption-top table">
 <colgroup>
@@ -3347,7 +3510,7 @@ Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \va
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\beta\)</span></td>
-<td>effect of exposure on the change in biosimilar share after launch (an association unless the assumption below holds)</td>
+<td>association between exposure and the change in biosimilar share after launch (not a causal effect unless the assumption below holds)</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\beta_k\)</span></td>
@@ -3367,7 +3530,105 @@ Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \va
 </tr>
 </tbody>
 </table>
-<p><strong>Estimation set-up.</strong> Standard errors clustered by doctor (NPI). <strong>Primary sample (proposed; the CMS coverage check is done, 2026-11-20): physicians only; NPs and PAs analysed separately.</strong> Fixed panel of doctors with at least 2 outcome years before and after launch (rule <strong>not final until the Sample counts above are reviewed</strong>). Classes: bevacizumab and rituximab.</p>
+<section id="proposed-estimating-equations-not-estimated" class="level3">
+<h3 class="anchored" data-anchor-id="proposed-estimating-equations-not-estimated">Proposed estimating equations (not estimated)</h3>
+<p>Numbered equations; every check and specification here is <strong>not run</strong>. Notation as in the symbol table above plus the symbols listed below.</p>
+<ol type="1">
+<li>Post-launch exposure gradient (main specification):</li>
+</ol>
+<p><span class="math display">\[
+Y_{ict} = \lambda_{ct} + \mu_{s(i),t} + \beta\,E_{ic} + X_{ic}&#39;\gamma + \varepsilon_{ict}, \quad t \ge L_c
+\]</span></p>
+<ol start="2" type="1">
+<li>Event study over the first five post-launch years:</li>
+</ol>
+<p><span class="math display">\[
+Y_{ict} = \sum_{k=0}^{4} \beta_k\,\big(\mathbf{1}[t-L_c=k]\times E_{ic}\big) + \lambda_{ct} + \mu_{s(i),t} + X_{ic}&#39;\gamma + \varepsilon_{ict}
+\]</span></p>
+<ol start="3" type="1">
+<li>The difference-in-differences form above (baseline equation), kept as a <strong>robustness</strong> check:</li>
+</ol>
+<p><span class="math display">\[
+Y_{ict} = \beta\,(\mathrm{Post}_{ct}\times E_{ic}) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}
+\]</span></p>
+<ol start="4" type="1">
+<li>Pre-trend test on volume (the outcome <span class="math inline">\(Y\)</span> is zero before launch, so volume is the only outcome with a pre-period to test):</li>
+</ol>
+<p><span class="math display">\[
+\ln U_{ict} = \sum_{k=-4}^{-2} \delta_k\,\big(\mathbf{1}[t-L_c=k]\times E_{ic}\big) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict}, \quad t &lt; L_c, \; k=-1 \text{ omitted}
+\]</span></p>
+<ol start="5" type="1">
+<li>Discrete-time hazard of first biosimilar use (<strong>the main H3 specification</strong>):</li>
+</ol>
+<p><span class="math display">\[
+h_{ict} = \Pr(\text{first biosimilar use in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}&#39;\gamma\big)
+\]</span></p>
+<p>Design 2 event study (exploratory):</p>
+<p><span class="math display">\[
+Y_{ict} = \sum_{k\neq 2021}\theta_k\,\big(\mathbf{1}[t=k]\times A_c\big) + \alpha_{ic} + \lambda_t + \varepsilon_{ict}, \qquad A_c = \mathbf{1}[\text{qualifies}]\times 0.02\,\mathrm{ASP}_{o}/L_{b}
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mu_{s(i),t}\)</span></td>
+<td>specialty-by-year effects (<span class="math inline">\(s(i)\)</span> is doctor <span class="math inline">\(i\)</span>’s specialty); required in every specification</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(X_{ic}\)</span></td>
+<td>controls: baseline class units (ln), baseline total Part B drug units (ln), state effects, <span class="math inline">\(\ln(1+\)</span>payments from all other manufacturers<span class="math inline">\()\)</span>, biosimilar-side payments</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(E_{ic}\)</span></td>
+<td><span class="math inline">\(\ln(1+\text{dollars from originator-side makers in } L_c-1)\)</span>; alternatives: any payment (0/1), top quartile among payees, inverse hyperbolic sine, 3-year average</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(U_{ict}\)</span></td>
+<td>doctor <span class="math inline">\(i\)</span>’s units in class <span class="math inline">\(c\)</span>, year <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h_{ict}\)</span></td>
+<td>hazard: probability of first biosimilar use in year <span class="math inline">\(t\)</span> given none before</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Lambda\)</span></td>
+<td>link function of the hazard model (proposed: logistic)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\delta_k\)</span>, <span class="math inline">\(\theta_k\)</span></td>
+<td>pre-trend (volume) and Design 2 event-study coefficients</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A_c\)</span></td>
+<td>Design 2 intensity: <span class="math inline">\(\mathrm{ASP}_o\)</span> is the originator’s average sales price and <span class="math inline">\(L_b\)</span> the biosimilar’s payment limit; qualification comes from the ASP Notes flag (“8% of reference add-on applied”); <strong>not yet computed, and the qualification rule is to verify against CMS documentation</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What identifies <span class="math inline">\(\beta\)</span>.</strong> The outcome is zero before launch, so (3) is approximately (1) in a balanced panel, parallel trends on <span class="math inline">\(Y\)</span> cannot be tested, and only (4) tests a pre-trend, on volume. H3 (CLAUDE.md): high-payment doctors adopt biosimilars more slowly, so <span class="math inline">\(\beta &lt; 0\)</span> and <span class="math inline">\(\beta_k &lt; 0\)</span> in the early post-launch years; the hazard (5) is the direct test of “more slowly”. Association only.</p>
+<p><strong>Estimation choices (proposed, not run).</strong></p>
+<ul>
+<li>Primary sample: physicians only (decided 2026-11-20); proposed specialty-restricted version (filter g in the Sample section).</li>
+<li>Weights: baseline units; unweighted as a robustness check.</li>
+<li>Standard errors clustered by doctor (NPI).</li>
+<li>Design 2: wild-cluster bootstrap because there are only six classes; also a proposed product-level version of Design 2 (qualifying against non-qualifying biosimilars within a class, qualification fixed from pre-2022 pricing, about 20 products), exploratory.</li>
+</ul>
+<p><strong>Extra checks (all not run).</strong></p>
+<ul>
+<li>Horse race: does <span class="math inline">\(E\)</span> survive the control for payments from all other manufacturers?</li>
+<li>Reverse direction: does the biosimilar share in <span class="math inline">\(t\)</span> predict originator payments in <span class="math inline">\(t+1\)</span>?</li>
+<li>Attrition: does <span class="math inline">\(E\)</span> predict still billing the class?</li>
+<li>Sensitivity to unobserved confounding: coefficient stability and omitted-variable bounds (Oster 2019; Cinelli and Hazlett 2020; <strong>verify citations</strong>).</li>
+</ul>
+<p><strong>Estimation set-up.</strong> Standard errors clustered by doctor (NPI). <strong>Primary sample (decided 2026-11-20, after the CMS coverage check): physicians only; NPs and PAs analysed separately.</strong> Fixed panel of doctors with at least 2 outcome years before and after launch (rule <strong>not final until the Sample counts above are reviewed</strong>). Classes: bevacizumab and rituximab.</p>
 <p><strong>Hypothesis H3 (CLAUDE.md):</strong> high-payment doctors adopt biosimilars more slowly, so <span class="math inline">\(\beta &lt; 0\)</span> for originator-side exposure; in the event study expect <span class="math inline">\(\beta_k &lt; 0\)</span> in early post-launch years. Association only.</p>
 <p><strong>Identification assumption in plain language:</strong> without the launch, high- and low-exposure doctors would have changed their biosimilar share in parallel.</p>
 <p><strong>Design choices.</strong></p>
@@ -3385,7 +3646,7 @@ Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \va
 <li>Results are associations, not causal effects.</li>
 </ol></li>
 <li><ol start="5" type="a">
-<li>The primary sample is physicians only and NPs, PAs and other non-physician clinicians are analysed separately, because their payments are not reported before 2021 (CMS, verified 2026-11-20; <strong>proposed sample choice</strong>). The all-clinician run is the sensitivity.</li>
+<li>The primary sample is physicians only and NPs, PAs and other non-physician clinicians are analysed separately, because their payments are not reported before 2021 (CMS, verified 2026-11-20; <strong>decided 2026-11-20</strong>). The all-clinician run is the sensitivity.</li>
 </ol></li>
 <li>Design 2 is exploratory. Part B is annual, so 2022 is a mixed year: drop it or show it separately.</li>
 </ul>
@@ -3397,6 +3658,7 @@ Y_{ict} = \beta\,(\mathrm{Post2022}_t\times A_c) + \alpha_{ic} + \lambda_t + \va
 <li><strong>Launch coincides with 2020.</strong> The baseline <span class="math inline">\(E_{ic}\)</span> uses 2019 payments (before the COVID-shaped dip), so it is not affected; the yearly prior-year version is (see design choice (c)).</li>
 <li><strong><span class="math inline">\(Y_{ict}\)</span> needs billing in the class that year</strong>, so the panel rule conditions on staying in Part B (survivors only).</li>
 </ul>
+</section>
 <section id="concerns-with-the-causal-reading-of-the-exposure-gradient-comparison-design-1" class="level3">
 <h3 class="anchored" data-anchor-id="concerns-with-the-causal-reading-of-the-exposure-gradient-comparison-design-1">Concerns with the causal reading of the exposure-gradient comparison (Design 1)</h3>
 <p>Every planned check below is <strong>not run</strong>. No causal claim is made.</p>
@@ -3773,6 +4035,279 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 <li><strong>(c) Variation that survives <span class="math inline">\(\alpha_{ic}\)</span>.</strong> Of the 1,791 same-year doctors, 1,342 have a payment from some maker that changes between years and 1,153 have different payments from different makers within a doctor-year; 1,114 have both.</li>
 <li><strong>(d) Pairs.</strong> The Genentech-Amgen pair carries most of the sample (1,212 same-year doctors), Genentech-Janssen 579 and Amgen-Janssen only 128, so a leave-one-maker-out run that drops Genentech leaves about 128 doctors with two makers.</li>
 </ul>
+</section>
+<section id="opposing-experts-challenges-and-planned-mitigations" class="level3">
+<h3 class="anchored" data-anchor-id="opposing-experts-challenges-and-planned-mitigations">Opposing expert’s challenges and planned mitigations</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Strongest challenge</th>
+<th>Simple mitigation</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(A) Within-doctor, across-manufacturer design</td>
+<td>Payments may respond to biosimilar competition in the class; the compared classes have very different biosimilar maturity (rituximab 0.44 vs filgrastim 0.94 in 2024); only about 22% of physicians contribute</td>
+<td>Baseline-fixed exposure with doctor-by-year effects and no doctor-by-class effects, with the time-varying version (doctor-by-class effects) shown alongside; report <span class="math inline">\(\beta\)</span> by maker pair; restrict to class pairs of comparable maturity; report the contributing sample</td>
+<td>not run</td>
+</tr>
+<tr class="even">
+<td>(B) Discrete-time hazard of first biosimilar use</td>
+<td>Part B suppresses rows under 11 beneficiaries, so first use is really the first year with at least 11 biosimilar beneficiaries, which tracks volume, and exposure correlates with volume (rank correlation about 0.2); ophthalmologists are never at risk</td>
+<td>Define the event as the doctor’s biosimilar share reaching 50% of class units; control baseline volume deciles; restrict to oncology; treat never-adopters as censored; fix a volume floor before looking at results</td>
+<td>not run</td>
+</tr>
+<tr class="odd">
+<td>(C) Sensitivity to unobserved confounding</td>
+<td>Depends on assumed proportional selection and a maximum R-squared; it is not identification</td>
+<td>Report a range of assumptions and benchmark against observed covariates (specialty, baseline volume); a supplement only; citations (Oster 2019; Cinelli and Hazlett 2020) to verify</td>
+<td>not run</td>
+</tr>
+<tr class="even">
+<td>(D) Leads and placebo checks</td>
+<td>Payments persist, so a significant lead need not mean reverse causality and an insignificant one may be low power; the lead drops the last year; the Amgen 2024 series is broken</td>
+<td>Include lag and lead, report confidence intervals, add a placebo exposure (payments from makers with no product in the class), exclude Amgen 2023 outcomes; diagnostic only</td>
+<td>not run</td>
+</tr>
+<tr class="odd">
+<td>(E) Product-level difference-in-differences around Oct 2022</td>
+<td>Qualification depends on price, so qualifiers differ from non-qualifiers; the control group may be tiny; only 2023 and 2024 are post years and 2022 is mixed; few clusters</td>
+<td>Fix qualification from pre-2022 data, use continuous add-on intensity, control for the price ratio; drop as the main H2/H4 design if the feasibility count fails; the class-level event study stays as the descriptive fallback</td>
+<td>not run</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feasibility thresholds, pre-committed on 2026-11-22 and written before the counts were computed</strong> (the counts are added below only after this text was committed):</p>
+<ul>
+<li><strong>A is feasible</strong> if at least 500 physicians (after the specialty restriction) have within-doctor-year variation in exposure and in outcome. Counted on physicians only, class-years with <span class="math inline">\(t \ge L_c\)</span>, filter (g) applied to bevacizumab (oncology) and rituximab (oncology and rheumatology) and all physicians in the other classes; “variation” means that in some doctor-year with classes of at least two makers the exposure <span class="math inline">\(E\)</span> (<span class="math inline">\(\ln(1+\$)\)</span> from the maker <span class="math inline">\(m(c)\)</span> at <span class="math inline">\(t-1\)</span>) differs across those classes and the outcome <span class="math inline">\(Y\)</span> differs across them.</li>
+<li><strong>B is feasible</strong> if there are at least 200 first-use events per class. Judged for each of the two core classes (bevacizumab, oncology; rituximab, both strata) on the stricter definition (the doctor’s biosimilar share reaches 50% of class units); the verdict for B is the weaker of the two classes; the first-observed-biosimilar-row definition is reported alongside.</li>
+<li><strong>E is feasible</strong> if there are at least 5 non-qualifying biosimilar products across at least 2 classes. Non-qualifying means a biosimilar code in the 2022Q4 ASP file without the “8% of reference add-on applied” flag; the verdict counts products excluding pegfilgrastim (low-confidence prices, excluded from Design 2 treatment) and the count including it is reported alongside.</li>
+<li><strong>Verdict rule:</strong> feasible = at or above the threshold; thin = at least half of the threshold; not feasible = below half.</li>
+<li>No threshold is set for (C) and (D): they are supplements and diagnostics, and only their counts are reported. The choice of design remains the owner’s.</li>
+</ul>
+<p><strong>Feasibility counts, computed 2026-11-22 after the thresholds above were committed</strong> (physicians only, <span class="math inline">\(t \ge L_c\)</span>; filter (g) applied to bevacizumab and rituximab; aggregates in <code>outputs/tables/feasibility_A_20261120.csv</code>, <code>feasibility_B_20261120.csv</code>, <code>feasibility_B_first_row_benes_20261120.csv</code>, <code>feasibility_D_20261120.csv</code>, <code>feasibility_E_20261120.csv</code>, <code>feasibility_E_by_code_20261120.csv</code>; nothing estimated).</p>
+<p><strong>(A) Within-doctor, across-manufacturer design</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Count</th>
+<th>Threshold</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(i) share of the variance that lies within doctor-year across classes: <span class="math inline">\(E\)</span> / <span class="math inline">\(Y\)</span></td>
+<td>all 31,860 rows: 6.7% / 21.9%; doctor-years with 2+ classes (14,293 rows): 15.9% / 44.9%; with 2+ makers (9,774 rows): 23.2% / 37.4%</td>
+<td>none</td>
+<td>descriptive</td>
+</tr>
+<tr class="even">
+<td>(ii) doctor-years with classes of 2+ makers</td>
+<td>3,927; mean within-doctor-year SD of <span class="math inline">\(E\)</span> 0.70 (median 0.18); <span class="math inline">\(E\)</span> differs across classes in 58.7%</td>
+<td>none</td>
+<td>descriptive</td>
+</tr>
+<tr class="odd">
+<td>(iii) doctors with within-doctor-year variation in both <span class="math inline">\(E\)</span> and <span class="math inline">\(Y\)</span> (time-varying exposure)</td>
+<td>any pair 541: Genentech+Amgen 422, Genentech+Janssen 119, Amgen+Janssen 63</td>
+<td>500</td>
+<td><strong>feasible</strong> (541; thin margin, driven by one maker pair)</td>
+</tr>
+<tr class="even">
+<td>(iv) the same restricted to class pairs whose 2024 biosimilar shares differ by less than 0.3</td>
+<td>246 (Genentech+Amgen 246; the other pairs 0)</td>
+<td>500 (half = 250)</td>
+<td><strong>not feasible</strong> (246 is below half)</td>
+</tr>
+<tr class="odd">
+<td>(v) baseline-fixed exposure (cross-class variation only)</td>
+<td>any pair 621: Genentech+Amgen 509, Genentech+Janssen 117, Amgen+Janssen 54</td>
+<td>500</td>
+<td><strong>feasible</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The class pairs within 0.3 are bevacizumab or trastuzumab with filgrastim or pegfilgrastim (2024 biosimilar unit shares: filgrastim 0.942, pegfilgrastim 0.887, trastuzumab 0.731, bevacizumab 0.720, rituximab 0.439, infliximab 0.065). Only 6.7% of the variance in <span class="math inline">\(E\)</span> lies within doctor-year, so identification rests on a small part of the data.</p>
+<p><strong>(B) Discrete-time hazard of first biosimilar use</strong> (events = first year with biosimilar share at least 50% of class units; at risk = billed the originator in <span class="math inline">\(L_c-1\)</span>)</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class (sample)</th>
+<th>At-risk doctors</th>
+<th>Events: 50% definition</th>
+<th>Events: first biosimilar row</th>
+<th>Right-censored (50%)</th>
+<th>Threshold</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bevacizumab, oncology (filter g)</td>
+<td>387</td>
+<td>220</td>
+<td>222</td>
+<td>43.2%</td>
+<td>200</td>
+<td><strong>feasible</strong> (margin 10%)</td>
+</tr>
+<tr class="even">
+<td>Rituximab, both strata (filter g)</td>
+<td>1,349</td>
+<td>517</td>
+<td>527</td>
+<td>61.7%</td>
+<td>200</td>
+<td><strong>feasible</strong></td>
+</tr>
+<tr class="odd">
+<td>Bevacizumab, all physicians (reference)</td>
+<td>2,688</td>
+<td>262</td>
+<td>268</td>
+<td>90.3%</td>
+<td>n/a</td>
+<td>ophthalmology has 4 events among 2,230 at risk</td>
+</tr>
+<tr class="even">
+<td>Trastuzumab (reference)</td>
+<td>327</td>
+<td>113</td>
+<td>115</td>
+<td>65.4%</td>
+<td>200</td>
+<td>thin (113 is above half)</td>
+</tr>
+<tr class="odd">
+<td>Infliximab (reference)</td>
+<td>1,370</td>
+<td>126</td>
+<td>192</td>
+<td>90.8%</td>
+<td>200</td>
+<td>thin</td>
+</tr>
+<tr class="even">
+<td>Pegfilgrastim (reference)</td>
+<td>2,280</td>
+<td>759</td>
+<td>821</td>
+<td>66.7%</td>
+<td>200</td>
+<td>feasible</td>
+</tr>
+<tr class="odd">
+<td>Filgrastim (reference)</td>
+<td>1,144</td>
+<td>692</td>
+<td>699</td>
+<td>39.5%</td>
+<td>200</td>
+<td>feasible</td>
+</tr>
+</tbody>
+</table>
+<p>At-risk doctors by launch cohort: 2016 filgrastim 1,144; 2018 infliximab 1,370 and pegfilgrastim 2,280; 2020 bevacizumab 2,688, rituximab 1,458 and trastuzumab 327. By specialty (50% definition, events among at risk): bevacizumab oncology 253 of 440, ophthalmology 4 of 2,230; rituximab oncology 508 of 1,044, rheumatology 25 of 367 (the rheumatology stratum alone is <strong>not feasible</strong>). Events per year, filter (g): bevacizumab 84 (2020), 84, 32, 18, 2 (2024); rituximab 65 (2020), 261, 100, 56, 35. On the doctor’s largest first-year biosimilar row (all physicians), the median is 13 beneficiaries, 86.9% (bevacizumab) and 88.3% (rituximab) are under 20, and 19.0% and 26.1% are exactly 11, the suppression floor: the event year tracks volume, which is the challenge in the table. <strong>Overall verdict for B: feasible</strong>, the weaker core class being bevacizumab (220 against 200).</p>
+<p><strong>(C) Sensitivity to unobserved confounding.</strong> No threshold. Python packages present (nothing was installed): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.</p>
+<p><strong>(D) Leads and placebo checks.</strong> No threshold.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rows with lag and lead payments available (<span class="math inline">\(L_c \le t \le 2023\)</span>)</td>
+<td>28,579 rows, 5,938 doctors</td>
+</tr>
+<tr class="even">
+<td>Excluding Amgen-class outcomes in 2023</td>
+<td>27,138 rows (1,441 dropped), 5,857 doctors</td>
+</tr>
+<tr class="odd">
+<td>Correlation of <span class="math inline">\(E_{t-1}\)</span> with <span class="math inline">\(E_{t+1}\)</span> (<span class="math inline">\(\ln(1+\$)\)</span>)</td>
+<td>0.595 (Spearman 0.586); by class: bevacizumab 0.467, rituximab 0.445, trastuzumab 0.476, infliximab 0.654, pegfilgrastim 0.567, filgrastim 0.578</td>
+</tr>
+<tr class="even">
+<td>Makers with no product in any class paying class physicians</td>
+<td>1,092 in 2015-2024 (427 in 2019)</td>
+</tr>
+<tr class="odd">
+<td>Class physicians paid by at least one such maker</td>
+<td>6,945 any year; 5,630 in 2019 (of 6,184 in the sample)</td>
+</tr>
+</tbody>
+</table>
+<p>Lag and lead payments are highly correlated (about 0.6), so a lead coefficient is hard to separate from the lag, and the placebo exposure is available for almost every doctor.</p>
+<p><strong>(E) Product-level difference-in-differences around Oct 2022</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Biosimilar codes in the 2022Q4 file without the 8% flag</td>
+<td>6: Q5104 and Q5121 (infliximab), Q5108, Q5111, Q5120, Q5122 (pegfilgrastim)</td>
+</tr>
+<tr class="even">
+<td>Same, excluding pegfilgrastim (the pre-committed count)</td>
+<td>2, in 1 class</td>
+</tr>
+<tr class="odd">
+<td>Threshold</td>
+<td>5 non-qualifying products across at least 2 classes (half = 2.5 products)</td>
+</tr>
+<tr class="even">
+<td>Verdict</td>
+<td><strong>not feasible</strong> (2 products in one class)</td>
+</tr>
+</tbody>
+</table>
+<p>The flag status is not fixed at 2022Q4: by 2023Q4 all three infliximab codes are flagged, bevacizumab Q5129 is unflagged in 2023Q4, and filgrastim Q5101 and Q5125 lose the flag in 2024Q4 (Q5101 and Q5125 are AMP-based in 2024Q3). All six non-qualifying codes had units in 2019-2021, so pre-trends are testable for them. At 2022Q3 the limit ratio to the originator is 0.989 to 1.435 for the six non-qualifying codes and 0.268 to 0.931 for the qualifying codes: <strong>qualification separates perfectly on price</strong>, so qualifiers and non-qualifiers have no common support, which is the challenge in the table. The class-level event study stays the descriptive fallback.</p>
+<p><strong>Which design looks most feasible by these rules:</strong> (B) the hazard of first biosimilar use is feasible in both core classes (220 and 517 events), (A) is feasible on 541 doctors but thin and driven by the Genentech-Amgen pair and fails the comparable-maturity restriction (246), and (E) is not feasible. The choice of design remains the owner’s.</p>
+</section>
+<section id="designs-considered-and-rejected-regression-discontinuity-in-time" class="level3">
+<h3 class="anchored" data-anchor-id="designs-considered-and-rejected-regression-discontinuity-in-time">Designs considered and rejected: regression discontinuity in time</h3>
+<p>Not planned (and not run). Reasons: Part B is annual, so there are only about nine time points; the 2020 launch coincides with COVID; the outcome is mechanically zero before launch, so a jump at launch would measure availability, not the effect of payments; the October 2022 cutoff falls in the middle of a year in annual data; and exposure is not a function of time. Reference for the method: Hausman and Rapson (2018) (<strong>verify citation</strong>). A regression discontinuity on the biosimilar-to-reference price ratio at the 8% qualification cutoff is also not feasible: few products lie near the cutoff, the ASP is manufacturer-reported so manipulation is plausible, and the rule wording has not been verified against CMS documentation.</p>
 <p><strong>Limits.</strong> Part B excludes hospital-billed claims and suppresses small cells. See <code>outputs/qa_report_20261118_pb.md</code> and <code>docs/DATA_DICTIONARY.md</code>.</p>
 </section>
 </section>

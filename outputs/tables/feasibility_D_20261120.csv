@@ -1,0 +1,19 @@
+item,value,rows
+rows with t >= L_c and t <= 2023 (lag and lead payments available),28579.0,
+doctors with lag and lead available,5938.0,
+"correlation of E(t-1) with E(t+1), ln(1+$), rows",0.594831105166991,
+"correlation, Spearman",0.5855038509094415,
+rows excluding Amgen-class outcomes in 2023,27138.0,
+doctors excluding Amgen-class outcomes in 2023,5857.0,
+"Amgen-class rows dropped (filgrastim and pegfilgrastim, t = 2023)",1441.0,
+"bevacizumab: correlation E(t-1), E(t+1)",0.4673273204624139,1077.0
+"rituximab: correlation E(t-1), E(t+1)",0.44451211742580665,3260.0
+"trastuzumab: correlation E(t-1), E(t+1)",0.47553442796197415,452.0
+"infliximab: correlation E(t-1), E(t+1)",0.6543215164422607,7994.0
+"pegfilgrastim: correlation E(t-1), E(t+1)",0.5667868165550297,9475.0
+"filgrastim: correlation E(t-1), E(t+1)",0.5784579072139711,6321.0
+"makers with no product in any class paying class physicians, 2015-2024",1092.0,
+makers with no product in any class paying class physicians in 2019,427.0,
+"class physicians paid by at least one such maker, any year 2015-2024",6945.0,
+class physicians paid by at least one such maker in 2019,5630.0,
+"class physicians in the sample (any class-year, t >= L_c)",6184.0,

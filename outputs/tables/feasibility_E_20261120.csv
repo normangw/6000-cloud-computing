@@ -1,0 +1,19 @@
+class,quarter,biosimilar_codes_in_file,with_8pct_flag,without_8pct_flag,codes_without
+bevacizumab,2022Q4,2,2,0,
+bevacizumab,2023Q4,4,3,1,Q5129
+bevacizumab,2024Q4,4,4,0,
+rituximab,2022Q4,3,3,0,
+rituximab,2023Q4,3,3,0,
+rituximab,2024Q4,3,3,0,
+trastuzumab,2022Q4,4,4,0,
+trastuzumab,2023Q4,4,4,0,
+trastuzumab,2024Q4,4,4,0,
+infliximab,2022Q4,3,1,2,"Q5104, Q5121"
+infliximab,2023Q4,3,3,0,
+infliximab,2024Q4,3,3,0,
+pegfilgrastim,2022Q4,4,0,4,"Q5108, Q5111, Q5120, Q5122"
+pegfilgrastim,2023Q4,5,0,5,"Q5108, Q5111, Q5122, Q5127, Q5130"
+pegfilgrastim,2024Q4,5,0,5,"Q5108, Q5111, Q5122, Q5127, Q5130"
+filgrastim,2022Q4,2,2,0,
+filgrastim,2023Q4,3,3,0,
+filgrastim,2024Q4,3,1,2,"Q5101, Q5125"
