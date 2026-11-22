@@ -318,3 +318,9 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 - A_c row: states what `04_design2_intensity_by_class.csv` holds (one row per class; 0.02 x limit / 1.06; 6% add-on per unit; confidence; pegfilgrastim empty, low confidence) and that a per-product A_c is neither computed nor planned. I checked the formula against the CSV for filgrastim (0.0186).
 - Number check: no existing number removed; added numbers are citation pages and dates and the CMS terms from the owner's message.
 - Still open: H1, H2 and H4 wording is not in the repo (owner to supply).
+
+## 2026-11-22 - Owner confirmation of the design choice (docs only, no models run)
+
+- Owner's words: "Confirm the design choice: the hazard of first biosimilar use (event = biosimilar share reaching 50% of class units, oncology physicians only) is the H3 main specification. The post-launch gradient and the within-doctor design (baseline-fixed version) are robustness. E is dropped. Design 2 is descriptive."
+- In `docs/eda_onepager.qmd` every "pending owner confirmation" (8 places: summary, skeptic panel row, choices-after-seeing-the-data row, Design choice box, equation (5) text, estimation set-up, concerns-table row 6, feasibility close) changed to "confirmed by owner 2026-11-22". Nothing else changed.
+- Commands: sed replace; token comparison of old vs new qmd; quarto render html and typst; PDF text scan; secret grep.
