@@ -2703,7 +2703,7 @@ window.Quarto = {
 <tr class="even">
 <td>Panel shrink and survivorship</td>
 <td>66.8% of the 13,292 doctors are gone by 2024; exits cluster at the suppression floor; 2013 has no filgrastim rows</td>
-<td>Fall read as suppression plus lower volume, not as exit; a fixed panel of doctors with at least 2 outcome years before and 2 from launch on is proposed, but <strong>the panel rule is not final until the Sample counts are reviewed</strong>: it keeps only 37% of bevacizumab, 20% of rituximab and 7% of trastuzumab class doctors</td>
+<td>Fall read as suppression plus lower volume, not as exit; a fixed panel of doctors with at least 2 outcome years before and 2 from launch on is proposed, but that panel rule is for the robustness comparison only and keeps only 37% of bevacizumab, 20% of rituximab and 7% of trastuzumab class doctors. <strong>Final rule for the main hazard (pending owner confirmation):</strong> physicians in hematology-oncology and medical oncology who billed the originator in 2019 are at risk from 2020, never-adopters are censored, so no fixed-panel rule is needed for the hazard</td>
 </tr>
 <tr class="odd">
 <td>Launch is a threshold, not the real launch date</td>
@@ -2728,7 +2728,7 @@ window.Quarto = {
 <tr class="odd">
 <td>Bugs found and fixed</td>
 <td>The payment-group labelling bug reversed a pattern; two Purple Book comparison slips; a quantile bug; one tied payment-type label was arbitrary</td>
-<td>Each logged with its date in <code>docs/eda_log.md</code>: top-quartile label bug (everyone labelled “top” when the 75th percentile was $0), 2026-11-18; Purple Book comparison label bug (<code>originator_maker</code> compared with <code>originator</code>, so every agreement showed as different; labels normalised, first-run outputs moved to <code>outputs/tables/_prev_20261118/pb_run1/</code>), 2026-11-18; Granix pattern slip (an unanchored pattern pulled a non-class product into the August 2020 vs October 2026 Purple Book comparison), 2026-11-20; tie label, 2026-11-20 (tie-break key added to the builder, not yet rebuilt). Old files kept in <code>outputs/tables/_prev_20261118/</code>; log entries are the audit trail</td>
+<td>Each logged with its date in <code>docs/eda_log.md</code>: top-quartile label bug (everyone labelled “top” when the 75th percentile was $0), 2026-11-18; Purple Book comparison label bug (<code>originator_maker</code> compared with <code>originator</code>, so every agreement showed as different; labels normalised, first-run outputs moved to <code>outputs/tables/_prev_20261118/pb_run1/</code>), 2026-11-18; Granix pattern slip (an unanchored pattern pulled a non-class product into the August 2020 vs October 2026 Purple Book comparison), 2026-11-20; tie label, 2026-11-20 (tie-break key added to the builder in <code>src/opan/build_tables_pb.py</code>; the tables were not rebuilt). The missing tie-break affects only the label <code>top_nature_of_payment</code> where two payment types tie on dollars; a grep of the code, scripts and tables on 2026-11-22 found no use of it in any exposure variable or analysis script. Old files kept in <code>outputs/tables/_prev_20261118/</code>; log entries are the audit trail</td>
 </tr>
 <tr class="even">
 <td>Data versions differ</td>
@@ -3031,7 +3031,7 @@ u_{ij} = (1 - 0.2\,\delta)\,m_{ij} + \theta\,T_{i,m(j)} + \psi_{ij} + \varepsilo
 </tr>
 </tbody>
 </table>
-<p><strong>Assumptions.</strong> (i) The ASP proxies the practice’s acquisition cost. (ii) <span class="math inline">\(\delta\)</span> is unobserved. (iii) The 6% and 8% add-on terms and the qualification rule are <strong>to verify against CMS documentation</strong>. (iv) The model is stylized: it has no explicit patient, payer, formulary or contracting side, and nothing in it is estimated.</p>
+<p><strong>Assumptions.</strong> (i) The ASP proxies the practice’s acquisition cost. (ii) <span class="math inline">\(\delta\)</span> is unobserved. (iii) Add-on terms (source: CMS Biosimilar FAQ, https://www.cms.gov/files/document/biosimilar-faqs.pdf; checked 2026-11-22, an owner-supplied check): a biosimilar is paid ASP plus 6% of the reference product’s ASP; IRA §11403 raises the add-on to 8% for qualifying biosimilars from Oct 1, 2022; a biosimilar qualifies only if its ASP is not more than the reference ASP; the increase lasts five years (for biosimilars first paid between Oct 1, 2022 and Dec 31, 2027, from the first day of the quarter of first payment). (iv) The model is stylized: it has no explicit patient, payer, formulary or contracting side, and nothing in it is estimated.</p>
 </section>
 <section id="market-structure-predictions" class="level3">
 <h3 class="anchored" data-anchor-id="market-structure-predictions">MARKET-STRUCTURE PREDICTIONS</h3>
@@ -3621,7 +3621,7 @@ Y_{ict} = \sum_{k\neq 2021}\theta_k\,\big(\mathbf{1}[t=k]\times A_c\big) + \alph
 </tr>
 <tr class="even">
 <td><span class="math inline">\(A_c\)</span></td>
-<td>October 2022 descriptive intensity: <span class="math inline">\(\mathrm{ASP}_o\)</span> is the originator’s average sales price and <span class="math inline">\(L_b\)</span> the biosimilar’s payment limit; qualification comes from the ASP Notes flag (“8% of reference add-on applied”); <strong>not yet computed, and the qualification rule is to verify against CMS documentation</strong></td>
+<td>October 2022 descriptive intensity: <span class="math inline">\(\mathrm{ASP}_o\)</span> is the originator’s average sales price and <span class="math inline">\(L_b\)</span> the biosimilar’s payment limit; qualification comes from the ASP Notes flag (“8% of reference add-on applied”); the qualification rule is the CMS test in assumption (iii). <code>04_design2_intensity_by_class.csv</code> holds one row per drug class (originator code, payment limit, dosage, the class intensity <span class="math inline">\(0.02 \times\)</span> limit <span class="math inline">\(/\,1.06\)</span> per unit, the 6% add-on per unit, a confidence label; pegfilgrastim is labelled low confidence and its intensity is left empty, with the value if computed in a separate column). <strong>A per-product <span class="math inline">\(A_c\)</span> is not computed and is not planned</strong>, because the product-level comparison is dropped; no estimating equation uses <span class="math inline">\(A_c\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -3638,7 +3638,7 @@ Y_{ict} = \sum_{k\neq 2021}\theta_k\,\big(\mathbf{1}[t=k]\times A_c\big) + \alph
 <li>Horse race: does <span class="math inline">\(E\)</span> survive the control for payments from all other manufacturers?</li>
 <li>Reverse direction: does the biosimilar share in <span class="math inline">\(t\)</span> predict originator payments in <span class="math inline">\(t+1\)</span>?</li>
 <li>Attrition: does <span class="math inline">\(E\)</span> predict still billing the class?</li>
-<li>Sensitivity to unobserved confounding: coefficient stability and omitted-variable bounds (Oster 2019; Cinelli and Hazlett 2020; <strong>verify citations</strong>).</li>
+<li>Sensitivity to unobserved confounding: coefficient stability and omitted-variable bounds (Oster 2019 (<em>J. Business &amp; Economic Statistics</em> 37(2):187-204), Cinelli and Hazlett 2020 (<em>JRSS B</em> 82(1):39-67)) (citations checked against RePEc and NBER listings on 2026-11-22, an owner-supplied check; full texts not opened).</li>
 </ul>
 <p><strong>Estimation set-up.</strong> Standard errors clustered by doctor (NPI). <strong>Primary sample (decided 2026-11-20, after the CMS coverage check): physicians only; NPs and PAs analysed separately.</strong> Fixed panel of doctors with at least 2 outcome years before and after launch for the exposure-gradient comparison (the robustness check). <strong>Final rule for the hazard (the main H3 specification, pending owner confirmation):</strong> physicians in hematology-oncology and medical oncology (filter (g) oncology strata) who billed the originator in <span class="math inline">\(L_c-1\)</span> are at risk from <span class="math inline">\(L_c\)</span> (2020); the event is the doctor’s biosimilar share reaching 50% of class units; doctors who never reach it by 2024 are censored; baseline volume deciles are controls; rituximab rheumatology is descriptive only (25 events). Classes: bevacizumab and rituximab.</p>
 <p><strong>Hypothesis H3 (CLAUDE.md):</strong> high-payment doctors adopt biosimilars more slowly, so <span class="math inline">\(\beta &lt; 0\)</span> for originator-side exposure; in the event study expect <span class="math inline">\(\beta_k &lt; 0\)</span> in early post-launch years. Association only.</p>
@@ -4081,7 +4081,7 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 <tr class="odd">
 <td>(C) Sensitivity to unobserved confounding</td>
 <td>Depends on assumed proportional selection and a maximum R-squared; it is not identification</td>
-<td>Report a range of assumptions and benchmark against observed covariates (specialty, baseline volume); a supplement only; citations (Oster 2019; Cinelli and Hazlett 2020) to verify</td>
+<td>Report a range of assumptions and benchmark against observed covariates (specialty, baseline volume); a supplement only; citations (Oster 2019 (<em>J. Business &amp; Economic Statistics</em> 37(2):187-204), Cinelli and Hazlett 2020 (<em>JRSS B</em> 82(1):39-67))</td>
 <td>not run</td>
 </tr>
 <tr class="even">
@@ -4320,7 +4320,7 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </section>
 <section id="designs-considered-and-rejected-regression-discontinuity-in-time" class="level3">
 <h3 class="anchored" data-anchor-id="designs-considered-and-rejected-regression-discontinuity-in-time">Designs considered and rejected: regression discontinuity in time</h3>
-<p>Not planned (and not run). Reasons: Part B is annual, so there are only about nine time points; the 2020 launch coincides with COVID; the outcome is mechanically zero before launch, so a jump at launch would measure availability, not the effect of payments; the October 2022 cutoff falls in the middle of a year in annual data; and exposure is not a function of time. Reference for the method: Hausman and Rapson (2018) (<strong>verify citation</strong>). A regression discontinuity on the biosimilar-to-reference price ratio at the 8% qualification cutoff is also not feasible: few products lie near the cutoff, the ASP is manufacturer-reported so manipulation is plausible, and the rule wording has not been verified against CMS documentation.</p>
+<p>Not planned (and not run). Reasons: Part B is annual, so there are only about nine time points; the 2020 launch coincides with COVID; the outcome is mechanically zero before launch, so a jump at launch would measure availability, not the effect of payments; the October 2022 cutoff falls in the middle of a year in annual data; and exposure is not a function of time. Reference for the method: Hausman and Rapson (2018) (<em>Annual Review of Resource Economics</em> 10:533-552; checked against RePEc and NBER listings on 2026-11-22, an owner-supplied check; full text not opened). A regression discontinuity on the biosimilar-to-reference price ratio at the 8% qualification cutoff is also not feasible: few products lie near the cutoff, the ASP is manufacturer-reported so manipulation is plausible, and the qualification rule is defined on the product’s ASP against the reference ASP (CMS FAQ, assumption (iii) of the economic framework), so the cutoff is a price comparison, not a continuous running variable with enough products near it.</p>
 <p><strong>Limits.</strong> Part B excludes hospital-billed claims and suppresses small cells. See <code>outputs/qa_report_20261118_pb.md</code> and <code>docs/DATA_DICTIONARY.md</code>.</p>
 </section>
 </section>

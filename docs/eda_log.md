@@ -307,3 +307,14 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 - Final hazard rule written into the estimation set-up (replaces "not final until the Sample counts are reviewed"); the panel-rule bullet now applies to the robustness comparison.
 - Number check: token comparison of old vs new qmd. Removed only the "Design 1/2" labels and "about 20 products" (dropped sentence). Added numbers all come from feasibility_B_20261120.csv or earlier tables. No existing number changed.
 - Not done: Oster 2019, Cinelli and Hazlett 2020, Hausman and Rapson 2018 and the 6%/8% qualification rule remain marked "verify". HTML math needs MathJax from a CDN (online); PDF equations checked visually (pages 26 and 28).
+
+## 2026-11-22 - Docs only: citations, CMS add-on rule, panel row, tie-break statement, A_c row (no models run)
+
+- Commands: python exact-string edits of `docs/eda_onepager.qmd`; grep for `top_nature_of_payment` over code, scripts, tests, docs, schemas and `outputs/tables/*.csv`; quarto render html and typst; no Spark job.
+- "verify" flags removed from Oster 2019, Cinelli and Hazlett 2020, Hausman and Rapson 2018 with full references; stated as checked against RePEc and NBER listings on 2026-11-22 (owner-supplied check; I did not open the texts or the listings myself).
+- Assumption (iii) now cites the CMS Biosimilar FAQ (https://www.cms.gov/files/document/biosimilar-faqs.pdf; owner-supplied check, I did not fetch it): ASP + 6% of reference ASP; IRA §11403 8% for qualifying biosimilars from Oct 1, 2022; qualifies only if ASP not above reference ASP; five years (first paid Oct 1, 2022 to Dec 31, 2027: from the quarter of first payment). The RD paragraph's "rule wording not verified" sentence was reworded to match.
+- Skeptic panel row: "not final until counts reviewed" replaced by the final hazard rule (pending owner confirmation).
+- Bugs row: the grep found `top_nature_of_payment` only as an output column (build_tables.py, build_tables_pb.py), in schemas and the data dictionary, in `qa_null_share*.csv` (null-share rows), in tests and in scripts 07 and 17 (dictionary and diff proof). No exposure variable or analysis script reads it. Tables not rebuilt; statement added.
+- A_c row: states what `04_design2_intensity_by_class.csv` holds (one row per class; 0.02 x limit / 1.06; 6% add-on per unit; confidence; pegfilgrastim empty, low confidence) and that a per-product A_c is neither computed nor planned. I checked the formula against the CSV for filgrastim (0.0186).
+- Number check: no existing number removed; added numbers are citation pages and dates and the CMS terms from the owner's message.
+- Still open: H1, H2 and H4 wording is not in the repo (owner to supply).
