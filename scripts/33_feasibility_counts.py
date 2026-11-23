@@ -1,5 +1,5 @@
 """Feasibility counts for the planned designs A, B, D, E (aggregates only; no identifiers; physicians only; nothing estimated). pandas; `python -I`.
-Thresholds were written into docs/eda_onepager.qmd and committed BEFORE this script was run. Sample: physicians (not NP, PA, certified clinical nurse specialist), class-years with t >= L_c
+Thresholds were written into docs/final_report.qmd (then named docs/eda_onepager.qmd) and committed BEFORE this script was run. Sample: physicians (not NP, PA, certified clinical nurse specialist), class-years with t >= L_c
 (L = 2020 bevacizumab, rituximab, trastuzumab; 2018 infliximab, pegfilgrastim; 2016 filgrastim); filter (g) applied to bevacizumab (Hematology-Oncology + Medical Oncology) and rituximab
 (those two + Rheumatology); other classes all physicians. E = ln(1 + prior-year dollars from the originator maker m(c)); Y = biosimilar share of class units.
 Makers: Genentech (bevacizumab, rituximab, trastuzumab), Amgen (filgrastim, pegfilgrastim), Janssen (infliximab). Writes NEW CSVs. Usage: python -I scripts/33_feasibility_counts.py <project_root> <date>"""

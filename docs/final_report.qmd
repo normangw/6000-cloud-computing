@@ -1,5 +1,5 @@
 ---
-title: "EDA full report: Part B biologics, pharma payments and the ASP add-on"
+title: "Final report: Part B biologics, pharma payments and the ASP add-on (working draft)"
 format:
   html:
     from: markdown-tex_math_dollars+tex_math_single_backslash   # dollar signs are plain text; math is written \( ... \) and \[ ... \]
@@ -11,6 +11,8 @@ format:
     from: markdown-tex_math_dollars+tex_math_single_backslash   # same math settings for the PDF
     toc: true
 ---
+
+*Working draft. Sections on estimates and results will be added as models are run; everything labelled not run or not estimated has not been.*
 
 *Associations only. Nothing here is an estimate, a test or a causal claim. Payments are legal disclosures; nothing here implies wrongdoing by any company or doctor.*
 

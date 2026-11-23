@@ -57,4 +57,4 @@ Exposure is measured at the manufacturer level (only 0.08% of 2024 payment rows 
 
 The discrete-time hazard is the H3 main specification (confirmed by owner 2026-11-22; event = biosimilar share reaching 50% of class units, oncology physicians only). The post-launch gradient and the within-doctor design are robustness checks; the product-level comparison (E) is dropped. The October 2022 add-on change (H2, H4) is a descriptive analysis only.
 
-Full report: `docs/eda_full_report.html` and `docs/eda_full_report.pdf`.
+Full report: `docs/final_report.html` and `docs/final_report.pdf`.
