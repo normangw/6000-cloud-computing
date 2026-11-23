@@ -20,7 +20,7 @@ Results are **associations, not proven causation**. State assumptions whenever a
   feasible with the current data. Class intensity = 0.02 x (originator limit / 1.06) per billing unit. Expect little or no
   break at 2022; report that honestly.
 
-## Hypotheses (owner-approved wording, 2026-11-23; none estimated yet)
+## Hypotheses (owner-approved wording, 2026-11-22; none estimated yet)
 - **H1:** doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch (beta < 0);
   post-launch gradient, equations (1)-(2) in the one-pager; robustness.
 - **H2:** a larger add-on spread is associated with more use of the higher-priced option; descriptive only.
@@ -41,7 +41,7 @@ Results are **associations, not proven causation**. State assumptions whenever a
 - Feasibility: Part B to ASP match 100% (2023-24); Part B to Open Payments via NPI 88.2% of 4,407 class NPIs (2024); CSV to
   Parquet for one Open Payments year took 392 s.
 
-## Current state (as of 2026-11-20; details in docs/eda_log.md, docs/RUNBOOK.md, docs/eda_onepager.qmd)
+## Current state (as of 2026-11-20; details in docs/eda_log.md, docs/RUNBOOK.md, docs/eda_full_report.qmd; the one-page summary is docs/eda_onepager.qmd)
 - **Folders:** all code, data and outputs live in `~/6000-cloud-computing`. `~/opan_project` is a stale folder; `configs/paths.yaml`
   still points at it and must not be edited. Runs use env vars (see Environment).
 - **Open Payments 2015-2024** converted to Parquet (`data/interim/op_<year>/`, class-doctor files `op_class_<year>.parquet`).
@@ -91,7 +91,7 @@ missing). The venv's editable install also points at the old folder, hence `PYTH
 ## Milestones (NOT yet verified against the course page)
 EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 3; slides Dec 6; final presentation Dec 10.
 Milestone 2 needs a multi-instance EC2 cluster with a timed single-machine comparison, so analysis Parquet must be in S3 by
-then (done: see Current state). Milestone 1 EDA is complete (docs/eda_onepager.qmd); single-machine timings are in
+then (done: see Current state). Milestone 1 EDA is complete (one page: docs/eda_onepager.qmd; full report: docs/eda_full_report.qmd); single-machine timings are in
 docs/scaling_notes.md and outputs/tables/09_runtime_log.csv. Spark reading from S3 (hadoop-aws jars, instance-role credentials)
 is untested.
 
