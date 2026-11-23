@@ -2316,6 +2316,8 @@ window.Quarto = {
    
   <ul>
   <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#hypotheses" id="toc-hypotheses" class="nav-link" data-scroll-target="#hypotheses">Hypotheses</a></li>
+  <li><a href="#changes-from-the-proposal" id="toc-changes-from-the-proposal" class="nav-link" data-scroll-target="#changes-from-the-proposal">Changes from the proposal</a></li>
   <li><a href="#data-processing-diagram" id="toc-data-processing-diagram" class="nav-link" data-scroll-target="#data-processing-diagram">Data processing diagram</a>
   <ul class="collapse">
   <li><a href="#how-the-industry-pays-for-these-drugs-illustration-only" id="toc-how-the-industry-pays-for-these-drugs-illustration-only" class="nav-link" data-scroll-target="#how-the-industry-pays-for-these-drugs-illustration-only">How the industry pays for these drugs (illustration only)</a></li>
@@ -2377,6 +2379,123 @@ window.Quarto = {
 <li><strong>Specialty is the dominant pattern in adoption:</strong> in 2024 bevacizumab doctors are 85.9% ophthalmology (biosimilar unit share 0.000) while hematology-oncology is at 0.979; rituximab rheumatology is at 0.080 against 0.834 for hematology-oncology. Specialty-by-year effects are required in every planned specification.</li>
 <li><strong>Design and main limits.</strong> The main planned H3 analysis is a discrete-time hazard of biosimilar adoption, event = the doctor’s biosimilar share reaching 50% of class units, oncology only, volume deciles as controls (confirmed by owner 2026-11-22; decided after seeing the counts, 2026-11-22; proposed, not estimated). The exposure-gradient comparison around biosimilar launches is the robustness check (physicians only, decided 2026-11-20). The October 2022 add-on change (H2/H4) is a descriptive analysis only: no causal design is feasible with the current data (the product-level comparison is dropped because its feasibility count failed). Main limits: manufacturer-level exposure, no acquisition costs, Part B excludes hospital-billed claims and hides counts under 11, panel shrinkage, and attrition that correlates with volume.</li>
 </ul>
+</section>
+<section id="hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="hypotheses">Hypotheses</h2>
+<p>Owner-approved wording (2026-11-23). <strong>No hypothesis is estimated yet</strong>; Milestone 1 is descriptive only, and every result is an association, not a causal effect.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>H</th>
+<th>Wording</th>
+<th>Expected sign</th>
+<th>Planned analysis</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1</td>
+<td>Doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch</td>
+<td><span class="math inline">\(\beta &lt; 0\)</span></td>
+<td>Post-launch gradient, equations (1) and (2)</td>
+<td>robustness; not estimated</td>
+</tr>
+<tr class="even">
+<td>H2</td>
+<td>A larger add-on spread is associated with more use of the higher-priced option</td>
+<td>positive</td>
+<td>ASP ratio trajectories and margin arithmetic</td>
+<td>descriptive only; not estimated</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td>High-payment doctors adopt biosimilars more slowly</td>
+<td><span class="math inline">\(\beta &lt; 0\)</span>, lower hazard</td>
+<td>Discrete-time hazard, equation (5)</td>
+<td>main specification (confirmed by owner 2026-11-22); not estimated</td>
+</tr>
+<tr class="even">
+<td>H4</td>
+<td>The October 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products</td>
+<td>positive</td>
+<td>Class-level event-study picture</td>
+<td>descriptive only, because design E was dropped; not estimated</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="changes-from-the-proposal" class="level2">
+<h2 class="anchored" data-anchor-id="changes-from-the-proposal">Changes from the proposal</h2>
+<p>The proposal (Nov 15) asked whether doctors who receive more pharma payments, or who face a larger ASP+6% dollar spread, use more high-priced drugs within a drug class. This report differs as follows. Reasons marked “owner-stated 2026-11-22” are the owner’s wording, not from the log; the others come from <code>docs/eda_log.md</code>, <code>CLAUDE.md</code> or this report.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Reason</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Biosimilars are central; the outcome is the doctor’s biosimilar share of class units (the proposal excluded biosimilars)</td>
+<td>The proposal excluded them for their different pricing formula; with the October 2022 change to 8%, that difference gives a test of whether reimbursement steers choice</td>
+<td>owner-stated 2026-11-22</td>
+</tr>
+<tr class="even">
+<td>Part B data 2013-2024 (the proposal said 2019-2024)</td>
+<td>Biosimilar launches run 2016-2020, so pre-launch years are needed</td>
+<td>owner-stated 2026-11-22</td>
+</tr>
+<tr class="odd">
+<td>Open Payments from 2015</td>
+<td>The 2014 file has no NPI, and 2013 was not requested</td>
+<td><code>CLAUDE.md</code>, <code>docs/eda_log.md</code></td>
+</tr>
+<tr class="even">
+<td>Exposure measured at the manufacturer level</td>
+<td>Only 0.08% of 2024 payment rows name a class drug</td>
+<td><code>CLAUDE.md</code>, this report</td>
+</tr>
+<tr class="odd">
+<td>Physicians only</td>
+<td>Payments to nurse practitioners, physician assistants and clinical nurse specialists are not in Open Payments before program year 2021 (decided 2026-11-20)</td>
+<td><code>docs/eda_log.md</code>, CMS sources cited below</td>
+</tr>
+<tr class="even">
+<td>Discrete-time hazard as the main H3 specification</td>
+<td>H3 is about how fast doctors adopt, and a level gradient does not measure speed; confirmed by the owner on 2026-11-22 after the feasibility counts</td>
+<td>concerns table row 6; <code>docs/eda_log.md</code></td>
+</tr>
+<tr class="odd">
+<td>Product-level difference-in-differences around October 2022 (design E) dropped; the October 2022 analysis is descriptive</td>
+<td>The feasibility count failed: 2 non-qualifying products in one class, and no common support on price at 2022Q3</td>
+<td><code>docs/eda_log.md</code></td>
+</tr>
+<tr class="even">
+<td>t-test, chi-square, Bonferroni and random forest deferred to Milestone 2</td>
+<td>Milestone 1 is descriptive only</td>
+<td>owner-stated 2026-11-22; <code>CLAUDE.md</code></td>
+</tr>
+<tr class="odd">
+<td>Spark cluster run planned Nov 29, as in the proposal timeline (so far Spark <code>local[*]</code> on one machine)</td>
+<td>Not a change; single-machine timings are the baseline for the cluster comparison</td>
+<td>owner-stated 2026-11-22; <code>docs/scaling_notes.md</code></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="data-processing-diagram" class="level2">
 <h2 class="anchored" data-anchor-id="data-processing-diagram">Data processing diagram</h2>
@@ -3573,7 +3692,7 @@ Y_{ict} = \beta\,(\mathrm{Post}_{ct}\times E_{ic}) + \alpha_{ic} + \lambda_{ct} 
 <li>Discrete-time hazard of biosimilar adoption (<strong>the main H3 specification, confirmed by owner 2026-11-22</strong>). Event: the first year <span class="math inline">\(t \ge L_c\)</span> in which the doctor’s biosimilar share reaches 50% of class units (the first-observed-biosimilar-row definition is reported as an alternative; first rows sit at the suppression floor, so the two differ). At risk: physicians billing the originator in <span class="math inline">\(L_c-1\)</span>; doctors who never reach 50% by 2024 are right-censored. In the bevacizumab oncology sample the margin over the pre-committed 200-event threshold is 10% (220 events), and event timing tracks volume (see the feasibility counts):</li>
 </ol>
 <p><span class="math display">\[
-h_{ict} = \Pr(\text{share reaches 50\% in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}&#39;\gamma\big)
+h_{ict} = \Pr(\text{share reaches 50 percent in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}&#39;\gamma\big)
 \]</span></p>
 <p>Class-level event-study picture for the October 2022 add-on change (descriptive only; coefficients are not interpreted as effects):</p>
 <p><span class="math display">\[

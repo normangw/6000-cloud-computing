@@ -5,13 +5,28 @@ Test whether Medicare Part B drug choices are associated with (a) pharma payment
 Results are **associations, not proven causation**. State assumptions whenever a causal reading is mentioned.
 
 ## Designs
-- **Design 1 (primary):** difference-in-differences around biosimilar launches. Exposure = prior-year payments from the
-  originator's manufacturer (high vs low or quartiles; 88% of class doctors have some payment, so not "any vs none").
-  Outcome = doctor's biosimilar share of class units. H3: high-payment doctors adopt biosimilars more slowly.
-- **Design 2 (exploratory):** Oct 1 2022 IRA change (qualifying biosimilars paid ASP+8% of reference ASP instead of 6%).
-  Event study with a pre-trend test plus dose-response by class intensity = 0.02 x (originator limit / 1.06) per billing
-  unit. Comparison group is tiny (18 biosimilars with pre-2022 units: 12 flagged, 6 not, 4 of the 6 are pegfilgrastim), so no
-  clean binary DiD. Expect little or no break at 2022; report that honestly.
+- **H3 main specification (confirmed by owner 2026-11-22):** discrete-time hazard of biosimilar adoption. Event = the
+  doctor's biosimilar share reaching 50% of class units; at risk = physicians billing the originator in L-1; oncology
+  physicians only (filter g), baseline volume deciles as controls; rituximab rheumatology descriptive only. Exposure =
+  prior-year payments from the originator's manufacturer (high vs low or quartiles; 88% of class doctors have some payment,
+  so not "any vs none"). Outcome = doctor's biosimilar share of class units.
+- **Robustness:** the post-launch exposure gradient (formerly "Design 1", formerly called a difference-in-differences; the
+  outcome is zero before launch in both core classes, so it is not a clean DiD) and the within-doctor, across-manufacturer
+  design (baseline-fixed version). C (unobserved confounding) and D (leads and placebo) are supplements.
+- **Dropped:** E, the product-level DiD around Oct 2022 (feasibility failed: 2 non-qualifying products in one class, no
+  common support on price at 2022Q3).
+- **Oct 1 2022 IRA change (formerly "Design 2"; qualifying biosimilars paid ASP+8% of reference ASP instead of 6%):**
+  descriptive analysis only (ASP ratio trajectories, margin arithmetic, class-level event-study picture). No causal design is
+  feasible with the current data. Class intensity = 0.02 x (originator limit / 1.06) per billing unit. Expect little or no
+  break at 2022; report that honestly.
+
+## Hypotheses (owner-approved wording, 2026-11-23; none estimated yet)
+- **H1:** doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch (beta < 0);
+  post-launch gradient, equations (1)-(2) in the one-pager; robustness.
+- **H2:** a larger add-on spread is associated with more use of the higher-priced option; descriptive only.
+- **H3:** high-payment doctors adopt biosimilars more slowly (beta < 0, lower hazard); hazard (5); main specification.
+- **H4:** the Oct 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products; descriptive only
+  because design E was dropped.
 
 ## Data
 - Part B by Provider and Service 2013-2024, pulled by API filter on class codes (about 100K rows). Excludes hospital-billed
@@ -34,7 +49,7 @@ Results are **associations, not proven causation**. State assumptions whenever a
   Covered_Recipient_NPI, Physician_Profile_ID to Covered_Recipient_Profile_ID, Physician_Specialty to Covered_Recipient_Specialty_1);
   392 of its rows have impossible dates (left as is). Prior-year exposure exists for outcome years 2016-2024 (null, not zero, for
   2013-2015). Part B is 2013-2024 (2013 has no filgrastim rows). **Launch year = first year with at least 11 doctors billing.** Core classes
-  for Design 1: bevacizumab and rituximab (launch 2020, four pre-launch outcome years 2016-2019 but zero biosimilar share in every group);
+  for the hazard and the gradient (formerly Design 1): bevacizumab and rituximab (launch 2020, four pre-launch outcome years 2016-2019 but zero biosimilar share in every group);
   trastuzumab, filgrastim, infliximab and pegfilgrastim are descriptive only. ASP: 2021Q1-Q4 plus 2022Q4-2024Q4 (`asp_quarterly_20261120_pb`);
   `product_year` and the Design 2 flag are unchanged (2022Q4 and later). Use the `*_20261120_pb` tables. The 2020 file has a COVID-shaped dip (all 12 months
   present, April at 22% of the 2019/2021 average), not truncation; it lowers the 2020 match rate to 79.5%.
@@ -59,7 +74,7 @@ infliximab J1745 / Q5103 Q5104 Q5121; trastuzumab J9355 / Q5112 Q5114 Q5116 Q511
 Q5129; rituximab J9312 + legacy J9310 (100 mg, x10 units) / Q5115 Q5119 Q5123; filgrastim J1442 / Q5101 Q5110 Q5125;
 pegfilgrastim J2506 + legacy J2505 (6 mg, x12 units) / Q5108 Q5111 Q5120 Q5122 Q5127 Q5130. Dropped: Q5113, Q5146.
 Keep original units plus a conversion column. Pegfilgrastim has low-confidence prices (originator limit falls $135 to $31;
-biosimilar limits 1.0-9.8x originator): keep in descriptive tables and Design 1, exclude from Design 2 treatment and
+biosimilar limits 1.0-9.8x originator): keep in descriptive tables and the hazard and gradient, exclude from the Oct 2022 analysis treatment and
 intensity. Filgrastim loses the 8% flag in 2024Q3.
 Filters: individual providers only (`Rndrng_Prvdr_Ent_Cd = 'I'`); exclude vaccines (HCPCS 90xxx, 91xxx).
 

@@ -3,9 +3,12 @@
 DSAN 6000 final project. We ask whether Medicare Part B drug choices are associated with (a) pharma payments to doctors and
 (b) the ASP+6% add-on. Everything here is an **association, not proven causation**.
 
-- **Design 1 (primary):** difference-in-differences around biosimilar launches; exposure is prior-year payments from the
-  originator's manufacturer; outcome is a doctor's biosimilar share of class units.
-- **Design 2 (exploratory):** the Oct 1 2022 IRA change (ASP+8% for qualifying biosimilars), as an event study.
+- **H3 main specification (confirmed by owner 2026-11-22):** discrete-time hazard of biosimilar adoption (event = biosimilar
+  share reaching 50% of class units, oncology physicians only); exposure is prior-year payments from the originator's
+  manufacturer. The post-launch gradient and the within-doctor design are robustness checks (formerly "Design 1").
+- **Oct 1 2022 IRA change (ASP+8% for qualifying biosimilars; formerly "Design 2"):** descriptive analysis only; the
+  product-level comparison (design E) was dropped because its feasibility count failed. No causal design is feasible with the current data.
+- **Hypotheses H1-H4:** wording in `CLAUDE.md` and in the one-pager; none is estimated yet.
 - **Status:** Milestone 1 (descriptive EDA) only. No tests or estimates yet.
 
 ## View the results

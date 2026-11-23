@@ -27,6 +27,33 @@ format:
 - **Design and main limits.** The main planned H3 analysis is a discrete-time hazard of biosimilar adoption, event = the doctor's biosimilar share reaching 50% of class units, oncology only, volume deciles as controls (confirmed by owner 2026-11-22; decided after seeing the counts, 2026-11-22; proposed, not estimated). The exposure-gradient comparison around biosimilar launches is the robustness check (physicians only, decided 2026-11-20). The October 2022 add-on change (H2/H4) is a descriptive analysis only: no causal design is feasible with the current data (the product-level comparison is dropped because its feasibility count failed). Main limits: manufacturer-level exposure, no acquisition costs, Part B excludes hospital-billed claims and hides counts under 11, panel shrinkage, and attrition that correlates with volume.
 
 
+## Hypotheses
+
+Owner-approved wording (2026-11-23). **No hypothesis is estimated yet**; Milestone 1 is descriptive only, and every result is an association, not a causal effect.
+
+| H | Wording | Expected sign | Planned analysis | Status |
+|---|---|---|---|---|
+| H1 | Doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch | \(\beta < 0\) | Post-launch gradient, equations (1) and (2) | robustness; not estimated |
+| H2 | A larger add-on spread is associated with more use of the higher-priced option | positive | ASP ratio trajectories and margin arithmetic | descriptive only; not estimated |
+| H3 | High-payment doctors adopt biosimilars more slowly | \(\beta < 0\), lower hazard | Discrete-time hazard, equation (5) | main specification (confirmed by owner 2026-11-22); not estimated |
+| H4 | The October 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products | positive | Class-level event-study picture | descriptive only, because design E was dropped; not estimated |
+
+## Changes from the proposal
+
+The proposal (Nov 15) asked whether doctors who receive more pharma payments, or who face a larger ASP+6% dollar spread, use more high-priced drugs within a drug class. This report differs as follows. Reasons marked "owner-stated 2026-11-22" are the owner's wording, not from the log; the others come from `docs/eda_log.md`, `CLAUDE.md` or this report.
+
+| Change | Reason | Source |
+|---|---|---|
+| Biosimilars are central; the outcome is the doctor's biosimilar share of class units (the proposal excluded biosimilars) | The proposal excluded them for their different pricing formula; with the October 2022 change to 8%, that difference gives a test of whether reimbursement steers choice | owner-stated 2026-11-22 |
+| Part B data 2013-2024 (the proposal said 2019-2024) | Biosimilar launches run 2016-2020, so pre-launch years are needed | owner-stated 2026-11-22 |
+| Open Payments from 2015 | The 2014 file has no NPI, and 2013 was not requested | `CLAUDE.md`, `docs/eda_log.md` |
+| Exposure measured at the manufacturer level | Only 0.08% of 2024 payment rows name a class drug | `CLAUDE.md`, this report |
+| Physicians only | Payments to nurse practitioners, physician assistants and clinical nurse specialists are not in Open Payments before program year 2021 (decided 2026-11-20) | `docs/eda_log.md`, CMS sources cited below |
+| Discrete-time hazard as the main H3 specification | H3 is about how fast doctors adopt, and a level gradient does not measure speed; confirmed by the owner on 2026-11-22 after the feasibility counts | concerns table row 6; `docs/eda_log.md` |
+| Product-level difference-in-differences around October 2022 (design E) dropped; the October 2022 analysis is descriptive | The feasibility count failed: 2 non-qualifying products in one class, and no common support on price at 2022Q3 | `docs/eda_log.md` |
+| t-test, chi-square, Bonferroni and random forest deferred to Milestone 2 | Milestone 1 is descriptive only | owner-stated 2026-11-22; `CLAUDE.md` |
+| Spark cluster run planned Nov 29, as in the proposal timeline (so far Spark `local[*]` on one machine) | Not a change; single-machine timings are the baseline for the cluster comparison | owner-stated 2026-11-22; `docs/scaling_notes.md` |
+
 ## Data processing diagram
 
 Every number is taken from `docs/eda_log.md` or `outputs/tables/` (sources listed under the diagram). Figure files: `outputs/figures/11_data_processing_flow.png` and `.mmd` (Mermaid); see `docs/figures_index.md`.
@@ -459,7 +486,7 @@ Y_{ict} = \beta\,(\mathrm{Post}_{ct}\times E_{ic}) + \alpha_{ic} + \lambda_{ct} 
 (5) Discrete-time hazard of biosimilar adoption (**the main H3 specification, confirmed by owner 2026-11-22**). Event: the first year \(t \ge L_c\) in which the doctor's biosimilar share reaches 50% of class units (the first-observed-biosimilar-row definition is reported as an alternative; first rows sit at the suppression floor, so the two differ). At risk: physicians billing the originator in \(L_c-1\); doctors who never reach 50% by 2024 are right-censored. In the bevacizumab oncology sample the margin over the pre-committed 200-event threshold is 10% (220 events), and event timing tracks volume (see the feasibility counts):
 
 \[
-h_{ict} = \Pr(\text{share reaches 50\% in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}'\gamma\big)
+h_{ict} = \Pr(\text{share reaches 50 percent in } t \mid \text{not yet}) = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}'\gamma\big)
 \]
 
 Class-level event-study picture for the October 2022 add-on change (descriptive only; coefficients are not interpreted as effects):
