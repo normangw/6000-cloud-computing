@@ -1,0 +1,124 @@
+{
+ "run_id": "local_final_run3_20261126",
+ "master": "local[*]",
+ "workers": 0,
+ "instance_type": "t3.large",
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "op_base": "s3a://...",
+ "out_scheme": "s3a:",
+ "spark": "4.3.0",
+ "python": "3.12.3",
+ "shuffle_partitions": 16,
+ "driver_memory": "3g",
+ "executor_memory": null,
+ "session_start_s": 16.34,
+ "lookup_setup_s": 14.15,
+ "wall_total_s": 477.8,
+ "verify_s": 20.32,
+ "stage_cumulative_s": {
+  "read": 42.73,
+  "join": 75.4,
+  "aggregate": 148.27,
+  "write": 158.97
+ },
+ "stage_exclusive_derived_s": {
+  "read": 42.73,
+  "join": 32.67,
+  "aggregate": 72.87,
+  "write": 10.7
+ },
+ "end_to_end_write_action_s": 158.97,
+ "input": {
+  "rows": 117174368,
+  "npi_nn": 116681386,
+  "py_nn": 117174368,
+  "mk_nn": 117174368,
+  "amount_sum": 31553416268.649284,
+  "n_nn": 117174368
+ },
+ "n_makers_in_wide_lookup": 40,
+ "classes": [
+  "bevacizumab",
+  "filgrastim",
+  "infliximab",
+  "pegfilgrastim",
+  "rituximab",
+  "trastuzumab"
+ ],
+ "output_checks": {
+  "rows": 7205845,
+  "distinct_npi": 1740759,
+  "sum__total_payments": 23706003573.137886,
+  "sum__n_payments": 119185967.0,
+  "sum__bevacizumab__originator": 827814591.089999,
+  "sum__bevacizumab__biosimilar": 891161255.1700087,
+  "sum__filgrastim__originator": 300497291.5599973,
+  "sum__filgrastim__biosimilar": 590495094.2900006,
+  "sum__infliximab__originator": 516916249.8900069,
+  "sum__infliximab__biosimilar": 883679700.5200064,
+  "sum__pegfilgrastim__originator": 300497291.5599973,
+  "sum__pegfilgrastim__biosimilar": 596766780.9300027,
+  "sum__rituximab__originator": 827814591.089999,
+  "sum__rituximab__biosimilar": 885005800.9600089,
+  "sum__trastuzumab__originator": 827814591.089999,
+  "sum__trastuzumab__biosimilar": 884176424.4600077
+ },
+ "output_rows_by_year": {
+  "2015": [
+   636038,
+   2433529480.3900356
+  ],
+  "2016": [
+   637763,
+   2531899931.240038
+  ],
+  "2017": [
+   633826,
+   2175345437.590012
+  ],
+  "2018": [
+   630036,
+   2255631450.199992
+  ],
+  "2019": [
+   623682,
+   2419786632.570032
+  ],
+  "2020": [
+   491131,
+   1675836983.350045
+  ],
+  "2021": [
+   770465,
+   2248733677.050098
+  ],
+  "2022": [
+   863747,
+   2715376797.300074
+  ],
+  "2023": [
+   935088,
+   2514715918.0600405
+  ],
+  "2024": [
+   984069,
+   2735147265.390121
+  ]
+ },
+ "local_memory": {
+  "min_MemAvailable_MB": 3008,
+  "peak_child_process_RSS_MB": 2849,
+  "stopped_by_ram_guard": false
+ }
+}

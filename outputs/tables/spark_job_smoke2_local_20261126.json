@@ -1,0 +1,80 @@
+{
+ "run_id": "smoke2_local_20261126",
+ "master": "local[*]",
+ "instance_type": "t3.large",
+ "years": [
+  2024
+ ],
+ "op_base": "s3a://...",
+ "out_scheme": "s3a:",
+ "spark": "4.3.0",
+ "python": "3.12.3",
+ "shuffle_partitions": 16,
+ "driver_memory": "3g",
+ "executor_memory": null,
+ "session_start_s": 16.52,
+ "lookup_setup_s": 14.67,
+ "wall_total_s": 130.27,
+ "verify_s": 7.18,
+ "stage_cumulative_s": {
+  "read": 10.62,
+  "convert": 10.54,
+  "join": 12.76,
+  "aggregate": 27.78,
+  "write": 28.76
+ },
+ "stage_exclusive_derived_s": {
+  "read": 10.62,
+  "convert": -0.09,
+  "join": 2.23,
+  "aggregate": 15.01,
+  "write": 0.98
+ },
+ "end_to_end_write_action_s": 28.76,
+ "input": {
+  "rows": 15498687,
+  "npi_nn": 15447409,
+  "py_nn": 15498687,
+  "mk_nn": 15498687,
+  "amount_sum": 3424344413.22239,
+  "n_nn": 15498687
+ },
+ "n_makers_in_wide_lookup": 40,
+ "classes": [
+  "bevacizumab",
+  "filgrastim",
+  "infliximab",
+  "pegfilgrastim",
+  "rituximab",
+  "trastuzumab"
+ ],
+ "output_checks": {
+  "rows": 984069,
+  "distinct_npi": 984069,
+  "sum__total_payments": 2735147265.3900948,
+  "sum__n_payments": 15779318.0,
+  "sum__bevacizumab__originator": 10112134.289999992,
+  "sum__bevacizumab__biosimilar": 80700310.5399993,
+  "sum__filgrastim__originator": 40413177.28999992,
+  "sum__filgrastim__biosimilar": 37901727.610000014,
+  "sum__infliximab__originator": 53842238.57999925,
+  "sum__infliximab__biosimilar": 79002833.1799993,
+  "sum__pegfilgrastim__originator": 40413177.28999992,
+  "sum__pegfilgrastim__biosimilar": 38440664.300000116,
+  "sum__rituximab__originator": 10112134.289999992,
+  "sum__rituximab__biosimilar": 79032722.16999932,
+  "sum__trastuzumab__originator": 10112134.289999992,
+  "sum__trastuzumab__biosimilar": 79210350.74999923
+ },
+ "output_rows_by_year": {
+  "2024": [
+   984069,
+   2735147265.3899994
+  ]
+ },
+ "local_memory": {
+  "min_MemAvailable_MB": 3798,
+  "peak_child_process_RSS_MB": 2108,
+  "stopped_by_ram_guard": false
+ }
+}

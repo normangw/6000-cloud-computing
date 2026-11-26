@@ -79,10 +79,10 @@ intensity. Filgrastim loses the 8% flag in 2024Q3.
 Filters: individual providers only (`Rndrng_Prvdr_Ent_Cd = 'I'`); exclude vaccines (HCPCS 90xxx, 91xxx).
 
 ## Environment
-EC2 t3.large (about 8 GB RAM, 4 GiB swap file in /etc/fstab), user ubuntu. Spark `local[*]` only, driver memory 3g
+EC2 t3.large (about 8 GB RAM, 4 GiB swap file in /etc/fstab), user ubuntu. Spark `local[*]` only (one exception: the owner-approved Milestone 2 cluster run of 2026-11-26, see below), driver memory 3g
 (`OPAN_DRIVER_MEMORY`), shuffle partitions about 16, ONE Spark job at a time, launched detached with a log in docs/logs/
 (`setsid nohup ... > docs/logs/<job>_<date>.log 2>&1 &`). Stop a job by PID, never `pkill -f`. If available RAM drops under 1 GB,
-stop the job. Do not start or connect to workers or a cluster. Do not resize the instance.
+stop the job. Do not start or connect to workers or a cluster, except the Milestone 2 cluster run that the owner approved on 2026-11-26 (done; master stopped afterwards; setup in docs/cluster_setup.md, results in docs/spark_cluster_onepage.qmd; any new cluster use needs a new owner approval, and instance launch, termination, IAM and security-group changes stay with the owner). Do not resize the instance.
 Paths: `configs/paths.yaml` is not edited and still points at the stale `~/opan_project`. Before any run: `. ./env.sh`
 (local, not in git; it sets `PYTHONPATH=$PWD/src`, `OPAN_BASE=$PWD`, `OPAN_DRIVER_MEMORY=3g`; recreate it from docs/RUNBOOK.md if
 missing). The venv's editable install also points at the old folder, hence `PYTHONPATH`. Install:
@@ -93,7 +93,7 @@ EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 
 Milestone 2 needs a multi-instance EC2 cluster with a timed single-machine comparison, so analysis Parquet must be in S3 by
 then (done: see Current state). Milestone 1 EDA is complete (one page: docs/eda_onepager.qmd; full report: docs/final_report.qmd); single-machine timings are in
 docs/scaling_notes.md and outputs/tables/09_runtime_log.csv. Spark reading from S3 (hadoop-aws jars, instance-role credentials)
-is untested.
+was tested on 2026-11-26 by scripts/34_op_aggregation_job.py with direct `s3a://` paths (hadoop-aws 3.5.0 jars in `jars/`, instance-role credentials); `configs/paths_s3.yaml` itself is still untested.
 
 ## Rules
 - Check `df -h` and `free -g` first and before every large download. Never let free disk fall under 15 GB.

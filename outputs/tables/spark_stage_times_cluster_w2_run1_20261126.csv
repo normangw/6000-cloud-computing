@@ -1,0 +1,8 @@
+run_id,config,workers,stage,cumulative_s,exclusive_derived_s
+cluster_w2_run1_20261126,standalone,2,read,24.99,24.99
+cluster_w2_run1_20261126,standalone,2,join,43.56,18.56
+cluster_w2_run1_20261126,standalone,2,aggregate,78.54,34.98
+cluster_w2_run1_20261126,standalone,2,write,86.12,7.58
+cluster_w2_run1_20261126,standalone,2,end_to_end_write_action,86.12,
+cluster_w2_run1_20261126,standalone,2,session_start,10.59,
+cluster_w2_run1_20261126,standalone,2,wall_total_incl_setup_and_verify,286.69,

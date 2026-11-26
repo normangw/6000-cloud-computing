@@ -1,0 +1,39 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/26 17:54:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+run smoke2_local_20261126 master local[*] spark 4.3.0 session start 16.5s
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                [Stage 4:>                                                          (0 + 1) / 1][Stage 6:==============>                                           (4 + 2) / 16][Stage 6:=============================>                            (8 + 2) / 16][Stage 6:===================================>                     (10 + 3) / 16]                                                                                [Stage 13:>                                                         (0 + 2) / 4][Stage 13:==============>                                           (1 + 2) / 4][Stage 13:=============================>                            (2 + 2) / 4][Stage 13:===========================================>              (3 + 1) / 4]                                                                                read (scan of 5 columns) 10.6s rows 15498687
+[Stage 16:>                                                         (0 + 2) / 4][Stage 16:=============================>                            (2 + 2) / 4][Stage 16:===========================================>              (3 + 1) / 4]                                                                                +convert 10.5s (cumulative)
+[Stage 19:>                                                         (0 + 2) / 4][Stage 19:==============>                                           (1 + 2) / 4][Stage 19:=============================>                            (2 + 2) / 4][Stage 19:===========================================>              (3 + 1) / 4]                                                                                +join 12.8s (cumulative)
+[Stage 22:>                                                         (0 + 2) / 4][Stage 22:=============================>                            (2 + 2) / 4][Stage 22:===========================================>              (3 + 1) / 4][Stage 24:>                                                         (0 + 2) / 2]                                                                                +aggregate 27.8s (cumulative)
+[Stage 27:>                                                         (0 + 2) / 4][Stage 27:>                                                         (0 + 3) / 4][Stage 27:=============================>                            (2 + 2) / 4][Stage 27:===========================================>              (3 + 1) / 4][Stage 29:>                                                         (0 + 2) / 2]                                                                                +write 28.8s (whole pipeline once, to s3a:)
+[Stage 31:>                                                         (0 + 2) / 2][Stage 33:>                                                         (0 + 2) / 2]                                                                                {
+ "run_id": "smoke2_local_20261126",
+ "master": "local[*]",
+ "wall_total_s": 130.27,
+ "stage_cumulative_s": {
+  "read": 10.62,
+  "convert": 10.54,
+  "join": 12.76,
+  "aggregate": 27.78,
+  "write": 28.76
+ },
+ "stage_exclusive_derived_s": {
+  "read": 10.62,
+  "convert": -0.09,
+  "join": 2.23,
+  "aggregate": 15.01,
+  "write": 0.98
+ },
+ "local_memory": {
+  "min_MemAvailable_MB": 3798,
+  "peak_child_process_RSS_MB": 2108,
+  "stopped_by_ram_guard": false
+ }
+}
+output rows 984069 distinct npi 984069

@@ -1,0 +1,8 @@
+run_id,config,workers,stage,cumulative_s,exclusive_derived_s
+local_final_run3_20261126,local,0,read,42.73,42.73
+local_final_run3_20261126,local,0,join,75.40,32.67
+local_final_run3_20261126,local,0,aggregate,148.27,72.87
+local_final_run3_20261126,local,0,write,158.97,10.70
+local_final_run3_20261126,local,0,end_to_end_write_action,158.97,
+local_final_run3_20261126,local,0,session_start,16.34,
+local_final_run3_20261126,local,0,wall_total_incl_setup_and_verify,477.80,
