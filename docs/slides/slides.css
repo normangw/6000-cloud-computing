@@ -1,0 +1,80 @@
+/* Deck styling. Palette: validated categorical slots 1 (blue) and 2 (orange); text always in ink colours, never the series colour. */
+:root {
+  --surface: #ffffff; --panel: #f4f5f7; --line: #d6d9df;
+  --ink: #191919; --ink2: #5b5f66; --blue: #257de0; --orange: #f47230; --green: #008a17;
+  --blue-soft: #e6f0fc; --orange-soft: #fdeee6; --warn: #fff6d6;
+  --font: "Helvetica Neue", Helvetica, Arial, "DejaVu Sans", sans-serif;
+}
+html, body { background: var(--surface); }
+.reveal { font-family: var(--font); font-size: 34px; color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section, .reveal .slides > section > section { padding: 34px 52px 74px; box-sizing: border-box; height: 100%; width: 100%; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: var(--font); color: var(--ink); text-transform: none; letter-spacing: -0.01em; margin: 0; }
+.reveal h1 { font-size: 78px; line-height: 1.12; }
+.reveal h2 { font-size: 58px; line-height: 1.1; margin-bottom: 8px; }
+.reveal h3 { font-size: 34px; font-weight: 700; }
+.kicker { font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin: 0 0 6px; }
+.lead { font-size: 34px; color: var(--ink2); margin: 6px 0 18px; line-height: 1.3; }
+.reveal p, .reveal li { line-height: 1.32; }
+.reveal ul { margin: 0 0 0 1.1em; display: block; }
+.reveal li { margin: 6px 0; }
+.small { font-size: 26px; } .tiny { font-size: 22px; } .muted { color: var(--ink2); }
+.src { position: absolute; left: 52px; right: 190px; bottom: 12px; font-size: 20px; color: var(--ink2); line-height: 1.25; border-top: 1px solid var(--line); padding-top: 8px; }
+.badge { display: inline-block; font-size: 22px; font-weight: 700; padding: 4px 14px; border-radius: 999px; border: 2px solid var(--ink2); color: var(--ink); background: #fff; margin-right: 10px; }
+.badge.hyp { border-style: dashed; background: var(--warn); }
+.badge.blue { border-color: var(--blue); background: var(--blue-soft); }
+.badge.orange { border-color: var(--orange); background: var(--orange-soft); }
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; box-sizing: border-box; }
+.card h3 { font-size: 30px; margin-bottom: 4px; }
+.card p { margin: 4px 0; font-size: 25px; line-height: 1.28; }
+.card.blue { border-color: var(--blue); background: var(--blue-soft); } .card.orange { border-color: var(--orange); background: var(--orange-soft); }
+.term { font-weight: 700; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 25px; }
+table.tbl th { text-align: left; font-weight: 700; border-bottom: 3px solid var(--ink); padding: 6px 10px; }
+table.tbl td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; line-height: 1.25; }
+table.tbl tr.fragment { transition: opacity .5s, transform .5s; }
+.reveal .fragment.slide-up { transform: translateY(24px); opacity: 0; }
+.reveal .fragment.slide-up.visible { transform: none; opacity: 1; }
+.reveal .fragment.grow-x { transform: scaleX(0); transform-origin: left center; opacity: 1; transition: transform .8s ease; }
+.reveal .fragment.grow-x.visible { transform: scaleX(1); }
+.reveal .fragment.pop { transform: scale(.85); opacity: 0; }
+.reveal .fragment.pop.visible { transform: none; opacity: 1; }
+svg text { font-family: var(--font); fill: var(--ink); }
+svg .t2 { fill: var(--ink2); }
+svg .draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+.reveal .present svg .draw { animation: draw 1.6s ease forwards; }
+.reveal .present svg .draw.d2 { animation-delay: .6s; } .reveal .present svg .draw.d3 { animation-delay: 1.2s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.reveal .present .flow-dot { animation: flow 3.2s linear infinite; }
+@keyframes flow { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(var(--dx, 200px)); opacity: 0; } }
+.eq { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 6px 14px; margin: 8px 0; font-size: 31px; overflow: hidden; }
+.eq .katex { font-size: 1.05em; }
+.stamp { position: absolute; right: 0; top: 4px; font-size: 22px; font-weight: 700; padding: 4px 16px; border: 3px dashed var(--orange); color: var(--ink); background: var(--orange-soft); border-radius: 8px; }
+.funnel { display: flex; align-items: stretch; gap: 10px; }
+.stage { background: var(--blue-soft); border: 2px solid var(--blue); border-radius: 12px; padding: 10px 14px; flex: 1; text-align: center; box-sizing: border-box; }
+.stage b { display: block; font-size: 46px; line-height: 1.1; } .stage span { font-size: 21px; color: var(--ink2); line-height: 1.15; display: block; }
+.stage.desc { background: var(--panel); border-color: var(--ink2); border-style: dashed; }
+.arrow { align-self: center; font-size: 34px; color: var(--ink2); }
+.reveal .controls { color: var(--blue); }
+.reveal .progress { color: var(--blue); }
+.reveal .slide-number { font-size: 22px; color: var(--ink2); background: transparent; }
+@media print { .reveal .fragment { opacity: 1 !important; visibility: visible !important; transform: none !important; } }
+
+.reveal p { margin: 10px 0; }
+svg { max-width: 100%; }
+#s07 .card p, #s12 .card p, #s16 .card p, #s05 .card p.small { font-size: 29px; }
+#s07 .card h3, #s12 .card h3, #s16 .card h3 { font-size: 34px; }
+#s05 .card p.tiny { font-size: 24px; }
+#s11 .eq { font-size: 40px; padding: 10px 18px; margin: 12px 0; }
+#s11 .eq .tiny { font-size: 25px; }
+#s11 .small p { font-size: 29px; margin: 14px 0; }
+#s10 .stage b { font-size: 62px; } #s10 .stage span { font-size: 25px; } #s10 h3 { font-size: 38px; }
+#s15 .card p, #s15 .card li { font-size: 26px !important; } #s15 .card h3 { font-size: 33px; } #s15 .eq { font-size: 27px !important; }
+#s17 .eq { font-size: 33px !important; } #s17 p.small { font-size: 29px; } #s17 h3 { font-size: 36px; } #s17 .card li { font-size: 29px !important; }
+#s16 .eq { font-size: 38px !important; } #s16 p.small { font-size: 28px; }
+#s14 p.small { font-size: 30px; } #s13 p.lead { font-size: 34px; }
+#s18 li { font-size: 31px; } #s18 h3 { font-size: 40px; }
+/* print-pdf layout: give every section the full slide height so the source line sits at the bottom */
+html.print-pdf .reveal .slides .pdf-page > section { height: 1080px !important; min-height: 1080px; }
