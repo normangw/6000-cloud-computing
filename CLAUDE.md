@@ -23,10 +23,10 @@ Results are **associations, not proven causation**. State assumptions whenever a
 ## Hypotheses (owner-approved wording, 2026-11-22; none estimated yet)
 - **H1:** doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch (beta < 0);
   post-launch gradient, equations (1)-(2) in the one-pager; robustness.
-- **H2:** a larger add-on spread is associated with more use of the higher-priced option; descriptive only.
+- **H2:** a larger add-on spread is associated with more use of the higher-priced option; descriptive only (positive: expected direction, not tested).
 - **H3:** high-payment doctors adopt biosimilars more slowly (beta < 0, lower hazard); hazard (5); main specification.
 - **H4:** the Oct 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products; descriptive only
-  because design E was dropped.
+  because design E was dropped (positive: expected direction, not tested).
 
 ## Data
 - Part B by Provider and Service 2013-2024, pulled by API filter on class codes (about 100K rows). Excludes hospital-billed

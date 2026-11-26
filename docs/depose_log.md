@@ -70,16 +70,24 @@ Strongest new attack of the round (the expert's ranking): 1, severity 3. Nothing
 
 Strongest new attack of the round: nothing new of severity 3 or more remains. **Stopping rule met** (both the "no new strong attack" condition and the five-round limit).
 
-### Specification changes written down in rounds 1 to 5
+## Round 6 (restricted to R5-S1, requested by the owner)
 
-See `docs/depose_plan.md`, "Revision history", entries R1-S1 to R1-S9, R2-S1 to R2-S7, R3-S1 to R3-S3, R4-S1 to R4-S3 and R5-S1.
+| # | Attack (analysis; category; severity) | Mitigation | Class | Evidence from existing tables | Spec change |
+|---|---|---|---|---|---|
+| 1 | Gradient placebo rule R5-S1; measurement and inference; 3. Main and placebo exposures are on different scales and have different measurement error (different share paid, different spread), so the main-minus-placebo difference reflects scale and attenuation as much as specificity; nothing says what happens when placebo A and B disagree | Put the main and both placebo exposures on a common scale (ln(1 + dollars) per standard deviation among payees in the class, 2019 baseline) and add an extensive-margin version; report the difference for A and B separately; call the originator-maker association "more negative" only if both intervals lie below zero, "partly" if one does | answered with a limit (the exposures remain different payers; scale is matched, composition is not) | Share of class doctors paid by the originator's maker 0.328 (2019) and mean/median among paid in `11_originator_maker_payments_by_payment_year_20261120.csv`; payer sizes in `05_op_top15_manufacturers_all_years.csv`; tails in `exposure_p99_and_winsor_effect_20261120.csv` | R6-S3 (revises R5-S1; written after the round, not attacked) |
+
+Result of the round: one attack of severity 3 on R5-S1, answered by R6-S3. Nothing else was reviewed.
+
+### Specification changes written down in rounds 1 to 6
+
+See `docs/depose_plan.md`, "Revision history", entries R1-S1 to R1-S9, R2-S1 to R2-S7, R3-S1 to R3-S3, R4-S1 to R4-S3, R5-S1 and R6-S3 (plus owner decisions R6-S1 and R6-S2).
 
 ## Final status of the six analyses
 
 | # | Analysis | Status | Reasons |
 |---|---|---|---|
 | 1 | Discrete-time hazard (H3, main) | **survives with limits** | Kept as the main design (not dropped, no new main design added). Specified in advance: visible-rows risk set with three sensitivities and an interval-based support rule per class, 97.5% intervals (Bonferroni level, m = 2), a parameter budget of 10 events per parameter (17 parameters for bevacizumab oncology), deciles as the confirmed volume control, exposure fixed at 2019, two placebos and a horse race. Limits: only 220 events in bevacizumab oncology (10% above the threshold) and 492 in rituximab, so a small true association will often read "not supported"; doctors below the 11-beneficiary floor cannot be seen adopting; visibility after launch depends on behaviour. |
-| 2 | Welch t-test by specialty | **weak** | Not fully specified: the test choice and reporting format wait for `docs/stats_cheatsheet.md` (placeholder), so it is reported descriptively (means, medians, share with any use, intervals, no p-value). Shares are bounded with masses at 0 and 1, doctors in a practice or state are not independent, and practice identifiers do not exist. Exploratory and supporting only. |
+| 2 | Welch t-test by specialty | **weak** | Specified by the owner on 2026-11-26 as the standard two-sided Welch test with a 95% interval and p-value (R6-S1); the statistics cheatsheet has not yet been supplied. Shares are bounded with masses at 0 and 1, doctors in a practice or state are not independent, and practice identifiers do not exist. Exploratory and supporting only. |
 | 3 | Chi-square of payment quartile against adopter status | **weak** | Fixed window (event by the end of 2022) and a third status "not observed" with extreme bounds, but the bounds will probably be wide (59.8% of bevacizumab and 86.0% of rituximab doctors miss at least one post year), exposure groups are not exchangeable, and the hazard uses the same information more properly. Exploratory and supporting only. |
 | 4 | Post-launch gradient (H1), OLS and fractional logit | **survives with limits** | Robustness only. Specified: baseline 2019 exposure and 3-year average, event-study window k = 0 to 2 as primary, weighted and unweighted with a disagreement rule, a required attrition check, placebos with a coefficient-difference reading rule. Limit: payments cannot be separated from the manufacturer's overall relationship with a practice (see "cannot show"). |
 | 5 | Bonferroni across classes | **survives** | The family is defined: the H3 hazard coefficient in the two core classes (m = 2, level 0.025). Everything else is exploratory, unadjusted and labelled, with a count of all specifications run. |
@@ -100,7 +108,7 @@ No analysis was dropped.
 ## Questions for the owner
 
 1. The details of analyses 2 to 5 were not in the repository; the definitions used here (top quartile among payees against no recorded payment; pooled post-launch share; adopter by the end of 2022; a family of two core classes) are mine and need confirming.
-2. `docs/stats_cheatsheet.md` is still a placeholder. Without it the Welch test, the chi-square and the reporting format cannot be specified.
-3. Whether to keep the stated positive expected sign for H4 in the hypothesis table (owner-approved wording), given that the analysis is descriptive only.
-4. R5-S1 was written after the last review round and has not been attacked.
+2. `docs/stats_cheatsheet.md` is still a placeholder (not yet supplied). The owner chose the standard Welch test with a 95% interval and p-value; the chi-square and the reporting format follow the standard textbook forms until it arrives.
+3. Resolved 2026-11-26: the signs for H2 and H4 are labelled "expected direction, not tested".
+4. R5-S1 was reviewed in round 6 (one attack, severity 3); its revision R6-S3 was written after that round and has not been attacked.
 5. A plan change that touches a confirmed specification was avoided: deciles stay the main volume control, as confirmed on 2026-11-22.
