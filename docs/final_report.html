@@ -4224,6 +4224,62 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </tr>
 </tbody>
 </table>
+<section id="review-by-an-opposing-expert-five-rounds-on-paper-2026-11-26" class="level4">
+<h4 class="anchored" data-anchor-id="review-by-an-opposing-expert-five-rounds-on-paper-2026-11-26">Review by an opposing expert (five rounds, on paper; 2026-11-26)</h4>
+<p>A separate sub agent, given only the plan, these report sections, the log and aggregate tables, played an economist hired by the other side and attacked six planned analyses: (1) the hazard (main, H3), (2) a Welch t-test of top against no-payment groups by specialty, (3) a chi-square of payment quartile against adopter status, (4) the post-launch gradient (H1, robustness) by OLS and fractional logit, (5) Bonferroni across classes, (6) the October 2022 change as descriptive only. Nothing was estimated and no exposure-outcome relationship was looked at; evidence came from existing aggregate tables. Full tables per round, with the evidence and a numbered specification change for each answer, are in <code>docs/depose_log.md</code>; the plan as revised is <code>docs/depose_plan.md</code>. <strong>The specification changes below were written down before any model was run and supersede the control list in the symbol table where they differ</strong> (for example state effects move to sensitivities). Stopping rule: after round 5 the expert found nothing new of severity 3 or more.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strongest attack</th>
+<th>Simplest mitigation (fixed in advance)</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The 11-beneficiary floor and the 50% rule make adoption a volume event; payments track volume (rank correlation 0.197 and 0.226)</td>
+<td>Visible-rows risk set (main) with three sensitivities (censor at the first gap; every gap at risk with no event; a fixed-denominator event); the event also at 25%, 75% and first row; support only if the main 97.5% interval lies below zero and the two same-outcome versions agree, per class</td>
+<td>answered with a limit</td>
+</tr>
+<tr class="even">
+<td>Welch test on a bounded, U-shaped share; practices not independent; window unrecorded</td>
+<td>Outcome, strata and groups fixed; reported descriptively until the owner supplies the statistics cheatsheet; exploratory</td>
+<td>answered with a limit</td>
+</tr>
+<tr class="odd">
+<td>Chi-square: “adopter by 2024” is censored; excluding unobserved doctors removes adopters</td>
+<td>Fixed window (event by the end of 2022); a third status “not observed” with extreme bounds</td>
+<td>answered with a limit</td>
+</tr>
+<tr class="even">
+<td>Gradient: payments proxy volume, specialty and the practice relationship; no pre-period outcome</td>
+<td>2019 baseline and a 3-year average; event study primary window k = 0 to 2; weighted and unweighted with a disagreement rule; required attrition check; two placebos (small unrelated payers, large unrelated payers from 2015-2019 totals) read through the main-minus-placebo difference</td>
+<td>answered with a limit; core unanswerable</td>
+</tr>
+<tr class="odd">
+<td>Bonferroni: the family is undefined</td>
+<td>Family = the H3 coefficient in the two core classes (level 0.025); everything else exploratory, unadjusted, with a count of specifications run</td>
+<td>answered</td>
+</tr>
+<tr class="even">
+<td>October 2022: a class-level picture will be read as a policy effect</td>
+<td>Quarterly ASP ratios by quarter, annual shares with the 2022Q4 boundary and 2019-2021 pre-trends, no break test, no ASP variable merged into a doctor-level outcome</td>
+<td>answered with a limit; core unanswerable</td>
+</tr>
+<tr class="odd">
+<td>Too many parameters for 220 events</td>
+<td>At least 10 events per parameter (17 for bevacizumab oncology); deciles main; state effects, continuous volume and decile-by-time terms to robustness; empty-cell check</td>
+<td>answered with a limit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status of the six analyses after the review.</strong> (1) Hazard: survives with limits (220 events in bevacizumab oncology and 492 in rituximab, so a small true association will often read “not supported”). (2) Welch test: weak, not fully specified and reported descriptively until the cheatsheet exists. (3) Chi-square: weak, exploratory and supporting only. (4) Post-launch gradient: survives with limits, robustness only. (5) Bonferroni: survives. (6) October 2022: survives with limits. No analysis was dropped, and the hazard remains the main design. Open owner questions: the definitions filled in for analyses 2 to 5, the missing cheatsheet, and whether H4 should keep its stated positive sign.</p>
+<p><strong>What this analysis cannot show.</strong> (U1) Practice-level formulary and contract decisions are not in any data set, so the analysis cannot show that payments, rather than purchasing arrangements, are associated with how fast doctors adopt biosimilars. (U2) Originator-maker payments cannot be separated from the manufacturer’s overall relationship with a practice and from targeting of high-volume prescribers, and the outcome is zero before launch, so there is no pre-period to test: the analysis cannot support any causal or “effect of payments” reading, or any claim that an association is specific to the originator’s maker. (U3) The October 2022 change cannot be separated from the uptake trend (annual data, a mixed year, no comparison group), so the analysis cannot show that the change from 6% to 8% shifted use. (U4) Doctors below the Part B floor of 11 beneficiaries cannot be seen adopting, and hospital-billed claims are excluded, so nothing can be said about low-volume or hospital-based prescribers. (U5) Practice identifiers are absent, so doctors in one practice or state are not independent and only doctor- and state-level clustering is possible.</p>
 <p><strong>Feasibility thresholds, pre-committed on 2026-11-22 and written before the counts were computed</strong> (the counts are added below only after this text was committed):</p>
 <ul>
 <li><strong>A is feasible</strong> if at least 500 physicians (after the specialty restriction) have within-doctor-year variation in exposure and in outcome. Counted on physicians only, class-years with <span class="math inline">\(t \ge L_c\)</span>, filter (g) applied to bevacizumab (oncology) and rituximab (oncology and rheumatology) and all physicians in the other classes; “variation” means that in some doctor-year with classes of at least two makers the exposure <span class="math inline">\(E\)</span> (<span class="math inline">\(\ln(1+\$)\)</span> from the maker <span class="math inline">\(m(c)\)</span> at <span class="math inline">\(t-1\)</span>) differs across those classes and the outcome <span class="math inline">\(Y\)</span> differs across them.</li>
@@ -4443,6 +4499,7 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </table>
 <p>The flag status is not fixed at 2022Q4: by 2023Q4 all three infliximab codes are flagged, bevacizumab Q5129 is unflagged in 2023Q4, and filgrastim Q5101 and Q5125 lose the flag in 2024Q4 (Q5101 and Q5125 are AMP-based in 2024Q3). All six non-qualifying codes had units in 2019-2021, so pre-trends are testable for them. At 2022Q3 the limit ratio to the originator is 0.989 to 1.435 for the six non-qualifying codes and 0.268 to 0.931 for the qualifying codes: <strong>qualification separates perfectly on price</strong>, so qualifiers and non-qualifiers have no common support, which is the challenge in the table. The class-level event study stays the descriptive fallback.</p>
 <p><strong>Design chosen after seeing these counts: see the Design choice box at the top of PLANNED MODELS (confirmed by owner 2026-11-22).</strong> Which design looks most feasible by these rules: (B) the hazard of biosimilar adoption is feasible in both core classes (220 and 517 events), (A) is feasible on 541 doctors but thin and driven by the Genentech-Amgen pair and fails the comparable-maturity restriction (246), and (E) is not feasible and is dropped. The design choice is the owner’s.</p>
+</section>
 </section>
 <section id="designs-considered-and-rejected-regression-discontinuity-in-time" class="level3">
 <h3 class="anchored" data-anchor-id="designs-considered-and-rejected-regression-discontinuity-in-time">Designs considered and rejected: regression discontinuity in time</h3>
