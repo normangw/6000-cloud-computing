@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Spark cluster run: Open Payments aggregation on 1, 2 and 3 workers</title>
+<title>Spark cluster progress report</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2182,7 +2182,7 @@ table { font-size: 0.9rem; }
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Spark cluster run: Open Payments aggregation on 1, 2 and 3 workers</h1>
+<h1 class="title">Spark cluster progress report</h1>
 </div>
 
 
@@ -2199,104 +2199,74 @@ table { font-size: 0.9rem; }
 </header>
 
 
-<p><strong>Job.</strong> Open Payments payments by doctor, drug class and year: 117,174,368 rows (2015-2024) read from S3, joined to a manufacturer-role lookup, aggregated, and written back to S3 as 7,205,845 doctor-year rows (1,740,759 distinct doctors). One script (<code>scripts/34_op_aggregation_job.py</code>) ran unchanged on one machine and on a Spark 4.3.0 standalone cluster: master and driver on a t3.large, 1 to 3 t3.large workers (one 2-core, 5 GB executor each), 16 shuffle partitions, 3 runs per configuration. Aggregates only; no doctor-level value appears here.</p>
-<section id="timing" class="level2">
-<h2 class="anchored" data-anchor-id="timing">Timing</h2>
+<section id="what-i-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-did">1. What I did</h2>
+<p>I wrote one Spark job (<code>scripts/34_op_aggregation_job.py</code>) that reads the Open Payments Parquet files from S3 (117,174,368 rows, 2015-2024), joins them to a small manufacturer lookup, adds up payments by doctor, drug class and year, and writes 7,205,845 doctor-year rows (1,740,759 doctors) back to S3. I ran it three times on one t3.large with <code>local[*]</code>, then three times each on a Spark 4.3.0 standalone cluster with 1, 2 and 3 workers (master and driver on the t3.large; the job asked for one 2-core, 5 GB executor per worker).</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Seconds, median (min-max) of 3 runs</th>
-<th style="text-align: right;">local[*]</th>
-<th style="text-align: right;">1 worker</th>
-<th style="text-align: right;">2 workers</th>
-<th style="text-align: right;">3 workers</th>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: right;">End to end, seconds: median (min-max) of 3</th>
+<th style="text-align: right;">Speedup vs local[*]</th>
+<th style="text-align: right;">Speedup vs 1 worker</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">read (scan of 5 columns)</td>
-<td style="text-align: right;">42.7 (42.3-44.2)</td>
-<td style="text-align: right;">39.0 (39.0-59.5)</td>
-<td style="text-align: right;">25.0 (23.5-25.2)</td>
-<td style="text-align: right;">19.9 (19.5-20.3)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">convert + join (derived)</td>
-<td style="text-align: right;">33.2 (32.7-35.9)</td>
-<td style="text-align: right;">33.0 (32.2-34.1)</td>
-<td style="text-align: right;">17.1 (15.3-18.6)</td>
-<td style="text-align: right;">9.2 (9.1-9.6)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">aggregate (derived)</td>
-<td style="text-align: right;">72.9 (72.8-76.1)</td>
-<td style="text-align: right;">64.4 (57.3-67.5)</td>
-<td style="text-align: right;">35.9 (35.0-36.1)</td>
-<td style="text-align: right;">26.0 (25.5-28.2)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">write (derived)</td>
-<td style="text-align: right;">9.5 (7.0-10.7)</td>
-<td style="text-align: right;">9.8 (6.4-12.8)</td>
-<td style="text-align: right;">7.0 (5.6-7.6)</td>
-<td style="text-align: right;">8.9 (4.6-10.4)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>end to end</strong> (the write action = whole pipeline once)</td>
+<td style="text-align: left;">local[*]</td>
 <td style="text-align: right;">159.0 (157.8-163.1)</td>
-<td style="text-align: right;">150.3 (149.3-155.4)</td>
-<td style="text-align: right;">83.7 (82.0-86.1)</td>
-<td style="text-align: right;">64.0 (62.3-65.0)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">session start</td>
-<td style="text-align: right;">16.3 (16.3-16.3)</td>
-<td style="text-align: right;">10.5 (10.4-10.7)</td>
-<td style="text-align: right;">10.7 (10.6-10.7)</td>
-<td style="text-align: right;">10.4 (10.2-11.2)</td>
+<td style="text-align: left;">1 worker</td>
+<td style="text-align: right;">150.3 (149.3-155.4)</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">speedup of end to end vs local[*]</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.06</td>
+<td style="text-align: left;">2 workers</td>
+<td style="text-align: right;">83.7 (82.0-86.1)</td>
 <td style="text-align: right;">1.90</td>
-<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">1.79</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">speedup of end to end vs 1 worker</td>
-<td style="text-align: right;">n/a</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.79</td>
+<td style="text-align: left;">3 workers</td>
+<td style="text-align: right;">64.0 (62.3-65.0)</td>
+<td style="text-align: right;">2.48</td>
 <td style="text-align: right;">2.35</td>
 </tr>
 </tbody>
 </table>
-<p>Stage times are derived: Spark fuses stages, so each stage was timed as a cumulative action and the exclusive time is the difference. The end-to-end row is measured directly. With 1 and 2 workers the surplus workers stayed registered but received no executor (core cap), and were not decommissioned.</p>
+<p>So 2 workers were 1.79x and 3 workers 2.35x faster than 1 worker, below the ideal 2x and 3x; the S3 write stage showed no clear speedup (its range was 6.4-12.8 s on 1 worker, 5.6-7.6 s on 2 and 4.6-10.4 s on 3). The output of all 9 cluster runs matched the local output: same rows, same doctors, and a cell-by-cell check of run 1 per configuration found 0 differing cells in 14 columns and 0 one-sided keys. The 9 cluster runs took 49.0 minutes of script time, about <strong>$0.20</strong> for 3 workers at the $0.0832/hour launch-screen price (not checked against billing; time the workers were up outside the runs was not measured).</p>
 </section>
-<section id="what-scaled-and-what-did-not" class="level2">
-<h2 class="anchored" data-anchor-id="what-scaled-and-what-did-not">What scaled and what did not</h2>
+<section id="what-i-wrestled-with" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-wrestled-with">2. What I wrestled with</h2>
 <ul>
-<li><strong>End to end:</strong> 150.3 s on 1 worker, 83.7 s on 2 (1.79x, ideal 2) and 64.0 s on 3 (2.35x, ideal 3). One worker is about as fast as the one machine (1.06x), as expected for the same 2 cores.</li>
-<li><strong>Scaled best:</strong> aggregate (1.80x on 2, 2.48x on 3) and convert + join (1.93x, 3.60x; the 3-worker value is above the core ratio, so the subtraction is not reliable for this stage).</li>
-<li><strong>Scaled poorly:</strong> read (1.56x, 1.95x; S3 scan) and write (1.41x, 1.11x; the ranges overlap, so no scaling is shown). Session start (about 10 s) is fixed.</li>
-<li><strong>Small effects not isolated:</strong> shipping the 687 MB AWS jar from the driver to each executor on every run (the first 1-worker run read took 59.5 s against a median of 39.0 s; cause not established). The 153-row lookup is broadcast; its cost was not measured separately.</li>
-<li><strong>Not measured:</strong> executor memory and CPU, network volume, shuffle size, and anything about the workers’ own resource use.</li>
+<li><strong>S3 reads from Spark needed three jars</strong> (hadoop-aws, the AWS SDK bundle and an S3 analytics library); the first read failed with a missing class until the third was added.</li>
+<li><strong>Larger instance types were denied</strong> by the lab policy when the owner tried to launch them (owner-reported; I did not see the message), so everything ran on t3.large.</li>
+<li><strong>The AMI snapshot took over 45 minutes and was abandoned</strong> (owner-reported). <strong>No AMI and no setup scripts were used for the workers.</strong> Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code, so I cannot say the worker setup is reproducible.</li>
+<li><strong>Surplus workers were not stopped</strong> for the 1- and 2-worker runs: they stayed registered but got no executor because I capped the total cores.</li>
+<li><strong>One slow first read, unexplained:</strong> the first 1-worker run read took 59.5 s against a median of 39.0 s for the three runs. I do not know why.</li>
 </ul>
 </section>
-<section id="correctness-against-the-local-output" class="level2">
-<h2 class="anchored" data-anchor-id="correctness-against-the-local-output">Correctness against the local output</h2>
-<p>All 9 cluster runs read 117,174,368 rows and wrote 7,205,845 rows for 1,740,759 doctors, the same as the local baseline, with equal row counts for every year and every count and sum within 1e-6 relative. A full cell-by-cell join of run 1 of each configuration against local run 1 (7,205,845 matched keys): 14 columns, 0 differing cells, 0 keys on one side only, largest relative difference in a column sum 2.9e-14. No difference was found.</p>
+<section id="is-it-spark-and-does-it-scale-beyond-ram" class="level2">
+<h2 class="anchored" data-anchor-id="is-it-spark-and-does-it-scale-beyond-ram">3. Is it Spark, and does it scale beyond RAM?</h2>
+<p>It is Spark (PySpark DataFrames, no pandas): the same script runs unchanged with <code>--master local[*]</code> or <code>--master spark://&lt;master&gt;:7077</code>, only the arguments differ, and it reads 117,174,368 rows from S3 in partitions. The one machine has 7.6 GiB of RAM and the driver JVM peaked at about 2.8 GiB in the local runs. What I did not test: a dataset larger than the cluster’s RAM, or any run with more than 3 workers; I did not measure worker memory, CPU or network.</p>
 </section>
-<section id="cost-estimate-from-measured-runtime" class="level2">
-<h2 class="anchored" data-anchor-id="cost-estimate-from-measured-runtime">Cost (estimate from measured runtime)</h2>
-<p>The 9 cluster runs took 49.0 minutes of script time in total. At the t3.large on-demand price shown on the launch screen ($0.0832/hour, not checked against billing), 3 workers for that time cost about <strong>$0.20</strong>. Time the workers were up outside these runs (setup, checks, idle) was not measured; each extra hour of 3 workers is about $0.25. EBS, S3 requests and transfer are not estimated. The master instance is the owner’s existing machine.</p>
+<section id="questions-for-the-instructor-and-tas" class="level2">
+<h2 class="anchored" data-anchor-id="questions-for-the-instructor-and-tas">4. Questions for the instructor and TAs</h2>
+<ol type="1">
+<li>Is a multi-instance cluster required for Milestone 2, or is the single-machine baseline plus code that runs unchanged on a cluster enough?</li>
+<li>Which instance types are allowed in the course lab, and why were larger ones denied (so I can plan the final run)?</li>
+<li>May doctor-level aggregates (a table with one row per doctor and year, no names) stay in our private S3 bucket, if nothing doctor-level is committed or shown in reports?</li>
+</ol>
 </section>
 
 </main>

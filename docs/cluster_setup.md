@@ -1,10 +1,10 @@
 # Cluster setup (Spark standalone, Milestone 2)
 
 Written 2026-11-26. Plan: 1 master (the manager, this machine) plus up to 3 workers, all t3.large (2 vCPU, about 8 GB), us-east-1.
-The owner launches the workers from an image of this machine and starts and terminates every instance. Nothing in this file creates,
+The owner launches, sets up, starts and terminates the workers. Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code. Nothing in this file creates,
 stops or terminates an instance, and nothing changes IAM, security groups or key pairs.
 
-## What is installed (recorded 2026-11-26)
+## What is installed on the manager (this machine; recorded 2026-11-26)
 
 | Item | Value |
 |---|---|
@@ -16,11 +16,10 @@ stops or terminates an instance, and nothing changes IAM, security groups or key
 | Spark config files | none: `conf/` holds only templates. All settings are passed as arguments by the job script (below). |
 | Job script | `/home/ubuntu/6000-cloud-computing/scripts/34_op_aggregation_job.py` |
 | Correctness script | `/home/ubuntu/6000-cloud-computing/scripts/35_compare_runs.py` |
-| Helper scripts | `scripts/cluster_start_master.sh`, `scripts/cluster_start_worker.sh`, `scripts/cluster_stop.sh`, `scripts/cluster_workers_registered.sh` |
+| Helper scripts | `scripts/cluster_start_master.sh`, `scripts/cluster_stop.sh`, `scripts/cluster_workers_registered.sh` (all three run on the master) |
 
-Credentials for S3 come from the instance role only (LabRole through the instance metadata service). No access key is stored anywhere.
-**Each worker must be launched with the same instance profile (LabRole)**, otherwise it cannot read `interim/open_payments/`. Check on a
-worker with `aws sts get-caller-identity` (it should show the LabRole assumed role).
+Credentials for S3 on the manager come from the instance role only (LabRole through the instance metadata service). No access key is stored anywhere.
+The executors on the workers read and wrote S3 successfully in all 9 cluster runs, so the workers had S3 credentials; how they got them was not recorded.
 
 ## Job settings (all in the command line, so the same script runs everywhere)
 
@@ -28,7 +27,7 @@ worker with `aws sts get-caller-identity` (it should show the LabRole assumed ro
 |---|---|
 | Shuffle partitions | 16 (same in every configuration) |
 | Driver | on the master, client mode, 3 GB, ports 40000 (driver) and 40001 (block manager) |
-| Workers | 1 worker per machine, 2 cores, 5 GB (`SPARK_WORKER_CORES=2`, `SPARK_WORKER_MEMORY=5g`) |
+| Workers (as registered in the master UI) | 2 cores and 6.8 GB each; the job asked for one 2-core, 5 GB executor per worker |
 | Executors | `--executor-memory 5g --executor-cores 2` (one executor per worker) |
 | S3 | `s3a://`, region us-east-1, jars given with `--jars` (the driver ships them to the executors) |
 | Output | `s3a://<bucket>/analysis/op_payments_cluster_<run-id>/` (new prefix each run, never overwritten) |
@@ -44,7 +43,7 @@ worker with `aws sts get-caller-identity` (it should show the LabRole assumed ro
 | random high ports | executor and worker block managers | all instances of the cluster |
 
 The simplest security-group rule is one that allows all TCP between the instances of the cluster (a rule whose source is the group itself).
-I do not change security groups; if workers cannot reach 7077 the worker script says so.
+I do not change security groups.
 
 ## Commands
 
@@ -56,12 +55,8 @@ scripts/cluster_start_master.sh              # prints the private IP; master on 
 scripts/cluster_workers_registered.sh        # how many workers have registered
 ```
 
-On each worker (one at a time; the owner runs this on the worker, or I run it over SSH if SSH access is set up):
-
-```bash
-cd ~/6000-cloud-computing
-scripts/cluster_start_worker.sh <master-private-ip>
-```
+Workers: set up and started manually by the owner; the exact steps were not recorded by Claude Code. A worker shows up in the master UI (port 8080,
+or `scripts/cluster_workers_registered.sh`) once it has registered at `spark://<master-private-ip>:7077`.
 
 Run the job (from the master, after the workers are registered; `--workers` is only a label in the results):
 
@@ -81,28 +76,28 @@ echo $! > docs/logs/$RID.pid
 The same script with `--master 'local[*]'` (no `--workers`, `--driver-host` or `--executor-*`) is the single-machine baseline
 (`scripts/34_run_local_baseline.sh`).
 
-Stop (on every machine that runs a daemon; stop a job by its PID, never `pkill -f`):
+Stop the master (stop a job by its PID, never `pkill -f`; the worker daemons stop when the owner terminates the worker instances):
 
 ```bash
 scripts/cluster_stop.sh
 ```
 
-## Files in the image that could hold credentials (listed 2026-11-26; names only, contents not printed)
+## Files on the manager that could hold credentials (listed 2026-11-26; names only, contents not printed; this applies to the manager only, the workers were not audited)
 
 | Path | What it is | Advice |
 |---|---|---|
-| `~/.ssh/github_deploy` (452 B) | private SSH deploy key for the GitHub repository | **a secret**. Not needed on workers. I did not remove it because I still need it to push; delete it on each worker after launch (`rm ~/.ssh/github_deploy`), or tell me to move it out of the image. |
-| `~/.claude.json`, `~/.claude/` (42 MB, includes a `sessions/*.key` file and project transcripts) | Claude Code login state and conversation history | **sensitive** (account identity, transcripts of this project). Not needed on workers; delete on each worker after launch, or tell me if you want them excluded another way. They cannot be removed while this session runs. |
-| `~/.copilot/config.json` and `~/.copilot/logs/` | editor assistant settings and logs | may hold login state; not needed on workers |
+| `~/.ssh/github_deploy` (452 B) | private SSH deploy key for the GitHub repository | **a secret**; left in place because it is needed to push |
+| `~/.claude.json`, `~/.claude/` (42 MB, includes a `sessions/*.key` file and project transcripts) | Claude Code login state and conversation history | **sensitive** (account identity, transcripts of this project); not in the repository |
+| `~/.copilot/config.json` and `~/.copilot/logs/` | editor assistant settings and logs | may hold login state |
 | `~/.aws/config` | contains only `[default]` (no keys, no region line) | no secret |
 | `~/.aws/cli/cache/session.db` | AWS CLI cache: one session id and one host id | no keys (checked column names only); harmless |
-| `~/.ssh/authorized_keys`, `known_hosts`, `config`, `github_deploy.pub` | public keys and host list | not secret; `authorized_keys` is what lets your own key pair log in to the workers |
+| `~/.ssh/authorized_keys`, `known_hosts`, `config`, `github_deploy.pub` | public keys and host list | not secret; `authorized_keys` is what lets your own key pair log in to this machine |
 | `~/.bash_history` | shell history | no line with the words secret, token or password, an AWS access-key prefix or a GitHub-token prefix; one 35-character `rmdir` line contains the word "oauth" (a directory name, no token-like string) |
 | `~/6000-cloud-computing/.git/config` | remote is the SSH address, no token inside | no secret |
 | `~/6000-cloud-computing/env.sh` | local environment variables (paths and memory) | no secret |
 | `~/snowflake.log`, `~/.duckdb`, `~/.local/share/uv/credentials/credentials.toml.lock` | old logs, a database extension folder, an empty lock file | not secrets; the lock file belongs to uv |
-| EC2 instance role credentials | fetched at run time from the metadata service | not on disk, so not in the image |
-| `/etc/ssh/ssh_host_*` | host keys of this machine | Ubuntu cloud-init normally regenerates them at the first boot of a new instance (not checked) |
+| EC2 instance role credentials | fetched at run time from the metadata service | not on disk |
+| `/etc/ssh/ssh_host_*` | host keys of this machine | not secret in the sense of this audit; no action |
 
 A broad content search over the home folder (excluding data, jars, caches and the Spark install) looked for AWS key patterns, private-key
 headers, GitHub tokens, Anthropic key prefixes and the words "oauth" and "accessToken". Per pattern, counts only: AWS access key, AWS secret,
@@ -113,4 +108,4 @@ This search cannot see a secret in an unusual format.
 
 ## Status after the run (2026-11-26)
 
-The master was started with `scripts/cluster_start_master.sh` and stopped with `scripts/cluster_stop.sh`; both worked. The three workers were set up by the owner with the Homework 7 steps (plain Ubuntu, Java 21, the Spark 4.3.0 tarball, `./start-worker.sh <master-ip>:7077`); `scripts/cluster_worker_bootstrap.sh` was written but not used, so it is untested. Note: as of 2026-11-26 20:40 the files `scripts/cluster_worker_bootstrap.sh` and `scripts/cluster_start_worker.sh` are no longer in the folder (not tracked by git; I did not delete them and do not know when they went); the commands in this file do the same work and the table above lists them as originally written. The S3 jars were shipped from the driver with `--jars` (the pre-installed `--local-jars` option was not used). The job ran at 1, 2 and 3 workers with a core cap (`--cores-max`), not by stopping workers. The worker daemons stop when the owner terminates the instances.
+The master was started with `scripts/cluster_start_master.sh` and stopped with `scripts/cluster_stop.sh`; both worked. Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code. The S3 jars were shipped from the driver to the executors with `--jars` in every cluster run. The job ran at 1, 2 and 3 workers with a core cap (`--cores-max`), not by stopping workers. The worker daemons stop when the owner terminates the instances.

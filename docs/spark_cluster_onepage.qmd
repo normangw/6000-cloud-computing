@@ -1,5 +1,5 @@
 ---
-title: "Spark cluster run: Open Payments aggregation on 1, 2 and 3 workers"
+title: "Spark cluster progress report"
 format:
   html:
     embed-resources: true
@@ -21,35 +21,33 @@ format:
           #show heading.where(level: 2): set text(size: 10pt)
 ---
 
-**Job.** Open Payments payments by doctor, drug class and year: 117,174,368 rows (2015-2024) read from S3, joined to a manufacturer-role lookup, aggregated, and written back to S3 as 7,205,845 doctor-year rows (1,740,759 distinct doctors). One script (`scripts/34_op_aggregation_job.py`) ran unchanged on one machine and on a Spark 4.3.0 standalone cluster: master and driver on a t3.large, 1 to 3 t3.large workers (one 2-core, 5 GB executor each), 16 shuffle partitions, 3 runs per configuration. Aggregates only; no doctor-level value appears here.
+## 1. What I did
 
-## Timing
+I wrote one Spark job (`scripts/34_op_aggregation_job.py`) that reads the Open Payments Parquet files from S3 (117,174,368 rows, 2015-2024), joins them to a small manufacturer lookup, adds up payments by doctor, drug class and year, and writes 7,205,845 doctor-year rows (1,740,759 doctors) back to S3. I ran it three times on one t3.large with `local[*]`, then three times each on a Spark 4.3.0 standalone cluster with 1, 2 and 3 workers (master and driver on the t3.large; the job asked for one 2-core, 5 GB executor per worker).
 
-| Seconds, median (min-max) of 3 runs | local[*] | 1 worker | 2 workers | 3 workers |
-|:--|--:|--:|--:|--:|
-| read (scan of 5 columns) | 42.7 (42.3-44.2) | 39.0 (39.0-59.5) | 25.0 (23.5-25.2) | 19.9 (19.5-20.3) |
-| convert + join (derived) | 33.2 (32.7-35.9) | 33.0 (32.2-34.1) | 17.1 (15.3-18.6) | 9.2 (9.1-9.6) |
-| aggregate (derived) | 72.9 (72.8-76.1) | 64.4 (57.3-67.5) | 35.9 (35.0-36.1) | 26.0 (25.5-28.2) |
-| write (derived) | 9.5 (7.0-10.7) | 9.8 (6.4-12.8) | 7.0 (5.6-7.6) | 8.9 (4.6-10.4) |
-| **end to end** (the write action = whole pipeline once) | 159.0 (157.8-163.1) | 150.3 (149.3-155.4) | 83.7 (82.0-86.1) | 64.0 (62.3-65.0) |
-| session start | 16.3 (16.3-16.3) | 10.5 (10.4-10.7) | 10.7 (10.6-10.7) | 10.4 (10.2-11.2) |
-| speedup of end to end vs local[*] | 1.00 | 1.06 | 1.90 | 2.48 |
-| speedup of end to end vs 1 worker | n/a | 1.00 | 1.79 | 2.35 |
+| Configuration | End to end, seconds: median (min-max) of 3 | Speedup vs local[*] | Speedup vs 1 worker |
+|:--|--:|--:|--:|
+| local[*] | 159.0 (157.8-163.1) | 1.00 | n/a |
+| 1 worker | 150.3 (149.3-155.4) | 1.06 | n/a |
+| 2 workers | 83.7 (82.0-86.1) | 1.90 | 1.79 |
+| 3 workers | 64.0 (62.3-65.0) | 2.48 | 2.35 |
 
-Stage times are derived: Spark fuses stages, so each stage was timed as a cumulative action and the exclusive time is the difference. The end-to-end row is measured directly. With 1 and 2 workers the surplus workers stayed registered but received no executor (core cap), and were not decommissioned.
+So 2 workers were 1.79x and 3 workers 2.35x faster than 1 worker, below the ideal 2x and 3x; the S3 write stage showed no clear speedup (its range was 6.4-12.8 s on 1 worker, 5.6-7.6 s on 2 and 4.6-10.4 s on 3). The output of all 9 cluster runs matched the local output: same rows, same doctors, and a cell-by-cell check of run 1 per configuration found 0 differing cells in 14 columns and 0 one-sided keys. The 9 cluster runs took 49.0 minutes of script time, about **$0.20** for 3 workers at the $0.0832/hour launch-screen price (not checked against billing; time the workers were up outside the runs was not measured).
 
-## What scaled and what did not
+## 2. What I wrestled with
 
-- **End to end:** 150.3 s on 1 worker, 83.7 s on 2 (1.79x, ideal 2) and 64.0 s on 3 (2.35x, ideal 3). One worker is about as fast as the one machine (1.06x), as expected for the same 2 cores.
-- **Scaled best:** aggregate (1.80x on 2, 2.48x on 3) and convert + join (1.93x, 3.60x; the 3-worker value is above the core ratio, so the subtraction is not reliable for this stage).
-- **Scaled poorly:** read (1.56x, 1.95x; S3 scan) and write (1.41x, 1.11x; the ranges overlap, so no scaling is shown). Session start (about 10 s) is fixed.
-- **Small effects not isolated:** shipping the 687 MB AWS jar from the driver to each executor on every run (the first 1-worker run read took 59.5 s against a median of 39.0 s; cause not established). The 153-row lookup is broadcast; its cost was not measured separately.
-- **Not measured:** executor memory and CPU, network volume, shuffle size, and anything about the workers' own resource use.
+- **S3 reads from Spark needed three jars** (hadoop-aws, the AWS SDK bundle and an S3 analytics library); the first read failed with a missing class until the third was added.
+- **Larger instance types were denied** by the lab policy when the owner tried to launch them (owner-reported; I did not see the message), so everything ran on t3.large.
+- **The AMI snapshot took over 45 minutes and was abandoned** (owner-reported). **No AMI and no setup scripts were used for the workers.** Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code, so I cannot say the worker setup is reproducible.
+- **Surplus workers were not stopped** for the 1- and 2-worker runs: they stayed registered but got no executor because I capped the total cores.
+- **One slow first read, unexplained:** the first 1-worker run read took 59.5 s against a median of 39.0 s for the three runs. I do not know why.
 
-## Correctness against the local output
+## 3. Is it Spark, and does it scale beyond RAM?
 
-All 9 cluster runs read 117,174,368 rows and wrote 7,205,845 rows for 1,740,759 doctors, the same as the local baseline, with equal row counts for every year and every count and sum within 1e-6 relative. A full cell-by-cell join of run 1 of each configuration against local run 1 (7,205,845 matched keys): 14 columns, 0 differing cells, 0 keys on one side only, largest relative difference in a column sum 2.9e-14. No difference was found.
+It is Spark (PySpark DataFrames, no pandas): the same script runs unchanged with `--master local[*]` or `--master spark://<master>:7077`, only the arguments differ, and it reads 117,174,368 rows from S3 in partitions. The one machine has 7.6 GiB of RAM and the driver JVM peaked at about 2.8 GiB in the local runs. What I did not test: a dataset larger than the cluster's RAM, or any run with more than 3 workers; I did not measure worker memory, CPU or network.
 
-## Cost (estimate from measured runtime)
+## 4. Questions for the instructor and TAs
 
-The 9 cluster runs took 49.0 minutes of script time in total. At the t3.large on-demand price shown on the launch screen ($0.0832/hour, not checked against billing), 3 workers for that time cost about **$0.20**. Time the workers were up outside these runs (setup, checks, idle) was not measured; each extra hour of 3 workers is about $0.25. EBS, S3 requests and transfer are not estimated. The master instance is the owner's existing machine.
+1. Is a multi-instance cluster required for Milestone 2, or is the single-machine baseline plus code that runs unchanged on a cluster enough?
+2. Which instance types are allowed in the course lab, and why were larger ones denied (so I can plan the final run)?
+3. May doctor-level aggregates (a table with one row per doctor and year, no names) stay in our private S3 bucket, if nothing doctor-level is committed or shown in reports?

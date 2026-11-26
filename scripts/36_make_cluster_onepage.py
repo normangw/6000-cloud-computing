@@ -1,58 +1,44 @@
-"""Builds docs/spark_cluster_onepage.qmd from the measured files (outputs/tables/spark_stage_times_*.csv, spark_job_*.json,
-spark_compare_*.csv). Every number in the page is computed here from those files, except the on-demand price, which is the value
-shown on the EC2 launch screen (given by the owner) and is marked as such. Refuses to overwrite an existing page."""
+"""Builds docs/spark_cluster_onepage.qmd (progress-report style) from the measured files (outputs/tables/spark_stage_times_*.csv,
+spark_job_*.json, spark_compare_*.csv). Every number on the page is computed here from those files, except: the on-demand price (shown on
+the EC2 launch screen, given by the owner) and the three items the owner reported (larger instance types denied by the lab policy, the
+AMI snapshot taking over 45 minutes and being abandoned, manual worker setup), which the page marks as owner-reported.
+Refuses to overwrite the page unless --replace is given."""
 import csv, glob, json, statistics as st, sys
 from pathlib import Path
 
 out = Path("docs/spark_cluster_onepage.qmd")
-if out.exists():
-    sys.exit(f"{out} exists; refusing to overwrite")
-CFG = [("local[*], one t3.large (2 vCPU)", "local_final_run"), ("1 worker (2 cores)", "cluster_w1_run"),
-       ("2 workers (4 cores)", "cluster_w2_run"), ("3 workers (6 cores)", "cluster_w3_run")]
+if out.exists() and "--replace" not in sys.argv:
+    sys.exit(f"{out} exists; pass --replace to rewrite it")
+CFG = [("local[*]", "local_final_run"), ("1 worker", "cluster_w1_run"), ("2 workers", "cluster_w2_run"), ("3 workers", "cluster_w3_run")]
 rows = {n: [r for f in sorted(glob.glob(f"outputs/tables/spark_stage_times_{p}*_20261126.csv")) for r in csv.DictReader(open(f))] for n, p in CFG}
 assert all(len({r["run_id"] for r in v}) == 3 for v in rows.values()), "need 3 runs per configuration"
-
-
-def vals(n, stage, col):
-    return [float(r[col]) for r in rows[n] if r["stage"] == stage and r[col] != ""]
-
-
-def cell(n, stage, col):
-    v = vals(n, stage, col); return f"{st.median(v):.1f} ({min(v):.1f}-{max(v):.1f})"
-
-
+vals = lambda n, stage, col: [float(r[col]) for r in rows[n] if r["stage"] == stage and r[col] != ""]  # noqa: E731
 med = lambda n, stage, col: st.median(vals(n, stage, col))  # noqa: E731
+cell = lambda n, stage, col: f"{med(n, stage, col):.1f} ({min(vals(n, stage, col)):.1f}-{max(vals(n, stage, col)):.1f})"  # noqa: E731
 names = [n for n, _ in CFG]
 e2e = {n: med(n, "end_to_end_write_action", "cumulative_s") for n in names}
 loc, w1 = e2e[names[0]], e2e[names[1]]
-tab = ["| Seconds, median (min-max) of 3 runs | " + " | ".join(["local[*]", "1 worker", "2 workers", "3 workers"]) + " |", "|:--|--:|--:|--:|--:|"]
-for lab, stage, col in [("read (scan of 5 columns)", "read", "exclusive_derived_s"), ("convert + join (derived)", "join", "exclusive_derived_s"),
-                        ("aggregate (derived)", "aggregate", "exclusive_derived_s"), ("write (derived)", "write", "exclusive_derived_s"),
-                        ("**end to end** (the write action = whole pipeline once)", "end_to_end_write_action", "cumulative_s"),
-                        ("session start", "session_start", "cumulative_s")]:
-    tab.append(f"| {lab} | " + " | ".join(cell(n, stage, col) for n in names) + " |")
-tab.append("| speedup of end to end vs local[*] | " + " | ".join(f"{loc / e2e[n]:.2f}" for n in names) + " |")
-tab.append("| speedup of end to end vs 1 worker | n/a | " + " | ".join(f"{w1 / e2e[n]:.2f}" for n in names[1:]) + " |")
-bs = {s: [med(n, s, "exclusive_derived_s") for n in names[1:]] for s in ("read", "join", "aggregate", "write")}
-sp = {s: [bs[s][0] / x for x in bs[s]] for s in bs}
-
+tab = ["| Configuration | End to end, seconds: median (min-max) of 3 | Speedup vs local[*] | Speedup vs 1 worker |", "|:--|--:|--:|--:|"]
+for n in names:
+    tab.append(f"| {n} | {cell(n, 'end_to_end_write_action', 'cumulative_s')} | {loc / e2e[n]:.2f} | " + ("n/a" if n in names[:2] else f"{w1 / e2e[n]:.2f}") + " |")
+write_ranges = {n: (min(vals(n, "write", "exclusive_derived_s")), max(vals(n, "write", "exclusive_derived_s"))) for n in names[1:]}
 jobs = [json.load(open(f)) for p in ("cluster_w1_run", "cluster_w2_run", "cluster_w3_run") for f in sorted(glob.glob(f"outputs/tables/spark_job_{p}*_20261126.json"))]
-assert len(jobs) == 9
 ref = json.load(open("outputs/tables/spark_job_local_final_run1_20261126.json"))
-assert all(j["input"]["rows"] == ref["input"]["rows"] and j["output_checks"]["rows"] == ref["output_checks"]["rows"]
-           and j["output_checks"]["distinct_npi"] == ref["output_checks"]["distinct_npi"] for j in jobs)
+local_jobs = [json.load(open(f)) for f in sorted(glob.glob("outputs/tables/spark_job_local_final_run?_20261126.json"))]
+assert len(jobs) == 9 and all(j["input"]["rows"] == ref["input"]["rows"] and j["output_checks"]["rows"] == ref["output_checks"]["rows"]
+                              and j["output_checks"]["distinct_npi"] == ref["output_checks"]["distinct_npi"] for j in jobs)
 tot_s = sum(j["wall_total_s"] for j in jobs)
-cmp_ = []
+cells = 0; one_sided = 0; ncols = 0
 for w in (1, 2, 3):
     d = {r["check"]: float(r["value"]) for r in csv.DictReader(open(f"outputs/tables/spark_compare_local_vs_cluster_w{w}_run1_20261126.csv"))}
-    ds = [k for k in d if k.startswith("diff__")]; cols = sorted({k.split("__", 1)[1] for k in d if k.startswith("sum_a__")})
-    cmp_.append((len(ds), int(sum(d[k] for k in ds)), int(d["keys_only_in_a"] + d["keys_only_in_b"]),
-                 max(abs(d["sum_a__" + c] - d["sum_b__" + c]) / max(1.0, abs(d["sum_a__" + c])) for c in cols), int(d["rows_matched"])))
+    ds = [k for k in d if k.startswith("diff__")]; ncols = len(ds); cells += int(sum(d[k] for k in ds)); one_sided += int(d["keys_only_in_a"] + d["keys_only_in_b"])
 price = 0.0832
 cost = 3 * price * tot_s / 3600
-oc = ref["output_checks"]; inp = ref["input"]
+oc, inp = ref["output_checks"], ref["input"]
+peak_rss = max(j["local_memory"]["peak_child_process_RSS_MB"] for j in local_jobs)
+slow, medr = max(vals(names[1], "read", "exclusive_derived_s")), med(names[1], "read", "exclusive_derived_s")
 txt = f"""---
-title: "Spark cluster run: Open Payments aggregation on 1, 2 and 3 workers"
+title: "Spark cluster progress report"
 format:
   html:
     embed-resources: true
@@ -74,29 +60,31 @@ format:
           #show heading.where(level: 2): set text(size: 10pt)
 ---
 
-**Job.** Open Payments payments by doctor, drug class and year: {inp['rows']:,} rows (2015-2024) read from S3, joined to a manufacturer-role lookup, aggregated, and written back to S3 as {oc['rows']:,} doctor-year rows ({oc['distinct_npi']:,} distinct doctors). One script (`scripts/34_op_aggregation_job.py`) ran unchanged on one machine and on a Spark 4.3.0 standalone cluster: master and driver on a t3.large, 1 to 3 t3.large workers (one 2-core, 5 GB executor each), 16 shuffle partitions, 3 runs per configuration. Aggregates only; no doctor-level value appears here.
+## 1. What I did
 
-## Timing
+I wrote one Spark job (`scripts/34_op_aggregation_job.py`) that reads the Open Payments Parquet files from S3 ({inp['rows']:,} rows, 2015-2024), joins them to a small manufacturer lookup, adds up payments by doctor, drug class and year, and writes {oc['rows']:,} doctor-year rows ({oc['distinct_npi']:,} doctors) back to S3. I ran it three times on one t3.large with `local[*]`, then three times each on a Spark 4.3.0 standalone cluster with 1, 2 and 3 workers (master and driver on the t3.large; the job asked for one 2-core, 5 GB executor per worker).
 
 """ + "\n".join(tab) + f"""
 
-Stage times are derived: Spark fuses stages, so each stage was timed as a cumulative action and the exclusive time is the difference. The end-to-end row is measured directly. With 1 and 2 workers the surplus workers stayed registered but received no executor (core cap), and were not decommissioned.
+So 2 workers were {w1 / e2e[names[2]]:.2f}x and 3 workers {w1 / e2e[names[3]]:.2f}x faster than 1 worker, below the ideal 2x and 3x; the S3 write stage showed no clear speedup (its range was {write_ranges[names[1]][0]:.1f}-{write_ranges[names[1]][1]:.1f} s on 1 worker, {write_ranges[names[2]][0]:.1f}-{write_ranges[names[2]][1]:.1f} s on 2 and {write_ranges[names[3]][0]:.1f}-{write_ranges[names[3]][1]:.1f} s on 3). The output of all 9 cluster runs matched the local output: same rows, same doctors, and a cell-by-cell check of run 1 per configuration found {cells} differing cells in {ncols} columns and {one_sided} one-sided keys. The 9 cluster runs took {tot_s / 60:.1f} minutes of script time, about **${cost:.2f}** for 3 workers at the ${price}/hour launch-screen price (not checked against billing; time the workers were up outside the runs was not measured).
 
-## What scaled and what did not
+## 2. What I wrestled with
 
-- **End to end:** {w1:.1f} s on 1 worker, {e2e[names[2]]:.1f} s on 2 ({w1 / e2e[names[2]]:.2f}x, ideal 2) and {e2e[names[3]]:.1f} s on 3 ({w1 / e2e[names[3]]:.2f}x, ideal 3). One worker is about as fast as the one machine ({loc / w1:.2f}x), as expected for the same 2 cores.
-- **Scaled best:** aggregate ({sp['aggregate'][1]:.2f}x on 2, {sp['aggregate'][2]:.2f}x on 3) and convert + join ({sp['join'][1]:.2f}x, {sp['join'][2]:.2f}x; the 3-worker value is above the core ratio, so the subtraction is not reliable for this stage).
-- **Scaled poorly:** read ({sp['read'][1]:.2f}x, {sp['read'][2]:.2f}x; S3 scan) and write ({sp['write'][1]:.2f}x, {sp['write'][2]:.2f}x; the ranges overlap, so no scaling is shown). Session start (about 10 s) is fixed.
-- **Small effects not isolated:** shipping the 687 MB AWS jar from the driver to each executor on every run (the first 1-worker run read took {max(vals(names[1], 'read', 'exclusive_derived_s')):.1f} s against a median of {med(names[1], 'read', 'exclusive_derived_s'):.1f} s; cause not established). The 153-row lookup is broadcast; its cost was not measured separately.
-- **Not measured:** executor memory and CPU, network volume, shuffle size, and anything about the workers' own resource use.
+- **S3 reads from Spark needed three jars** (hadoop-aws, the AWS SDK bundle and an S3 analytics library); the first read failed with a missing class until the third was added.
+- **Larger instance types were denied** by the lab policy when the owner tried to launch them (owner-reported; I did not see the message), so everything ran on t3.large.
+- **The AMI snapshot took over 45 minutes and was abandoned** (owner-reported). **No AMI and no setup scripts were used for the workers.** Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code, so I cannot say the worker setup is reproducible.
+- **Surplus workers were not stopped** for the 1- and 2-worker runs: they stayed registered but got no executor because I capped the total cores.
+- **One slow first read, unexplained:** the first 1-worker run read took {slow:.1f} s against a median of {medr:.1f} s for the three runs. I do not know why.
 
-## Correctness against the local output
+## 3. Is it Spark, and does it scale beyond RAM?
 
-All 9 cluster runs read {inp['rows']:,} rows and wrote {oc['rows']:,} rows for {oc['distinct_npi']:,} doctors, the same as the local baseline, with equal row counts for every year and every count and sum within 1e-6 relative. A full cell-by-cell join of run 1 of each configuration against local run 1 ({cmp_[0][4]:,} matched keys): {cmp_[0][0]} columns, {cmp_[0][1] + cmp_[1][1] + cmp_[2][1]} differing cells, {cmp_[0][2] + cmp_[1][2] + cmp_[2][2]} keys on one side only, largest relative difference in a column sum {max(c[3] for c in cmp_):.1e}. No difference was found.
+It is Spark (PySpark DataFrames, no pandas): the same script runs unchanged with `--master local[*]` or `--master spark://<master>:7077`, only the arguments differ, and it reads {inp['rows']:,} rows from S3 in partitions. The one machine has 7.6 GiB of RAM and the driver JVM peaked at about {peak_rss / 1024:.1f} GiB in the local runs. What I did not test: a dataset larger than the cluster's RAM, or any run with more than 3 workers; I did not measure worker memory, CPU or network.
 
-## Cost (estimate from measured runtime)
+## 4. Questions for the instructor and TAs
 
-The 9 cluster runs took {tot_s / 60:.1f} minutes of script time in total. At the t3.large on-demand price shown on the launch screen (${price}/hour, not checked against billing), 3 workers for that time cost about **${cost:.2f}**. Time the workers were up outside these runs (setup, checks, idle) was not measured; each extra hour of 3 workers is about ${3 * price:.2f}. EBS, S3 requests and transfer are not estimated. The master instance is the owner's existing machine.
+1. Is a multi-instance cluster required for Milestone 2, or is the single-machine baseline plus code that runs unchanged on a cluster enough?
+2. Which instance types are allowed in the course lab, and why were larger ones denied (so I can plan the final run)?
+3. May doctor-level aggregates (a table with one row per doctor and year, no names) stay in our private S3 bucket, if nothing doctor-level is committed or shown in reports?
 """
 out.write_text(txt)
 print("wrote", out)
