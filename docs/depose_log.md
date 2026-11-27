@@ -115,3 +115,6 @@ No analysis was dropped.
 
 ## Results note, 2026-11-27 (after estimation)
 - Attack 4 (placebo, R5-S1 / R6-S3), result: at the common scale the placebo difference intervals include zero in 7 of 8 hazard comparisons (rituximab any-payment against placebo B is the exception), so the data cannot separate the originator maker's payments from general payment-proneness; the attack stands as a limit (U2) and is not settled in the originator maker's favour. Attack 1 (power): bevacizumab (220 events) gave an interval including 1, consistent with the stated limit that a small true association would often read "not supported". R6-S3 has still not been attacked by the opposing expert.
+
+## Assumption audit note, 2026-11-27 (A7, post hoc rules)
+- Result on the attacks: the main H3 hazard fails at least one pre-declared check in both classes (bevacizumab linearity and calibration, rituximab link function), so the attack that the hazard rests on untested functional-form assumptions is **partly upheld**: neither class remains in the confirmatory family and the earlier "partly supported" label is superseded. The attacks on targeting, who chooses, practice contracts and hospital claims (U1, U2, U4, U5) remain unanswerable by data. The rules are post hoc (declared after A6 diagnostics).
