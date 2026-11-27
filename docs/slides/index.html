@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pharma payments, the ASP add-on and biosimilar choice: project walk-through</title>
+<title>Pharma payments, the ASP add-on and biosimilar choice: final results</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="stylesheet" href="vendor/reveal/reset.css">
 <link rel="stylesheet" href="vendor/reveal/reveal.css">
@@ -12,470 +12,193 @@
 <body>
 <div class="reveal"><div class="slides">
 
-<!-- 1 TITLE -->
+<!-- 1 QUESTION -->
 <section id="s01">
-  <p class="kicker">DSAN 6000 final project · walk-through</p>
-  <h1 style="margin-top:70px">Do pharma payments and the Medicare ASP add-on steer doctors between originator biologics and biosimilars?</h1>
-  <p class="lead" style="margin-top:40px">We ask whether these choices are <b>associated</b> with payments from drug companies to doctors, and with the way Medicare adds a percentage to the price it pays.</p>
-  <p style="margin-top:36px"><span class="badge blue">Associations only</span><span class="badge">Nothing is estimated yet</span><span class="badge">Milestone 1 is descriptive</span></p>
+  <p class="kicker">1 · The question</p>
+  <h2>Are doctors' choices between a brand biologic and its biosimilar associated with drug-company payments and the Medicare add-on?</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card blue fragment slide-up"><h3>Medicare pays ASP + 6%</h3><p>For drugs given in a doctor's office (Medicare Part B), Medicare pays the average sales price plus a 6% add-on.</p></div>
+    <div class="card orange fragment slide-up"><h3>Companies pay doctors</h3><p>Drug makers report their payments to doctors in a public database (Open Payments).</p></div>
+    <div class="card fragment slide-up"><h3>Six drug classes</h3><p>Infliximab, trastuzumab, bevacizumab, rituximab, filgrastim and pegfilgrastim.</p></div>
+  </div>
+  <p class="lead fragment slide-up" style="margin-top:22px"><span class="term">Biosimilar:</span> a later, FDA-approved product that is highly similar to a brand biologic (the originator), usually sold at a lower price.</p>
+  <p class="fragment slide-up"><span class="badge blue">Associations only</span><span class="badge">No causal claim</span></p>
+  <div class="src">Report: Summary and Hypotheses (docs/final_report.qmd). Classes: configs/classes.yaml.</div>
   <aside class="notes">
-    Welcome. This talk walks you through the whole project in about fifteen to eighteen minutes. The question is whether doctors' choices between a brand biologic drug and its cheaper copies, called biosimilars, are associated with two things: payments that drug companies make to doctors, and the percentage Medicare adds on top of a drug's price when it pays the practice. The word to keep in mind is association. We are not claiming that anything causes anything, and so far nothing has been estimated: no coefficients, no p-values. What you will see are definitions, the data, the design choices and why we made them, and the descriptive facts we have.
+    Here is the question in plain words. Some medicines, called biologics, are made from living cells. The first one on the market is the originator, the brand-name product. Later, the FDA approves look-alike products called biosimilars, which usually cost less. Medicare Part B covers drugs that are given in a doctor's office, such as infusions for cancer. Medicare pays the average sales price of the drug, which is called the ASP, plus a six percent add-on. Separately, drug companies pay doctors for things like consulting, meals and travel, and by law they report those payments in a public database called Open Payments. We ask whether a doctor's choice between the brand and the biosimilar is associated with those two things: the payments the doctor received, and the add-on. The word associated is deliberate. We can only see that two things go together in the data. We cannot show that one makes the other happen. We look at six drug classes, each made of one originator and its biosimilars.
   </aside>
 </section>
 
-<!-- 2 GLOSSARY -->
+<!-- 2 DATA -->
 <section id="s02">
-  <p class="kicker">Key terms</p>
-  <h2>Twelve words you need, in plain language</h2>
-  <div class="grid g4" style="margin-top:14px">
-    <div class="card fragment slide-up"><h3>Medicare Part B</h3><p>Medicare's outpatient coverage. It pays for drugs given in a doctor's office, such as infusions.</p></div>
-    <div class="card fragment slide-up"><h3>Biologic</h3><p>A medicine made from living cells, usually given by injection or infusion.</p></div>
-    <div class="card fragment slide-up"><h3>Originator</h3><p>The first, brand-name biologic in a group (for example Avastin).</p></div>
-    <div class="card fragment slide-up"><h3>Biosimilar</h3><p>A later product, highly similar to an originator and FDA-approved, usually sold at a lower price.</p></div>
-    <div class="card fragment slide-up"><h3>Class</h3><p>One originator plus its biosimilars: the set a doctor chooses within.</p></div>
-    <div class="card fragment slide-up"><h3>HCPCS code</h3><p>The billing code Medicare uses for a drug (for example J9035 for Avastin).</p></div>
-    <div class="card fragment slide-up"><h3>NPI</h3><p>National Provider Identifier: a doctor's national ID number. It is the key that links the data sets.</p></div>
-    <div class="card fragment slide-up"><h3>ASP</h3><p>Average sales price: the price per unit that manufacturers report. It is reported by the manufacturer and lagged.</p></div>
-    <div class="card fragment slide-up"><h3>Payment limit</h3><p>The most Medicare pays per billing unit: the ASP plus an add-on.</p></div>
-    <div class="card fragment slide-up"><h3>Add-on</h3><p>The percentage added in the payment limit: 6%, or 8% for qualifying biosimilars after October 2022.</p></div>
-    <div class="card fragment slide-up"><h3>Exposure</h3><p>Here: the dollars a doctor received from the originator's maker in the year before a biosimilar launch.</p></div>
-    <div class="card fragment slide-up"><h3>Hazard</h3><p>The chance that an event (here: a doctor's biosimilar share reaching 50%) happens in a given year, given that it has not happened yet.</p></div>
-  </div>
-  <div class="src">Definitions written for this talk from the project documents (docs/final_report.qmd, CLAUDE.md); HCPCS example from data/analysis/lookup_class_codes.</div>
+  <p class="kicker">2 · Data and joins</p>
+  <h2>Four public data sets, joined by doctor, drug code and paying company</h2>
+  <table class="tbl" style="margin-top:12px">
+    <tr><th>Source</th><th>Size</th><th>How it joins</th></tr>
+    <tr class="fragment"><td>Medicare Part B by Provider and Service, 2013-2024</td><td>99,948 class-code rows; 13,292 doctors</td><td>doctor ID (NPI) and billing code</td></tr>
+    <tr class="fragment"><td>Open Payments general payments, 2015-2024</td><td>117,174,368 rows</td><td>doctor ID: 79.5% (2020) to 89.1% (2015) of class doctors have a payment row</td></tr>
+    <tr class="fragment"><td>ASP payment limits, 2019Q1-2024Q4</td><td>16,363 rows</td><td>billing code: match 100%</td></tr>
+    <tr class="fragment"><td>FDA Purple Book, October 2026</td><td>2,256 rows</td><td>paying company to the originator or biosimilar side</td></tr>
+  </table>
+  <p class="small fragment slide-up" style="margin-top:16px">Only 0.08% of 2024 payment rows name a class drug, so payments are linked by <b>paying company</b>, not by drug. Counts under 11 patients are hidden in Part B.</p>
+  <div class="src">Report: Data processing diagram and number table; Summary (docs/final_report.qmd).</div>
   <aside class="notes">
-    These are the terms we will use. A biologic is a medicine made from living cells. The first one on the market is the originator, and later look-alike products are biosimilars. An originator and its biosimilars form what we call a class. Every drug that Medicare pays for in an office has a billing code, the HCPCS code. Every doctor has a national ID number, the NPI, and that is how we link data sets. Medicare pays the average sales price plus an add-on percentage; the total is the payment limit. Exposure is our word for how much money a doctor received from the originator's maker in the year before a biosimilar launched. Hazard is a statistician's word: the chance an event happens this year, given that it has not happened yet. Click through; each term appears one at a time.
+    This slide shows where the numbers come from and how the pieces fit together. Medicare Part B by Provider and Service tells us, for each doctor, which billing codes they billed and how many units. Every doctor has a national identification number called an NPI, and that number is the key we use to join data sets. Open Payments lists payments from companies to doctors, again with the NPI, so we can join it to the doctor. About eighty to eighty-nine percent of the doctors in our drug classes have at least one payment row in a year; the lowest year is 2020, which was unusual because of the pandemic. The ASP file gives the Medicare payment limit for each billing code each quarter, and it matches our Part B codes one hundred percent. The Purple Book is an FDA list that tells us which company holds the license for each product, and we use it to say whether a paying company is on the originator side or the biosimilar side. One important limit: only about one in a thousand payment rows names a drug in our classes, so we link by the paying company, not the drug. That makes our payment measure coarse. Also, Part B hides counts under eleven patients, so some doctors are invisible in some years.
   </aside>
 </section>
 
-<!-- 3 CLASSES -->
+<!-- 3 DESCRIPTIVE -->
 <section id="s03">
-  <p class="kicker">What a "class" is</p>
-  <h2>One originator plus its biosimilars, each with its own billing code</h2>
-  <svg viewBox="0 0 1840 250" width="100%" style="margin-top:6px">
-    <defs><marker markerUnits="userSpaceOnUse" id="ar" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#5b5f66"/></marker></defs>
-    <rect x="10" y="70" width="420" height="120" rx="14" fill="#e6f0fc" stroke="#257de0" stroke-width="3"/>
-    <text x="30" y="112" font-size="34" font-weight="700">Avastin · J9035</text>
-    <text x="30" y="152" font-size="26">originator · made by Genentech</text>
-    <text x="30" y="182" font-size="22" class="t2">class: bevacizumab</text>
-    <g class="fragment grow-x"><path d="M440,130 L560,130" stroke="#5b5f66" stroke-width="4" marker-end="url(#ar)"/></g>
-    <g class="fragment pop"><rect x="580" y="10" width="300" height="100" rx="12" fill="#fdeee6" stroke="#f47230" stroke-width="3"/><text x="598" y="52" font-size="30" font-weight="700">Mvasi · Q5107</text><text x="598" y="88" font-size="23" class="t2">biosimilar</text></g>
-    <g class="fragment pop"><rect x="900" y="10" width="300" height="100" rx="12" fill="#fdeee6" stroke="#f47230" stroke-width="3"/><text x="918" y="52" font-size="30" font-weight="700">Zirabev · Q5118</text><text x="918" y="88" font-size="23" class="t2">biosimilar</text></g>
-    <g class="fragment pop"><rect x="580" y="135" width="300" height="100" rx="12" fill="#fdeee6" stroke="#f47230" stroke-width="3"/><text x="598" y="177" font-size="30" font-weight="700">Alymsys · Q5126</text><text x="598" y="213" font-size="23" class="t2">biosimilar</text></g>
-    <g class="fragment pop"><rect x="900" y="135" width="300" height="100" rx="12" fill="#fdeee6" stroke="#f47230" stroke-width="3"/><text x="918" y="177" font-size="30" font-weight="700">Vegzelma · Q5129</text><text x="918" y="213" font-size="23" class="t2">biosimilar</text></g>
-    <text x="1250" y="110" font-size="30" font-weight="700">The doctor's choice:</text>
-    <text x="1250" y="150" font-size="28">bill the originator code</text>
-    <text x="1250" y="190" font-size="28">or one of the biosimilar codes</text>
-  </svg>
-  <div class="grid g3" style="margin-top:8px">
-    <div class="card fragment slide-up"><h3>Infliximab · Janssen (Remicade)</h3><p>Autoimmune conditions such as Crohn's disease and rheumatoid arthritis.</p><p><b>2024 biosimilar unit share: 0.065</b></p></div>
-    <div class="card fragment slide-up"><h3>Trastuzumab · Genentech (Herceptin)</h3><p>HER2-positive breast cancer. Only 41 doctors in 2024.</p><p><b>2024 biosimilar unit share: 0.73</b></p></div>
-    <div class="card fragment slide-up"><h3>Bevacizumab · Genentech (Avastin)</h3><p>Several cancers; many ophthalmologists also bill it.</p><p><b>2024 biosimilar unit share: 0.72</b></p></div>
-    <div class="card fragment slide-up"><h3>Rituximab · Genentech (Rituxan)</h3><p>Lymphoma and some autoimmune conditions such as rheumatoid arthritis.</p><p><b>2024 biosimilar unit share: 0.44</b></p></div>
-    <div class="card fragment slide-up"><h3>Filgrastim · Amgen (Neupogen)</h3><p>Raises white-blood-cell counts, for example after chemotherapy.</p><p><b>2024 biosimilar unit share: 0.94</b></p></div>
-    <div class="card fragment slide-up"><h3>Pegfilgrastim · Amgen (Neulasta)</h3><p>Same purpose as filgrastim, as a longer-acting version. Prices are low confidence.</p><p><b>2024 biosimilar unit share: 0.89</b></p></div>
-  </div>
-  <div class="src">Brands, codes and originator makers: data/analysis/lookup_class_codes, lookup_manufacturers_20261120_pb (docs/final_report.qmd). 2024 unit share = biosimilar billing units ÷ all units in the class (outputs/tables/03_class_year_summary.csv; report summary). "What each treats" is a general description, not taken from the report.</div>
-  <aside class="notes">
-    Take bevacizumab as the worked example. The originator is Avastin, made by Genentech, billed with code J9035. Four biosimilars have their own billing codes: Mvasi, Zirabev, Alymsys and Vegzelma. All five codes together are one class, and the doctor's choice is which code to bill. We study six classes. Below are the originator makers and the share of units that were biosimilar in 2024, meaning biosimilar billing units divided by all units in the class. Filgrastim and pegfilgrastim are almost all biosimilar, bevacizumab and trastuzumab are mostly biosimilar, rituximab is under half and infliximab is very low. Note that the treatment descriptions are general descriptions, not something from our report, and that trastuzumab has only forty-one doctors in 2024.
-  </aside>
-</section>
-
-<!-- 4 INDUSTRY PICTURE -->
-<section id="s04">
-  <p class="kicker">Industry picture</p>
-  <h2>How the money flows <span class="badge hyp" style="font-size:24px;vertical-align:middle">all dollar figures are hypothetical</span></h2>
-  <svg viewBox="0 0 1840 330" width="100%" style="margin-top:4px">
-    <defs><marker markerUnits="userSpaceOnUse" id="a4" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#5b5f66"/></marker></defs>
-    <rect x="10" y="20" width="400" height="110" rx="14" fill="#f4f5f7" stroke="#5b5f66" stroke-width="3"/><text x="30" y="68" font-size="34" font-weight="700">Manufacturer</text><text x="30" y="106" font-size="24" class="t2">sells at a negotiated price</text>
-    <rect x="720" y="20" width="400" height="110" rx="14" fill="#f4f5f7" stroke="#5b5f66" stroke-width="3"/><text x="740" y="68" font-size="34" font-weight="700">Practice</text><text x="740" y="106" font-size="24" class="t2">buys the drug and bills</text>
-    <rect x="1430" y="20" width="400" height="110" rx="14" fill="#f4f5f7" stroke="#5b5f66" stroke-width="3"/><text x="1450" y="68" font-size="34" font-weight="700">Medicare Part B</text><text x="1450" y="106" font-size="24" class="t2">pays the payment limit</text>
-    <path class="draw" d="M420,75 L700,75" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a4)"/>
-    <path class="draw d2" d="M1130,60 L1410,60" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a4)"/><text x="1190" y="48" font-size="24" class="t2">bills</text>
-    <path class="draw d3" d="M1410,100 L1130,100" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a4)"/><text x="1150" y="130" font-size="24" class="t2">pays</text>
-    <g class="fragment pop">
-      <rect x="720" y="215" width="400" height="90" rx="14" fill="#e6f0fc" stroke="#257de0" stroke-width="3"/><text x="740" y="253" font-size="30" font-weight="700">Doctor</text><text x="740" y="287" font-size="24" class="t2">chooses the drug</text>
-      <path d="M210,135 L210,260 L700,260" stroke="#257de0" stroke-width="4" fill="none" stroke-dasharray="14 8" marker-end="url(#a4)"/>
-      <text x="230" y="205" font-size="25">payments to doctors:</text><text x="230" y="236" font-size="25">meals, consulting, speaking</text>
-      <text x="230" y="296" font-size="24" class="t2">public in Open Payments</text>
-      <path d="M920,215 L920,140" stroke="#5b5f66" stroke-width="3" fill="none" marker-end="url(#a4)"/>
-    </g>
-  </svg>
-  <table class="tbl" style="margin-top:10px;font-size:31px">
-    <tr><th style="width:36%">Payment limit per unit (hypothetical)</th><th>Arithmetic</th><th style="width:15%">Result</th></tr>
-    <tr class="fragment slide-up"><td>Originator</td><td>ASP $1,000 + 6% of its own ASP ($60)</td><td><b>$1,060</b></td></tr>
-    <tr class="fragment slide-up"><td>Biosimilar, 6% rule</td><td>ASP $700 + 6% of the <i>originator's</i> ASP ($60)</td><td><b>$760</b></td></tr>
-    <tr class="fragment slide-up"><td>Biosimilar after Oct 2022, if it qualifies</td><td>ASP $700 + 8% of the <i>originator's</i> ASP ($80)</td><td><b>$780</b></td></tr>
-  </table>
-  <p class="fragment" style="margin:18px 0 0;font-size:29px">If the practice bought at ASP, its add-on over cost would be $60, $60 and $80 (hypothetical). The 8% add-on lasts five years and applies if the biosimilar's ASP is not above the originator's ASP (CMS Biosimilar FAQ, checked 2026-11-22). <b>Stylized differentiated-product competition</b>: price is set through ASP and discounts, plus non-price competition through payments. It is a framework, not an estimated model.</p>
-  <div class="src">Hypothetical $1,000 / $700 example, payment-limit arithmetic and the add-on rule: docs/final_report.qmd ("How the industry pays for these drugs"; Economic framework, assumption iii). Not findings from the data; the real purchase price is not in the data.</div>
-  <aside class="notes">
-    Here is the industry in one picture. A manufacturer sells the drug to a practice at a negotiated price. The practice gives the drug to the patient and bills Medicare, and Medicare pays up to the payment limit. Separately, manufacturers make payments to doctors such as meals, consulting and speaking fees, and those are public in the Open Payments database. The dollar numbers on this slide are hypothetical, made up to show the arithmetic. If the originator's average sales price is a thousand dollars, Medicare's limit is that plus six percent of its own price, so one thousand sixty. For a biosimilar priced at seven hundred, the add-on is still six percent of the originator's price, so seven sixty. After October 2022 a qualifying biosimilar gets eight percent of the originator's price, so seven eighty. If the practice bought at the average sales price, its dollar add-on is the same for both drugs before 2022 and bigger for the qualifying biosimilar after. Our framing is stylized competition between differentiated products: price competition through ASP and discounts, and non-price competition through payments. It is a way to organize questions, not an estimated model.
-  </aside>
-</section>
-
-<!-- 5 DATA SOURCES -->
-<section id="s05">
-  <p class="kicker">Data sources and how they join</p>
-  <h2>Four public sources, three join keys</h2>
-  <div class="grid g4" style="margin-top:8px">
-    <div class="card fragment slide-up" data-fragment-index="0"><h3>Part B by Provider and Service</h3><p class="tiny">CMS. Medicare fee-for-service claims paid under Part B, by doctor (NPI) and billing code (HCPCS): units, beneficiaries, allowed amount. Counts under 11 beneficiaries are hidden. Hospital-billed claims are excluded, so it is a partial picture.</p><p class="small"><b>99,948 class-code rows<br>13,292 doctors · 2013–2024</b></p></div>
-    <div class="card fragment slide-up"><h3>Open Payments, general payments</h3><p class="tiny">CMS. Public database of payments from drug and device companies to doctors (meals, consulting, speaking fees, travel, royalties): amount, paying company, recipient NPI. Payments are legal disclosures, not evidence of wrongdoing.</p><p class="small"><b>117,174,368 rows<br>2015–2024</b></p></div>
-    <div class="card fragment slide-up"><h3>ASP payment limit files</h3><p class="tiny">CMS, quarterly. Medicare's payment limit per billing code (ASP plus add-on). ASP is manufacturer-reported and lagged.</p><p class="small"><b>16,363 rows<br>24 quarters (2019Q1–2024Q4)</b></p></div>
-    <div class="card fragment slide-up"><h3>FDA Purple Book</h3><p class="tiny">List of licensed biologics: which is the reference product, which are biosimilars, and who holds the license. Used to link a paying company to the originator or biosimilar side.</p><p class="small"><b>2,256 rows<br>October 2026 file</b></p></div>
-  </div>
-  <svg viewBox="0 0 1840 150" width="100%" style="margin-top:6px">
-    <defs><marker markerUnits="userSpaceOnUse" id="a5" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#257de0"/></marker></defs>
-    <g class="fragment pop" data-fragment-index="1"><path d="M150,2 V50 H1138 V2" stroke="#257de0" stroke-width="5" fill="none" marker-end="url(#a5)"/><rect x="540" y="30" width="250" height="40" fill="#fff"/><text x="665" y="60" font-size="30" font-weight="700" text-anchor="middle">HCPCS code</text></g>
-    <g class="fragment pop" data-fragment-index="2"><path d="M290,2 V105 H620 V2" stroke="#257de0" stroke-width="5" fill="none" stroke-dasharray="14 8" marker-end="url(#a5)"/><rect x="390" y="85" width="140" height="40" fill="#fff"/><text x="455" y="115" font-size="30" font-weight="700" text-anchor="middle">NPI</text></g>
-    <g class="fragment pop" data-fragment-index="3"><path d="M760,2 V140 H1597 V2" stroke="#257de0" stroke-width="5" fill="none" marker-end="url(#a5)"/><rect x="1020" y="118" width="340" height="40" fill="#fff"/><text x="1190" y="148" font-size="30" font-weight="700" text-anchor="middle">paying manufacturer</text></g>
-  </svg>
-  <ul style="margin-top:10px;font-size:29px;list-style:none;padding:0">
-    <li class="fragment slide-up" data-fragment-index="1"><b>HCPCS code</b> joins Part B to ASP: 100% of codes and units matched, 2019–2024.</li>
-    <li class="fragment slide-up" data-fragment-index="2"><b>NPI</b> joins Part B to Open Payments: 79.5% to 89.1% of class doctors have a payment row.</li>
-    <li class="fragment slide-up" data-fragment-index="3"><b>Paying manufacturer</b> joins Open Payments to the Purple Book, and so to the class.</li>
-  </ul>
-  <div class="src">Row counts, years and match rates: docs/final_report.qmd (data diagram and Data section); outputs/tables/01_data_inventory.csv, 05_op_summary_by_year.csv, qa_report_asp2022q_20261120.md. Partial-picture and legal-disclosure wording: report skeptic table and disclaimer.</div>
-  <aside class="notes">
-    There are four public sources. Part B by Provider and Service is Medicare's own claims summary: for each doctor and each billing code, how many units and how much was paid. Two limits matter: counts below eleven beneficiaries are hidden, and hospital-billed claims are not included, so it is a partial picture. Open Payments is the public database of payments from drug and device companies to doctors, with amount, paying company and the doctor's NPI. These are legal disclosures, not evidence of wrongdoing. The ASP files give Medicare's payment limit for each code each quarter, and the Purple Book tells us which product is the reference and which are biosimilars, and who holds the license. The three join keys are the billing code, which joins Part B to prices and matched one hundred percent; the NPI, which joins Part B to Open Payments and matched between seventy-nine and eighty-nine percent of class doctors depending on the year; and the paying manufacturer, which links Open Payments through the Purple Book to a class. Row counts and years are on the boxes.
-  </aside>
-</section>
-
-<!-- 6 PIPELINE -->
-<section id="s06">
-  <p class="kicker">Data pipeline</p>
-  <h2>From raw files to analysis tables</h2>
-  <svg viewBox="0 0 1840 360" width="100%" style="margin-top:10px">
-    <defs><marker markerUnits="userSpaceOnUse" id="a6" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#5b5f66"/></marker></defs>
-    <rect x="10" y="40" width="380" height="200" rx="14" fill="#f4f5f7" stroke="#5b5f66" stroke-width="3"/>
-    <text x="30" y="90" font-size="32" font-weight="700">Raw files</text><text x="30" y="132" font-size="25">CSV downloads and API pulls</text><text x="30" y="166" font-size="25">Part B, Open Payments,</text><text x="30" y="200" font-size="25">ASP, Purple Book</text>
-    <path class="draw" d="M400,140 L470,140" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a6)"/>
-    <rect x="480" y="40" width="380" height="200" rx="14" fill="#e6f0fc" stroke="#257de0" stroke-width="3"/>
-    <text x="500" y="90" font-size="32" font-weight="700">Parquet in S3</text><text x="500" y="132" font-size="25">Parquet: a compressed,</text><text x="500" y="166" font-size="25">column-based file format.</text><text x="500" y="200" font-size="25">S3: Amazon's cloud storage.</text>
-    <path class="draw d2" d="M870,140 L940,140" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a6)"/>
-    <rect x="950" y="40" width="380" height="200" rx="14" fill="#fdeee6" stroke="#f47230" stroke-width="3"/>
-    <text x="970" y="90" font-size="32" font-weight="700">Spark joins</text><text x="970" y="132" font-size="25">Spark: a tool that splits a</text><text x="970" y="166" font-size="25">big job across processor</text><text x="970" y="200" font-size="25">cores or machines.</text>
-    <path class="draw d3" d="M1340,140 L1410,140" stroke="#5b5f66" stroke-width="4" fill="none" marker-end="url(#a6)"/>
-    <rect x="1420" y="40" width="410" height="200" rx="14" fill="#f4f5f7" stroke="#5b5f66" stroke-width="3"/>
-    <text x="1440" y="90" font-size="32" font-weight="700">Analysis tables</text><text x="1440" y="132" font-size="25">doctor-class-year table</text><text x="1440" y="166" font-size="25">(97,666 rows, 13,292 doctors)</text><text x="1440" y="200" font-size="25">payments tables, ASP table</text>
-    <g class="flow-dot" style="--dx:80px"><circle cx="400" cy="140" r="9" fill="#257de0"/></g>
-    <g class="flow-dot" style="--dx:80px;animation-delay:.6s"><circle cx="870" cy="140" r="9" fill="#f47230"/></g>
-    <g class="flow-dot" style="--dx:80px;animation-delay:1.2s"><circle cx="1340" cy="140" r="9" fill="#257de0"/></g>
-    <g class="fragment pop"><rect x="480" y="275" width="850" height="70" rx="12" fill="#fff" stroke="#008a17" stroke-width="3"/><text x="505" y="320" font-size="31" font-weight="700">Quality checks: 22 pass, 0 fail · 30 tests pass</text></g>
-  </svg>
-  <p class="small" style="margin-top:10px">Keys are unique, CSV row counts equal Parquet row counts for every year, and every table is written to a new dated folder (existing outputs are never overwritten).</p>
-  <div class="src">Pipeline stages and row counts: docs/final_report.qmd (data processing diagram); QA result: outputs/qa_report_20261120_pb.md and pytest (report, 22 checks pass, 30 tests pass); new-folder rule: CLAUDE.md.</div>
-  <aside class="notes">
-    This is how the data flows. Raw files are downloaded or pulled by API. We convert them to Parquet, which is a compressed, column-based file format that is much faster to read than CSV, and keep them in S3, Amazon's cloud storage. Then Spark, a tool that splits a big job across processor cores or machines, joins the sources. The result is a small set of analysis tables, the main one with one row per doctor, class and year: about ninety-eight thousand rows for thirteen thousand doctors. We run quality checks: twenty-two data checks pass and none fail, and thirty code tests pass. Every table is written to a new dated folder so earlier results are never overwritten.
-  </aside>
-</section>
-
-<!-- 7 SPARK SCALING -->
-<section id="s07">
-  <p class="kicker">Spark scaling (measured)</p>
-  <h2>The same job on one machine and on 1, 2 and 3 workers</h2>
-  <div class="grid" style="grid-template-columns: 1.15fr 1fr; gap:36px">
+  <p class="kicker">3 · What the descriptive data shows</p>
+  <h2>Uptake differs a lot by class, and specialty dominates</h2>
+  <div class="grid g2" style="margin-top:10px">
     <div>
-      <svg viewBox="0 0 1100 640" width="100%" style="margin-top:6px">
-        <text x="0" y="32" font-size="30" class="t2">End-to-end seconds, median of 3 runs (shorter is faster)</text>
-        <line x1="270" y1="60" x2="270" y2="620" stroke="#5b5f66" stroke-width="3"/>
-        <text x="0" y="148" font-size="34">one machine</text><text x="0" y="184" font-size="27" class="t2">local[*]</text>
-        <g class="fragment grow-x"><rect x="272" y="95" width="640" height="110" fill="#5b5f66"/></g><text x="925" y="165" font-size="42" font-weight="700">159.0</text>
-        <text x="0" y="318" font-size="34">1 worker</text>
-        <g class="fragment grow-x"><rect x="272" y="250" width="605" height="110" fill="#257de0"/></g><text x="890" y="320" font-size="42" font-weight="700">150.3</text>
-        <text x="0" y="466" font-size="34">2 workers</text>
-        <g class="fragment grow-x"><rect x="272" y="405" width="337" height="110" fill="#257de0"/></g><text x="622" y="475" font-size="42" font-weight="700">83.7</text>
-        <text x="0" y="613" font-size="34">3 workers</text>
-        <g class="fragment grow-x"><rect x="272" y="560" width="258" height="70" fill="#257de0"/></g><text x="545" y="612" font-size="42" font-weight="700">64.0</text>
-      </svg>
-    </div>
-    <div>
-      <div class="card fragment slide-up"><h3>Speedup vs 1 worker</h3><p><b>1.79×</b> on 2 workers, <b>2.35×</b> on 3 (ideal: 2× and 3×).</p></div>
-      <div class="card fragment slide-up" style="margin-top:12px"><h3>Correctness check</h3><p>Identical output in all runs: 7,205,845 rows, 1,740,759 doctors, and 0 differing cells in a cell-by-cell comparison.</p></div>
-      <div class="card fragment slide-up" style="margin-top:12px"><h3>What did not scale</h3><p>The S3 write (no clear speedup), the S3 read (1.95× on 3 workers) and a fixed start-up of about 10 s.</p></div>
-    </div>
-  </div>
-  <div class="src">Source: docs/scaling_notes.md and docs/spark_cluster_onepage.qmd (outputs/tables/spark_stage_times_*.csv, spark_compare_*.csv). Job: 117,174,368 Open Payments rows read from S3. Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code.</div>
-  <aside class="notes">
-    To check that our code really is Spark and scales, we ran one aggregation job over all one hundred seventeen million Open Payments rows. The same script ran unchanged on one machine and on a small Spark cluster with one, two and three worker machines. The bars show the median end-to-end time of three runs: a hundred fifty-nine seconds on the one machine, about the same on one worker, eighty-four seconds on two workers and sixty-four on three. So two workers are about one point eight times faster than one, and three workers about two point three five times faster, a bit below the ideal. The output was identical across all runs: same row counts, same number of doctors, and no differing cell in a cell-by-cell check. Some steps did not scale: writing to S3, reading from S3, and the fixed start-up time. The workers were set up manually, and the exact steps were not recorded, so I cannot claim the cluster setup is reproducible.
-  </aside>
-</section>
-
-<!-- 8 ASSUMPTIONS 1 -->
-<section id="s08">
-  <p class="kicker">Assumptions and choices, part 1</p>
-  <h2>Who and what is in the sample</h2>
-  <table class="tbl" style="margin-top:8px;font-size:27px">
-    <tr><th style="width:21%">Choice</th><th style="width:31%">Why</th><th style="width:27%">What could go wrong</th><th style="width:21%">Decided · source</th></tr>
-    <tr class="fragment slide-up"><td><b>Physicians only</b> (nurse practitioners, physician assistants, clinical nurse specialists analysed separately; optometry kept)</td><td>These clinicians became Open Payments recipients only from program year 2021, so a $0 before then means "not reported", not "no payment". The Open Payments glossary counts optometry as a physician.</td><td>The all-clinician run becomes a sensitivity check.</td><td>2026-11-20 · report, log</td></tr>
-    <tr class="fragment slide-up"><td><b>Individual providers only</b> in Part B</td><td>Organizations are excluded by filter; the reason is not recorded in the report.</td><td>Organization billing is outside the picture.</td><td>date not recorded · CLAUDE.md</td></tr>
-    <tr class="fragment slide-up"><td><b>Core classes:</b> bevacizumab and rituximab (trastuzumab for reference)</td><td>Both have four years before launch with exposure (2016–2019) and enough doctors. Trastuzumab also has four but only 41 doctors in 2024; infliximab, pegfilgrastim and filgrastim have 2, 2 and 0 such years.</td><td>Chosen after seeing the launch and exposure tables.</td><td>2026-11-20 · report, log</td></tr>
-    <tr class="fragment slide-up"><td><b>Oncology only</b> for the main hazard; rituximab rheumatology descriptive only</td><td>Specialty dominates adoption: bevacizumab ophthalmology has a 0.000 biosimilar share.</td><td>Narrows the sample; rheumatology has only 25 events.</td><td>2026-11-22 · owner, report</td></tr>
-    <tr class="fragment slide-up"><td><b>At risk:</b> billed the originator the year before launch</td><td>Only doctors who used the originator can switch to a biosimilar.</td><td>First biosimilar rows sit at the hidden-count floor, so event timing tracks volume.</td><td>2026-11-22 · owner, report</td></tr>
-    <tr class="fragment slide-up"><td><b>Launch year L</b> = first year with at least 11 doctors billing a biosimilar</td><td>Part B hides counts under 11, so the true launch date cannot be seen.</td><td>Not the FDA licensure or market launch date.</td><td>first recorded 2026-11-20 · log, report</td></tr>
-  </table>
-  <div class="src">Source: docs/final_report.qmd (Sample sections, Specialty findings, Design choice box, Changes from the proposal) and docs/eda_log.md entries of 2026-11-20 and 2026-11-22; "individual providers only": CLAUDE.md filters.</div>
-  <aside class="notes">
-    These are choices we made about who is in the sample, each with a reason, a risk and a date. We use physicians only because nurse practitioners, physician assistants and clinical nurse specialists only became Open Payments recipients in program year 2021, so a zero before that is missing information, not no payment. We keep individual providers in Part B; I do not have a recorded reason or decision date for that filter, and I flag that. Our core classes are bevacizumab and rituximab because they have four years before launch where we can see exposure and enough doctors; trastuzumab also has four years but only forty-one doctors, and the other three classes have two, two and zero such years. We chose them after looking at those tables, which is a risk we state. For the main analysis we restrict to oncology doctors because specialty dominates adoption: ophthalmologists essentially never use the bevacizumab biosimilar in our data. Rheumatology for rituximab has only twenty-five events and stays descriptive. At risk means billed the originator the year before launch. And launch year is the first year at least eleven doctors billed a biosimilar, because Part B hides smaller counts.
-  </aside>
-</section>
-
-<!-- 9 ASSUMPTIONS 2 -->
-<section id="s09">
-  <p class="kicker">Assumptions and choices, part 2</p>
-  <h2>How the variables are built</h2>
-  <table class="tbl" style="margin-top:8px;font-size:27.5px">
-    <tr><th style="width:17%">Item</th><th style="width:55%">Choice</th><th style="width:28%">Decided · source</th></tr>
-    <tr class="fragment slide-up"><td><b>Exposure</b></td><td>ln(1 + dollars) from the originator's maker in the year before launch. Measured at manufacturer level because only 0.08% of 2024 payment rows name a class drug. No payment row is coded $0, meaning "no recorded payment". Purple Book roles are time-invariant; commercial partners are flagged and kept for a sensitivity run.</td><td>equation 2026-11-22; roles and partners 2026-11-18 · report, log</td></tr>
-    <tr class="fragment slide-up"><td><b>Outcome</b></td><td>Unit-weighted biosimilar share of class units. The hazard event is the share reaching 50% of class units.</td><td>event 2026-11-22 · owner, report</td></tr>
-    <tr class="fragment slide-up"><td><b>ASP as cost</b></td><td>ASP proxies the practice's acquisition cost, because the real purchase price is not in the data. The add-on is inferred as limit × 6/106.</td><td>report assumption (i); date not recorded as a decision</td></tr>
-    <tr class="fragment slide-up"><td><b>8% rule</b></td><td>A biosimilar qualifies if its ASP is not more than the reference ASP, from Oct 1, 2022, for five years.</td><td>CMS Biosimilar FAQ, checked 2026-11-22 (owner)</td></tr>
-    <tr class="fragment slide-up"><td><b>Years</b></td><td>Part B 2013–2024; Open Payments 2015–2024 (2014 has no NPI, 2013 not requested); ASP 2019Q1–2024Q4; outcome years 2016–2024. The 2020 Open Payments file has a COVID-shaped dip (April at 22% of the 2019/2021 average).</td><td>2026-11-20 · log, report</td></tr>
-    <tr class="fragment slide-up"><td><b>Reading</b></td><td><b>Association only. Nothing is estimated yet.</b></td><td>CLAUDE.md</td></tr>
-  </table>
-  <div class="src">Source: docs/final_report.qmd (Economic framework assumptions i–iii, Data, Equation symbol table, Design choice box); docs/eda_log.md (2026-11-18 time-invariant roles; 2026-11-20 no-payment coding and years); CLAUDE.md (add-on spread, 0.08%).</div>
-  <aside class="notes">
-    Next, how the variables are built. Exposure is the log of one plus the dollars a doctor received from the originator's maker in the year before launch. We measure it at the manufacturer level because only point zero eight percent of payment rows name one of our drugs, so we cannot see payments for a specific drug. A doctor with no payment record is coded zero, which means no recorded payment. The company roles come from the Purple Book as it stands today and are the same in every year, and commercial partners are kept apart for a sensitivity run. The outcome is the share of the class's billing units that were biosimilar, and the event in the hazard is that share reaching fifty percent. We assume the average sales price stands in for what the practice actually paid, since the real price is not in the data. The eight percent rule is from the CMS biosimilar FAQ, checked on 22 November: the biosimilar's price must not exceed the reference price, and the add-on lasts five years. Years differ by source, and 2020 Open Payments has a COVID-shaped dip. Finally, everything is association, and nothing is estimated.
-  </aside>
-</section>
-
-<!-- 10 FUNNEL -->
-<section id="s10">
-  <p class="kicker">Sample funnel</p>
-  <h2>From class doctors to events</h2>
-  <p class="lead" style="margin-bottom:10px">Doctor counts at each step of the sample definition (counts, not model output)</p>
-  <h3 style="margin-top:6px">Bevacizumab</h3>
-  <div class="funnel" style="margin-top:6px">
-    <div class="stage fragment slide-up"><b>4,886</b><span>class doctors</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>4,853</b><span>physicians</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>643</b><span>oncology (hematology-oncology + medical oncology)</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>387</b><span>at risk (billed the originator in the year before launch)</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up" style="background:#fdeee6;border-color:#f47230"><b>220</b><span>events (share reaches 50%)</span></div>
-  </div>
-  <h3 style="margin-top:22px">Rituximab</h3>
-  <div class="funnel" style="margin-top:6px">
-    <div class="stage fragment slide-up"><b>3,297</b><span>class doctors</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>3,205</b><span>physicians</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>1,109</b><span>oncology (hematology-oncology + medical oncology)</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up"><b>982</b><span>at risk (oncology)</span></div><div class="arrow">→</div>
-    <div class="stage fragment slide-up" style="background:#fdeee6;border-color:#f47230"><b>492</b><span>events (oncology)</span></div>
-  </div>
-  <div class="funnel" style="margin-top:10px">
-    <div class="stage desc fragment slide-up" style="flex:5.4;text-align:left"><span style="display:inline;font-size:30px;color:#191919"><b style="display:inline;font-size:34px">Rheumatology branch, descriptive only:</b> 554 doctors → 367 at risk → 25 events (too few events for the main analysis).</span></div>
-  </div>
-  <p class="small fragment" style="margin-top:10px">Each stage comes from a different table, so read it as a funnel of sample definitions, not a strict subset chain. The report's feasibility count for rituximab with both strata is 1,349 at risk and 517 events.</p>
-  <div class="src">Source: outputs/tables/sample_filters_20261120.csv (4,886; 4,853; 3,297; 3,205), sample_filters_efg_20261120.csv (643; 1,109; 554), feasibility_B_20261120.csv (387; 220; 982; 492; 367; 25; 1,349; 517); docs/final_report.qmd (Sample and feasibility sections).</div>
-  <aside class="notes">
-    This funnel shows how many doctors survive each step. For bevacizumab we start with 4,886 doctors who billed any code in the class, 4,853 of them physicians, 643 in oncology, 387 who billed the originator in the year before launch and so are at risk, and 220 of them reached the event, a biosimilar share of fifty percent. For rituximab it is 3,297, then 3,205 physicians, then 1,109 in oncology, 982 at risk and 492 events. Rheumatology for rituximab is shown as a grey descriptive branch: 554 doctors, 367 at risk and only 25 events, so it is not part of the main analysis. One caution: each box comes from a different table, so the chain is a funnel of definitions and not a strict nesting. The report's earlier feasibility count that included both rituximab strata was 1,349 at risk and 517 events.
-  </aside>
-</section>
-
-<!-- 11 ECONOMIC FRAMEWORK -->
-<section id="s11">
-  <p class="kicker">Economic framework</p>
-  <h2>A stylized practice and manufacturer problem <span class="badge hyp" style="font-size:22px;vertical-align:middle">stylized, not estimated</span></h2>
-  <div class="grid" style="grid-template-columns: 1.35fr 1fr; gap:30px; margin-top:6px">
-    <div>
-      <div class="eq fragment slide-up">\( m_{ij} = L_j - c_{ij} \)</div>
-      <div class="eq fragment slide-up" style="font-size:33px">\( L_o = (1+\tau)\,\mathrm{ASP}_o,\quad L_b = \mathrm{ASP}_b + \tau_b\,\mathrm{ASP}_o,\quad c_{ij} = \mathrm{ASP}_j\,(1-d_{ij}) \)<br><span class="tiny">\(\tau = 0.06\); \(\tau_b = 0.06\), or 0.08 after Oct 2022 if the biosimilar qualifies</span></div>
-      <div class="eq fragment slide-up">\( u_{ij} = (1-0.2\,\delta)\,m_{ij} + \theta\,T_{i,m(j)} + \psi_{ij} + \varepsilon_{ij} \)</div>
-      <div class="eq fragment slide-up">\( \max_{p,\,T}\ \Pi_o = (p - mc)\,Q_o(p, T; p_b) - \sum_i T_i \)</div>
+      <table class="tbl fragment">
+        <tr><th>Class</th><th>2024 biosimilar unit share</th></tr>
+        <tr><td>filgrastim</td><td>0.94</td></tr><tr><td>pegfilgrastim</td><td>0.89</td></tr><tr><td>trastuzumab</td><td>0.73</td></tr>
+        <tr><td>bevacizumab</td><td>0.72</td></tr><tr><td>rituximab</td><td>0.44</td></tr><tr><td>infliximab</td><td>0.065</td></tr>
+      </table>
     </div>
     <div class="small">
-      <p class="fragment slide-up"><b>Practice i, product j</b> (o = originator, b = biosimilar).</p>
-      <p class="fragment slide-up"><b>m</b>: margin per unit = payment limit L minus acquisition cost c. <b>d</b>: the practice's discount below the average price (not observed).</p>
-      <p class="fragment slide-up"><b>u</b>: how attractive a product is to the practice. <b>δ</b>: share of the 20% coinsurance not collected (not observed). <b>T</b>: payments from the product's maker. <b>θ</b>: value placed on a payment dollar. <b>ψ</b>: clinical judgment and habit. <b>ε</b>: unexplained noise.</p>
-      <p class="fragment slide-up"><b>Manufacturer</b>: picks the price p and payments T to maximize profit: margin (p − mc) times quantity Q, minus the payments it makes.</p>
+      <p class="fragment slide-up"><b>Payments fell before entry:</b> the share of class doctors with a prior-year originator-side payment fell from 2016 to 2020 in every class (rituximab 0.734 to 0.575).</p>
+      <p class="fragment slide-up"><b>Price per unit fell:</b> the originator's allowed amount per unit fell after biosimilar entry in five of six classes; the bevacizumab biosimilar limit relative to the originator fell from 0.86 in 2019Q4 to 0.49 in 2022Q4.</p>
+      <p class="fragment slide-up"><b>Specialty dominates:</b> in 2024 bevacizumab doctors are 85.9% ophthalmology (biosimilar share 0.000) while hematology-oncology is at 0.979.</p>
     </div>
   </div>
-  <div class="src">Source: docs/final_report.qmd, "Stylized profit function (STYLIZED, NOT ESTIMATED)" (equations, symbol table, assumption iii); add-on rates: CMS Biosimilar FAQ as recorded in the report (checked 2026-11-22).</div>
+  <div class="src">Report: Summary and "What the new years show (descriptive)" (docs/final_report.qmd). Descriptive only: no test.</div>
   <aside class="notes">
-    This is a stylized model, a way to organize thinking, not something we estimate. A practice earns a margin on each unit: the payment limit Medicare allows minus what the practice paid. The limits come from the add-on rules: the originator's limit is its price plus six percent, the biosimilar's is its own price plus six percent of the originator's price, or eight percent after October 2022 if it qualifies. The practice's attraction to a product, u, combines the margin, adjusted for coinsurance it may not collect, the value it places on payments from the maker, its clinical judgment and habit, and noise. The manufacturer chooses its price and its payments to maximize profit, which is the margin times the quantity sold, minus what it spends on payments. The point is that a falling biosimilar price does not reduce the practice's dollar add-on under the cost assumption, and that payments could matter for choice. All of this is labelled not estimated.
+    Before any model, we looked at the raw pattern. The table shows the biosimilar share of units in 2024, meaning the fraction of all units billed in that class that were a biosimilar instead of the brand. Filgrastim is at ninety-four percent, while infliximab is at about six and a half percent, so uptake differs enormously by class. Second, payments from the originator's company to doctors were becoming less common before the biosimilars arrived; for rituximab the share of doctors with a payment fell from about seventy-three percent to about fifty-eight percent. Third, the price Medicare pays per unit fell after biosimilars entered, in five of six classes. The biosimilar payment limit compared with the originator's limit, a ratio, fell for bevacizumab from 0.86 to 0.49. Fourth, and important: specialty matters most. In bevacizumab, most doctors are eye doctors, and they used essentially no biosimilar, while cancer specialists were near ninety-eight percent. That is why every model has to account for specialty. None of this slide is a test; it only describes the data.
   </aside>
 </section>
 
-<!-- 12 DATA SO FAR -->
-<section id="s12">
-  <p class="kicker">What the data show so far (descriptive)</p>
-  <h2>Uptake, payments and specialty</h2>
-  <div class="grid" style="grid-template-columns: 1.1fr 1fr; gap:28px; margin-top:4px">
-    <div class="fragment pop"><img src="img/03_biosimilar_share_by_class_year.png" alt="Biosimilar share of class units by year, six classes, 2016 to 2024" style="width:100%;border:2px solid #d6d9df;border-radius:10px"><p class="tiny" style="margin:2px 0">Dashed line: the October 2022 add-on change. Pegfilgrastim prices are low confidence.</p></div>
-    <div>
-      <div class="card fragment slide-up"><h3>Uptake differs a lot by class</h3><p>2024 biosimilar unit share: filgrastim 0.94, pegfilgrastim 0.89, trastuzumab 0.73, bevacizumab 0.72, rituximab 0.44, infliximab 0.065.</p></div>
-      <div class="card fragment slide-up" style="margin-top:10px"><h3>Payments fell before biosimilars entered</h3><p>The share of class doctors with a prior-year originator-side payment fell from 2016 to 2020 in every class (rituximab 0.734 to 0.575). 2020 is COVID-shaped.</p></div>
-      <div class="card fragment slide-up" style="margin-top:10px"><h3>Specialty is the dominant pattern</h3><p>2024 bevacizumab: ophthalmology is 85.9% of doctors with a biosimilar share of 0.000; hematology-oncology is at 0.979. Rituximab rheumatology 0.080 vs hematology-oncology 0.834.</p></div>
-      <div class="card fragment slide-up" style="margin-top:10px"><h3>No consistent direction</h3><p>Comparing top and bottom payment groups gives no consistent sign across classes or years: not evidence for or against H3.</p></div>
-    </div>
-  </div>
-  <div class="src">Source: docs/final_report.qmd (Summary and What the new years show); outputs/figures/03_biosimilar_share_by_class_year.png from outputs/tables/03_class_year_summary.csv; specialty table from doctor_class_year_20261120_pb (report). Descriptive only; nothing estimated.</div>
-  <aside class="notes">
-    These are the descriptive facts so far, and they are only descriptions. The chart shows the biosimilar share of units by class and year. Uptake differs a lot: filgrastim is almost entirely biosimilar, infliximab barely. A second fact: the share of class doctors who received a payment from the originator's side in the prior year fell between 2016 and 2020 in every class, for example from point seven three four to point five seven five in rituximab. That is before most biosimilars entered, which matters for the design later, and 2020 itself is distorted by COVID. Third, specialty is the dominant pattern. In bevacizumab, eighty-six percent of doctors are ophthalmologists and their biosimilar share is zero, while hematology-oncology is at point nine seven nine. Last, when we compare the top and bottom payment groups inside each class we see no consistent direction, which is not evidence for or against our main hypothesis.
-  </aside>
-</section>
-
-<!-- 13 HYPOTHESES -->
-<section id="s13">
-  <p class="kicker">Hypotheses</p>
-  <h2>Four hypotheses, one main specification</h2>
-  <table class="tbl" style="margin-top:10px;font-size:29px">
-    <tr><th style="width:5%">H</th><th style="width:33%">Wording</th><th style="width:17%">Outcome</th><th style="width:11%">Expected sign</th><th>Status</th></tr>
-    <tr class="fragment slide-up"><td><b>H1</b></td><td>Doctors with higher prior-year originator-maker payments have a lower biosimilar share after launch</td><td>biosimilar share after launch</td><td>β &lt; 0</td><td>post-launch gradient; robustness; not estimated</td></tr>
-    <tr class="fragment slide-up"><td><b>H2</b></td><td>A larger add-on spread is associated with more use of the higher-priced option</td><td>use of the higher-priced option</td><td>positive (expected direction, not tested)</td><td><b>descriptive only</b>; not estimated</td></tr>
-    <tr class="fragment slide-up" style="background:#e6f0fc"><td><b>H3</b></td><td>High-payment doctors adopt biosimilars more slowly</td><td>speed of biosimilar adoption (hazard)</td><td>β &lt; 0, lower hazard</td><td><b>main specification</b> (confirmed by owner 2026-11-22); not estimated</td></tr>
-    <tr class="fragment slide-up"><td><b>H4</b></td><td>The October 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products</td><td>biosimilar use for qualifying products</td><td>positive (expected direction, not tested)</td><td><b>descriptive only</b>, because design E was dropped; not estimated</td></tr>
+<!-- 4 DESIGN -->
+<section id="s04">
+  <p class="kicker">4 · The design and the plan frozen before results</p>
+  <h2>The main design: how fast does a doctor switch?</h2>
+  <p class="small" style="margin-top:6px">A <b>hazard model</b> asks, each year, whether a doctor who has not yet switched reaches a 50% biosimilar share. Oncology physicians who billed the originator in 2019; exposure = originator maker's 2019 payments to the doctor. The plan was frozen on 2026-11-26, before any model was run. <b>108 specifications were run and counted.</b></p>
+  <table class="tbl" style="margin-top:8px; font-size:24px">
+    <tr><th style="width:26%">Amendment (all dated 2026-11-27)</th><th>What it says</th></tr>
+    <tr class="fragment"><td>A1</td><td>also run the 30% and 70% thresholds</td></tr>
+    <tr class="fragment"><td>A2</td><td>report the hazard with and without state indicators</td></tr>
+    <tr class="fragment"><td>A3</td><td>software: estimate in R</td></tr>
+    <tr class="fragment"><td>A4</td><td>fill gaps (18 parameters, placebo controls, extra data extract)</td></tr>
+    <tr class="fragment"><td>A5</td><td>after seeing a result: rescale weights so one model converges</td></tr>
+    <tr class="fragment"><td>A6</td><td>diagnostics only, no model changed</td></tr>
+    <tr class="fragment"><td>A7</td><td>assumption audit rules, written after the diagnostics (post hoc)</td></tr>
   </table>
-  <p class="lead fragment" style="margin-top:22px">β is the sign we expect for how exposure relates to the outcome. <b>No hypothesis has been estimated</b>; these are expectations, not results.</p>
-  <div class="src">Source: docs/final_report.qmd, Hypotheses table (owner-approved wording, 2026-11-22); CLAUDE.md (H3 and design choice).</div>
+  <div class="src">Report: Results, Assumption audit; docs/spec_freeze_20261126.md (A1-A7).</div>
   <aside class="notes">
-    These are our four hypotheses as worded in the report. H1 says doctors with higher prior-year payments from the originator's maker have a lower biosimilar share after launch; the expected sign is negative and it is a robustness analysis. H3 is the main one: high-payment doctors adopt biosimilars more slowly, which we test with a hazard model, again with an expected negative sign for the payment variable and a lower hazard. H2 and H4 are about the add-on: a larger add-on spread associated with more use of the higher-priced option, and the October 2022 change from six to eight percent associated with more biosimilar use for qualifying products. Both are descriptive only, because the only design that could say more about the add-on, a product-level comparison, failed its feasibility test and was dropped. The signs are expectations, not results. Nothing has been estimated.
+    The main design is called a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The hazard is simply the chance of that happening in a given year, given it has not happened yet. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment. The table lists seven amendments, all on November 27. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. In total we ran and counted one hundred and eight specifications, so the reader can see how many things were tried.
   </aside>
 </section>
 
-<!-- 14 TIMELINE -->
-<section id="s14">
-  <p class="kicker">Timeline of launches</p>
-  <h2>When biosimilars entered, and what we can see before and after</h2>
-  <svg viewBox="0 0 1900 600" width="100%" style="margin-top:6px">
-    <g font-size="24" class="t2">
-      <text x="150" y="40" text-anchor="middle">2013</text><text x="300" y="40" text-anchor="middle">2014</text><text x="450" y="40" text-anchor="middle">2015</text><text x="600" y="40" text-anchor="middle">2016</text><text x="750" y="40" text-anchor="middle">2017</text><text x="900" y="40" text-anchor="middle">2018</text><text x="1050" y="40" text-anchor="middle">2019</text><text x="1200" y="40" text-anchor="middle">2020</text><text x="1350" y="40" text-anchor="middle">2021</text><text x="1500" y="40" text-anchor="middle">2022</text><text x="1650" y="40" text-anchor="middle">2023</text><text x="1800" y="40" text-anchor="middle">2024</text>
+<!-- 5 RESULTS -->
+<section id="s05">
+  <p class="kicker">5 · Results</p>
+  <h2>Summary of results</h2>
+  <table class="tbl" style="margin-top:8px; font-size:24px">
+    <tr><th>Analysis</th><th>Class</th><th>Estimate (interval)</th><th>Assumption checks</th><th>Status</th></tr>
+    <tr class="fragment"><td>Hazard (H3)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Hazard (H3)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Gradient (H1)</td><td>rituximab</td><td>-0.0154 (95%: -0.0277 to -0.0031)</td><td class="pass">PASS</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Gradient (H1)</td><td>bevacizumab</td><td>0.0000 (95%: -0.0122 to 0.0122), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: bounds, agreement</td><td>exploratory</td></tr>
+  </table>
+  <p class="small fragment slide-up" style="margin-top:14px"><b>Unit.</b> One step is a payment about 2.7 times as large. An odds ratio of 0.870 means that for each 2.7-fold increase in 2019 payments, the odds of adopting in a given year are about 13% lower. This is an association only.</p>
+  <div class="src">Report: Results, Summary of results and their status; Assumption audit (docs/final_report.qmd).</div>
+  <aside class="notes">
+    This is the one table with the main results. Start with the odds ratio. Odds are a way of expressing a chance: odds of one means even, and an odds ratio below one means lower odds. The exposure is measured on a log scale, so one step on it means a payment about two and a half to three times larger, for example about a hundred dollars compared with about two hundred seventy. For rituximab the odds ratio is 0.870. In words: for each such step up in the brand maker's payments, the odds that a doctor reaches a fifty percent biosimilar share in a given year are about thirteen percent lower. The interval, called a ninety-seven and a half percent interval, is the range of values that fits the data reasonably; here it runs from 0.767 to 0.987, so it just excludes one. We used ninety-seven and a half percent because we planned two tests and split the five percent error between them, a standard correction called Bonferroni. For bevacizumab the odds ratio is 0.976 and the interval runs from 0.840 to 1.134, which includes one, so we say there is no association distinguishable from zero at this sample size. We do not say there is no association; we may simply lack enough data. The gradient rows ask a related question about the share after launch. The last two columns are the important ones: three of the four rows failed one or more of our assumption checks, and every row is labelled exploratory. That is the next slide.
+  </aside>
+</section>
+
+<!-- 6 AUDIT -->
+<section id="s06">
+  <p class="kicker">6 · The assumption audit</p>
+  <h2>Rules written down, one run, nothing changed to pass</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card pass fragment slide-up"><h3>Passed</h3>
+      <ul><li><b>Events per parameter:</b> 12.2 and 27.3 (rule: at least 10)</li>
+      <li><b>Collinearity:</b> largest VIF 2.33 (rule: at most 5)</li>
+      <li><b>Influence:</b> leaving out the top 1% of payments keeps the sign and the interval status</li></ul></div>
+    <div class="card fail fragment slide-up"><h3>Failed</h3>
+      <ul><li><b>Linearity (bevacizumab):</b> payment-group odds ratios fall on both sides of 1</li>
+      <li><b>Calibration (bevacizumab):</b> predicted and observed rates differ by up to 21.6 points (rule: 10)</li>
+      <li><b>Link (rituximab):</b> interval excludes zero with the logit link, includes zero with the complementary log-log link (-0.163 to 0.014)</li></ul></div>
+  </div>
+  <p class="lead fragment slide-up" style="margin-top:16px">So both main hazards leave the confirmatory family and are reported as <b>exploratory</b>. The rules are post hoc.</p>
+  <div class="src">Report: Assumption audit, tables and A7 (docs/final_report.qmd).</div>
+  <aside class="notes">
+    After the results, we asked whether the statistical assumptions behind the models actually hold, using pass or fail rules written first. Events per parameter checks that we have enough events for the number of terms in the model; a common rule is at least ten, and we had twelve and twenty-seven. Collinearity means that two variables move together so closely that the model cannot separate them; the number we check is the variance inflation factor, called VIF, and the rule is at most five; ours was at most 2.33. Influence asks whether the result depends on a handful of heavily paid doctors; we left out the top one percent and the answer did not flip. Now the failures. Linearity asks whether more money goes with a steady change on the log scale; for bevacizumab, the groups from low to high payment did not move in one direction. Calibration compares the model's predicted rates with what we observed, group by group; for bevacizumab the gap reached 21.6 percentage points, over our limit of ten. The link is the mathematical shape connecting the variables to the chance of switching. The standard choice is called logit; a second choice is the complementary log-log. In rituximab the association excludes zero under logit but its interval includes zero under the second, so the finding depends on a modelling choice. Because of these failures, both main models lose their confirmatory label and are called exploratory, meaning we treat them as leads, not as tests we can rely on. We were honest that these pass or fail rules were written after seeing earlier diagnostics, so they are not pre-registered.
+  </aside>
+</section>
+
+<!-- 7 HEADLINE -->
+<section id="s07">
+  <p class="kicker">7 · The headline</p>
+  <p class="bigq"><span>Not confirmed.</span></p>
+  <p class="lead" style="font-size:40px">One suggestive association in rituximab that did not pass all assumption checks.</p>
+  <ul class="small" style="margin-top:24px">
+    <li class="fragment">Rituximab: higher 2019 payments are associated with a lower yearly chance of adopting (odds ratio 0.870), exploratory.</li>
+    <li class="fragment">Bevacizumab: no association distinguishable from zero at this sample size.</li>
+    <li class="fragment">No analysis is confirmatory. October 2022 add-on change: described only, not tested.</li>
+  </ul>
+  <div class="src">Report: Assumption audit, "What the results can support, by hypothesis" (docs/final_report.qmd).</div>
+  <aside class="notes">
+    Here is the honest headline. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty events we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
+  </aside>
+</section>
+
+<!-- 8 CANNOT SHOW -->
+<section id="s08">
+  <p class="kicker">8 · What the analysis cannot show</p>
+  <h2>Five questions the data cannot answer</h2>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card fragment slide-up"><h3>Contracts</h3><p>Practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching.</p></div>
+    <div class="card fragment slide-up"><h3>Targeting</h3><p>Payments cannot be separated from a company's wider relationship with a practice, or from who it chooses to pay. There is no pre-launch outcome to test it.</p></div>
+    <div class="card fragment slide-up"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
+    <div class="card fragment slide-up"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
+    <div class="card fragment slide-up"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
+  </div>
+  <div class="src">Report: "What this analysis cannot show" (U1-U5) and Assumptions that cannot be tested (docs/final_report.qmd).</div>
+  <aside class="notes">
+    These are five limits that no amount of statistics on this data can fix. First, contracts: a hospital system or buying group may decide which product its doctors use, and may also be the target of company payments, and none of that is in the data. Second, targeting: companies may choose to pay the doctors who are already likely to prescribe their product, so payments and prescribing could go together for that reason. We also have no outcome before the biosimilars launched, so we cannot check it. Third, the October 2022 add-on change comes in the middle of a year, in annual data, with no comparison group, and uptake was already rising, so we cannot separate the two. Fourth, Part B hides doctors with fewer than eleven beneficiaries and leaves out claims billed by hospitals, so we say nothing about those prescribers. Fifth, doctors in the same practice make related choices, but we have no practice identifiers, so we can only group errors by doctor and by state. For these reasons, we use the word associated throughout.
+  </aside>
+</section>
+
+<!-- 9 SPARK -->
+<section id="s09">
+  <p class="kicker">9 · Spark and scaling</p>
+  <h2>The same job on more machines: faster, with identical output</h2>
+  <svg viewBox="0 0 1840 400" width="100%" style="margin-top:4px">
+    <g font-size="30">
+      <text x="10" y="55">single machine</text><rect x="470" y="25" width="1100" height="44" fill="#9aa0a8"/><text x="1590" y="58" font-weight="700">159.0 s</text>
+      <text x="10" y="145">1 worker</text><rect class="fragment grow-x" x="470" y="115" width="1040" height="44" fill="#257de0"/><text x="1520" y="148" font-weight="700">150.3 s</text>
+      <text x="10" y="235">2 workers</text><rect class="fragment grow-x" x="470" y="205" width="578" height="44" fill="#257de0"/><text x="1058" y="238" font-weight="700">83.7 s</text>
+      <text x="10" y="325">3 workers</text><rect class="fragment grow-x" x="470" y="295" width="442" height="44" fill="#257de0"/><text x="922" y="328" font-weight="700">64.0 s</text>
     </g>
-    <g stroke="#d6d9df" stroke-width="2"><line x1="150" y1="55" x2="150" y2="400"/><line x1="300" y1="55" x2="300" y2="400"/><line x1="450" y1="55" x2="450" y2="400"/><line x1="600" y1="55" x2="600" y2="400"/><line x1="750" y1="55" x2="750" y2="400"/><line x1="900" y1="55" x2="900" y2="400"/><line x1="1050" y1="55" x2="1050" y2="400"/><line x1="1200" y1="55" x2="1200" y2="400"/><line x1="1350" y1="55" x2="1350" y2="400"/><line x1="1500" y1="55" x2="1500" y2="400"/><line x1="1650" y1="55" x2="1650" y2="400"/><line x1="1800" y1="55" x2="1800" y2="400"/></g>
-    <g class="fragment slide-up"><rect x="95" y="75" width="1760" height="40" rx="8" fill="#f4f5f7" stroke="#5b5f66" stroke-width="2"/><text x="110" y="104" font-size="25">Part B claims, 2013–2024</text></g>
-    <g class="fragment slide-up"><rect x="395" y="125" width="1460" height="40" rx="8" fill="#f4f5f7" stroke="#5b5f66" stroke-width="2"/><text x="410" y="154" font-size="25">Open Payments, 2015–2024 (2014 has no NPI)</text></g>
-    <g class="fragment slide-up"><rect x="995" y="175" width="860" height="40" rx="8" fill="#f4f5f7" stroke="#5b5f66" stroke-width="2"/><text x="1010" y="204" font-size="25">ASP payment limits, 2019Q1–2024Q4</text></g>
-    <g class="fragment slide-up"><rect x="545" y="225" width="1310" height="46" rx="8" fill="#e6f0fc" stroke="#257de0" stroke-width="3"/><text x="560" y="257" font-size="25" font-weight="700">Outcome years 2016–2024 (exposure = payments in the year before)</text></g>
-    <g class="fragment pop"><line x1="600" y1="285" x2="600" y2="400" stroke="#f47230" stroke-width="5"/><text x="610" y="320" font-size="27" font-weight="700">2016</text><text x="610" y="352" font-size="25">filgrastim</text></g>
-    <g class="fragment pop"><line x1="900" y1="285" x2="900" y2="400" stroke="#f47230" stroke-width="5"/><text x="910" y="320" font-size="27" font-weight="700">2018</text><text x="910" y="352" font-size="25">infliximab,</text><text x="910" y="382" font-size="25">pegfilgrastim</text></g>
-    <g class="fragment pop"><line x1="1200" y1="285" x2="1200" y2="400" stroke="#f47230" stroke-width="5"/><text x="1210" y="320" font-size="27" font-weight="700">2020</text><text x="1210" y="352" font-size="25">bevacizumab, rituximab,</text><text x="1210" y="382" font-size="25">trastuzumab</text></g>
-    <g class="fragment pop"><rect x="1140" y="418" width="640" height="64" rx="10" fill="#fff6d6" stroke="#5b5f66" stroke-width="2" stroke-dasharray="10 6"/><text x="1156" y="458" font-size="25">2020: COVID-shaped dip in the Open Payments file</text></g>
-    <g class="fragment pop"><line x1="1500" y1="285" x2="1500" y2="400" stroke="#5b5f66" stroke-width="4" stroke-dasharray="12 8"/><text x="1510" y="320" font-size="25">Oct 2022:</text><text x="1510" y="350" font-size="25">add-on 6% → 8%</text></g>
   </svg>
-  <p class="small" style="margin-top:6px"><b>Launch year</b> = first year with at least 11 doctors billing a biosimilar (not the FDA licensure date). The core classes (bevacizumab, rituximab) launch in 2020 and have four outcome years before it (2016–2019), when the biosimilar share is zero in every group.</p>
-  <div class="src">Source: docs/final_report.qmd (Exposure window, launch years, Data); data years and 2020 dip: CLAUDE.md and docs/eda_log.md (2026-11-20); launch-year counts: outputs/tables/launch_year_class_summary_20261120.csv and doctor_class_year_20261120_pb.</div>
+  <p class="small fragment slide-up" style="margin-top:6px">One aggregation over 117,174,368 Open Payments rows, median of repeated runs. Against 1 worker: 2 workers 1.79 times and 3 workers 2.35 times faster. <b>Output identical</b> in all 9 cluster runs.</p>
+  <div class="src">Source: docs/scaling_notes.md and docs/spark_cluster_onepage.qmd (these timings are not in docs/final_report.qmd).</div>
   <aside class="notes">
-    This is the timeline. Part B covers 2013 to 2024, Open Payments covers 2015 to 2024 because the 2014 file has no doctor ID, and the payment limits cover 2019 to 2024. Because our exposure is payments in the year before, outcome years run from 2016 to 2024. Biosimilars entered at different times, using our definition of launch as the first year at least eleven doctors billed a biosimilar: filgrastim in 2016, infliximab and pegfilgrastim in 2018, and bevacizumab, rituximab and trastuzumab in 2020. The two core classes both launch in 2020, which gives four years before launch, 2016 to 2019, in which the biosimilar share is zero for everyone. Two other markers: the 2020 Open Payments file has a COVID-shaped dip, and in October 2022 the add-on for qualifying biosimilars went from six to eight percent.
+    This slide is about the computing side of the project. Spark is a tool that splits a big data job into pieces and runs the pieces on several computers at once. We ran one job that aggregates all one hundred seventeen million Open Payments rows. On a single machine it took 159.0 seconds. With one worker machine it took 150.3 seconds, which is about the same, because there is some overhead. With two workers it took 83.7 seconds, and with three workers 64.0 seconds. Compared with one worker, two workers were 1.79 times faster and three workers 2.35 times faster. That is faster, but short of the ideal two and three times, because some steps, such as writing the result, did not speed up. We also checked that the answers were identical to the single-machine run in all nine cluster runs, so going faster did not change the results. These timings come from our scaling notes, not from the statistics report.
   </aside>
 </section>
 
-<!-- 15 WHY DID FAILS -->
-<section id="s15">
-  <p class="kicker">Why a difference-in-differences design fails here</p>
-  <h2>Three problems, three panels</h2>
-  <p class="small" style="margin:2px 0 8px"><b>Difference-in-differences (DiD)</b>: compare how much two groups change over time. It needs the groups to be on <b>parallel trends</b> (similar paths) before the change.</p>
-  <div class="grid g3" style="gap:16px">
-    <div class="card fragment slide-up" style="padding:12px 16px"><h3>(a) Parallel trends cannot be tested</h3>
-      <p class="tiny" style="font-size:23px">The outcome is mechanically <b>zero for every doctor before launch</b>, so there is no pre-period difference to compare. Only a volume pre-trend is testable:</p>
-      <div class="eq" style="font-size:22px;padding:2px 8px;margin:4px 0">\( \ln U_{ict} = \sum_{k=-4}^{-2}\delta_k\big(\mathbf 1[t-L_c=k]\,E_{ic}\big) + \alpha_{ic} + \lambda_{ct} + \varepsilon_{ict} \)</div>
-      <p class="tiny" style="font-size:23px">Both core classes launch in 2020, so "Post" is absorbed by the class-by-year controls: the comparison comes only from the exposure gradient after launch.</p>
-      <svg viewBox="0 0 520 150" width="100%"><line x1="20" y1="120" x2="500" y2="120" stroke="#5b5f66" stroke-width="2"/><line x1="260" y1="20" x2="260" y2="125" stroke="#f47230" stroke-width="3" stroke-dasharray="8 5"/><path d="M20,119 L260,119 L500,60" stroke="#257de0" stroke-width="5" fill="none"/><path d="M20,121 L260,121 L500,96" stroke="#5b5f66" stroke-width="5" fill="none" stroke-dasharray="3 6"/><text x="270" y="40" font-size="20">launch</text><text x="20" y="100" font-size="20">0 for all</text><text x="170" y="145" font-size="19" class="t2">hypothetical shape, not data</text></svg>
-    </div>
-    <div class="card fragment slide-up" style="padding:12px 16px"><h3>(b) Anticipation and reverse causality</h3>
-      <p class="tiny" style="font-size:23px"><b>Anticipation</b>: a company changes what it does before a change happens because it expects the change.</p>
-      <p class="tiny" style="font-size:23px">A manufacturer may adjust payments before entry, and may target doctors who already prescribe more, so the "pre" exposure is not untouched by what we study.</p>
-      <ul class="tiny" style="font-size:23px"><li>The paid share fell before launch: rituximab 0.734 in 2016 to 0.575 in 2020.</li><li>Payments rise with volume: rank correlation between 2019 payments and 2019 originator units is 0.197 (bevacizumab) and 0.226 (rituximab).</li></ul>
-      <p class="tiny" style="font-size:23px"><span class="badge hyp" style="font-size:19px">a possibility, not a finding</span> The data show that payments fell; why is not established.</p>
-    </div>
-    <div class="card fragment slide-up" style="padding:12px 16px"><h3>(c) The Oct 2022 comparison fails feasibility</h3>
-      <p class="tiny" style="font-size:23px">A product-level DiD (design E) needs non-qualifying products as a comparison group.</p>
-      <ul class="tiny" style="font-size:23px"><li><b>2</b> non-qualifying products in <b>1</b> class, against a threshold of <b>5</b> products in 2+ classes.</li><li>No overlap on price at 2022Q3: limit ratio to the originator 0.268–0.931 for qualifiers, 0.989–1.435 for non-qualifiers.</li></ul>
-      <p class="tiny" style="font-size:23px"><b>Regression discontinuity in time</b> (look for a jump at a date) was also rejected: about nine annual time points, and COVID coincides with the 2020 launch.</p>
-    </div>
-  </div>
-  <div class="src">Source: docs/final_report.qmd (Notes on the baseline equation; Concerns table and diagnostic a; What the new years show; Opposing expert, feasibility (E); Designs considered and rejected). Expected-sign and design status as recorded 2026-11-22.</div>
-  <aside class="notes">
-    A difference-in-differences design compares how much two groups change over time, and it relies on the groups following similar paths before the change, the parallel trends assumption. Our situation breaks it in three ways. Panel a: the outcome, the biosimilar share, is zero for every doctor before launch because no biosimilar exists, so there is nothing to compare before launch. We can only test a pre-trend in volume, with the equation shown, and since both core classes launch in the same year, 2020, the post-launch indicator is absorbed by class-by-year controls, so any comparison comes from how exposure varies after launch. Panel b: anticipation just means a company changes its behaviour before a change because it expects it. A manufacturer may adjust payments before entry and may favour doctors who already prescribe more; payments do rise with volume, and the share of doctors paid fell before launch. That fall is a fact; the reason is a possibility we have not established. Panel c: the product-level comparison around October 2022 fails feasibility: two non-qualifying products in one class against a threshold of five in two or more classes, and qualifying and non-qualifying products do not overlap on price. A regression discontinuity in time was also rejected because there are only about nine annual points and COVID coincides with the 2020 launch.
-  </aside>
-</section>
-
-<!-- 16 MAIN DESIGN -->
-<section id="s16">
-  <p class="kicker">The main design</p>
-  <h2>A discrete-time hazard of biosimilar adoption</h2>
-  <div class="grid" style="grid-template-columns: 1.25fr 1fr; gap:28px; margin-top:4px">
-    <div>
-      <div class="eq fragment slide-up" style="font-size:29px">\( h_{ict} = \Lambda\big(\beta\,E_{ic} + \lambda_{ct} + \mu_{s(i),t} + X_{ic}'\gamma\big) \)</div>
-      <p class="small fragment slide-up" style="margin:4px 0"><b>h</b>: the chance that doctor i's biosimilar share first reaches 50% of class units in year t, given it has not before. <b>E</b>: exposure. <b>λ</b>: class-by-year controls. <b>μ</b>: specialty-by-year controls. <b>X</b>: other controls (such as baseline volume). Λ: logistic link.</p>
-      <svg viewBox="0 0 1000 400" width="100%" style="margin-top:4px">
-        <text x="0" y="26" font-size="24" class="t2">Hypothetical illustration (not data): each row is one doctor</text>
-        <line x1="250" y1="46" x2="250" y2="370" stroke="#257de0" stroke-width="3"/><text x="20" y="392" font-size="22">launch year L (at risk: billed the originator the year before)</text>
-        <line x1="950" y1="46" x2="950" y2="360" stroke="#5b5f66" stroke-width="3" stroke-dasharray="8 6"/><text x="950" y="392" font-size="22" text-anchor="end">2024</text>
-        <g class="fragment grow-x"><line x1="250" y1="90" x2="520" y2="90" stroke="#191919" stroke-width="4"/><circle cx="520" cy="90" r="13" fill="#f47230" stroke="#191919" stroke-width="2"/><text x="545" y="98" font-size="23">event</text></g>
-        <g class="fragment grow-x"><line x1="250" y1="160" x2="950" y2="160" stroke="#191919" stroke-width="4"/><path d="M950,148 L950,172" stroke="#191919" stroke-width="5"/><text x="270" y="146" font-size="23">censored: never reaches 50% by 2024</text></g>
-        <g class="fragment grow-x"><line x1="250" y1="230" x2="400" y2="230" stroke="#191919" stroke-width="4"/><circle cx="400" cy="230" r="13" fill="#f47230" stroke="#191919" stroke-width="2"/><text x="425" y="238" font-size="23">event</text></g>
-        <g class="fragment grow-x"><line x1="250" y1="300" x2="720" y2="300" stroke="#191919" stroke-width="4"/><circle cx="720" cy="300" r="13" fill="#f47230" stroke="#191919" stroke-width="2"/><text x="745" y="308" font-size="23">event</text></g>
-      </svg>
-    </div>
-    <div>
-      <div class="card blue fragment slide-up"><h3>H3 (main specification)</h3><p>High-payment doctors adopt biosimilars more slowly: expected sign <b>β &lt; 0</b>, a lower hazard. <i>Not estimated.</i></p></div>
-      <div class="card fragment slide-up" style="margin-top:12px"><h3>Feasibility (event counts)</h3><p>Pre-committed threshold: <b>200 events</b> per core class.</p><p>Bevacizumab, oncology: <b>220</b> events (a 10% margin).<br>Rituximab, oncology: <b>492</b> events (both strata: 517).</p></div>
-      <div class="card fragment slide-up" style="margin-top:12px"><h3>Censoring</h3><p>Doctors who never reach a 50% biosimilar share by 2024 stay in the data as <b>censored</b>: we know only that the event had not happened yet.</p></div>
-    </div>
-  </div>
-  <div class="src">Source: docs/final_report.qmd (equation 5, Design choice box, feasibility counts B); outputs/tables/feasibility_B_20261120.csv. Confirmed by owner 2026-11-22. The doctor rows are an illustration, not data.</div>
-  <aside class="notes">
-    This is the main design for hypothesis H3. For each doctor who billed the originator in the year before launch, we follow them year by year and ask: this year, did their biosimilar share first reach fifty percent of the class's units, given that it had not before? That chance is the hazard, h. We model it as a function of exposure, class-by-year controls, specialty-by-year controls and other controls such as baseline volume. The drawing is hypothetical: some doctors reach the event, and some never do by 2024 and are censored, which means we only know it had not happened yet. H3 says the coefficient on exposure should be negative: higher-payment doctors adopt more slowly. We already counted events, not modelled them: 220 in bevacizumab oncology against a pre-committed threshold of 200, and 492 in rituximab oncology, 517 if the rheumatology stratum is included. Nothing has been estimated.
-  </aside>
-</section>
-
-<!-- 17 ROBUSTNESS AND LIMITS -->
-<section id="s17">
-  <p class="kicker">Robustness designs and limits</p>
-  <h2>Two cross-checks, and what could still mislead us</h2>
-  <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap:28px; margin-top:4px">
-    <div>
-      <h3 class="fragment slide-up">Post-launch gradient (and its event study)</h3>
-      <div class="eq fragment slide-up" style="font-size:27px">\( Y_{ict} = \lambda_{ct} + \mu_{s(i),t} + \beta\,E_{ic} + X_{ic}'\gamma + \varepsilon_{ict},\quad t \ge L_c \)</div>
-      <p class="small fragment slide-up" style="margin:2px 0">Y is the biosimilar share of class units. The event study repeats this separately for each of the first five years after launch.</p>
-      <h3 class="fragment slide-up" style="margin-top:14px">Within-doctor, across-manufacturer design</h3>
-      <div class="eq fragment slide-up" style="font-size:25px">\( Y_{ict} = \beta\,E_{i,m(c),t-1} + \alpha_{it} + \alpha_{ic} + \lambda_{ct} + \gamma_t \ln U_{ic,\mathrm{base}} + \varepsilon_{ict} \)</div>
-      <p class="small fragment slide-up" style="margin:2px 0">Compares the <b>same doctor</b> across classes whose originator makers differ (α: doctor-by-year and doctor-by-class controls). <b>541</b> doctors have variation in both exposure and outcome (threshold 500); only <b>246</b> if the classes must be of comparable maturity (below half the threshold, not feasible).</p>
-    </div>
-    <div class="card orange fragment slide-up" style="align-self:start"><h3>Main limits</h3>
-      <ul class="small" style="font-size:25px">
-        <li><b>Manufacturer-level exposure:</b> companies also pay for unrelated products.</li>
-        <li><b>Part B coverage:</b> hospital-billed claims are excluded and counts under 11 are hidden.</li>
-        <li><b>Suppression floor:</b> first biosimilar rows sit at the hidden-count floor, so event timing tracks volume.</li>
-        <li><b>No acquisition costs:</b> margins are inferred from the payment limit.</li>
-        <li>Association only; nothing is estimated yet.</li>
-      </ul></div>
-  </div>
-  <div class="src">Source: docs/final_report.qmd (equations 1 and 2, Within-doctor design, feasibility counts A, Concerns table, skeptic table); outputs/tables/feasibility_A_20261120.csv.</div>
-  <aside class="notes">
-    We also have two cross-checks. The first is the post-launch gradient: after launch, relate the biosimilar share to prior exposure, with class-by-year and specialty-by-year controls, and also repeat it for each of the first five years. The second compares the same doctor across classes whose originator makers differ, which lets doctor-level habits be held fixed. It is feasible but thin: five hundred forty-one doctors have variation in both exposure and outcome, against our threshold of five hundred, and only two hundred forty-six if we require the classes to be at similar stages of biosimilar uptake, which is below half the threshold. On the right are the main limits. Exposure is measured at the manufacturer level and companies also pay for unrelated products. Part B leaves out hospital claims and hides counts under eleven, which means the first biosimilar rows sit right at that floor and event timing tracks volume. And we do not observe what practices actually paid for drugs.
-  </aside>
-</section>
-
-<!-- 18 NEXT STEPS -->
-<section id="s18">
-  <p class="kicker">Next steps and questions</p>
+<!-- 10 NEXT -->
+<section id="s10">
+  <p class="kicker">10 · Next steps</p>
   <h2>What happens next</h2>
-  <div class="grid g2" style="gap:36px; margin-top:8px">
-    <div>
-      <h3>Next steps</h3>
-      <ul class="fragment-list">
-        <li class="fragment slide-up">Estimate the hazard (the main H3 specification).</li>
-        <li class="fragment slide-up">Run the robustness designs and the planned checks.</li>
-        <li class="fragment slide-up">Decide the deferred tests (t-test, chi-square, Bonferroni, random forest); <code>docs/stats_cheatsheet.md</code> is still a placeholder.</li>
-        <li class="fragment slide-up">Milestone dates as listed in the project notes (not yet verified against the course page): informal presentation Dec 3, slides Dec 6, final presentation Dec 10.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Questions for the instructor and TAs</h3>
-      <ol>
-        <li class="fragment slide-up">Is a multi-instance cluster required, or is the one-machine baseline plus code that runs unchanged on a cluster enough?</li>
-        <li class="fragment slide-up">Which instance types are allowed in the course lab, and why were larger ones denied?</li>
-        <li class="fragment slide-up">May doctor-level aggregates (one row per doctor and year, no names) stay in our private S3 bucket if nothing doctor-level is committed or shown?</li>
-        <li class="fragment slide-up">Which statistical tests should the final analysis follow?</li>
-      </ol>
-    </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card blue fragment slide-up"><h3>Owner decisions</h3><p>The statistics cheatsheet has not been supplied, so the Welch and chi-square tests use standard textbook forms. The definitions used for analyses 2 to 5 need confirming.</p></div>
+    <div class="card orange fragment slide-up"><h3>No new main design</h3><p>No design was added after the failed checks. Anything new would be exploratory and dated before it is run.</p></div>
+    <div class="card fragment slide-up"><h3>Final report</h3><p>Bring the Summary and planned-model text, written before the estimates, in line with the Results, and finish the final report and presentation.</p></div>
   </div>
-  <div class="src">Source: docs/final_report.qmd and docs/spark_cluster_onepage.qmd (questions); CLAUDE.md (milestone dates, marked not verified; statistics section).</div>
+  <div class="src">Report: Model diagnostics, Assumption audit; docs/depose_log.md (questions for the owner).</div>
   <aside class="notes">
-    Next steps: estimate the main hazard model, run the robustness designs and checks, and decide which of the deferred tests to use. Our statistics cheatsheet is still a placeholder, so I would like guidance there. The milestone dates on the slide are the ones in our project notes and I have not verified them against the course page. I have four questions for you. First, do we need a real multi-instance cluster for Milestone 2, or is the one-machine baseline plus code that runs unchanged on a cluster enough? Second, which instance types are allowed in the course lab and why were larger ones denied, so I can plan the final run. Third, may doctor-level aggregates, which are one row per doctor and year with no names, stay in our private S3 bucket, as long as nothing doctor-level is committed or shown in a report? And fourth, which statistical tests should the final analysis follow? Thank you.
+    Three things come next. First, two decisions belong to the project owner, not to the analysis. The statistics cheatsheet that should define the exact test forms has not been supplied, so for the Welch test, which compares averages between two groups when their spread differs, and the chi-square test, which asks whether two categories are related, we used the standard textbook forms. We also need the owner to confirm some definitions we filled in for those analyses. Second, we did not add a new main design after the checks failed; adding one after seeing results would be a way of fishing for a result. Anything new would be labelled exploratory and written down with a date before it is run. Third, the final report still has a Summary and planned-model sections written before the estimates, so they need to be brought in line with the Results, and then the report and presentation need to be finished. The headline stays: not confirmed.
   </aside>
 </section>
 
 </div></div>
-
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/plugin/notes/notes.js"></script>
 <script src="vendor/reveal/plugin/math/math.js"></script>

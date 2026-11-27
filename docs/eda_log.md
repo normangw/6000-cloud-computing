@@ -429,3 +429,7 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 
 ## 2026-11-27 - Wording aligned with the assumption audit
 - Reworded the "Specifications run" paragraph and six other sentences outside the appendix that still called an analysis "confirmatory" or "partly supported" (how-to-read box, reading guide, summary, limits list); the appendix keeps the original wording with its superseded note. No number changed (every numeric token of the previous version is still present; the only added tokens are the reference "A7(c)").
+
+## 2026-11-27 - Slide deck rebuilt to match the final report (f68ad51)
+- `docs/slides/index.html` rewritten as 10 slides (question, data and joins, descriptive, design and freeze, results table, assumption audit, headline "not confirmed", what the analysis cannot show, Spark and scaling, next steps) with plain-language speaker notes; `slides.css` id-specific rules replaced; `slides.pdf` regenerated (10 pages); `SOURCES.md` rewritten. The 18-slide version is in commit 2765c72.
+- Checks: `scripts/37_slides_check.js` (no overflow, no external request, no page error), `scripts/38_check_slide_numbers.py` (0 unmatched), plus a check against the report alone (only the Spark timings are outside it; they are in `docs/scaling_notes.md`), and a word scan for causal wording. Playwright 1.48.2 and Chromium were installed in the session scratch folder only (Node 18).
