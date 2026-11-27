@@ -209,6 +209,25 @@ Share of class doctors with nonzero prior-year payments from the originator's si
 
 *Every number in this section comes from `scripts/43_estimate_frozen_specs.R` (R 4.3.3), `scripts/42_oct2022_descriptive.py` and `scripts/41_prepare_welch_extract.py`, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and its dated amendments A1 to A4 (plus A5 below). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
 
+::: {.callout-note}
+## How to read these results
+
+- **Association only, no causal claim.** A result says that doctors with higher payments also differ in adoption. It does not say payments caused the difference; practice contracts, targeting of busy prescribers and the manufacturer's wider relationship with a practice are not in the data (U1, U2).
+- **"Partly supported"** means the frozen rule for H3 was met in one of the two core classes (rituximab) and not in the other (bevacizumab). It is not a finding for or against H3 overall.
+- **"No association distinguishable from zero at this sample size"** means the interval includes zero (or an odds ratio of 1); it is not evidence that there is no association.
+- **"Fragile"** means the result changes or disappears under a reasonable alternative (state-clustered errors, another exposure measure, a placebo); the table of agreement and disagreement near the end of this section lists them.
+- **Confirmatory versus exploratory.** Only the H3 hazard coefficient in the two core classes is confirmatory; everything else is exploratory and unadjusted.
+:::
+
+**Unit of the exposure, with an example.** The exposure is ln(1 + dollars paid in 2019 by the originator's maker), the natural logarithm of one plus the dollars. One unit on this scale means a payment about 2.7 times as large (for example roughly $100 against roughly $270). An odds ratio of 0.870 therefore means: for each 2.7-fold increase in the originator maker's 2019 payments to a doctor, the odds that the doctor first reaches a 50% biosimilar share in a given year are about 13% lower (odds ratio 0.870, 97.5% interval 0.767 to 0.987, rituximab oncology). "Per SD among payees" means per one standard deviation of this logged amount among doctors who received a payment.
+
+**Specifications run and which are confirmatory.** 108 specifications were run (models and tests, counted by the scripts). **Two are confirmatory:** the H3 hazard coefficient in bevacizumab oncology and in rituximab oncology (Bonferroni level 0.025). The other 106 are exploratory, unadjusted and labelled as such, and all are reported in the tables or the CSV files.
+
+::: {.callout-warning}
+## After-the-fact change (amendment A5)
+The weighted fractional-logit models of the gradient were first run with baseline units as raw weights. Several did not converge and gave implausible coefficients (of order 1e13). After seeing this, the weights were rescaled to mean 1 and the iteration limit raised to 100 (a numerical change; same estimator), and all fractional logits then converged. The reported fractional-logit numbers are from the rescaled version; the raw-weight output was not saved. The change is dated 2026-11-27 in `docs/spec_freeze_20261126.md` (A5).
+:::
+
 **Reading guide.** A coefficient or odds ratio (OR) is per one unit of ln(1 + dollars paid in 2019 by the originator's maker), or per one standard deviation of that quantity among payees where the table says so. Odds ratios below 1 mean a lower yearly chance of first reaching a 50% biosimilar share (the expected direction of H3). The confirmatory family is the H3 coefficient in two classes (Bonferroni level 0.025, so 97.5% intervals); every other interval is 95%, unadjusted and exploratory. The sample check ran first and passed: bevacizumab oncology 387 at risk and 220 events, rituximab oncology 982 and 492, rituximab rheumatology 367 and 25 (`results_00_sample_check_R_20261127.csv`).
 
 ### What the results say, in short
