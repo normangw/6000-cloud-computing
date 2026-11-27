@@ -1,0 +1,35 @@
+"class","factor","category","person_years","events","non_events","zero_events","zero_non_events"
+"bevacizumab","yr","2020",173,84,89,FALSE,FALSE
+"bevacizumab","yr","2021",94,84,10,FALSE,FALSE
+"bevacizumab","yr","2022",34,32,2,FALSE,FALSE
+"bevacizumab","yr","2023",19,18,1,FALSE,FALSE
+"bevacizumab","yr","2024",2,2,0,FALSE,TRUE
+"bevacizumab","sp","Hematology-Oncology",232,166,66,FALSE,FALSE
+"bevacizumab","sp","Medical Oncology",90,54,36,FALSE,FALSE
+"bevacizumab","dec","1",35,22,13,FALSE,FALSE
+"bevacizumab","dec","2",19,15,4,FALSE,FALSE
+"bevacizumab","dec","3",35,23,12,FALSE,FALSE
+"bevacizumab","dec","4",28,21,7,FALSE,FALSE
+"bevacizumab","dec","5",26,21,5,FALSE,FALSE
+"bevacizumab","dec","6",34,21,13,FALSE,FALSE
+"bevacizumab","dec","7",31,23,8,FALSE,FALSE
+"bevacizumab","dec","8",35,26,9,FALSE,FALSE
+"bevacizumab","dec","9",41,24,17,FALSE,FALSE
+"bevacizumab","dec","10",38,24,14,FALSE,FALSE
+"rituximab","yr","2020",413,65,348,FALSE,FALSE
+"rituximab","yr","2021",320,256,64,FALSE,FALSE
+"rituximab","yr","2022",119,96,23,FALSE,FALSE
+"rituximab","yr","2023",61,49,12,FALSE,FALSE
+"rituximab","yr","2024",33,26,7,FALSE,FALSE
+"rituximab","sp","Hematology-Oncology",706,361,345,FALSE,FALSE
+"rituximab","sp","Medical Oncology",240,131,109,FALSE,FALSE
+"rituximab","dec","1",76,52,24,FALSE,FALSE
+"rituximab","dec","2",78,52,26,FALSE,FALSE
+"rituximab","dec","3",69,39,30,FALSE,FALSE
+"rituximab","dec","4",70,45,25,FALSE,FALSE
+"rituximab","dec","5",96,45,51,FALSE,FALSE
+"rituximab","dec","6",91,45,46,FALSE,FALSE
+"rituximab","dec","7",85,40,45,FALSE,FALSE
+"rituximab","dec","8",95,51,44,FALSE,FALSE
+"rituximab","dec","9",121,50,71,FALSE,FALSE
+"rituximab","dec","10",165,73,92,FALSE,FALSE

@@ -1,0 +1,13 @@
+"class","exposure","other","pearson","spearman","doctors"
+"bevacizumab","ln(1+originator-maker $, 2019)","ln baseline volume",0.16306895956644,0.176773628009039,253
+"bevacizumab","ln(1+originator-maker $, 2019)","ln other makers' payments (class table)",0.507293888866877,0.540964307337964,253
+"bevacizumab","ln(1+originator-maker $, 2019)","ln biosimilar-side payments",0.625654450397775,0.683847168748155,253
+"bevacizumab","ln(1+originator-maker $, 2019)","placebo A (per SD)",0.49736538529512,0.522728587792371,253
+"bevacizumab","ln(1+originator-maker $, 2019)","placebo B (per SD)",0.57029769067672,0.613443158495782,253
+"bevacizumab","ln(1+originator-maker $, 2019)","any originator payment",0.904486856396467,0.900258198667698,253
+"rituximab","ln(1+originator-maker $, 2019)","ln baseline volume",0.194309017242033,0.209849917240881,646
+"rituximab","ln(1+originator-maker $, 2019)","ln other makers' payments (class table)",0.501426970852185,0.538032740156208,646
+"rituximab","ln(1+originator-maker $, 2019)","ln biosimilar-side payments",0.571592845133475,0.625354342306357,646
+"rituximab","ln(1+originator-maker $, 2019)","placebo A (per SD)",0.492665192472886,0.527991129669619,646
+"rituximab","ln(1+originator-maker $, 2019)","placebo B (per SD)",0.561046271926957,0.614656292079709,646
+"rituximab","ln(1+originator-maker $, 2019)","any originator payment",0.924186920827662,0.917503134493362,646

@@ -475,6 +475,148 @@ Reading. The 8% flag appears in 2022Q4 for the codes that qualify. In bevacizuma
 - **Also.** Exposure is the originator maker's payments across all its products (manufacturer-level, coarse); the 2019 baseline sits before the 2020 payments dip; the confirmatory test has two classes and few events (220 in bevacizumab), so a small true association would often read "not supported"; the Welch and chi-square forms are the standard textbook forms because the statistics cheatsheet has not been supplied, and R6-S3 and those forms were not reviewed by the opposing expert beyond round 6; the amendment A5 (weights rescaled for fractional logit convergence) was made after seeing non-converged output, and the first non-converged output was not saved.
 
 
+## Model diagnostics (run 2026-11-27, after the estimates; diagnostics only)
+
+*Pre-declared in amendment A6 of `docs/spec_freeze_20261126.md` before they were run. No model, specification or reported result was changed; the diagnostics only describe how well the frozen models behave. Script `scripts/44_model_diagnostics.R`; output `outputs/tables/results_06_*_20261127.csv` (aggregates only). Every result is reported, including those that look bad.*
+
+### What had and had not been checked before
+
+| Diagnostic | Status before this section |
+|---|---|
+| Sample counts against the freeze | run first (passed) |
+| Events per parameter and convergence | run (in the hazard tables and notes) |
+| Near-separation (fitted probabilities within 1e-6 of 0 or 1) | run as a count per model; categories were not listed |
+| Empty decile-by-event cell | run (none empty) |
+| State-clustered errors, state indicators, same-outcome sensitivities, placebos, attrition and inverse-probability weights | run |
+| Variance inflation factors, correlations of the exposure with other covariates | **not run until now** |
+| Every year, specialty and decile category checked for zero events | **not run until now** |
+| Leave-out-top-1%-of-exposure sensitivity, linearity of ln(1 + dollars) | **not run until now** |
+| Residual, heavy-tail and bound checks of the gradient models | **not run until now** |
+
+### Hazard models (bevacizumab and rituximab oncology, frozen main model without state)
+
+**Events per parameter.** Both are above the required 10.
+
+| class | person-years | doctors | events | parameters | events per parameter | converged |
+|---|---|---|---|---|---|---|
+| bevacizumab | 322 | 253 | 220 | 18 | 12.2 | True |
+| rituximab | 946 | 646 | 492 | 18 | 27.3 | True |
+
+
+**Variance inflation factors (VIF).** A VIF measures how much a covariate is explained by the other covariates; above 5 is flagged. For groups of indicator variables the generalised version is used and reported on the same scale.
+
+| index | bevacizumab VIF | rituximab VIF |
+|---|---|---|
+| exposure E | 1.57 | 1.59 |
+| year-since-launch indicators | 1.06 | 1.01 |
+| specialty | 1.11 | 1.05 |
+| volume deciles | 1.05 | 1.02 |
+| ln other makers | 2.02 | 1.64 |
+| ln biosimilar-side | 2.33 | 1.91 |
+
+
+Nothing is flagged: collinearity among the covariates is not what limits these models. Plain-language reading: the standard errors are not inflated by overlap between the payment variable and the controls.
+
+**Correlation of the exposure with other covariates (doctor level, doctors in the model).**
+
+| correlated with the exposure | bevacizumab (Pearson) | rituximab (Pearson) |
+|---|---|---|
+| any originator payment | 0.9 | 0.92 |
+| ln baseline volume | 0.16 | 0.19 |
+| ln biosimilar-side payments | 0.63 | 0.57 |
+| ln other makers' payments (class table) | 0.51 | 0.5 |
+| placebo A (per SD) | 0.5 | 0.49 |
+| placebo B (per SD) | 0.57 | 0.56 |
+
+
+The exposure is moderately correlated with biosimilar-side payments (0.57 to 0.63), other makers' payments (about 0.50) and the two placebo exposures (0.49 to 0.57): doctors who receive money from one company tend to receive it from others. It is only weakly correlated with baseline volume (0.16 to 0.19). It is very highly correlated with the any-payment indicator (0.90 to 0.92) because 2019 payments are zero for many doctors and the log of one plus dollars is zero there. *Effect on interpretation:* the coefficient on the originator maker's payments is net of the other payments only to the extent they are measured, and the three payment variables move together, which is why the placebo comparison cannot separate the originator maker from general payment-proneness (consistent with the Results section). It also means the continuous exposure is largely a "paid or not" measure plus a smaller spread among payees.
+
+**Categories with no events or no non-events (separation).** Every year, specialty and decile category was checked.
+
+| class | factor | category | person-years | events | non-events |
+|---|---|---|---|---|---|
+| bevacizumab | yr | 2024 | 2 | 2 | 0 |
+
+
+One problem: the 2024 year indicator in bevacizumab rests on 2 person-years, both events, so that category is perfectly separated (the fitted probabilities of those two rows are within 1e-6 of 1 and the year coefficient is about 14.8). *Effect on interpretation:* the problem sits in the year indicator, not in the payment variable, and affects 2 of 322 person-years; the exposure coefficient is reported as estimated and there is no sign in these checks that it depends on those two rows, but this was not tested by changing the model. No other category has zero events or zero non-events (no decile is empty).
+
+**Influential doctors: leave out the top 1% of exposure.** Refits the same model without the doctors in the top 1% of the exposure (aggregated; no doctor is identified).
+
+| class | version | doctors | events | odds ratio | 97.5% interval |
+|---|---|---|---|---|---|
+| bevacizumab | main (all doctors) | 253 | 220 | 0.976 | 0.840 to 1.134 |
+| bevacizumab | drop top 1% of exposure (3 doctors, exposure above 10.14 in ln units) | 250 | 217 | 0.953 | 0.816 to 1.114 |
+| rituximab | main (all doctors) | 646 | 492 | 0.870 | 0.767 to 0.987 |
+| rituximab | drop top 1% of exposure (7 doctors, exposure above 8.57 in ln units) | 639 | 487 | 0.856 | 0.744 to 0.985 |
+
+
+The odds ratios move little (bevacizumab 0.976 to 0.953; rituximab 0.870 to 0.856, interval 0.744 to 0.985). The rituximab interval still excludes 1, and the bevacizumab interval still includes 1. A handful of heavily paid doctors does not drive either result.
+
+**Linearity of ln(1 + dollars).** Three checks, all exploratory and unadjusted. First, quartiles of payees against no payment (doctors per group in the model: bevacizumab 112 none and 35 or 36 per quartile; rituximab 310 none and 84 per quartile).
+
+| class | payment group vs no payment | odds ratio | 97.5% interval |
+|---|---|---|---|
+| bevacizumab | Q1 | 1.329 | 0.400 to 4.423 |
+| bevacizumab | Q2 | 0.377 | 0.119 to 1.192 |
+| bevacizumab | Q3 | 0.765 | 0.143 to 4.084 |
+| bevacizumab | Q4 (top) | 0.961 | 0.254 to 3.641 |
+| rituximab | Q1 | 0.826 | 0.353 to 1.932 |
+| rituximab | Q2 | 0.660 | 0.277 to 1.574 |
+| rituximab | Q3 | 0.217 | 0.088 to 0.534 |
+| rituximab | Q4 (top) | 0.608 | 0.257 to 1.438 |
+
+
+Second, a quadratic term and an any-payment indicator added to the same model.
+
+| class | check | term | log-odds | 97.5% interval | p (unadjusted) |
+|---|---|---|---|---|---|
+| bevacizumab | quadratic term in ln(1+$) | E | -0.216 | -0.595 to 0.164 | 0.203 |
+| bevacizumab | quadratic term in ln(1+$) | E squared | 0.026 | -0.014 to 0.066 | 0.141 |
+| bevacizumab | E plus any-payment indicator | E | 0.070 | -0.175 to 0.316 | 0.521 |
+| bevacizumab | E plus any-payment indicator | any payment | -0.638 | -2.201 to 0.925 | 0.360 |
+| rituximab | quadratic term in ln(1+$) | E | -0.264 | -0.550 to 0.022 | 0.038 |
+| rituximab | quadratic term in ln(1+$) | E squared | 0.021 | -0.012 to 0.053 | 0.155 |
+| rituximab | E plus any-payment indicator | E | -0.099 | -0.298 to 0.100 | 0.265 |
+| rituximab | E plus any-payment indicator | any payment | -0.227 | -1.317 to 0.862 | 0.640 |
+
+
+*Reading.* In rituximab the quartile odds ratios are all below 1 (0.83, 0.66, 0.22, 0.61) but not in a steady order: only the third quartile has an interval that excludes 1 (0.088 to 0.534). The quadratic term is not distinguishable from zero (p = 0.155), and with an any-payment indicator in the model the log-dollar slope is -0.099 (interval -0.298 to 0.100). So the data do not show a smooth dose-response pattern; the negative association is carried partly by the difference between payees and non-payees and the pattern among payees is irregular. This agrees with the sensitivity results (the any-payment version is also negative, the 3-year-average version is null). In bevacizumab no check is distinguishable from zero. *Effect on interpretation:* the single "per ln-dollar" odds ratio is a summary of a pattern that is not clearly linear on that scale; it should not be read as a steady per-dollar relationship.
+
+### Gradient models (OLS and fractional logit, main specification, weighted and unweighted)
+
+Outcome shares are bounded between 0 and 1 and pile up at the bounds: 81% (bevacizumab) and 66% (rituximab) of the doctor-years have a biosimilar share of exactly 1, and 15% and 28% exactly 0. Residual skewness and excess kurtosis (a measure of heavy tails; 0 for a normal curve) and the share of fitted values at the bounds follow.
+
+| class | estimator | weights | rows | skewness | excess kurtosis | standardized residuals beyond 3 | largest | outcome exactly 0 | outcome exactly 1 | fitted below 0 / above 1 | fitted within 0.001 of 0 / of 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bevacizumab | OLS | weighted | 639 | -0.78 | 2.7 | 2.0% | 4.2 | 14.7% | 80.8% | 0.0% / 23.8% | 0.0% / 23.9% |
+| bevacizumab | fractional logit | weighted | 639 | -3.58 | 22.4 | 1.7% | 9.4 | 14.7% | 80.8% | 0.0% / 0.0% | 0.0% / 15.3% |
+| bevacizumab | OLS | unweighted | 639 | -0.62 | 1.8 | 1.6% | 3.5 | 14.7% | 80.8% | 0.0% / 23.6% | 0.0% / 23.9% |
+| bevacizumab | fractional logit | unweighted | 639 | -3.64 | 21.9 | 2.2% | 9.2 | 14.7% | 80.8% | 0.0% / 0.0% | 0.0% / 15.3% |
+| rituximab | OLS | weighted | 1551 | -1.13 | 3.6 | 2.9% | 4.5 | 28.3% | 66.4% | 0.0% / 4.6% | 0.0% / 4.7% |
+| rituximab | fractional logit | weighted | 1551 | -1.81 | 6.9 | 2.7% | 6.0 | 28.3% | 66.4% | 0.0% / 0.0% | 0.0% / 0.0% |
+| rituximab | OLS | unweighted | 1551 | -0.97 | 2.8 | 0.8% | 3.4 | 28.3% | 66.4% | 0.0% / 3.9% | 0.0% / 3.9% |
+| rituximab | fractional logit | unweighted | 1551 | -1.86 | 7.2 | 2.8% | 6.6 | 28.3% | 66.4% | 0.0% / 0.0% | 0.0% / 0.0% |
+
+
+(The last column counts fitted values above 1 for OLS in its upper bound figure.)
+
+**Problems found.** (i) OLS (a linear model) produces fitted shares above 1 in 23.6% to 23.8% of bevacizumab rows and 3.9% to 4.6% of rituximab rows, which is impossible for a share, so the OLS coefficients are linear approximations. (ii) Residuals are left-skewed and heavy-tailed in every model (skewness -0.6 to -3.6; excess kurtosis 1.8 to 22.4), most strongly in the fractional logit for bevacizumab, where the largest standardized residual is 9.4; 1% to 3% of residuals lie beyond 3 standard deviations. (iii) In the fractional logit, 15.3% of bevacizumab fitted values are within 0.001 of 1 (none for rituximab). *Effect on interpretation:* the standard errors are clustered by doctor and so do not assume normal residuals, but the bounded, clumped outcome means the linear and the log-odds versions answer slightly different questions, the gradient intervals are approximate, and the OLS estimates should be read together with the fractional logit. The two estimators agree in sign for all baseline-exposure versions reported in the Results section, which limits but does not remove this concern.
+
+### Summary of diagnostics
+
+| Diagnostic | Result | Problem? |
+|---|---|---|
+| Events per parameter | 12.2 and 27.3 | no |
+| VIF above 5 | none (largest 2.33) | no |
+| Exposure correlations | moderate with other payments, weak with volume, 0.9 with any-payment | partial overlap with other payments (see above) |
+| Zero-event categories | bevacizumab 2024: 2 person-years, both events | yes, small and in a year indicator |
+| Leave out top 1% of exposure | odds ratios 0.953 and 0.856 | no |
+| Linearity of ln(1 + dollars) | irregular among payees in rituximab; quadratic term not distinguishable from zero | yes: per-unit odds ratio is only a summary |
+| Gradient residuals and bounds | heavy left tails; OLS fitted above 1 in 4% to 24% of rows | yes: OLS is an approximation |
+
+None of these results changed a model or a reported number. The diagnostics weaken the case for reading the rituximab coefficient as a smooth, steady relationship, and they do not change the conclusion that the evidence is an association only.
+
+
 ## How a skeptic would attack this
 
 | Weakness | Why it matters | What we did or will do |

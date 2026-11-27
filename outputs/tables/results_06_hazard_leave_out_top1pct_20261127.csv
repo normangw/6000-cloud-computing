@@ -1,0 +1,5 @@
+"class","version","doctors","events","OR","OR_lo97.5","OR_hi97.5","converged"
+"bevacizumab","main (all doctors)",253,220,0.975889777994541,0.84011072288961,1.13361350218044,TRUE
+"bevacizumab","drop top 1% of exposure (3 doctors, exposure above 10.14 in ln units)",250,217,0.953261054261112,0.815976076704168,1.11364372499913,TRUE
+"rituximab","main (all doctors)",646,492,0.870011011262108,0.766566074622716,0.987415416329051,TRUE
+"rituximab","drop top 1% of exposure (7 doctors, exposure above 8.57 in ln units)",639,487,0.855801119036931,0.743557205189326,0.984988848515536,TRUE

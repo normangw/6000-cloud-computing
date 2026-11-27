@@ -1,0 +1,27 @@
+"class","check","term","est","lo","hi","p"
+"bevacizumab","quartiles of payees vs no payment (OR, 97.5%)","Q1",1.32946718858685,0.399624211058041,4.42286267103149,0.595398010134476
+"bevacizumab","quartiles of payees vs no payment (OR, 97.5%)","Q2",0.377189378311385,0.119347843744496,1.19207706354134,0.057542044992328
+"bevacizumab","quartiles of payees vs no payment (OR, 97.5%)","Q3",0.765313532980874,0.143410904304847,4.08410229753967,0.720338562483552
+"bevacizumab","quartiles of payees vs no payment (OR, 97.5%)","Q4 (top)",0.960956911527942,0.253602257948694,3.64128534691572,0.946575388371164
+"bevacizumab","quadratic term in ln(1+$) (log-odds, 97.5%)","E",-0.215536843955504,-0.594698140003862,0.163624452092854,0.202613527809317
+"bevacizumab","quadratic term in ln(1+$) (log-odds, 97.5%)","E squared",0.026237078175005,-0.0136816986780495,0.0661558550280596,0.140700379927098
+"bevacizumab","E plus any-payment indicator (log-odds, 97.5%)","E",0.0703459910485094,-0.175217686681205,0.315909668778223,0.520815503607869
+"bevacizumab","E plus any-payment indicator (log-odds, 97.5%)","any payment",-0.638226034767703,-2.20107079044653,0.924618720911121,0.360017445609228
+"bevacizumab","doctors per payment group (model doctors)","none",112,NA,NA,NA
+"bevacizumab","doctors per payment group (model doctors)","Q1",36,NA,NA,NA
+"bevacizumab","doctors per payment group (model doctors)","Q2",35,NA,NA,NA
+"bevacizumab","doctors per payment group (model doctors)","Q3",35,NA,NA,NA
+"bevacizumab","doctors per payment group (model doctors)","Q4 (top)",35,NA,NA,NA
+"rituximab","quartiles of payees vs no payment (OR, 97.5%)","Q1",0.825552298076319,0.352695550951744,1.93236516599082,0.613387938028956
+"rituximab","quartiles of payees vs no payment (OR, 97.5%)","Q2",0.660319843395961,0.27703691456336,1.57387796593708,0.28416465953805
+"rituximab","quartiles of payees vs no payment (OR, 97.5%)","Q3",0.21721132044592,0.0883073164285346,0.5342791473914,0.000143287162598787
+"rituximab","quartiles of payees vs no payment (OR, 97.5%)","Q4 (top)",0.607576335804624,0.25670686789149,1.43801763802366,0.194863241535115
+"rituximab","quadratic term in ln(1+$) (log-odds, 97.5%)","E",-0.264023137932115,-0.549825049296976,0.0217787734327471,0.0383959487520529
+"rituximab","quadratic term in ln(1+$) (log-odds, 97.5%)","E squared",0.0206498869668448,-0.0119292081133981,0.0532289820470876,0.155407629570822
+"rituximab","E plus any-payment indicator (log-odds, 97.5%)","E",-0.0989066064030701,-0.297878070302331,0.100064857496191,0.265203026267594
+"rituximab","E plus any-payment indicator (log-odds, 97.5%)","any payment",-0.227215646903595,-1.31663268587293,0.862201392065742,0.640155780049036
+"rituximab","doctors per payment group (model doctors)","none",310,NA,NA,NA
+"rituximab","doctors per payment group (model doctors)","Q1",84,NA,NA,NA
+"rituximab","doctors per payment group (model doctors)","Q2",84,NA,NA,NA
+"rituximab","doctors per payment group (model doctors)","Q3",84,NA,NA,NA
+"rituximab","doctors per payment group (model doctors)","Q4 (top)",84,NA,NA,NA
