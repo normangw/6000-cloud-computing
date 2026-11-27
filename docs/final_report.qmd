@@ -12,7 +12,7 @@ format:
     toc: true
 ---
 
-*Working draft. Sections on estimates and results will be added as models are run; everything labelled not run or not estimated has not been.*
+*Working draft. Estimates from the frozen specifications are in the Results section only (run 2026-11-27); all other text, including the Summary and the planned-models sections, was written before the estimates (as of 2026-11-26) and has not been revised.*
 
 *Associations only. Nothing here is an estimate, a test or a causal claim. Payments are legal disclosures; nothing here implies wrongdoing by any company or doctor.*
 
@@ -204,6 +204,257 @@ Share of class doctors with nonzero prior-year payments from the originator's si
 **Prices and panel.** Biosimilar limits for infliximab, rituximab and bevacizumab sit mostly below the originator by 2024; pegfilgrastim is excluded from the October 2022 descriptive analysis. 3,059 doctor-class pairs (2,665 doctors) have at least 2 pre-2022 and 2 post-2022 years; trastuzumab has 14.
 
 **Data quality.** All keys unique; unit totals match raw Part B; Part B-ASP match 100% (2019-2024); sensitivity columns never fall below the main ones. Vaccines are 48% of drug rows and organizations 26% in the 2024 full file, so the filters matter. The 2020 Open Payments file has about half the rows of 2021 because of a COVID-shaped dip (all 12 months present; January-February normal, April at 22% of the 2019/2021 average, partial recovery), not truncation; it lowers the 2020 payment match rate to 79.5%. The class doctor count falls from 6,100 (2013) to 4,407 (2024), but 2013 has no filgrastim rows (6,590 in 2014, so -33% to 2024), and exits cluster at the 11-beneficiary suppression threshold (78-80% of recent leavers had all rows under 20 beneficiaries vs 36-38% of stayers); the fall mixes suppression with lower volume per doctor and cannot be read as exit.
+
+## Results (estimated 2026-11-27)
+
+*Every number in this section comes from `scripts/43_estimate_frozen_specs.R` (R 4.3.3), `scripts/42_oct2022_descriptive.py` and `scripts/41_prepare_welch_extract.py`, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and its dated amendments A1 to A4 (plus A5 below). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
+
+**Reading guide.** A coefficient or odds ratio (OR) is per one unit of ln(1 + dollars paid in 2019 by the originator's maker), or per one standard deviation of that quantity among payees where the table says so. Odds ratios below 1 mean a lower yearly chance of first reaching a 50% biosimilar share (the expected direction of H3). The confirmatory family is the H3 coefficient in two classes (Bonferroni level 0.025, so 97.5% intervals); every other interval is 95%, unadjusted and exploratory. The sample check ran first and passed: bevacizumab oncology 387 at risk and 220 events, rituximab oncology 982 and 492, rituximab rheumatology 367 and 25 (`results_00_sample_check_R_20261127.csv`).
+
+### What the results say, in short
+
+- **H3 (hazard, main), partly supported.** In rituximab oncology a higher 2019 originator-maker payment is associated with a lower yearly chance of adopting (OR 0.870 per ln-dollar unit, 97.5% interval 0.767 to 0.987), and the support rule (interval below zero; both same-outcome sensitivities same sign and inside the main interval) is met. In bevacizumab oncology there is no association distinguishable from zero at this sample size (OR 0.976, 97.5% interval 0.840 to 1.134), so the rule is not met. Under the frozen rule, H3 is "partly" supported (one of two classes).
+- **The rituximab result is fragile in several ways reported below:** its interval includes zero with state-clustered errors, it is near zero with the 3-year-average exposure and the prior-year exposure, and the placebo comparison does not separate the originator maker from general payment-proneness at the common scale (one of four readings, the any-payment scale against placebo B, comes out below zero).
+- **H1 (post-launch gradient, robustness):** the sign agrees with the hazard in both classes (rituximab negative with the baseline and yearly exposures, bevacizumab indistinguishable from zero), with the same fragility for the 3-year-average exposure.
+- **Against the expected direction:** with state indicators the bevacizumab hazard coefficient changes sign (OR 1.143, interval 0.919 to 1.422); at the 70% and 75% thresholds and with the 3-year-average exposure its point estimates are also above 1. All intervals include 1.
+- **Exploratory tests (Welch, chi-square) show nothing distinguishable from zero** in the strata that could be tested.
+- **October 2022 (H2, H4), descriptive only:** no break is visible in class-level shares beyond the trend already under way before 2022; this cannot separate an add-on effect from the trend.
+
+### 1. Discrete-time hazard (H3, main specification, confirmatory)
+
+Logistic discrete-time hazard on person-year data, 2020 to 2024, per class; physicians in hematology-oncology and medical oncology only; at risk = billed the originator in 2019; a doctor-year without a visible class row (under 11 beneficiaries, or not billing) is not in the risk set; controls: year-since-launch indicators, specialty indicator, baseline-volume deciles, ln(1 + other manufacturers' payments), ln(1 + biosimilar-side payments); standard errors clustered by doctor; 97.5% intervals. No decile cell was empty in either class, so deciles were kept.
+
+| class | doctors | person-years | events | parameters | events per parameter | coefficient (per ln $) | odds ratio | 97.5% interval | odds ratio per SD among payees | 97.5% interval (per SD) | support rule met |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bevacizumab | 253 | 322 | 220 | 18 | 12.2 | -0.024 | 0.976 | 0.840 to 1.134 | 0.964 | 0.772 to 1.205 | False |
+| rituximab | 646 | 946 | 492 | 18 | 27.3 | -0.139 | 0.870 | 0.767 to 0.987 | 0.827 | 0.696 to 0.983 | True |
+
+
+Convergence notes: both main models converged. In bevacizumab two fitted probabilities lie within 1e-6 of 1 (the 2024 year indicator is nearly separated, with a coefficient of about 14.8 on the log-odds scale), which does not involve the payment variable but is reported. Events per parameter are above 10 in both main models (A4: 18 parameters, not the 17 written in the freeze).
+
+**Support rule (frozen).**
+
+| class | main coefficient | 97.5% interval | (a) interval below zero | censor at first gap | every gap at risk, no event | (b) both same sign, inside main interval | fixed-denominator event (outside rule) |
+|---|---|---|---|---|---|---|---|
+| bevacizumab | -0.024 | -0.174 to 0.125 | False | -0.005 | 0.033 | False | -0.067 |
+| rituximab | -0.139 | -0.266 to -0.013 | True | -0.105 | -0.076 | True | -0.113 |
+
+
+**Reading.** Rituximab: both conditions hold, so the association "is supported" in this class. Bevacizumab: the interval includes zero, so the sentence is "no association distinguishable from zero at this sample size"; it is not evidence of no association (the interval includes odds ratios from 0.84 to 1.13). The fixed-denominator event is reported but outside the rule: for rituximab it is also negative (OR 0.893); for bevacizumab its interval includes 1.
+
+**Confirmatory family and Bonferroni.** m = 2 (the H3 coefficient in each core class), level 0.025, hence the 97.5% intervals above. Rituximab's interval stays below zero at this level (upper end -0.013 in log-odds), but only just. Everything else in this section is exploratory and unadjusted. Specifications run (models and tests counted by the scripts): 108.
+
+**Robustness and sensitivity (odds ratios, 97.5% intervals; rituximab rheumatology shown below the table).**
+
+| specification (97.5% intervals; A2 and decile-by-year are sensitivity) | bevacizumab OR (interval) | events / parameters | rituximab OR (interval) | events / parameters  |
+|---|---|---|---|---|
+| MAIN (frozen, no state) | 0.976 (0.840 to 1.134) | 220 / 18 | 0.870 (0.767 to 0.987) | 492 / 18 |
+| SENS censor at first gap | 0.995 (0.859 to 1.153) | 122 / 17 | 0.900 (0.805 to 1.007) | 210 / 18 |
+| SENS every gap at risk, no event | 1.034 (0.951 to 1.124) | 220 / 18 | 0.927 (0.870 to 0.987) | 492 / 18 |
+| REPORTED fixed-denominator event (units >= 50% of baseline units; outside the rule) | 0.935 (0.827 to 1.056) | 210 / 18 | 0.893 (0.801 to 0.995) | 445 / 18 |
+| SENS state-clustered SE | 0.976 (0.818 to 1.164) | 220 / 18 | 0.870 (0.733 to 1.033) | 492 / 18 |
+| SENS with state indicators (A2) | 1.143 (0.919 to 1.422) | 220 / 48 | 0.861 (0.748 to 0.992) | 492 / 61 |
+| THRESHOLD 25% | 0.951 (0.835 to 1.083) | 222 / 18 | 0.862 (0.763 to 0.973) | 496 / 18 |
+| THRESHOLD 30% | 0.968 (0.829 to 1.130) | 222 / 18 | 0.863 (0.765 to 0.975) | 495 / 18 |
+| THRESHOLD 70% | 1.049 (0.911 to 1.208) | 219 / 18 | 0.869 (0.761 to 0.993) | 489 / 18 |
+| THRESHOLD 75% | 1.043 (0.906 to 1.202) | 219 / 18 | 0.886 (0.777 to 1.009) | 489 / 18 |
+| EVENT first biosimilar row | 0.951 (0.835 to 1.083) | 222 / 18 | 0.866 (0.767 to 0.976) | 496 / 18 |
+| EXPOSURE 3-year average 2017-2019 | 1.089 (0.945 to 1.256) | 220 / 18 | 0.988 (0.885 to 1.104) | 492 / 18 |
+| EXPOSURE any payment (0/1) | 0.746 (0.291 to 1.912) | 220 / 18 | 0.515 (0.266 to 0.999) | 492 / 18 |
+| EXPOSURE yearly prior-year | 0.968 (0.820 to 1.142) | 220 / 18 | 0.937 (0.842 to 1.044) | 492 / 18 |
+| ROBUST continuous ln volume instead of deciles | 0.955 (0.822 to 1.108) | 220 / 10 | 0.875 (0.771 to 0.992) | 492 / 10 |
+| ROBUST decile x year interactions | 0.963 (0.792 to 1.170) | 220 / 44 | 0.867 (0.761 to 0.989) | 492 / 54 |
+
+
+Comments. (i) The frozen model without state is primary; the model with state indicators (A2) has 48 and 61 parameters (4.6 and 8.1 events per parameter, below the 10 that the freeze requires) and is reported as a sensitivity only, with near-separated fitted probabilities (30 and 35). For bevacizumab it **disagrees in sign** with the main model (OR 1.143); for rituximab it agrees (0.861). (ii) The decile-by-year interaction model for bevacizumab has 44 parameters (5.0 events per parameter), 98 near-separated fitted probabilities and some standard errors that could not be computed; its coefficient is not reliable and is shown only because it was specified. (iii) Rituximab's association weakens or disappears with the 3-year-average exposure (OR 0.988) and the yearly prior-year exposure (OR 0.937, interval includes 1), and with state-clustered errors (interval 0.733 to 1.033). (iv) Thresholds: at 25%, 30% (A1), 50%, 70% and 75% rituximab's point estimates are all about 0.86 to 0.89; the 75% interval includes 1. Bevacizumab's estimates move from 0.951 to 1.049 with all intervals including 1. (v) Rituximab rheumatology (25 events, not powered; A4-iii, model with exposure and ln volume only, 97.5% interval): OR 0.954 (0.808 to 1.128), no association distinguishable from zero; this is descriptive.
+
+**Placebo diagnostic (R6-S3).** Each exposure is ln(1 + dollars) divided by its standard deviation among payees in the class (2019), so log-odds are per SD, with an any-payment version; the main exposure and each placebo are in one model; placebo A = payments from makers with no product in any class, placebo B = the 15 largest payers (2015-2019) that are not class makers (controls: as the main model but without ln(1 + other manufacturers' payments), A4-ii). The placebo is "more negative than the placebo's" only if the whole difference interval is below zero for both placebos.
+
+| class | placebo | scale | originator maker (log-odds, 97.5%) | placebo payer (log-odds, 97.5%) | difference main minus placebo (97.5%) | difference interval |
+|---|---|---|---|---|---|---|
+| bevacizumab | A | per SD | -0.030 [-0.251, 0.191] | 0.051 [-0.215, 0.318] | -0.081 [-0.456, 0.293] | includes zero |
+| bevacizumab | A | any payment | -0.295 [-1.230, 0.639] | 0.414 [-0.683, 1.510] | -0.709 [-2.174, 0.756] | includes zero |
+| bevacizumab | B | per SD | -0.009 [-0.237, 0.218] | -0.074 [-0.340, 0.193] | 0.064 [-0.340, 0.468] | includes zero |
+| bevacizumab | B | any payment | -0.327 [-1.279, 0.625] | 0.258 [-0.611, 1.127] | -0.586 [-1.991, 0.820] | includes zero |
+| rituximab | A | per SD | -0.185 [-0.357, -0.014] | -0.011 [-0.197, 0.176] | -0.175 [-0.445, 0.096] | includes zero |
+| rituximab | A | any payment | -0.678 [-1.333, -0.023] | 0.111 [-0.696, 0.918] | -0.788 [-1.838, 0.261] | includes zero |
+| rituximab | B | per SD | -0.196 [-0.370, -0.021] | 0.029 [-0.133, 0.190] | -0.224 [-0.486, 0.037] | includes zero |
+| rituximab | B | any payment | -0.766 [-1.439, -0.093] | 0.340 [-0.291, 0.971] | -1.106 [-2.111, -0.101] | below zero |
+
+
+| class | scale | placebo intervals below zero (of 2) | reading under the frozen rule |
+|---|---|---|---|
+| bevacizumab | per SD | 0 | data cannot tell the originator maker's payments from general payment-proneness |
+| bevacizumab | any payment | 0 | data cannot tell the originator maker's payments from general payment-proneness |
+| rituximab | per SD | 0 | data cannot tell the originator maker's payments from general payment-proneness |
+| rituximab | any payment | 1 | partly |
+
+
+Reading. The originator maker's coefficient in rituximab is negative at both scales (-0.185 and -0.196 per SD) while the two placebo payers' coefficients are near zero (-0.011 and 0.029), but the difference intervals include zero on the per-SD scale for both placebos, and on the any-payment scale for placebo A. So the data cannot tell the originator maker's payments from general payment-proneness at the common scale; the any-payment comparison against placebo B is the single one below zero ("partly"). For bevacizumab every interval includes zero. A null placebo does not clear the main coefficient.
+
+### 2. Post-launch gradient (H1, robustness)
+
+Outcome: the doctor's biosimilar unit share, 2020 to 2024, visible doctor-years; year and specialty-by-year indicators, volume deciles, ln(1 + other makers) and ln(1 + biosimilar-side payments); OLS and fractional logit (quasi-binomial); standard errors clustered by doctor; 95% intervals, exploratory. OLS coefficients are in share units (0.01 = one percentage point per ln-dollar unit); fractional-logit coefficients are in log-odds. Weights: baseline units (main) and none. Fractional logit was first run with raw baseline-unit weights, which gave non-converged, implausible coefficients (seen in the first scratch run; that output was overwritten and not saved); the weights were then rescaled to mean 1, which is a numerical change only, and all fractional logits converged (amendment A5).
+
+| class | exposure | estimator | weighted by baseline units: coefficient [95% interval] | unweighted: coefficient [95% interval] | weighting rule |
+|---|---|---|---|---|---|
+| bevacizumab | baseline E (2019) | OLS | 0.0000 [-0.0122, 0.0122] | -0.0004 [-0.0105, 0.0097] | signs differ: depends on weighting |
+| bevacizumab | baseline E (2019) | fractional logit | 0.0056 [-0.1353, 0.1465] | 0.0010 [-0.1128, 0.1149] | same sign |
+| bevacizumab | yearly prior-year E | OLS | -0.0016 [-0.0164, 0.0131] | -0.0008 [-0.0130, 0.0115] | same sign |
+| bevacizumab | yearly prior-year E | fractional logit | -0.0147 [-0.1779, 0.1484] | -0.0019 [-0.1237, 0.1198] | same sign |
+| bevacizumab | 3-year average E | OLS | 0.0121 [-0.0011, 0.0252] | 0.0080 [-0.0030, 0.0190] | same sign |
+| bevacizumab | 3-year average E | fractional logit | 0.1346 [-0.0098, 0.2790] | 0.0993 [-0.0192, 0.2179] | same sign |
+| bevacizumab | baseline E, IPW for visibility | OLS | -0.0012 [-0.0108, 0.0083] | -0.0016 [-0.0094, 0.0062] | same sign |
+| bevacizumab | baseline E, IPW for visibility | fractional logit | -0.0129 [-0.1482, 0.1224] | -0.0199 [-0.1319, 0.0921] | same sign |
+| rituximab | baseline E (2019) | OLS | -0.0154 [-0.0277, -0.0031] | -0.0139 [-0.0251, -0.0027] | same sign |
+| rituximab | baseline E (2019) | fractional logit | -0.1288 [-0.2333, -0.0244] | -0.1254 [-0.2255, -0.0253] | same sign |
+| rituximab | yearly prior-year E | OLS | -0.0124 [-0.0225, -0.0023] | -0.0114 [-0.0205, -0.0023] | same sign |
+| rituximab | yearly prior-year E | fractional logit | -0.1047 [-0.1884, -0.0210] | -0.1009 [-0.1803, -0.0215] | same sign |
+| rituximab | 3-year average E | OLS | 0.0021 [-0.0102, 0.0145] | -0.0030 [-0.0131, 0.0070] | signs differ: depends on weighting |
+| rituximab | 3-year average E | fractional logit | 0.0177 [-0.0860, 0.1215] | -0.0284 [-0.1207, 0.0639] | signs differ: depends on weighting |
+| rituximab | baseline E, IPW for visibility | OLS | -0.0134 [-0.0259, -0.0009] | -0.0128 [-0.0248, -0.0008] | same sign |
+| rituximab | baseline E, IPW for visibility | fractional logit | -0.1196 [-0.2315, -0.0076] | -0.1266 [-0.2411, -0.0122] | same sign |
+
+
+Reading. Rituximab: with the baseline and yearly exposures the weighted and unweighted estimates agree in sign and their intervals exclude zero for both estimators (for example OLS -0.0154, 95% interval -0.0277 to -0.0031, weighted); with the 3-year-average exposure the signs differ and the intervals include zero, so that version "depends on weighting". Bevacizumab: no interval in this table excludes zero; the baseline OLS signs differ between the weighted and unweighted versions ("depends on weighting"), and the 3-year-average exposure has positive point estimates (OLS 0.0121 weighted, interval -0.0011 to 0.0252), the opposite sign of H1.
+
+**Event study (baseline and yearly exposure; k = 0 to 2 is 2020 to 2022 and is primary; k = 3 and 4 are flagged because the exposure is then 4 to 5 years old).**
+
+| class | version | estimator | k=0 (2020) | k=1 (2021) | k=2 (2022) | k=3 (2023, flagged) | k=4 (2024, flagged) |
+|---|---|---|---|---|---|---|---|
+| bevacizumab | weighted, baseline E | OLS | 0.0113 [-0.0140, 0.0367] | -0.0051 [-0.0259, 0.0158] | -0.0062 [-0.0158, 0.0035] | -0.0029 [-0.0151, 0.0093] | -0.0025 [-0.0104, 0.0054] |
+| bevacizumab | weighted, baseline E | frac. logit | 0.0493 [-0.0898, 0.1884] | -0.0442 [-0.2673, 0.1790] | -0.2278 [-0.3665, -0.0892] | -0.0737 [-0.5455, 0.3980] | -0.0360 [-0.1623, 0.0903] |
+| bevacizumab | unweighted, baseline E | OLS | 0.0110 [-0.0133, 0.0352] | -0.0034 [-0.0183, 0.0115] | -0.0085 [-0.0176, 0.0005] | -0.0020 [-0.0166, 0.0125] | -0.0048 [-0.0127, 0.0032] |
+| bevacizumab | unweighted, baseline E | frac. logit | 0.0361 [-0.0863, 0.1585] | -0.0376 [-0.2257, 0.1505] | -0.3050 [-0.4262, -0.1837] | 0.0085 [-0.4783, 0.4953] | -0.0528 [-0.1734, 0.0678] |
+| bevacizumab | weighted, yearly E | OLS | 0.0108 [-0.0144, 0.0360] | -0.0155 [-0.0511, 0.0200] | -0.0148 [-0.0295, -0.0001] | -0.0058 [-0.0169, 0.0054] | -0.0023 [-0.0100, 0.0055] |
+| bevacizumab | weighted, yearly E | frac. logit | 0.0323 [-0.1151, 0.1797] | -0.1929 [-0.5708, 0.1850] | -0.4704 [-0.7984, -0.1424] | -0.2118 [-0.6007, 0.1770] | -0.0421 [-0.1974, 0.1131] |
+| rituximab | weighted, baseline E | OLS | -0.0157 [-0.0310, -0.0004] | -0.0283 [-0.0490, -0.0077] | -0.0073 [-0.0239, 0.0092] | -0.0058 [-0.0181, 0.0066] | -0.0130 [-0.0347, 0.0087] |
+| rituximab | weighted, baseline E | frac. logit | -0.1187 [-0.2380, 0.0005] | -0.1779 [-0.3105, -0.0454] | -0.0734 [-0.2551, 0.1083] | -0.0608 [-0.2329, 0.1113] | -0.1215 [-0.3314, 0.0885] |
+| rituximab | unweighted, baseline E | OLS | -0.0092 [-0.0232, 0.0048] | -0.0232 [-0.0401, -0.0063] | -0.0074 [-0.0216, 0.0068] | -0.0101 [-0.0224, 0.0021] | -0.0211 [-0.0422, 0.0000] |
+| rituximab | unweighted, baseline E | frac. logit | -0.0664 [-0.1769, 0.0441] | -0.1610 [-0.2823, -0.0398] | -0.0936 [-0.2657, 0.0784] | -0.1535 [-0.3167, 0.0097] | -0.2043 [-0.4098, 0.0012] |
+| rituximab | weighted, yearly E | OLS | -0.0133 [-0.0277, 0.0011] | 0.0010 [-0.0251, 0.0270] | -0.0217 [-0.0417, -0.0016] | -0.0016 [-0.0142, 0.0110] | -0.0249 [-0.0483, -0.0014] |
+| rituximab | weighted, yearly E | frac. logit | -0.0980 [-0.2101, 0.0141] | 0.0021 [-0.1581, 0.1624] | -0.2178 [-0.3869, -0.0486] | -0.0271 [-0.2150, 0.1608] | -0.2276 [-0.4360, -0.0193] |
+
+
+Reading. For rituximab the baseline-exposure estimates at k = 0 and k = 1 are negative and exclude zero in the weighted OLS (the unweighted k = 0 interval includes zero); k = 2 to 4 mostly include zero, and the yearly-exposure version excludes zero at k = 2 and k = 4. For bevacizumab the OLS estimates are small and include zero in every year except the weighted yearly-exposure version at k = 2 (-0.0148, interval -0.0295 to -0.0001); the fractional logit shows a negative association at k = 2 only (k = 3 has a very wide interval because few doctors remain).
+
+**Attrition check (required).** Does baseline exposure predict still being visible in year t?
+
+| class | coefficient of baseline E on being visible in year t (logit) | 95% interval |
+|---|---|---|
+| bevacizumab | 0.005 | -0.069 to 0.079 |
+| rituximab | -0.032 | -0.088 to 0.023 |
+
+
+Neither interval excludes zero; the inverse-probability-weighted gradients (last rows of the gradient table) are close to the unweighted ones, so differential disappearance from view does not explain the rituximab pattern at the level this check can detect. It cannot detect disappearance that is related to unobserved factors.
+
+**Placebos in the gradient (weighted, common scale, 97.5%).**
+
+| class | placebo | scale | estimator | difference main minus placebo (97.5%) | interval |
+|---|---|---|---|---|---|
+| bevacizumab | A | per SD | OLS | -0.0079 [-0.0452, 0.0294] | includes zero |
+| bevacizumab | A | per SD | frac. logit | -0.0787 [-0.5033, 0.3458] | includes zero |
+| bevacizumab | A | any payment | OLS | -0.0854 [-0.2238, 0.0529] | includes zero |
+| bevacizumab | A | any payment | frac. logit | -0.9005 [-2.4632, 0.6621] | includes zero |
+| bevacizumab | B | per SD | OLS | 0.0065 [-0.0353, 0.0483] | includes zero |
+| bevacizumab | B | per SD | frac. logit | 0.0992 [-0.4164, 0.6147] | includes zero |
+| bevacizumab | B | any payment | OLS | -0.0588 [-0.2005, 0.0828] | includes zero |
+| bevacizumab | B | any payment | frac. logit | -0.6225 [-2.3728, 1.1278] | includes zero |
+| rituximab | A | per SD | OLS | -0.0187 [-0.0510, 0.0137] | includes zero |
+| rituximab | A | per SD | frac. logit | -0.1560 [-0.4347, 0.1227] | includes zero |
+| rituximab | A | any payment | OLS | -0.0503 [-0.1728, 0.0722] | includes zero |
+| rituximab | A | any payment | frac. logit | -0.4241 [-1.5312, 0.6830] | includes zero |
+| rituximab | B | per SD | OLS | -0.0161 [-0.0478, 0.0155] | includes zero |
+| rituximab | B | per SD | frac. logit | -0.1317 [-0.4039, 0.1405] | includes zero |
+| rituximab | B | any payment | OLS | -0.0635 [-0.1992, 0.0723] | includes zero |
+| rituximab | B | any payment | frac. logit | -0.5428 [-1.7386, 0.6529] | includes zero |
+
+
+Reading. For rituximab only the any-payment scale against placebo B (fractional logit) lies below zero; the other comparisons include zero, so the gradient also cannot separate the originator maker from general payment-proneness. Bevacizumab: all include zero.
+
+### 3. Welch t-test by specialty (exploratory)
+
+Doctor-level biosimilar unit share pooled over all visible post-launch years, top quartile among payees against no recorded payment, two-sided Welch test, unadjusted; a stratum is tested only with at least 100 doctors in each group (at-risk counts shown; the observed counts below are smaller because some doctors are never visible after launch). Bevacizumab "ophthalmology" is large because many ophthalmologists bill the originator; the biosimilar share there is about zero in both groups, so its result says almost nothing about payments.
+
+| class | specialty group | at-risk doctors | top quartile | no payment | tested | mean share top | mean share none | difference | 95% interval | Welch t | df | p (two-sided, unadjusted) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bevacizumab | oncology | 387 | 52 | 179 | no (under 100 in a group) |  |  |  |  |  |  |  |
+| bevacizumab | ophthalmology | 2230 | 160 | 1592 | yes | 0.000 | 0.001 | -0.0013 | -0.0029 to 0.0003 | -1.54 | 1391.0 | 0.123 |
+| bevacizumab | other | 71 | 9 | 36 | no (under 100 in a group) |  |  |  |  |  |  |  |
+| rituximab | oncology | 982 | 130 | 462 | yes | 0.627 | 0.682 | -0.0555 | -0.1503 to 0.0392 | -1.16 | 131.1 | 0.248 |
+| rituximab | rheumatology | 367 | 62 | 122 | no (under 100 in a group) |  |  |  |  |  |  |  |
+| rituximab | other | 109 | 15 | 52 | no (under 100 in a group) |  |  |  |  |  |  |  |
+
+
+| class | group | median top | median none | share with any biosimilar, top | share with any biosimilar, none | observed top | observed none |
+|---|---|---|---|---|---|---|---|
+| bevacizumab | ophthalmology | 0.000 | 0.000 | 0.000 | 0.006 | 143 | 1392 |
+| rituximab | oncology | 0.753 | 0.820 | 0.753 | 0.803 | 85 | 310 |
+
+
+Reading. Rituximab oncology: the top-quartile mean share is 0.056 lower than the no-payment mean (95% interval -0.150 to 0.039, p = 0.248), which is a difference in the expected direction but not distinguishable from zero. Bevacizumab ophthalmology: -0.0013 (p = 0.123). All other strata (bevacizumab oncology with only 52 top-quartile doctors, rituximab rheumatology and the "other" groups) were not tested under the 100-per-group rule. The doctor-level share is bounded and skewed, so the Welch interval is approximate.
+
+### 4. Chi-square test of independence (exploratory)
+
+Payment group (no payment; quartiles of non-zero 2019 payments) against adopter status (event at 50% by the end of 2022); doctors with no visible row in 2020-2022 are a third status ("not observed"), left out of the test and bounded below.
+
+| class | stratum | observed doctors | not observed | chi-square | df | p (unadjusted) | smallest expected count | risk difference top vs none, observed [95%] | extreme bounds of the risk difference |
+|---|---|---|---|---|---|---|---|---|---|
+| bevacizumab | oncology | 242 | 145 | 5.00 | 4 | 0.287 | 5.4 | 0.011 [-0.123, 0.145] | -0.270 to 0.404 |
+| rituximab | oncology | 608 | 374 | 7.67 | 4 | 0.105 | 22.6 | -0.011 [-0.123, 0.101] | -0.386 to 0.364 |
+| rituximab | rheumatology | 321 | 46 | 2.27 | 4 | 0.685 | 1.5 | 0.035 [-0.031, 0.101] | -0.123 to 0.131 |
+
+
+Reading. No test is distinguishable from zero (p = 0.287, 0.105, 0.685, unadjusted). About 37% and 38% of the at-risk oncology doctors are not observed in 2020-2022 (145 of 387 and 374 of 982), and the extreme bounds of the risk difference are wide (bevacizumab -0.270 to 0.404; rituximab oncology -0.386 to 0.364), so the observed-only result cannot speak for the doctors who left view. In rituximab rheumatology the smallest expected count is 1.5, below the usual 5, so the chi-square approximation is unreliable there.
+
+### 5. October 2022 add-on change (H2, H4): descriptive only, no effect estimate
+
+Median (range) of the biosimilar-to-originator payment-limit ratio, with the number of biosimilar codes flagged "8% of reference add-on applied" (AMP-based rows excluded; pegfilgrastim excluded; `results_05_asp_ratio_by_quarter_20261127.csv`, which also holds the add-on arithmetic per unit):
+
+| class | 2021Q4 | 2022Q3 | 2022Q4 | 2023Q4 |
+|---|---|---|---|---|
+| bevacizumab | 0.688 (0.633 to 0.744; 0/2 flagged) | 0.535 (0.466 to 0.605; 0/2 flagged) | 0.495 (0.435 to 0.554; 2/2 flagged) | 0.622 (0.322 to 0.945; 3/4 flagged) |
+| rituximab | 0.697 (0.676 to 0.831; 0/3 flagged) | 0.574 (0.523 to 0.592; 0/3 flagged) | 0.591 (0.483 to 0.645; 3/3 flagged) | 0.469 (0.278 to 0.542; 3/3 flagged) |
+| trastuzumab | 0.667 (0.592 to 0.741; 0/4 flagged) | 0.539 (0.444 to 0.791; 0/4 flagged) | 0.505 (0.387 to 0.748; 4/4 flagged) | 0.399 (0.243 to 0.516; 4/4 flagged) |
+| infliximab | 1.042 (0.981 to 1.192; 0/3 flagged) | 1.082 (0.931 to 1.435; 0/3 flagged) | 1.040 (0.884 to 1.389; 1/3 flagged) | 0.811 (0.427 to 0.998; 3/3 flagged) |
+| filgrastim | 0.331 (0.327 to 0.334; 0/2 flagged) | 0.305 (0.268 to 0.341; 0/2 flagged) | 0.341 (0.277 to 0.405; 2/2 flagged) | 0.301 (0.172 to 0.532; 3/3 flagged) |
+
+
+Class-level biosimilar unit share by year, all six classes (`results_05_class_share_by_year_20261127.csv`; pegfilgrastim has low-confidence prices; the 2022 year spans the October boundary):
+
+| year | bevacizumab | filgrastim | infliximab | pegfilgrastim | rituximab | trastuzumab |
+|---|---|---|---|---|---|---|
+| 2019.0 | 0.005 | 0.833 | 0.059 | 0.126 | 0.0 | 0.0 |
+| 2020.0 | 0.319 | 0.905 | 0.068 | 0.175 | 0.084 | 0.359 |
+| 2021.0 | 0.576 | 0.935 | 0.072 | 0.303 | 0.385 | 0.799 |
+| 2022.0 | 0.644 | 0.944 | 0.09 | 0.441 | 0.484 | 0.975 |
+| 2023.0 | 0.615 | 0.94 | 0.099 | 0.488 | 0.471 | 0.917 |
+| 2024.0 | 0.72 | 0.942 | 0.065 | 0.887 | 0.439 | 0.731 |
+
+
+Reading. The 8% flag appears in 2022Q4 for the codes that qualify. In bevacizumab, trastuzumab and infliximab the median ratio is lower in 2022Q4 than 2022Q3 (0.535 to 0.495, 0.539 to 0.505, 1.082 to 1.040); in rituximab and filgrastim it is higher (0.574 to 0.591, 0.305 to 0.341). These are quarter-to-quarter movements in quoted limits, not responses of prescribers. In class-level use, shares were already rising before 2022 (bevacizumab 0.005 in 2019, 0.319, 0.576 in 2021) and the 2021 to 2022 rise (0.068) is smaller than the earlier ones; rituximab rose 0.099 and trastuzumab 0.176 from 2021 to 2022, after larger earlier rises; and 2022 to 2023 changes are negative in four of six classes. No break at 2022 is visible beyond the continuing trend. This is not evidence for or against H4, and the expected positive sign of H2 and H4 stays "expected direction, not tested".
+
+### Agreement and disagreement across methods
+
+| Question | Rituximab oncology | Bevacizumab oncology | Verdict |
+|---|---|---|---|
+| Hazard, main (H3) | negative, interval below zero | indistinguishable from zero | partly supported |
+| Same-outcome sensitivities | same sign, inside main interval | different signs across versions | agree in rituximab only |
+| Gradient baseline and yearly E (H1) | negative, intervals exclude zero | indistinguishable from zero | agrees with hazard |
+| 3-year-average exposure | near zero, signs differ across weights | positive, interval includes zero | disagrees with the baseline exposure |
+| State indicators / state-clustered errors | sign kept / interval includes 1 | sign flips / interval wider | rituximab fragile to state-level clustering |
+| Placebo (common scale) | partly (1 of 4 readings below zero) | all include zero | cannot separate payer-specificity |
+| Welch, chi-square (exploratory) | no difference distinguishable from zero | not testable (Welch) / none (chi-square) | does not corroborate |
+
+### What this analysis cannot show
+
+- **U1.** Practice-level formulary and contract decisions are not in any data set and may drive both payments and switching; the results do not show that payments, rather than purchasing arrangements, are associated with how fast doctors adopt biosimilars.
+- **U2.** Originator-maker payments cannot be separated from the manufacturer's overall relationship with a practice or from targeting of high-volume prescribers; the outcome is zero before launch, so there is no pre-period to test; placebos are only partly informative. No causal or "effect of payments" reading follows, and no statement that the association is specific to the originator's maker.
+- **U3.** The October 2022 change cannot be separated from the uptake trend (annual data, a mixed year, no comparison group).
+- **U4.** Doctors below the Part B reporting floor (under 11 beneficiaries) cannot be seen adopting, and hospital-billed claims are excluded; 134 of 387 at-risk bevacizumab doctors and 336 of 982 rituximab doctors never appear in the risk set because they have no visible row from 2020, and nothing here speaks about them.
+- **U5.** Doctors in the same practice or state are not independent and practice identifiers are absent; only doctor- and state-level clustering is possible.
+- **Also.** Exposure is the originator maker's payments across all its products (manufacturer-level, coarse); the 2019 baseline sits before the 2020 payments dip; the confirmatory test has two classes and few events (220 in bevacizumab), so a small true association would often read "not supported"; the Welch and chi-square forms are the standard textbook forms because the statistics cheatsheet has not been supplied, and R6-S3 and those forms were not reviewed by the opposing expert beyond round 6; the amendment A5 (weights rescaled for fractional logit convergence) was made after seeing non-converged output, and the first non-converged output was not saved.
+
 
 ## How a skeptic would attack this
 

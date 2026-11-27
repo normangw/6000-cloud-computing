@@ -1,0 +1,141 @@
+"class","stratum","estimator","model","term","est","se","lo","hi"
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT baseline E, weighted by baseline units (main)","E",4.60065608447997e-05,0.00622408011299515,-0.0121529662975177,0.0122449794192073
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT baseline E, weighted by baseline units (main)","E",0.00558504804187106,0.0719054212703399,-0.135346987941176,0.146517084024918
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT baseline E, unweighted","E",-0.000377112945227511,0.00515474474150811,-0.0104802269880806,0.00972600109762562
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT baseline E, unweighted","E",0.00101492278391217,0.0580948738391868,-0.112848937627292,0.114878783195116
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT yearly prior-year exposure, weighted","Eyr",-0.00164828996931838,0.00750829186930833,-0.0163642716185776,0.0130676916799409
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT yearly prior-year exposure, weighted","Eyr",-0.014747283981964,0.0832610989999869,-0.177936039335162,0.148441471371234
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT yearly prior-year exposure, unweighted","Eyr",-0.00076828302224079,0.00625961827257113,-0.013036909393449,0.0115003433489675
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT yearly prior-year exposure, unweighted","Eyr",-0.00193681438248829,0.0621056098735426,-0.123661572972527,0.11978794420755
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT 3-year average exposure, weighted","E",0.012069277331482,0.00670609483326228,-0.00107442701862224,0.0252129816815862
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT 3-year average exposure, weighted","E",0.134605749069136,0.0736928963499079,-0.00982967369312665,0.279041171831399
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT 3-year average exposure, unweighted","E",0.00797800120949958,0.00561806567268581,-0.0030332051717454,0.0189892075907446
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT 3-year average exposure, unweighted","E",0.0993344427670657,0.0604979292407318,-0.0192393196840212,0.217908205218152
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek0",0.0113396429501392,0.0129435939853708,-0.0140293350916968,0.0367086209919753
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek1",-0.00506407330051803,0.0106196899688928,-0.0258782831665292,0.0157501365654931
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek2",-0.00616989060441793,0.00492637736813446,-0.0158254128202147,0.00348563161137884
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek3",-0.0029022351070321,0.00622357155937585,-0.0151002112186166,0.00929574100455236
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek4",-0.0024872157450414,0.00404597780961144,-0.0104171865341281,0.00544275504404527
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek0",0.0493050650164103,0.0709862832508795,-0.0898254935516723,0.188435623584493
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek1",-0.0441543695462037,0.113869582474329,-0.267334650130501,0.179025911038094
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek2",-0.227802258473464,0.0707404811129528,-0.366451053703887,-0.0891534632430404
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek3",-0.0737376935304603,0.240680092688583,-0.545462006995844,0.397986619934924
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek4",-0.0360093782215681,0.0644238649825691,-0.162277833332275,0.0902590768891383
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek0",0.0109652739565183,0.0123651235204668,-0.0132699228079858,0.0352004707210224
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek1",-0.00340839661167016,0.00759329481608423,-0.0182909809751899,0.0114741877518496
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek2",-0.00852567562056351,0.00460684343370863,-0.0175549228330473,0.00050357159192024
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek3",-0.00203044548184134,0.00743359219880796,-0.0166000184672628,0.0125391275035802
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek4",-0.00477027381460174,0.00407058415675218,-0.0127484721578754,0.00320792452867188
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek0",0.0361035802877376,0.0624636585390371,-0.0863229407913829,0.158530101366858
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek1",-0.0376054000620131,0.0959535644725341,-0.225670930616422,0.150460130492396
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek2",-0.304954837919541,0.0618680403598795,-0.426213968818975,-0.183695707020107
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek3",0.00852508748931097,0.24838271393853,-0.478296086212523,0.495346261191145
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek4",-0.0528283581798401,0.0615401048499268,-0.173444747290515,0.0677880309308352
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk0",0.0108002943565863,0.0128515260643965,-0.0143882338760085,0.0359888225891812
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk1",-0.0155481414717365,0.0181560938858466,-0.0511334315879237,0.0200371486444507
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk2",-0.0148179410071412,0.00751437188202385,-0.0295458392623484,-9.00427519340257e-05
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk3",-0.00575529230892357,0.0056695404639374,-0.0168673874271334,0.00535680280928624
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk4",-0.00227831386137648,0.0039526758799294,-0.0100254162285983,0.0054687885058453
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk0",0.0322843108229617,0.0752076830185201,-0.115120039254042,0.179688660899966
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk1",-0.192932185559607,0.192801690034428,-0.570816554185541,0.184952183066327
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk2",-0.470412451928067,0.167351257136345,-0.798414888682805,-0.142410015173328
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk3",-0.211831098147284,0.198412006126246,-0.600711484255067,0.177049287960499
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk4",-0.0421468575548525,0.0792047928435835,-0.197385398931232,0.113091683821527
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT IPW (inverse of visibility probability), weighted by baseline units","E",-0.00122972688287605,0.0048825454506626,-0.0107993401190546,0.00833988635330253
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT IPW (inverse of visibility probability), weighted by baseline units","E",-0.0129246263335149,0.0690444985320195,-0.148249356786902,0.122400104119872
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","GRADIENT IPW, unweighted","E",-0.00159571621613614,0.00400048513160357,-0.00943652299476712,0.00624509056249484
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","GRADIENT IPW, unweighted","E",-0.0198658730862287,0.0571435879447191,-0.131865247405275,0.0921335012328179
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","Ez",0.00093002790117928,0.00921138838553476,-0.0197164031511868,0.0215764589535454
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","Az",0.00882395152081193,0.0121280415098103,-0.0183598737997829,0.0360077768414067
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","DIFF main - placebo",-0.00789392361963265,0.016656702310596,-0.0452283016115062,0.0294404543722409
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","Ez",0.016668458547287,0.106210732845041,-0.221392567752509,0.254729484847083
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","Az",0.0954150671787816,0.141080964739341,-0.220804192001114,0.411634326358677
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","DIFF main - placebo",-0.0787466086314946,0.189399558781179,-0.503267296290804,0.345774079027814
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","Ean",-0.0198085467570797,0.0329928405811192,-0.0937587896270354,0.0541416961128761
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","Aan",0.0656399520982049,0.0503154677078336,-0.0471372744628519,0.178417178659262
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","DIFF main - placebo",-0.0854484988552846,0.061744769874413,-0.223843394467134,0.0529463967565643
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","Ean",-0.230463303323915,0.443832253898226,-1.22527012781045,0.764343521162619
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","Aan",0.670065105840759,0.500208939348497,-0.45110457518734,1.79123478686886
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","DIFF main - placebo",-0.900528409164675,0.697180309061029,-2.46319025552652,0.662133437197175
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","Ez",0.00392311406877112,0.0101175907080757,-0.0187544813411003,0.0266007094786425
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","Bz",-0.00257343039730415,0.0113339711901157,-0.0279774243374253,0.022830563542817
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","DIFF main - placebo",0.00649654446607528,0.0186478803758155,-0.0353008654723284,0.048293954404479
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","Ez",0.0531287908636808,0.118889258225445,-0.21334991680576,0.319607498533121
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","Bz",-0.0460439026130207,0.145116272921636,-0.37130791255944,0.279220107333399
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","DIFF main - placebo",0.0991726934767015,0.230023713891212,-0.416403086252881,0.614748473206284
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","Ean",-0.0278034496308692,0.0386237088508022,-0.114374735999277,0.0587678367375381
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","Ban",0.0310361017977855,0.0361731312920493,-0.0500424533462256,0.112114656941797
+"bevacizumab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","DIFF main - placebo",-0.0588395514286547,0.0632091079496462,-0.200516618396467,0.0828375155391578
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","Ean",-0.309862890938056,0.501581239253672,-1.43410844871671,0.814382666840594
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","Ban",0.312654259394399,0.419250117410951,-0.6270540973192,1.252362616108
+"bevacizumab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","DIFF main - placebo",-0.622517150332456,0.780886507723984,-2.3727982986949,1.12776399802998
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT baseline E, weighted by baseline units (main)","E",-0.0153977093454728,0.00625734076693661,-0.0276618718876628,-0.00313354680328282
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT baseline E, weighted by baseline units (main)","E",-0.128833563687102,0.0533010072634959,-0.233301618263261,-0.024365509110942
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT baseline E, unweighted","E",-0.0138798856699201,0.00570293172623612,-0.0250574264596338,-0.00270234488020648
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT baseline E, unweighted","E",-0.125395169019556,0.051089533787932,-0.225528815230845,-0.0252615228082675
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT yearly prior-year exposure, weighted","Eyr",-0.0123908573072332,0.00515628516584889,-0.0224969905263152,-0.00228472408815126
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT yearly prior-year exposure, weighted","Eyr",-0.10469933442073,0.0427059621331501,-0.188401482126835,-0.0209971867146245
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT yearly prior-year exposure, unweighted","Eyr",-0.0114089329958375,0.00466112958916664,-0.0205445791178781,-0.00227328687379691
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT yearly prior-year exposure, unweighted","Eyr",-0.100887037924492,0.0405059625769427,-0.180277265734427,-0.0214968101145575
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT 3-year average exposure, weighted","E",0.00210822963333647,0.00630203011210605,-0.0102435224158783,0.0144599816825512
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT 3-year average exposure, weighted","E",0.0177306105464433,0.0529299028956121,-0.0860100928341588,0.121471313927045
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT 3-year average exposure, unweighted","E",-0.00303545661315549,0.00514026728969629,-0.0131101953718695,0.00703928214555855
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT 3-year average exposure, unweighted","E",-0.0284253575891617,0.047090742297141,-0.120721516496815,0.0638708013184916
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek0",-0.0156693954736541,0.00780818229787697,-0.0309731515622162,-0.000365639385092089
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek1",-0.0283311648593337,0.0105507850153436,-0.049010323498032,-0.0076520062206353
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek2",-0.00734105169632248,0.00846094576140885,-0.0239242006638306,0.00924209727118568
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek3",-0.00578548085854818,0.00630496803869887,-0.0181429911380741,0.00657202942097774
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek4",-0.0129986832277694,0.0110751955145665,-0.0347056675580593,0.00870830110252049
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek0",-0.11874453065108,0.0608336112850754,-0.237976217819337,0.000487156517177456
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek1",-0.177947313396778,0.0676103890214563,-0.310461240859575,-0.0454333859339817
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek2",-0.0733858073404497,0.0926971735612319,-0.255068928989123,0.108297314308223
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek3",-0.0607854422810587,0.0878010656126921,-0.232872368686173,0.111301484124056
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k (k=0..2 primary; k=3,4 flagged), weighted","Ek4",-0.12149490506734,0.107117971671419,-0.331442271640302,0.0884524615056229
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek0",-0.00924386329877274,0.00714579748905779,-0.0232493690181428,0.00476164242059728
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek1",-0.0232176716578096,0.00863536132798539,-0.040142668854151,-0.00629267446146831
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek2",-0.00742755126345202,0.00724723923032041,-0.0216318791422258,0.00677677661532177
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek3",-0.010147026216285,0.00625532301108365,-0.0224072340296735,0.00211318159710365
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY baseline E x k, unweighted","Ek4",-0.0210736992310669,0.0107632487190896,-0.0421692790771293,2.18806149954905e-05
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek0",-0.0663984210962726,0.0563562487310655,-0.176854638912942,0.044057796720397
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek1",-0.16104959576484,0.0618437975226515,-0.282261211576424,-0.0398379799532554
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek2",-0.0936462972129015,0.0877725926215101,-0.265677417580767,0.0783848231549644
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek3",-0.153535229654213,0.0832703435570596,-0.316742104006326,0.0096716446979013
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY baseline E x k, unweighted","Ek4",-0.204301863443368,0.104858269229083,-0.409820294613575,0.00121656772683953
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk0",-0.0133284845524436,0.00735208507299199,-0.0277383065067824,0.00108133740189528
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk1",0.000967987260213525,0.0132930208426316,-0.0250858548370846,0.0270218293575117
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk2",-0.0216888095043304,0.0102310136150822,-0.0417412277152304,-0.00163639129343045
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk3",-0.00160184303500082,0.00642924051561361,-0.0142029228935492,0.0109992368235476
+"rituximab","oncology (hem-onc + medical oncology)","ols","EVENT STUDY yearly exposure x k, weighted","Eyk4",-0.0248656558302242,0.0119483576178403,-0.0482840064355959,-0.00144730522485239
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk0",-0.0979792573901499,0.0571829124607376,-0.210055706344302,0.0140971915640024
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk1",0.00214238995103574,0.0817629000387343,-0.158109949396432,0.162394729298504
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk2",-0.217787702075101,0.0863078108422299,-0.386947902910368,-0.0486275012398351
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk3",-0.0270824458263719,0.0958701044019134,-0.214984397648217,0.160819505995473
+"rituximab","oncology (hem-onc + medical oncology)","frac","EVENT STUDY yearly exposure x k, weighted","Eyk4",-0.227645783140968,0.106324451843912,-0.436037879430998,-0.0192536868509375
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT IPW (inverse of visibility probability), weighted by baseline units","E",-0.0133860085292713,0.00638845533092455,-0.0259071508947263,-0.000864866163816267
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT IPW (inverse of visibility probability), weighted by baseline units","E",-0.119563565495254,0.0571015579923111,-0.231480562621309,-0.0076465683691988
+"rituximab","oncology (hem-onc + medical oncology)","ols","GRADIENT IPW, unweighted","E",-0.0128094823763798,0.00610213830205194,-0.024769453677084,-0.000849511075675567
+"rituximab","oncology (hem-onc + medical oncology)","frac","GRADIENT IPW, unweighted","E",-0.126643965575114,0.0583898937771649,-0.241086054439477,-0.0122018767107517
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","Ez",-0.0208296696815145,0.00850618649055771,-0.0398954592829668,-0.00176388008006206
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","Az",-0.00214424051435875,0.0104731449862059,-0.0256187762530427,0.0213302952243252
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A per SD (weighted)","DIFF main - placebo",-0.0186854291671557,0.0144335274110429,-0.051036776875228,0.0136659185409166
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","Ez",-0.174203495560861,0.072535824608844,-0.336785490688198,-0.0116215004335242
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","Az",-0.0182220237019741,0.0906725992949616,-0.221455835080731,0.185011787676783
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A per SD (weighted)","DIFF main - placebo",-0.155981471858887,0.124349601894404,-0.434699008721593,0.122736065003818
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","Ean",-0.0678822088909248,0.0319287629083104,-0.139447425162663,0.00368300738081377
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","Aan",-0.0175489125783402,0.0418048145992095,-0.111250338048027,0.0761525128913471
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO A extensive margin (weighted)","DIFF main - placebo",-0.0503332963125846,0.0546600341312869,-0.172848445905431,0.0721818532802613
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","Ean",-0.579047517578472,0.280845770570827,-1.20853599377224,0.0504409586152921
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","Aan",-0.15496813008938,0.375494826349474,-0.996603258070638,0.686666997891877
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO A extensive margin (weighted)","DIFF main - placebo",-0.424079387489091,0.493942867639738,-1.53120427829781,0.683045503319627
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","Ez",-0.0197987427316514,0.00880389417928887,-0.0395318151586547,-6.56703046479808e-05
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","Bz",-0.00365653827896909,0.00863936277543611,-0.0230208295686002,0.015707753010662
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B per SD (weighted)","DIFF main - placebo",-0.0161422044526823,0.014137483694544,-0.0478299989671036,0.0155455900617391
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","Ez",-0.164949637717652,0.0748419616753564,-0.3327006147561,0.00280133932079712
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","Bz",-0.0332174805342625,0.0758988344239474,-0.203337335034135,0.136902373965609
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B per SD (weighted)","DIFF main - placebo",-0.131732157183389,0.121438479030203,-0.403924695317883,0.140460380951105
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","Ean",-0.0677853227289192,0.0348233175042366,-0.145838401567168,0.0102677561093297
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","Ban",-0.00429486925554903,0.0373577176225557,-0.0880285594318408,0.0794388209207427
+"rituximab","oncology (hem-onc + medical oncology)","ols","PLACEBO B extensive margin (weighted)","DIFF main - placebo",-0.0634904534733701,0.0605613737263277,-0.199232881731064,0.0722519747843234
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","Ean",-0.579450974934109,0.307302408479157,-1.26823943149886,0.109337481630643
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","Ban",-0.0366229080733281,0.326350017956125,-0.768104728474109,0.694858912327453
+"rituximab","oncology (hem-onc + medical oncology)","frac","PLACEBO B extensive margin (weighted)","DIFF main - placebo",-0.542828066860781,0.533492128101927,-1.73859877794421,0.652942644222646

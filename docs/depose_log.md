@@ -112,3 +112,6 @@ No analysis was dropped.
 3. Resolved 2026-11-26: the signs for H2 and H4 are labelled "expected direction, not tested".
 4. R5-S1 was reviewed in round 6 (one attack, severity 3); its revision R6-S3 was written after that round and has not been attacked.
 5. A plan change that touches a confirmed specification was avoided: deciles stay the main volume control, as confirmed on 2026-11-22.
+
+## Results note, 2026-11-27 (after estimation)
+- Attack 4 (placebo, R5-S1 / R6-S3), result: at the common scale the placebo difference intervals include zero in 7 of 8 hazard comparisons (rituximab any-payment against placebo B is the exception), so the data cannot separate the originator maker's payments from general payment-proneness; the attack stands as a limit (U2) and is not settled in the originator maker's favour. Attack 1 (power): bevacizumab (220 events) gave an interval including 1, consistent with the stated limit that a small true association would often read "not supported". R6-S3 has still not been attacked by the opposing expert.

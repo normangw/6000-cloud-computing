@@ -1,0 +1,3 @@
+"class","stratum","model","term","est","se","lo","hi"
+"bevacizumab","oncology (hem-onc + medical oncology)","ATTRITION: visible in year t on baseline E","E",0.0047764824365939,0.0378657022370813,-0.0694389301974033,0.0789918950705911
+"rituximab","oncology (hem-onc + medical oncology)","ATTRITION: visible in year t on baseline E","E",-0.0322385668588383,0.028392892901644,-0.0878876143629636,0.0234104806452869

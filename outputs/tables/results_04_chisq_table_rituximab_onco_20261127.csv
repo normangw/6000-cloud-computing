@@ -1,0 +1,16 @@
+"group","status","Freq"
+"0 none","adopter",212
+"1 Q1","adopter",53
+"2 Q2","adopter",46
+"3 Q3","adopter",49
+"4 Q4 (top)","adopter",57
+"0 none","non-adopter",81
+"1 Q1","non-adopter",25
+"2 Q2","non-adopter",26
+"3 Q3","non-adopter",36
+"4 Q4 (top)","non-adopter",23
+"0 none","not observed",169
+"1 Q1","not observed",52
+"2 Q2","not observed",58
+"3 Q3","not observed",45
+"4 Q4 (top)","not observed",50
