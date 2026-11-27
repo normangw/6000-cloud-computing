@@ -2326,6 +2326,7 @@ window.Quarto = {
   <li><a href="#results-estimated-2026-11-27" id="toc-results-estimated-2026-11-27" class="nav-link" data-scroll-target="#results-estimated-2026-11-27">Results (estimated 2026-11-27)</a>
   <ul class="collapse">
   <li><a href="#summary-of-results-and-their-status" id="toc-summary-of-results-and-their-status" class="nav-link" data-scroll-target="#summary-of-results-and-their-status">Summary of results and their status</a></li>
+  <li><a href="#hazard-regressions-exploratory-assumption-checks-failed" id="toc-hazard-regressions-exploratory-assumption-checks-failed" class="nav-link" data-scroll-target="#hazard-regressions-exploratory-assumption-checks-failed">Hazard regressions (exploratory, assumption checks failed)</a></li>
   <li><a href="#welch-t-test-by-specialty-exploratory" id="toc-welch-t-test-by-specialty-exploratory" class="nav-link" data-scroll-target="#welch-t-test-by-specialty-exploratory">3. Welch t-test by specialty (exploratory)</a></li>
   <li><a href="#october-2022-add-on-change-h2-h4-descriptive-only-no-effect-estimate" id="toc-october-2022-add-on-change-h2-h4-descriptive-only-no-effect-estimate" class="nav-link" data-scroll-target="#october-2022-add-on-change-h2-h4-descriptive-only-no-effect-estimate">5. October 2022 add-on change (H2, H4): descriptive only, no effect estimate</a></li>
   <li><a href="#what-this-analysis-cannot-show" id="toc-what-this-analysis-cannot-show" class="nav-link" data-scroll-target="#what-this-analysis-cannot-show">What this analysis cannot show</a></li>
@@ -2813,7 +2814,7 @@ window.Quarto = {
 </section>
 <section id="results-estimated-2026-11-27" class="level2">
 <h2 class="anchored" data-anchor-id="results-estimated-2026-11-27">Results (estimated 2026-11-27)</h2>
-<p><em>Software: every estimate (every model and test) was produced in R 4.3.3, by <code>scripts/43_estimate_frozen_specs.R</code> (and the diagnostics and audit by <code>scripts/44_model_diagnostics.R</code> and <code>scripts/45_assumption_audit.R</code>); Python (<code>scripts/40_prepare_panel.py</code>, <code>scripts/41_prepare_welch_extract.py</code> and <code>scripts/42_oct2022_descriptive.py</code>) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of <code>docs/spec_freeze_20261126.md</code> and its dated amendments A1 to A4 (plus A5 below). Output files: <code>outputs/tables/results_*_20261127.csv</code>. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.</em></p>
+<p><em>Software: every estimate (every model and test) was produced in R 4.3.3, by <code>scripts/43_estimate_frozen_specs.R</code> (and the diagnostics and audit by <code>scripts/44_model_diagnostics.R</code> and <code>scripts/45_assumption_audit.R</code>); Python (<code>scripts/40_prepare_panel.py</code>, <code>scripts/41_prepare_welch_extract.py</code> and <code>scripts/42_oct2022_descriptive.py</code>) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of <code>docs/spec_freeze_20261126.md</code> and all its dated amendments A1 to A7 (all dated 2026-11-27: A1 extra thresholds, A2 state indicators, A3 software, A4 gaps filled, <strong>A5 made after seeing a result</strong> (fractional-logit weights rescaled; shown below), A6 diagnostics only, <strong>A7 the assumption-audit rules, post hoc</strong>, declared after the diagnostics were seen). Output files: <code>outputs/tables/results_*_20261127.csv</code>. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2950,6 +2951,147 @@ window.Quarto = {
 </tbody>
 </table>
 <p>The earlier “partly supported” reading of H3 was written before the audit and is superseded by this table: after the audit no analysis is confirmatory. Every association is an association only, not a causal effect.</p>
+</section>
+<section id="hazard-regressions-exploratory-assumption-checks-failed" class="level3">
+<h3 class="anchored" data-anchor-id="hazard-regressions-exploratory-assumption-checks-failed">Hazard regressions (exploratory, assumption checks failed)</h3>
+<p>Frozen main model (logistic discrete-time hazard, no state indicators), oncology physicians, 97.5% intervals, odds ratio per one unit of ln(1 + 2019 dollars from the originator’s maker). Both models failed at least one pre-declared check (A7), so both are exploratory. The full coefficient tables, sensitivities and placebos are in the <strong>Appendix</strong> (section 1, hazard); where each regression table is located is listed at the end of this subsection.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>bevacizumab oncology</th>
+<th>rituximab oncology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Odds ratio</td>
+<td>0.976</td>
+<td>0.870</td>
+</tr>
+<tr class="even">
+<td>97.5% interval</td>
+<td>0.840 to 1.134</td>
+<td>0.767 to 0.987</td>
+</tr>
+<tr class="odd">
+<td>Doctors</td>
+<td>253</td>
+<td>646</td>
+</tr>
+<tr class="even">
+<td>Person-years</td>
+<td>322</td>
+<td>946</td>
+</tr>
+<tr class="odd">
+<td>Events</td>
+<td>220</td>
+<td>492</td>
+</tr>
+<tr class="even">
+<td>Events per parameter</td>
+<td>12.2</td>
+<td>27.3</td>
+</tr>
+<tr class="odd">
+<td>Failed check</td>
+<td>H4 linearity, H8 calibration</td>
+<td>H6 link</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where each regression table is</strong> (PDF page numbers refer to <code>docs/final_report.pdf</code>; the HTML has the same headings):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>Section heading</th>
+<th>PDF page</th>
+<th>CSV file (<code>outputs/tables/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hazard regressions, both classes side by side (this subsection)</td>
+<td>Results, “Hazard regressions (exploratory, assumption checks failed)”</td>
+<td>16</td>
+<td><code>results_01_hazard_models_20261127.csv</code>, <code>results_01_hazard_coefficients_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Hazard, main model coefficients (all covariates) and per-SD odds ratio</td>
+<td>Appendix, “1. Discrete-time hazard”</td>
+<td>70</td>
+<td><code>results_01_hazard_coefficients_20261127.csv</code>, <code>results_01_hazard_models_20261127.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Support rule</td>
+<td>Appendix, “1.” (Support rule (frozen))</td>
+<td>71</td>
+<td><code>results_01_hazard_support_rule_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Hazard robustness and sensitivity</td>
+<td>Appendix, “1.” (Robustness and sensitivity)</td>
+<td>72</td>
+<td><code>results_01_hazard_coefficients_20261127.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Hazard placebo diagnostic</td>
+<td>Appendix, “1.” (Placebo diagnostic (R6-S3))</td>
+<td>73</td>
+<td><code>results_01_hazard_models_20261127.csv</code>, <code>results_01_hazard_coefficients_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Gradient (OLS and fractional logit)</td>
+<td>Appendix, “2. Post-launch gradient”</td>
+<td>75</td>
+<td><code>results_02_gradient_coefficients_20261127.csv</code>, <code>results_02_gradient_models_20261127.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Gradient event study</td>
+<td>Appendix, “2.” (Event study)</td>
+<td>77</td>
+<td><code>results_02_gradient_coefficients_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Attrition check</td>
+<td>Appendix, “2.” (Attrition check (required))</td>
+<td>79</td>
+<td><code>results_02_attrition_20261127.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Gradient placebos</td>
+<td>Appendix, “2.” (Placebos in the gradient)</td>
+<td>79</td>
+<td><code>results_02_gradient_coefficients_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Hazard linearity (quartiles, quadratic term)</td>
+<td>Model diagnostics, “Linearity of ln(1 + dollars)”</td>
+<td>24</td>
+<td><code>results_06_hazard_linearity_20261127.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Hazard leave-out-top-1% of exposure</td>
+<td>Model diagnostics, “Influential doctors”</td>
+<td>23</td>
+<td><code>results_06_hazard_leave_out_top1pct_20261127.csv</code></td>
+</tr>
+<tr class="even">
+<td>Assumption-audit tables (one per model)</td>
+<td>Assumption audit</td>
+<td>28</td>
+<td><code>results_07_assumption_audit_checks_20261127.csv</code>, <code>results_07_assumption_audit_overall_20261127.csv</code></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="welch-t-test-by-specialty-exploratory" class="level3">
 <h3 class="anchored" data-anchor-id="welch-t-test-by-specialty-exploratory">3. Welch t-test by specialty (exploratory)</h3>

@@ -207,7 +207,7 @@ Share of class doctors with nonzero prior-year payments from the originator's si
 
 ## Results (estimated 2026-11-27)
 
-*Software: every estimate (every model and test) was produced in R 4.3.3, by `scripts/43_estimate_frozen_specs.R` (and the diagnostics and audit by `scripts/44_model_diagnostics.R` and `scripts/45_assumption_audit.R`); Python (`scripts/40_prepare_panel.py`, `scripts/41_prepare_welch_extract.py` and `scripts/42_oct2022_descriptive.py`) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and its dated amendments A1 to A4 (plus A5 below). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
+*Software: every estimate (every model and test) was produced in R 4.3.3, by `scripts/43_estimate_frozen_specs.R` (and the diagnostics and audit by `scripts/44_model_diagnostics.R` and `scripts/45_assumption_audit.R`); Python (`scripts/40_prepare_panel.py`, `scripts/41_prepare_welch_extract.py` and `scripts/42_oct2022_descriptive.py`) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and all its dated amendments A1 to A7 (all dated 2026-11-27: A1 extra thresholds, A2 state indicators, A3 software, A4 gaps filled, **A5 made after seeing a result** (fractional-logit weights rescaled; shown below), A6 diagnostics only, **A7 the assumption-audit rules, post hoc**, declared after the diagnostics were seen). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
 
 ::: {.callout-note}
 ## How to read these results
@@ -249,6 +249,37 @@ The weighted fractional-logit models of the gradient were first run with baselin
 | October 2022 add-on change, H2 and H4 | all classes | price ratios and class shares only, no estimate | not applicable | descriptive |
 
 The earlier "partly supported" reading of H3 was written before the audit and is superseded by this table: after the audit no analysis is confirmatory. Every association is an association only, not a causal effect.
+
+### Hazard regressions (exploratory, assumption checks failed)
+
+Frozen main model (logistic discrete-time hazard, no state indicators), oncology physicians, 97.5% intervals, odds ratio per one unit of ln(1 + 2019 dollars from the originator's maker). Both models failed at least one pre-declared check (A7), so both are exploratory. The full coefficient tables, sensitivities and placebos are in the **Appendix** (section 1, hazard); where each regression table is located is listed at the end of this subsection.
+
+| | bevacizumab oncology | rituximab oncology |
+|---|---|---|
+| Odds ratio | 0.976 | 0.870 |
+| 97.5% interval | 0.840 to 1.134 | 0.767 to 0.987 |
+| Doctors | 253 | 646 |
+| Person-years | 322 | 946 |
+| Events | 220 | 492 |
+| Events per parameter | 12.2 | 27.3 |
+| Failed check | H4 linearity, H8 calibration | H6 link |
+
+**Where each regression table is** (PDF page numbers refer to `docs/final_report.pdf`; the HTML has the same headings):
+
+| Table | Section heading | PDF page | CSV file (`outputs/tables/`) |
+|---|---|---|---|
+| Hazard regressions, both classes side by side (this subsection) | Results, "Hazard regressions (exploratory, assumption checks failed)" | 16 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
+| Hazard, main model coefficients (all covariates) and per-SD odds ratio | Appendix, "1. Discrete-time hazard" | 70 | `results_01_hazard_coefficients_20261127.csv`, `results_01_hazard_models_20261127.csv` |
+| Support rule | Appendix, "1." (Support rule (frozen)) | 71 | `results_01_hazard_support_rule_20261127.csv` |
+| Hazard robustness and sensitivity | Appendix, "1." (Robustness and sensitivity) | 72 | `results_01_hazard_coefficients_20261127.csv` |
+| Hazard placebo diagnostic | Appendix, "1." (Placebo diagnostic (R6-S3)) | 73 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
+| Gradient (OLS and fractional logit) | Appendix, "2. Post-launch gradient" | 75 | `results_02_gradient_coefficients_20261127.csv`, `results_02_gradient_models_20261127.csv` |
+| Gradient event study | Appendix, "2." (Event study) | 77 | `results_02_gradient_coefficients_20261127.csv` |
+| Attrition check | Appendix, "2." (Attrition check (required)) | 79 | `results_02_attrition_20261127.csv` |
+| Gradient placebos | Appendix, "2." (Placebos in the gradient) | 79 | `results_02_gradient_coefficients_20261127.csv` |
+| Hazard linearity (quartiles, quadratic term) | Model diagnostics, "Linearity of ln(1 + dollars)" | 24 | `results_06_hazard_linearity_20261127.csv` |
+| Hazard leave-out-top-1% of exposure | Model diagnostics, "Influential doctors" | 23 | `results_06_hazard_leave_out_top1pct_20261127.csv` |
+| Assumption-audit tables (one per model) | Assumption audit | 28 | `results_07_assumption_audit_checks_20261127.csv`, `results_07_assumption_audit_overall_20261127.csv` |
 
 ### 3. Welch t-test by specialty (exploratory)
 
