@@ -2375,6 +2375,7 @@ window.Quarto = {
   <li><a href="#post-launch-gradient-h1-robustness" id="toc-post-launch-gradient-h1-robustness" class="nav-link" data-scroll-target="#post-launch-gradient-h1-robustness">2. Post-launch gradient (H1, robustness)</a></li>
   <li><a href="#chi-square-test-of-independence-exploratory" id="toc-chi-square-test-of-independence-exploratory" class="nav-link" data-scroll-target="#chi-square-test-of-independence-exploratory">4. Chi-square test of independence (exploratory)</a></li>
   <li><a href="#agreement-and-disagreement-across-methods" id="toc-agreement-and-disagreement-across-methods" class="nav-link" data-scroll-target="#agreement-and-disagreement-across-methods">Agreement and disagreement across methods</a></li>
+  <li><a href="#spark-scaling-milestone-2" id="toc-spark-scaling-milestone-2" class="nav-link" data-scroll-target="#spark-scaling-milestone-2">Spark scaling (Milestone 2)</a></li>
   </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final_report.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
@@ -2812,7 +2813,7 @@ window.Quarto = {
 </section>
 <section id="results-estimated-2026-11-27" class="level2">
 <h2 class="anchored" data-anchor-id="results-estimated-2026-11-27">Results (estimated 2026-11-27)</h2>
-<p><em>Every number in this section comes from <code>scripts/43_estimate_frozen_specs.R</code> (R 4.3.3), <code>scripts/42_oct2022_descriptive.py</code> and <code>scripts/41_prepare_welch_extract.py</code>, run on the aggregated panel on this machine, with the specifications of <code>docs/spec_freeze_20261126.md</code> and its dated amendments A1 to A4 (plus A5 below). Output files: <code>outputs/tables/results_*_20261127.csv</code>. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.</em></p>
+<p><em>Software: every estimate (every model and test) was produced in R 4.3.3, by <code>scripts/43_estimate_frozen_specs.R</code> (and the diagnostics and audit by <code>scripts/44_model_diagnostics.R</code> and <code>scripts/45_assumption_audit.R</code>); Python (<code>scripts/40_prepare_panel.py</code>, <code>scripts/41_prepare_welch_extract.py</code> and <code>scripts/42_oct2022_descriptive.py</code>) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of <code>docs/spec_freeze_20261126.md</code> and its dated amendments A1 to A4 (plus A5 below). Output files: <code>outputs/tables/results_*_20261127.csv</code>. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -5962,7 +5963,7 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </tbody>
 </table>
 <p>At-risk doctors by launch cohort: 2016 filgrastim 1,144; 2018 infliximab 1,370 and pegfilgrastim 2,280; 2020 bevacizumab 2,688, rituximab 1,458 and trastuzumab 327. By specialty (50% definition, events among at risk, all physicians): bevacizumab broad oncology group 253 of 440, ophthalmology 4 of 2,230; rituximab broad oncology group 508 of 1,044, rheumatology 25 of 367 (the rheumatology stratum alone is <strong>not feasible</strong>). <strong>Reconciliation of the oncology counts</strong> (recounted from <code>doctor_class_year_20261120_pb</code>, 2026-11-26): the “broad oncology group” adds other oncology-related specialties and hematology to hematology-oncology and medical oncology (the <code>sgroup</code> rule of <code>scripts/33_feasibility_counts.py</code>), giving 440 at risk and 253 events (bevacizumab) and 1,044 and 508 (rituximab). Filter (g), the sample of the main hazard, keeps hematology-oncology and medical oncology only: 387 at risk and 220 events (bevacizumab), 982 and 492 (rituximab oncology). Rituximab rheumatology is 367 at risk and 25 events, so filter (g) with both strata is 982 + 367 = 1,349 at risk and 492 + 25 = 517 events; 508 is a different (broader) oncology definition, not a competing count. Neither number was wrong; the rows of <code>feasibility_B_20261120.csv</code> marked “filter g / specialty group” carry the broad group’s label by mistake (the CSV is an existing output and was not edited). Events per year, filter (g): bevacizumab 84 (2020), 84, 32, 18, 2 (2024); rituximab 65 (2020), 261, 100, 56, 35. On the doctor’s largest first-year biosimilar row (all physicians), the median is 13 beneficiaries, 86.9% (bevacizumab) and 88.3% (rituximab) are under 20, and 19.0% and 26.1% are exactly 11, the suppression floor: the event year tracks volume, which is the challenge in the table. <strong>Overall verdict for B: feasible</strong>, the weaker core class being bevacizumab (220 against 200).</p>
-<p><strong>(C) Sensitivity to unobserved confounding.</strong> No threshold. Python packages present (nothing was installed): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.</p>
+<p><strong>(C) Sensitivity to unobserved confounding.</strong> No threshold. Python packages present on 2026-11-20 (nothing was installed; the estimates in the Results were produced in R, not with these packages): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.</p>
 <p><strong>(D) Leads and placebo checks.</strong> No threshold.</p>
 <table class="caption-top table">
 <colgroup>
@@ -7057,6 +7058,36 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 <td>no difference distinguishable from zero</td>
 <td>not testable (Welch) / none (chi-square)</td>
 <td>does not corroborate</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spark-scaling-milestone-2" class="level3">
+<h3 class="anchored" data-anchor-id="spark-scaling-milestone-2">Spark scaling (Milestone 2)</h3>
+<p>One Spark job (<code>scripts/34_op_aggregation_job.py</code>: Open Payments payments by doctor, class and year, 117,174,368 rows read from S3) was run on one machine and on a standalone cluster with 1, 2 and 3 worker machines. The table gives the end-to-end median time of three runs per configuration. The output of all 9 cluster runs matched the single-machine output (same rows and doctors, and a cell-by-cell check with 0 differing cells), so the faster runs did not change the results. Sources: timings in <code>docs/scaling_notes.md</code> (Milestone 2 section); the output comparison in <code>docs/spark_cluster_onepage.qmd</code>. These timings are about computing speed, not about the statistical results.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th>Median time (seconds)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>single machine (local)</td>
+<td>159.0</td>
+</tr>
+<tr class="even">
+<td>1 worker</td>
+<td>150.3</td>
+</tr>
+<tr class="odd">
+<td>2 workers</td>
+<td>83.7</td>
+</tr>
+<tr class="even">
+<td>3 workers</td>
+<td>64.0</td>
 </tr>
 </tbody>
 </table>

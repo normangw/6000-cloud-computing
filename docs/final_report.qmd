@@ -207,7 +207,7 @@ Share of class doctors with nonzero prior-year payments from the originator's si
 
 ## Results (estimated 2026-11-27)
 
-*Every number in this section comes from `scripts/43_estimate_frozen_specs.R` (R 4.3.3), `scripts/42_oct2022_descriptive.py` and `scripts/41_prepare_welch_extract.py`, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and its dated amendments A1 to A4 (plus A5 below). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
+*Software: every estimate (every model and test) was produced in R 4.3.3, by `scripts/43_estimate_frozen_specs.R` (and the diagnostics and audit by `scripts/44_model_diagnostics.R` and `scripts/45_assumption_audit.R`); Python (`scripts/40_prepare_panel.py`, `scripts/41_prepare_welch_extract.py` and `scripts/42_oct2022_descriptive.py`) only prepared aggregated inputs and the descriptive October 2022 tables, and no estimate came from Python. Every number in this section comes from those scripts, run on the aggregated panel on this machine, with the specifications of `docs/spec_freeze_20261126.md` and its dated amendments A1 to A4 (plus A5 below). Output files: `outputs/tables/results_*_20261127.csv`. All statements are associations, not causal effects. Text elsewhere in this report was written before these estimates (as of 2026-11-26) and has not been revised to reflect them. Nothing was dropped or re-ordered by sign: every specification that was run is in the tables or the CSV files.*
 
 ::: {.callout-note}
 ## How to read these results
@@ -1048,7 +1048,7 @@ The class pairs within 0.3 are bevacizumab or trastuzumab with filgrastim or peg
 
 At-risk doctors by launch cohort: 2016 filgrastim 1,144; 2018 infliximab 1,370 and pegfilgrastim 2,280; 2020 bevacizumab 2,688, rituximab 1,458 and trastuzumab 327. By specialty (50% definition, events among at risk, all physicians): bevacizumab broad oncology group 253 of 440, ophthalmology 4 of 2,230; rituximab broad oncology group 508 of 1,044, rheumatology 25 of 367 (the rheumatology stratum alone is **not feasible**). **Reconciliation of the oncology counts** (recounted from `doctor_class_year_20261120_pb`, 2026-11-26): the "broad oncology group" adds other oncology-related specialties and hematology to hematology-oncology and medical oncology (the `sgroup` rule of `scripts/33_feasibility_counts.py`), giving 440 at risk and 253 events (bevacizumab) and 1,044 and 508 (rituximab). Filter (g), the sample of the main hazard, keeps hematology-oncology and medical oncology only: 387 at risk and 220 events (bevacizumab), 982 and 492 (rituximab oncology). Rituximab rheumatology is 367 at risk and 25 events, so filter (g) with both strata is 982 + 367 = 1,349 at risk and 492 + 25 = 517 events; 508 is a different (broader) oncology definition, not a competing count. Neither number was wrong; the rows of `feasibility_B_20261120.csv` marked "filter g / specialty group" carry the broad group's label by mistake (the CSV is an existing output and was not edited). Events per year, filter (g): bevacizumab 84 (2020), 84, 32, 18, 2 (2024); rituximab 65 (2020), 261, 100, 56, 35. On the doctor's largest first-year biosimilar row (all physicians), the median is 13 beneficiaries, 86.9% (bevacizumab) and 88.3% (rituximab) are under 20, and 19.0% and 26.1% are exactly 11, the suppression floor: the event year tracks volume, which is the challenge in the table. **Overall verdict for B: feasible**, the weaker core class being bevacizumab (220 against 200).
 
-**(C) Sensitivity to unobserved confounding.** No threshold. Python packages present (nothing was installed): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.
+**(C) Sensitivity to unobserved confounding.** No threshold. Python packages present on 2026-11-20 (nothing was installed; the estimates in the Results were produced in R, not with these packages): statsmodels 0.15.0, scipy 1.18.1, numpy 2.5.5, pandas 2.3.3, patsy and formulaic. Not present: sensemakr, linearmodels, pyfixest, lifelines, scikit-learn, econml. Oster-type and omitted-variable bounds could be hand-coded on statsmodels, but there is no ready package here. Verdict: supplement only.
 
 **(D) Leads and placebo checks.** No threshold.
 
@@ -1273,3 +1273,14 @@ Reading. No test is distinguishable from zero (p = 0.287, 0.105, 0.685, unadjust
 | Placebo (common scale) | partly (1 of 4 readings below zero) | all include zero | cannot separate payer-specificity |
 | Welch, chi-square (exploratory) | no difference distinguishable from zero | not testable (Welch) / none (chi-square) | does not corroborate |
 
+
+### Spark scaling (Milestone 2)
+
+One Spark job (`scripts/34_op_aggregation_job.py`: Open Payments payments by doctor, class and year, 117,174,368 rows read from S3) was run on one machine and on a standalone cluster with 1, 2 and 3 worker machines. The table gives the end-to-end median time of three runs per configuration. The output of all 9 cluster runs matched the single-machine output (same rows and doctors, and a cell-by-cell check with 0 differing cells), so the faster runs did not change the results. Sources: timings in `docs/scaling_notes.md` (Milestone 2 section); the output comparison in `docs/spark_cluster_onepage.qmd`. These timings are about computing speed, not about the statistical results.
+
+| Configuration | Median time (seconds) |
+|---|---|
+| single machine (local) | 159.0 |
+| 1 worker | 150.3 |
+| 2 workers | 83.7 |
+| 3 workers | 64.0 |
