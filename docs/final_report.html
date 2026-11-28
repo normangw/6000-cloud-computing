@@ -2382,6 +2382,8 @@ window.Quarto = {
   <li><a href="#optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted" id="toc-optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted" class="nav-link" data-scroll-target="#optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted">Optional cheatsheet tests (amendment A9, run 2026-11-28; exploratory, unadjusted)</a></li>
   </ul></li>
   <li><a href="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" id="toc-exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" class="nav-link" data-scroll-target="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory">Exploratory follow-ups (amendment A10, Stage 1, run 2026-11-28; post hoc, exploratory)</a></li>
+  <li><a href="#erratum-2026-11-28-equation-5-against-the-model-as-run" id="toc-erratum-2026-11-28-equation-5-against-the-model-as-run" class="nav-link" data-scroll-target="#erratum-2026-11-28-equation-5-against-the-model-as-run">Erratum (2026-11-28): equation (5) against the model as run</a></li>
+  <li><a href="#follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count" id="toc-follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count" class="nav-link" data-scroll-target="#follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count">Follow-up details (2026-11-28): specialty-by-year sensitivity, test details, full run count</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final_report.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
 </div>
@@ -7381,6 +7383,154 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 <p><strong>C. Hidden confounding: INCONCLUSIVE for bevacizumab, PASS for rituximab, but thin.</strong> For rituximab the robustness value is 0.099: an unmeasured factor would have to explain about 9.9% of the remaining variation in both the payments and switching to bring the estimate to zero, and 3.9% (robustness value at alpha 0.05) to make its interval include zero. For comparison, billing volume, the strongest measured factor, explains 2.7% of the payments and 2.1% of switching (after the other controls). A factor as strong as billing volume leaves the association in place (the PASS rule); a factor <strong>twice</strong> as strong makes the interval include zero (-0.0100, interval -0.0223 to 0.0023). Specialty is a weak benchmark (0.3% and 0.1%). This is a bound under stated assumptions, not identification: it says how strong confounding would need to be, not whether it exists. The request named specialty-by-year as a benchmark; the frozen model has a specialty indicator only, so that indicator was used (stated in A10 before the run).</p>
 <p><strong>D. Next-year payments: INCONCLUSIVE in both classes.</strong> Outcome years 2020-2022 (2023 excluded because Amgen makes a biosimilar in both classes and its later payment series is broken; 2024 has no next-year payment). The next-year payment is not associated with switching, but that is uninformative rather than reassuring: it correlates 0.50 with the 2019 payment in both classes, so the model has little power to tell them apart. In the same models (with the next-year payment and placebo A included), the 2019 payment has odds ratio 0.962 (95% interval 0.847 to 1.093) for bevacizumab and 0.879 (0.787 to 0.981) for rituximab, close to the main estimates; placebo A (makers with no product in any class) has 1.016 (0.902 to 1.146) and 0.987 (0.913 to 1.067).</p>
 <p><strong>What this means for the main result.</strong> Nothing here contradicts the yearly switching (hazard) model, and nothing makes it confirmatory. The pre-launch check finds no volume pre-trend; the confounding bound shows that the rituximab association would survive an unmeasured factor as strong as billing volume but not one twice as strong; the timing check cannot tell. The overall status is unchanged: <strong>not confirmed</strong>, one suggestive, fragile association in rituximab. Association only, not a causal effect. Stage 2 (the within-doctor comparison with Amgen’s role reversal) has not been run.</p>
+</section>
+<section id="erratum-2026-11-28-equation-5-against-the-model-as-run" class="level2">
+<h2 class="anchored" data-anchor-id="erratum-2026-11-28-equation-5-against-the-model-as-run">Erratum (2026-11-28): equation (5) against the model as run</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Erratum: what was written and what was run
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>What was written.</strong> Equation (5) (PLANNED MODELS) writes the yearly switching (discrete-time hazard) model with specialty-by-year effects <span class="math inline">\(\mu_{s(i),t}\)</span> and controls <span class="math inline">\(X_{ic}\)</span> defined in the symbol table as ln baseline class units, ln baseline total Part B drug units, state effects, <span class="math inline">\(\ln(1+\)</span>payments from all other manufacturers<span class="math inline">\()\)</span> and biosimilar-side payments.</p>
+<p><strong>What was run.</strong> The frozen specification (<code>docs/spec_freeze_20261126.md</code>, item 1, with amendment A4) and the code (<code>scripts/43_estimate_frozen_specs.R</code>) estimate: <span class="math inline">\(E\)</span> + calendar-year indicators (equivalent to <span class="math inline">\(\lambda_{ct}\)</span> within each class) + <strong>one specialty indicator</strong> (hematology-oncology vs medical oncology, <strong>not</strong> specialty-by-year) + <strong>baseline-volume deciles</strong> (not ln units) + <span class="math inline">\(\ln(1+\)</span>other makers’ payments<span class="math inline">\()\)</span> + <span class="math inline">\(\ln(1+\)</span><strong>biosimilar makers’ payments</strong><span class="math inline">\()\)</span>. Not in the main model: ln baseline total Part B drug units, and state effects (these were run only as the A2 sensitivity). The post-launch gradient was run with specialty-by-year as written; its controls are the same deciles and two payment terms.</p>
+<p><strong>Status.</strong> The freeze document matched the run; the report’s equation (5) and symbol table did not. <strong>Every result in this report is from the models as run.</strong> Nothing was rerun, and the earlier text is left as it was written.</p>
+</div>
+</div>
+</section>
+<section id="follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count" class="level2">
+<h2 class="anchored" data-anchor-id="follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count">Follow-up details (2026-11-28): specialty-by-year sensitivity, test details, full run count</h2>
+<p>Source for the new numbers: <code>outputs/tables/results_11_specialty_by_year_and_a10_details_20261128.csv</code> (<code>scripts/50_specialty_by_year_sensitivity.R</code>; amendment A11 written before the run). No earlier number changed.</p>
+<p><strong>1. The model as equation (5) wrote it (specialty-by-year), beside the model as run.</strong> One labelled sensitivity model per class: the frozen main yearly switching model with the specialty indicator replaced by specialty-by-year effects, everything else unchanged (A11). Exploratory, not a replacement of the main model.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Bevacizumab oncology</th>
+<th>Rituximab oncology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>As run (specialty indicator), odds ratio (97.5% interval)</td>
+<td>0.976 (0.840 to 1.134)</td>
+<td>0.870 (0.767 to 0.987)</td>
+</tr>
+<tr class="even">
+<td>As equation (5) wrote it (specialty-by-year), odds ratio (97.5% interval)</td>
+<td>0.977 (0.842 to 1.134)</td>
+<td>0.870 (0.766 to 0.988)</td>
+</tr>
+<tr class="odd">
+<td>Parameters; switches per parameter</td>
+<td>21; 10.5</td>
+<td>22; 22.4</td>
+</tr>
+<tr class="even">
+<td>Notes</td>
+<td>one cell aliased (2024 x medical oncology: too few doctor-years in 2024); 7 fitted probabilities within 1e-6 of 0 or 1</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>The estimates are practically the same, so the erratum does not change any conclusion.</p>
+<p><strong>2. Test (4), pre-launch volume trend: leads, smallest detectable trend, and the omitted year.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lead (k)</th>
+<th>Bevacizumab: coefficient (95% interval); smallest detectable</th>
+<th>Rituximab: coefficient (95% interval); smallest detectable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k = -4 (2016)</td>
+<td>-0.0112 (-0.0507 to 0.0282); 0.0563</td>
+<td>-0.0007 (-0.0181 to 0.0167); 0.0249</td>
+</tr>
+<tr class="even">
+<td>k = -3 (2017)</td>
+<td>-0.0025 (-0.0323 to 0.0274); 0.0426</td>
+<td>-0.0003 (-0.0153 to 0.0147); 0.0214</td>
+</tr>
+<tr class="odd">
+<td>k = -2 (2018)</td>
+<td>-0.0003 (-0.0266 to 0.0261); 0.0377</td>
+<td>0.0016 (-0.0107 to 0.0140); 0.0176</td>
+</tr>
+</tbody>
+</table>
+<p>Coefficients are the change in log brand-drug volume, relative to 2019, per log-dollar unit of 2019 payments. “Smallest detectable” is the coefficient the test would find 80% of the time at two-sided 0.05 (2.80 times the doctor-clustered standard error). Rituximab could detect a differential trend of about 0.02 log points per log-dollar unit (roughly 2% more volume per 2.7-fold payment); bevacizumab only about 0.04 to 0.06. Smaller pre-trends cannot be ruled out. <strong>The omitted year equals the exposure year:</strong> k = -1 is 2019, the same year in which the exposure (2019 payments) is measured, so the test compares earlier years with the year the payments were made. Anything that moved volume and payments together within 2019 sits in the reference year and is not tested.</p>
+<p><strong>3. Test C: on a linear-probability model, with limited benchmarks.</strong> Test C was run on a <strong>linear-probability version</strong> of the main model (OLS on the same doctor-year rows), not on the logistic model that produced the reported odds ratios; the robustness values describe that linear model. Benchmark limits: (i) only two observed covariate groups were available as benchmarks, the specialty indicator and baseline-volume deciles; specialty-by-year was requested but is not in the as-run model, and state, practice and contract variables are not available; (ii) a benchmark statement (“as strong as billing volume”) assumes the hidden factor relates to payments and switching the way billing volume does, which cannot be checked; (iii) the robustness values use the classical OLS standard error, while the reported interval uses doctor-clustered errors; (iv) it is a bound, not identification.</p>
+<p><strong>4. Test D: bevacizumab lead against lag in log terms.</strong> In log-odds per log-dollar unit, the bevacizumab lead (next-year payment) is +0.094 (95% interval -0.096 to 0.284) and the lag (2019 payment) is -0.038 (-0.166 to 0.089): opposite signs, both intervals include zero, and the intervals overlap. For rituximab the lead is +0.016 (-0.093 to 0.124) and the lag -0.129 (-0.239 to -0.019). The difference between lead and lag was not tested: it needs their covariance, which the A10 run did not save.</p>
+<p><strong>5. Full count of runs, including discarded ones.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Reported specifications</th>
+<th>Runs not reported (discarded or reproduction)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frozen estimation (2026-11-27, <code>scripts/43</code>)</td>
+<td>108 (the final run)</td>
+<td>The script was started 7 times on 2026-11-27: runs 1-3 stopped with code errors before any estimate; runs 4-7 each completed 108 specifications. Run 7 is the one reported; runs 4-6 (2 in a scratch folder, 1 written to <code>outputs/tables</code> and then overwritten by run 7) were discarded. Between completed runs only the gradient output table and the fractional-logit weight scaling changed (amendment A5, made after seeing non-converged output, which was not saved); the hazard figures visible in those run logs were the same.</td>
+</tr>
+<tr class="even">
+<td>Diagnostics A6</td>
+<td>not counted (diagnostics)</td>
+<td>one first version with a weighting slip, fixed and rerun before reporting</td>
+</tr>
+<tr class="odd">
+<td>Cheatsheet checks A8</td>
+<td>7</td>
+<td>5 reruns of stored tests (reproduction check, identical); 1 Shapiro-Wilk not computable</td>
+</tr>
+<tr class="even">
+<td>Optional tests A9</td>
+<td>8</td>
+<td>2 reruns of stored tests (reproduction check); 1 Welch ANOVA not computable</td>
+</tr>
+<tr class="odd">
+<td>Follow-ups A10 Stage 1</td>
+<td>6</td>
+<td>first run of all 6 (v1) discarded for a slip in one reported number (same decisions); 2 refits of the frozen main models per run (reproduction gate)</td>
+</tr>
+<tr class="even">
+<td>Specialty-by-year A11</td>
+<td>2</td>
+<td>2 refits of the frozen main models (reproduction gate)</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>131</strong></td>
+<td>3 completed discarded runs of 108 + 6 discarded A10 specifications; reproduction refits identical to the stored values</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reconciling the correlations 0.595 and 0.50.</strong> They measure different things. 0.595 (feasibility table, PLANNED MODELS) is the correlation of a doctor’s payments in year t-1 with year t+1 (two years apart), pooled over all six classes and all class physicians with both years available (28,579 rows); by class it is lower, 0.467 for bevacizumab and 0.445 for rituximab. 0.50 (test D) is the correlation of the 2019 payment with the payment in year t+1 for t = 2020-2022 (two to four years apart), in the oncology doctor-years of test D only: 0.499 (bevacizumab) and 0.496 (rituximab). The class-specific figures are close (0.47 against 0.50; 0.45 against 0.50); the pooled 0.595 is higher because classes such as infliximab (0.654) pull it up. The A10 request’s “about 0.6” refers to the pooled figure.</p>
 </section>
 
 </main>

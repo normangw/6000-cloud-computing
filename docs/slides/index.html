@@ -47,27 +47,29 @@
   </aside>
 </section>
 
-<!-- 3 DESCRIPTIVE -->
+<!-- 3 DESCRIPTIVE: before and after (fragments) -->
 <section id="s03">
   <p class="kicker">3 · What the descriptive data shows</p>
-  <h2>Uptake differs a lot by class, and specialty dominates</h2>
-  <div class="grid g2" style="margin-top:10px">
-    <div>
-      <table class="tbl fragment">
-        <tr><th>Class</th><th>2024 biosimilar unit share</th></tr>
-        <tr><td>filgrastim</td><td>0.94</td></tr><tr><td>pegfilgrastim</td><td>0.89</td></tr><tr><td>trastuzumab</td><td>0.73</td></tr>
-        <tr><td>bevacizumab</td><td>0.72</td></tr><tr><td>rituximab</td><td>0.44</td></tr><tr><td>infliximab</td><td>0.065</td></tr>
-      </table>
-    </div>
-    <div class="small">
-      <p class="fragment slide-up"><b>Payments fell before entry:</b> the share of class doctors with a prior-year originator-side payment fell from 2016 to 2020 in every class (rituximab 0.734 to 0.575).</p>
-      <p class="fragment slide-up"><b>Price per unit fell:</b> the originator's allowed amount per unit fell after biosimilar entry in five of six classes; the bevacizumab biosimilar limit relative to the originator fell from 0.86 in 2019Q4 to 0.49 in 2022Q4.</p>
-      <p class="fragment slide-up"><b>Specialty dominates:</b> in 2024 bevacizumab doctors are 85.9% ophthalmology (biosimilar share 0.000) while hematology-oncology is at 0.979.</p>
-    </div>
-  </div>
-  <div class="src">Report: Summary and "What the new years show (descriptive)" (docs/final_report.qmd). Descriptive only: no test.</div>
+  <h2>Before and after biosimilar entry (launch 2020)</h2>
+  <p class="small" style="font-size:24px; margin:4px 0 8px"><span class="tag-before">Before</span> = 2019 (or before launch) &nbsp;·&nbsp; <span class="tag-after">After</span> = 2020-2024 &nbsp;·&nbsp; each step is descriptive, not a cause</p>
+  <table class="tbl ba" style="font-size:26px">
+    <tr><th style="width:30%">Measure</th><th style="width:20%">Before</th><th style="width:22%">After</th><th>In plain words</th></tr>
+    <tr class="fragment" data-fragment-index="1"><td><b>Biosimilar share of units</b></td><td class="before">0 before launch</td>
+      <td class="after fragment" data-fragment-index="2">2024: bevacizumab 0.72, rituximab 0.44</td>
+      <td class="fragment" data-fragment-index="2">Biosimilars took a large share within five years. Descriptive, not a cause.</td></tr>
+    <tr class="fragment" data-fragment-index="3"><td><b>Rituximab doctors paid by the brand's maker</b> (share with a payment)</td><td class="before">0.564 (2019)</td>
+      <td class="after fragment" data-fragment-index="4">0.368 (2020), 0.401 (2024)</td>
+      <td class="fragment" data-fragment-index="4">Fewer doctors received brand-maker payments after entry. Descriptive, not a cause.</td></tr>
+    <tr class="fragment" data-fragment-index="5"><td><b>Concentration (HHI)</b>: 10,000 = one seller</td><td class="before">2019: rituximab 10,000; bevacizumab 9,902</td>
+      <td class="after fragment" data-fragment-index="6">2024: rituximab 3,933; bevacizumab 2,274</td>
+      <td class="fragment" data-fragment-index="6">The market went from (nearly) one seller to several. Descriptive, not a cause.</td></tr>
+    <tr class="fragment" data-fragment-index="7"><td><b>Brand's allowed amount per unit</b></td><td class="before">2019: bevacizumab $78.54; rituximab $92.04</td>
+      <td class="after fragment" data-fragment-index="8">2024: bevacizumab $69.30; rituximab $75.61</td>
+      <td class="fragment" data-fragment-index="8">Medicare allowed less per unit of the brand after entry. Descriptive, not a cause.</td></tr>
+  </table>
+  <div class="src">Report: Summary; "What the new years show (descriptive)", Readings 1-3 (docs/final_report.qmd). Descriptive only: no test. The PDF shows every step at once.</div>
   <aside class="notes">
-    Before any model, we looked at the raw pattern. The table shows the biosimilar share of units in 2024, meaning the fraction of all units billed in that class that were a biosimilar instead of the brand. Filgrastim is at ninety-four percent, while infliximab is at about six and a half percent, so uptake differs enormously by class. Second, payments from the originator's company to doctors were becoming less common before the biosimilars arrived; for rituximab the share of doctors with a payment fell from about seventy-three percent to about fifty-eight percent. Third, the price Medicare pays per unit fell after biosimilars entered, in five of six classes. The biosimilar payment limit compared with the originator's limit, a ratio, fell for bevacizumab from 0.86 to 0.49. Fourth, and important: specialty matters most. In bevacizumab, most doctors are eye doctors, and they used essentially no biosimilar, while cancer specialists were near ninety-eight percent. That is why every model has to account for specialty. None of this slide is a test; it only describes the data.
+    This slide shows the market before and after the biosimilars arrived in 2020, one idea per click. Blue numbers are before, purple numbers are after. First, the biosimilar share of units: zero before launch, and by 2024 about seventy-two percent for bevacizumab and forty-four percent for rituximab. Second, payments: the share of rituximab doctors with a payment from the brand's maker fell from 0.564 in 2019 to 0.368 in 2020 and was 0.401 in 2024. Third, concentration, measured by the HHI, where ten thousand means a single seller: rituximab went from ten thousand to 3,933, and bevacizumab from 9,902 to 2,274, so several sellers now share the market. Fourth, price: the amount Medicare allowed per unit of the brand fell, for bevacizumab from 78.54 to 69.30 dollars and for rituximab from 92.04 to 75.61 dollars. All of these moved together with entry, but this slide only describes; it does not show that one thing caused another. Specialty still matters a lot: most bevacizumab doctors are eye doctors, who almost never use the biosimilar.
   </aside>
 </section>
 
@@ -86,6 +88,7 @@
     <tr class="fragment"><td>A6</td><td>diagnostics only, no model changed</td></tr>
     <tr class="fragment"><td>A7</td><td>assumption audit rules, written after the diagnostics (post hoc)</td></tr>
     <tr class="fragment"><td>A8, A9 (2026-11-28)</td><td>checks against the course statistics cheatsheet, run after the results</td></tr>
+    <tr class="fragment"><td>A10, A11 (2026-11-28)</td><td>exploratory follow-ups after the audit, and the specialty-by-year sensitivity</td></tr>
   </table>
   <p class="fn"><sup>1</sup> Technical name: discrete-time hazard model, equation (5) in the report, estimated as frozen (amendment A4: a specialty indicator, not specialty-by-year).</p>
   <div class="src">Report: Results, Assumption audit, Cheatsheet checks; docs/spec_freeze_20261126.md (A1-A9).</div>
@@ -141,30 +144,49 @@
   </aside>
 </section>
 
-<!-- 7 AUDIT -->
+<!-- 7 AUDIT, PART 1 -->
 <section id="s06">
-  <p class="kicker">7 · The assumption audit</p>
+  <p class="kicker">7 · The assumption audit (1 of 2): yearly switching models</p>
   <h2>Rules written down, one run, nothing changed to pass</h2>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card pass fragment slide-up"><h3>PASS</h3>
-      <ul><li><b>Switches per parameter:</b> 12.2 and 27.3 (rule: at least 10)</li>
-      <li><b>Collinearity:</b> largest VIF 2.33 (rule: at most 5)</li>
-      <li><b>Influence:</b> leaving out the top 1% of payments keeps the sign and the interval status</li></ul></div>
-    <div class="card fail fragment slide-up"><h3>FAIL</h3>
-      <ul><li><b>Linearity (bevacizumab):</b> payment-group odds ratios fall on both sides of 1</li>
-      <li><b>Calibration (bevacizumab):</b> predicted and observed rates differ by up to 21.6 points (rule: 10)</li>
-      <li><b>Link (rituximab):</b> interval excludes zero with the logit link, includes zero with the complementary log-log link (-0.163 to 0.014)</li></ul></div>
-  </div>
-  <p class="lead fragment slide-up" style="margin-top:16px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>. The rules are post hoc.</p>
-  <div class="src">Report: Assumption audit, tables and A7 (docs/final_report.qmd).</div>
+  <table class="tbl" style="font-size:22px; margin-top:6px">
+    <tr><th style="width:20%">Check</th><th style="width:26%">What it tests</th><th style="width:24%">Result</th><th>What a failure means for the claim</th></tr>
+    <tr class="fragment"><td>Switches per parameter</td><td>Enough switches for the number of terms (rule: at least 10)</td><td class="pass">PASS: 12.2 (bevacizumab), 27.3 (rituximab)</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Collinearity (VIF)</td><td>No two controls so alike the model cannot separate them (rule: at most 5)</td><td class="pass">PASS: largest 2.33 and 1.91</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Influence</td><td>Result survives leaving out the top 1% of payments</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Linearity, bevacizumab</td><td>The payment effect is a straight line on the log-dollar scale</td><td class="fail">FAIL: quartile odds ratios 1.329, 0.377, 0.765, 0.961, on both sides of 1</td><td>One "per 2.7-fold payment" number does not summarise bevacizumab; the odds ratio averages an irregular pattern.</td></tr>
+    <tr class="fragment"><td>Calibration, bevacizumab</td><td>Predicted yearly switching chances match the observed ones</td><td class="fail">FAIL: off by up to 21.6 points (limit 10)</td><td>The model's predicted chances are not reliable for bevacizumab.</td></tr>
+    <tr class="fragment"><td>Link, rituximab</td><td>A different but equally valid formula (complementary log-log) gives the same answer</td><td class="fail">FAIL: interval -0.163 to 0.014 includes zero; the sign agrees</td><td>The rituximab result depends on the formula: with the alternative it is no longer distinguishable from zero.</td></tr>
+  </table>
+  <p class="lead fragment slide-up" style="margin-top:12px; font-size:28px">Failing a check moves a result to <b>exploratory</b>; it does not mean the model is wrong. The rules were written after the diagnostics (post hoc).</p>
+  <div class="src">Report: Assumption audit, tables and A7; outputs/tables/results_07_assumption_audit_checks_20261127.csv.</div>
   <aside class="notes">
-    After the results, we asked whether the statistical assumptions behind the models actually hold, using pass or fail rules written first. Switches per parameter checks that we have enough switches for the number of terms in the model; a common rule is at least ten, and we had twelve and twenty-seven. Collinearity means that two variables move together so closely that the model cannot separate them; the number we check is the variance inflation factor, called VIF, and the rule is at most five; ours was at most 2.33. Influence asks whether the result depends on a handful of heavily paid doctors; we left out the top one percent and the answer did not flip. Now the failures. Linearity asks whether more money goes with a steady change on the log scale; for bevacizumab, the groups from low to high payment did not move in one direction. Calibration compares the model's predicted rates with what we observed, group by group; for bevacizumab the gap reached 21.6 percentage points, over our limit of ten. The link is the mathematical shape connecting the variables to the chance of switching. The standard choice is called logit; a second choice is the complementary log-log. In rituximab the association excludes zero under logit but its interval includes zero under the second, so the finding depends on a modelling choice. Because of these failures, both main models lose their confirmatory label and are called exploratory, meaning we treat them as leads, not as tests we can rely on. We were honest that these pass or fail rules were written after seeing earlier diagnostics, so they are not pre-registered.
+    After the results, we checked whether the assumptions behind the yearly switching models hold, using pass or fail rules written down first. Three checks passed in both classes: enough switches for the number of terms, no two controls so alike that the model cannot separate them, and a result that survives dropping the most heavily paid one percent. Three checks failed. For bevacizumab, linearity: the model assumes each step up in payments has the same effect, but the four payment quartiles give odds ratios of 1.329, 0.377, 0.765 and 0.961, on both sides of one, so a single number cannot summarise the pattern. Also for bevacizumab, calibration: in some risk groups the predicted chance of switching differs from what actually happened by up to 21.6 points, against a limit of ten. For rituximab, the link check: we refit the model with a different but equally standard formula, the complementary log-log, and its interval, minus 0.163 to 0.014, includes zero, although the sign is the same. Failing a check does not mean the model is wrong; it means we no longer treat the result as confirmatory, only as exploratory.
   </aside>
 </section>
 
-<!-- 8 CHEATSHEET CHECKS (added 2026-11-28, amendments A8 and A9) -->
+<!-- 8 AUDIT, PART 2 -->
+<section id="s6c">
+  <p class="kicker">8 · The assumption audit (2 of 2): gradient and tests</p>
+  <h2>The other analyses</h2>
+  <table class="tbl" style="font-size:22px; margin-top:6px">
+    <tr><th style="width:20%">Check</th><th style="width:26%">What it tests</th><th style="width:24%">Result</th><th>What a failure means for the claim</th></tr>
+    <tr class="fragment"><td>Gradient bounds, bevacizumab</td><td>The straight-line share model stays between 0 and 1</td><td class="fail">FAIL: 23.8% of fitted shares fall outside 0-1</td><td>The linear gradient numbers for bevacizumab are only approximate.</td></tr>
+    <tr class="fragment"><td>Gradient agreement, bevacizumab</td><td>The two gradient models (OLS and fractional logit) agree in sign</td><td class="fail">FAIL: signs differ (unweighted: -0.000 vs 0.001), both near zero</td><td>No reliable direction for bevacizumab.</td></tr>
+    <tr class="fragment"><td>Gradient, rituximab</td><td>Bounds and agreement</td><td class="pass">PASS</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Welch tests</td><td>One row per doctor; agrees with the rank test</td><td class="pass">PASS in the two tested groups</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Chi-square, rituximab rheumatology</td><td>Enough doctors in each cell (expected count at least 5)</td><td class="fail">FAIL: 5 of 10 cells below 5 (smallest 1.49)</td><td>The chi-square p-value is unreliable; Fisher's exact test (p = 0.750) replaces it and agrees.</td></tr>
+    <tr class="fragment"><td>Chi-square, oncology groups</td><td>Same rule</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
+  </table>
+  <p class="lead fragment slide-up" style="margin-top:12px; font-size:28px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
+  <div class="src">Report: Assumption audit; Cheatsheet checks (A8); outputs/tables/results_07_assumption_audit_checks_20261127.csv, results_08_cheatsheet_checks_20261128.csv.</div>
+  <aside class="notes">
+    The same audit covered the other analyses. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
+  </aside>
+</section>
+
+<!-- 9 CHEATSHEET CHECKS (added 2026-11-28, amendments A8 and A9) -->
 <section id="s6b">
-  <p class="kicker">8 · Checks against the course statistics cheatsheet</p>
+  <p class="kicker">9 · Checks against the course statistics cheatsheet</p>
   <h2>The cheatsheet checks change no conclusion</h2>
   <table class="tbl" style="margin-top:10px; font-size:24px">
     <tr><th style="width:42%">Check (run after the results)</th><th>Result</th><th style="width:16%">Evidence</th></tr>
@@ -183,9 +205,9 @@
   </aside>
 </section>
 
-<!-- 9 HEADLINE -->
+<!-- 10 HEADLINE -->
 <section id="s07">
-  <p class="kicker">9 · The headline</p>
+  <p class="kicker">10 · The headline</p>
   <p class="bigq"><span>Not confirmed.</span></p>
   <p class="lead" style="font-size:40px">One suggestive association in rituximab that did not pass all assumption checks.</p>
   <ul class="small" style="margin-top:24px">
@@ -199,9 +221,9 @@
   </aside>
 </section>
 
-<!-- 10 CANNOT SHOW -->
+<!-- 11 CANNOT SHOW -->
 <section id="s08">
-  <p class="kicker">10 · What the analysis cannot show</p>
+  <p class="kicker">11 · What the analysis cannot show</p>
   <h2>Five questions the data cannot answer</h2>
   <div class="grid g2" style="margin-top:10px">
     <div class="card fragment slide-up"><h3>Contracts</h3><p>Practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching.</p></div>
@@ -216,9 +238,9 @@
   </aside>
 </section>
 
-<!-- 11 SPARK -->
+<!-- 12 SPARK -->
 <section id="s09">
-  <p class="kicker">11 · Spark and scaling</p>
+  <p class="kicker">12 · Spark and scaling</p>
   <h2>The same job on more machines: faster, with identical output</h2>
   <svg viewBox="0 0 1840 400" width="100%" style="margin-top:4px">
     <g font-size="30">
@@ -235,9 +257,9 @@
   </aside>
 </section>
 
-<!-- 12 NEXT -->
+<!-- 13 NEXT -->
 <section id="s10">
-  <p class="kicker">12 · Next steps</p>
+  <p class="kicker">13 · Next steps</p>
   <h2>What happens next</h2>
   <div class="grid g3" style="margin-top:14px">
     <div class="card blue fragment slide-up"><h3>Owner decisions</h3><p>The cheatsheet arrived after the tests; they were checked against it and no conclusion changed. The definitions used for analyses 2 to 5 need confirming.</p></div>

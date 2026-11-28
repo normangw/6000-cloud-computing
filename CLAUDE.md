@@ -89,7 +89,7 @@ missing). The venv's editable install also points at the old folder, hence `PYTH
 `python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"`. Tests: `pytest` (30 pass when the env is set).
 
 ## Milestones (NOT yet verified against the course page)
-EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 3; slides Dec 6; final presentation Dec 10.
+EDA 1-pager Nov 22; Spark cluster run 1-pager Nov 29; informal presentation Dec 3; slides Dec 7 (owner, 2026-11-28; was Dec 6); final presentation Dec 10.
 Milestone 2 needs a multi-instance EC2 cluster with a timed single-machine comparison, so analysis Parquet must be in S3 by
 then (done: see Current state). Milestone 1 EDA is complete (one page: docs/eda_onepager.qmd; full report: docs/final_report.qmd); single-machine timings are in
 docs/scaling_notes.md and outputs/tables/09_runtime_log.csv. Spark reading from S3 (hadoop-aws jars, instance-role credentials)

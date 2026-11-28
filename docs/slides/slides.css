@@ -79,3 +79,6 @@ html.print-pdf .reveal .slides .pdf-page > section { height: 1080px !important; 
 
 /* reveal.js navigation in the deck palette */
 .reveal .controls { color: var(--blue); } .reveal .progress { color: var(--blue); } .reveal a { color: var(--blue); }
+/* before / after (slide 3) */
+.ba td.before { color: var(--blue); font-weight: 700; } .ba td.after { color: var(--orange); font-weight: 700; }
+.tag-before { color: var(--blue); font-weight: 700; } .tag-after { color: var(--orange); font-weight: 700; }
