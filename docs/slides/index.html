@@ -75,20 +75,22 @@
 <section id="s04">
   <p class="kicker">4 · The design and the plan frozen before results</p>
   <h2>The main design: how fast does a doctor switch?</h2>
-  <p class="small" style="margin-top:6px">A <b>hazard model</b> asks, each year, whether a doctor who has not yet switched reaches a 50% biosimilar share. Oncology physicians who billed the originator in 2019; exposure = originator maker's 2019 payments to the doctor. The plan was frozen on 2026-11-26, before any model was run. <b>108 specifications were run and counted.</b></p>
+  <p class="small" style="margin-top:6px">A <b>yearly switching model</b><sup>1</sup> asks, each year, whether a doctor who has not yet switched reaches a 50% biosimilar share (a <b>switch</b>). Oncology physicians who billed the originator in 2019; exposure = originator maker's 2019 payments to the doctor. The plan was frozen on 2026-11-26, before any model was run. <b>108 specifications were run and counted</b>, plus the cheatsheet checks of 2026-11-28.</p>
   <table class="tbl" style="margin-top:8px; font-size:24px">
-    <tr><th style="width:26%">Amendment (all dated 2026-11-27)</th><th>What it says</th></tr>
+    <tr><th style="width:26%">Amendment (A1-A7 dated 2026-11-27)</th><th>What it says</th></tr>
     <tr class="fragment"><td>A1</td><td>also run the 30% and 70% thresholds</td></tr>
-    <tr class="fragment"><td>A2</td><td>report the hazard with and without state indicators</td></tr>
+    <tr class="fragment"><td>A2</td><td>report the yearly switching model with and without state indicators</td></tr>
     <tr class="fragment"><td>A3</td><td>all models and tests estimated in R 4.3.3 (Python only prepared inputs)</td></tr>
     <tr class="fragment"><td>A4</td><td>fill gaps (18 parameters, placebo controls, extra data extract)</td></tr>
     <tr class="fragment"><td>A5</td><td>after seeing a result: rescale weights so one model converges</td></tr>
     <tr class="fragment"><td>A6</td><td>diagnostics only, no model changed</td></tr>
     <tr class="fragment"><td>A7</td><td>assumption audit rules, written after the diagnostics (post hoc)</td></tr>
+    <tr class="fragment"><td>A8, A9 (2026-11-28)</td><td>checks against the course statistics cheatsheet, run after the results</td></tr>
   </table>
-  <div class="src">Report: Results, Assumption audit; docs/spec_freeze_20261126.md (A1-A7).</div>
+  <p class="fn"><sup>1</sup> Technical name: discrete-time hazard model, equation (5) in the report, estimated as frozen (amendment A4: a specialty indicator, not specialty-by-year).</p>
+  <div class="src">Report: Results, Assumption audit, Cheatsheet checks; docs/spec_freeze_20261126.md (A1-A9).</div>
   <aside class="notes">
-    The main design is called a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The hazard is simply the chance of that happening in a given year, given it has not happened yet. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment. The table lists seven amendments, all on November 27. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. In total we ran and counted one hundred and eight specifications, so the reader can see how many things were tried.
+    We call the main design a yearly switching model; its technical name, given once in the footnote, is a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The model estimates the chance of that happening in a given year for a doctor who has not yet switched. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment. The table lists seven amendments on November 27, and a last row for two more on November 28, when we checked the tests against the course statistics cheatsheet; those came after the results, and the next slides show them. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. In total we ran and counted one hundred and eight specifications, so the reader can see how many things were tried.
   </aside>
 </section>
 
@@ -98,50 +100,92 @@
   <h2>Summary of results</h2>
   <table class="tbl" style="margin-top:8px; font-size:24px">
     <tr><th>Analysis</th><th>Class</th><th>Estimate (interval)</th><th>Assumption checks</th><th>Status</th></tr>
-    <tr class="fragment"><td>Hazard (H3)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
-    <tr class="fragment"><td>Hazard (H3)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Yearly switching (H3)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Yearly switching (H3)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
     <tr class="fragment"><td>Gradient (H1)</td><td>rituximab</td><td>-0.0154 (95%: -0.0277 to -0.0031)</td><td class="pass">PASS</td><td>exploratory</td></tr>
     <tr class="fragment"><td>Gradient (H1)</td><td>bevacizumab</td><td>0.0000 (95%: -0.0122 to 0.0122), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: bounds, agreement</td><td>exploratory</td></tr>
   </table>
-  <p class="small fragment slide-up" style="margin-top:14px"><b>Unit.</b> One step is a payment about 2.7 times as large. An odds ratio of 0.870 means that for each 2.7-fold increase in 2019 payments, the odds of adopting in a given year are about 13% lower. This is an association only.</p>
-  <h3 class="fragment slide-up" style="margin-top:16px">Hazard regressions (exploratory, assumption checks failed)</h3>
-  <table class="tbl fragment" style="font-size:22px; margin-top:4px">
-    <tr><th></th><th>bevacizumab oncology</th><th>rituximab oncology</th></tr>
-    <tr><td>Odds ratio (97.5% interval)</td><td>0.976 (0.840 to 1.134)</td><td>0.870 (0.767 to 0.987)</td></tr>
-    <tr><td>Doctors / person-years / events</td><td>253 / 322 / 220</td><td>646 / 946 / 492</td></tr>
-    <tr><td>Events per parameter</td><td>12.2</td><td>27.3</td></tr>
-    <tr><td>Failed check</td><td>H4 linearity, H8 calibration</td><td>H6 link</td></tr>
-  </table>
+  <div class="grid g2" style="margin-top:14px; gap:28px">
+    <div class="fragment slide-up">
+      <h3>Yearly switching model (exploratory, assumption checks failed)</h3>
+      <table class="tbl" style="font-size:22px; margin-top:4px">
+        <tr><th></th><th>bevacizumab oncology</th><th>rituximab oncology</th></tr>
+        <tr><td>Odds ratio (97.5% interval)</td><td>0.976 (0.840 to 1.134)</td><td>0.870 (0.767 to 0.987)</td></tr>
+        <tr><td>Doctors / doctor-years / switches</td><td>253 / 322 / 220</td><td>646 / 946 / 492</td></tr>
+        <tr><td>Switches per parameter</td><td>12.2</td><td>27.3</td></tr>
+        <tr><td>Failed check</td><td>FAIL: H4 linearity, H8 calibration</td><td>FAIL: H6 link</td></tr>
+      </table>
+    </div>
+    <div class="fragment slide-up">
+      <h3>The model</h3>
+      <div class="eq" style="font-size:24px">\[\begin{aligned}&\Pr(\text{switch in year } t \mid \text{not yet switched}) = \Lambda\big(\beta\,\ln(1+\text{2019 payments})\\ &\quad+\text{year}+\text{specialty}+\text{volume decile}\\ &\quad+\text{other makers' pay}+\text{biosimilar makers' pay}\big)\end{aligned}\]</div>
+      <p class="small" style="font-size:24px; margin:4px 0">\(\Lambda\) = logistic function. <b>In words:</b> the yearly chance that a doctor who has not yet switched does switch, modelled from the brand maker's 2019 payments to that doctor, holding year, specialty, billing volume and other companies' payments fixed.</p>
+      <p class="small" style="font-size:24px; margin:4px 0"><b>Odds ratio</b> \(=e^{\beta}\). One step is a payment about 2.7 times as large: 0.870 for rituximab means about 13% lower yearly odds of switching per step. Association only.</p>
+    </div>
+  </div>
   <div class="src">Report: Results, Summary of results and their status; Assumption audit (docs/final_report.qmd).</div>
   <aside class="notes">
-    This is the one table with the main results. Start with the odds ratio. Odds are a way of expressing a chance: odds of one means even, and an odds ratio below one means lower odds. The exposure is measured on a log scale, so one step on it means a payment about two and a half to three times larger, for example about a hundred dollars compared with about two hundred seventy. For rituximab the odds ratio is 0.870. In words: for each such step up in the brand maker's payments, the odds that a doctor reaches a fifty percent biosimilar share in a given year are about thirteen percent lower. The interval, called a ninety-seven and a half percent interval, is the range of values that fits the data reasonably; here it runs from 0.767 to 0.987, so it just excludes one. We used ninety-seven and a half percent because we planned two tests and split the five percent error between them, a standard correction called Bonferroni. For bevacizumab the odds ratio is 0.976 and the interval runs from 0.840 to 1.134, which includes one, so we say there is no association distinguishable from zero at this sample size. We do not say there is no association; we may simply lack enough data. The gradient rows ask a related question about the share after launch. The last two columns are the important ones: three of the four rows failed one or more of our assumption checks, and every row is labelled exploratory. That is the next slide. The small second table repeats the two hazard results side by side with the sample sizes: doctors, person-years (one row per doctor per year at risk), events, and events per parameter, which checks that there are enough events for the number of terms in the model; the full regression tables are in the appendix of the report.
+    This is the one table with the main results. Start with the odds ratio. Odds are a way of expressing a chance: odds of one means even, and an odds ratio below one means lower odds. The exposure is measured on a log scale, so one step on it means a payment about two and a half to three times larger, for example about a hundred dollars compared with about two hundred seventy. For rituximab the odds ratio is 0.870. In words: for each such step up in the brand maker's payments, the odds that a doctor reaches a fifty percent biosimilar share in a given year are about thirteen percent lower. The interval, called a ninety-seven and a half percent interval, is the range of values that fits the data reasonably; here it runs from 0.767 to 0.987, so it just excludes one. We used ninety-seven and a half percent because we planned two tests and split the five percent error between them, a standard correction called Bonferroni. For bevacizumab the odds ratio is 0.976 and the interval runs from 0.840 to 1.134, which includes one, so we say there is no association distinguishable from zero at this sample size. We do not say there is no association; we may simply lack enough data. The gradient rows ask a related question about the share after launch. The last two columns are the important ones: three of the four rows failed one or more of our assumption checks, and every row is labelled exploratory. That is the next slide. The small second table repeats the two yearly switching results side by side with the sample sizes: doctors, doctor-years (one row per doctor per year not yet switched), switches, and switches per parameter, which checks that there are enough switches for the number of terms in the model; the full regression tables are in the appendix of the report.
   </aside>
 </section>
 
-<!-- 6 AUDIT -->
+<!-- 6 FOREST (added 2026-11-28; display of existing estimates) -->
+<section id="s5b">
+  <p class="kicker">6 · Robustness checks at a glance</p>
+  <h2>The yearly switching estimates under every check</h2>
+  <img class="fragment slide-up" src="img/forest_yearly_switching.png" alt="Forest plot of odds ratios with 97.5% intervals for bevacizumab and rituximab oncology: main model, state-clustered errors, two other exposure measures, per-SD main model with placebo A and B, and any payment versus none" style="width:100%; max-height:640px; object-fit:contain; display:block; margin-top:4px">
+  <p class="small fragment slide-up" style="font-size:24px; margin-top:4px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
+  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R.</div>
+  <aside class="notes">
+    This chart is called a forest plot. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
+  </aside>
+</section>
+
+<!-- 7 AUDIT -->
 <section id="s06">
-  <p class="kicker">6 · The assumption audit</p>
+  <p class="kicker">7 · The assumption audit</p>
   <h2>Rules written down, one run, nothing changed to pass</h2>
   <div class="grid g2" style="margin-top:12px">
-    <div class="card pass fragment slide-up"><h3>Passed</h3>
-      <ul><li><b>Events per parameter:</b> 12.2 and 27.3 (rule: at least 10)</li>
+    <div class="card pass fragment slide-up"><h3>PASS</h3>
+      <ul><li><b>Switches per parameter:</b> 12.2 and 27.3 (rule: at least 10)</li>
       <li><b>Collinearity:</b> largest VIF 2.33 (rule: at most 5)</li>
       <li><b>Influence:</b> leaving out the top 1% of payments keeps the sign and the interval status</li></ul></div>
-    <div class="card fail fragment slide-up"><h3>Failed</h3>
+    <div class="card fail fragment slide-up"><h3>FAIL</h3>
       <ul><li><b>Linearity (bevacizumab):</b> payment-group odds ratios fall on both sides of 1</li>
       <li><b>Calibration (bevacizumab):</b> predicted and observed rates differ by up to 21.6 points (rule: 10)</li>
       <li><b>Link (rituximab):</b> interval excludes zero with the logit link, includes zero with the complementary log-log link (-0.163 to 0.014)</li></ul></div>
   </div>
-  <p class="lead fragment slide-up" style="margin-top:16px">So both main hazards leave the confirmatory family and are reported as <b>exploratory</b>. The rules are post hoc.</p>
+  <p class="lead fragment slide-up" style="margin-top:16px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>. The rules are post hoc.</p>
   <div class="src">Report: Assumption audit, tables and A7 (docs/final_report.qmd).</div>
   <aside class="notes">
-    After the results, we asked whether the statistical assumptions behind the models actually hold, using pass or fail rules written first. Events per parameter checks that we have enough events for the number of terms in the model; a common rule is at least ten, and we had twelve and twenty-seven. Collinearity means that two variables move together so closely that the model cannot separate them; the number we check is the variance inflation factor, called VIF, and the rule is at most five; ours was at most 2.33. Influence asks whether the result depends on a handful of heavily paid doctors; we left out the top one percent and the answer did not flip. Now the failures. Linearity asks whether more money goes with a steady change on the log scale; for bevacizumab, the groups from low to high payment did not move in one direction. Calibration compares the model's predicted rates with what we observed, group by group; for bevacizumab the gap reached 21.6 percentage points, over our limit of ten. The link is the mathematical shape connecting the variables to the chance of switching. The standard choice is called logit; a second choice is the complementary log-log. In rituximab the association excludes zero under logit but its interval includes zero under the second, so the finding depends on a modelling choice. Because of these failures, both main models lose their confirmatory label and are called exploratory, meaning we treat them as leads, not as tests we can rely on. We were honest that these pass or fail rules were written after seeing earlier diagnostics, so they are not pre-registered.
+    After the results, we asked whether the statistical assumptions behind the models actually hold, using pass or fail rules written first. Switches per parameter checks that we have enough switches for the number of terms in the model; a common rule is at least ten, and we had twelve and twenty-seven. Collinearity means that two variables move together so closely that the model cannot separate them; the number we check is the variance inflation factor, called VIF, and the rule is at most five; ours was at most 2.33. Influence asks whether the result depends on a handful of heavily paid doctors; we left out the top one percent and the answer did not flip. Now the failures. Linearity asks whether more money goes with a steady change on the log scale; for bevacizumab, the groups from low to high payment did not move in one direction. Calibration compares the model's predicted rates with what we observed, group by group; for bevacizumab the gap reached 21.6 percentage points, over our limit of ten. The link is the mathematical shape connecting the variables to the chance of switching. The standard choice is called logit; a second choice is the complementary log-log. In rituximab the association excludes zero under logit but its interval includes zero under the second, so the finding depends on a modelling choice. Because of these failures, both main models lose their confirmatory label and are called exploratory, meaning we treat them as leads, not as tests we can rely on. We were honest that these pass or fail rules were written after seeing earlier diagnostics, so they are not pre-registered.
   </aside>
 </section>
 
-<!-- 7 HEADLINE -->
+<!-- 8 CHEATSHEET CHECKS (added 2026-11-28, amendments A8 and A9) -->
+<section id="s6b">
+  <p class="kicker">8 · Checks against the course statistics cheatsheet</p>
+  <h2>The cheatsheet checks change no conclusion</h2>
+  <table class="tbl" style="margin-top:10px; font-size:24px">
+    <tr><th style="width:42%">Check (run after the results)</th><th>Result</th><th style="width:16%">Evidence</th></tr>
+    <tr class="fragment"><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
+    <tr class="fragment"><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
+    <tr class="fragment"><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
+    <tr class="fragment"><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
+  </table>
+  <div class="fragment slide-up" style="margin-top:8px">
+    <img src="img/box_share_by_payment_group.png" alt="Boxplots of post-launch biosimilar share by 2019 payment group (unpaid, middle, top-paid) for rituximab oncology, bevacizumab oncology and bevacizumab eye doctors, same axes, doctors as faint dots" style="width:100%; max-height:400px; object-fit:contain; display:block">
+    <p class="small" style="font-size:23px; margin:2px 0">All three groups, rituximab oncology: Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018 (moderate); the middle group differs (share 0.588 vs 0.682 unpaid), not the top-paid group. Not the steady "more money, less switching" pattern H3 expects, and one more unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
+  </div>
+  <div class="src">Report: Cheatsheet checks (A8, A9). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
+  <aside class="notes">
+    The course statistics cheatsheet arrived after our tests were run, so we checked our tests against it afterwards and ran what it asks for. First row: one chi-square test had cells with very few doctors, and the cheatsheet says to use Fisher's exact test then; it gives the same answer, little or no evidence. Second row: for eye doctors using bevacizumab, every top-paid doctor had a biosimilar share of zero, so comparing averages makes little sense; counting who used any biosimilar at all, zero of 143 against 8 of 1,392, again shows little or no evidence. Third row: the t-test assumes roughly bell-shaped data, and ours is not, because most doctors use either no biosimilar or only biosimilar. The cheatsheet's fallback, a rank test, was already run and agreed. Fourth row: a permutation test shuffles the group labels thousands of times to see how unusual the real difference is; it also finds little or no evidence. The picture shows each doctor as a faint dot, by payment group, with the same axes for all three panels: unpaid, middle and top-paid. Comparing all three groups at once in rituximab oncology, there is moderate evidence of a difference, but it comes from doctors with some payments, not from the top-paid doctors. Bevacizumab oncology was not tested, because fewer than 100 doctors were top-paid; it is shown for completeness. The eye-doctor panel is flat at zero: those doctors almost never used the biosimilar, whatever they were paid. That is not the steady pattern our hypothesis expects, and with more than a hundred tests run, one result at this level can happen by chance. None of this changes the conclusion.
+  </aside>
+</section>
+
+<!-- 9 HEADLINE -->
 <section id="s07">
-  <p class="kicker">7 · The headline</p>
+  <p class="kicker">9 · The headline</p>
   <p class="bigq"><span>Not confirmed.</span></p>
   <p class="lead" style="font-size:40px">One suggestive association in rituximab that did not pass all assumption checks.</p>
   <ul class="small" style="margin-top:24px">
@@ -151,13 +195,13 @@
   </ul>
   <div class="src">Report: Assumption audit, "What the results can support, by hypothesis" (docs/final_report.qmd).</div>
   <aside class="notes">
-    Here is the honest headline. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty events we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
+    Here is the honest headline. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty switches we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
   </aside>
 </section>
 
-<!-- 8 CANNOT SHOW -->
+<!-- 10 CANNOT SHOW -->
 <section id="s08">
-  <p class="kicker">8 · What the analysis cannot show</p>
+  <p class="kicker">10 · What the analysis cannot show</p>
   <h2>Five questions the data cannot answer</h2>
   <div class="grid g2" style="margin-top:10px">
     <div class="card fragment slide-up"><h3>Contracts</h3><p>Practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching.</p></div>
@@ -172,16 +216,16 @@
   </aside>
 </section>
 
-<!-- 9 SPARK -->
+<!-- 11 SPARK -->
 <section id="s09">
-  <p class="kicker">9 · Spark and scaling</p>
+  <p class="kicker">11 · Spark and scaling</p>
   <h2>The same job on more machines: faster, with identical output</h2>
   <svg viewBox="0 0 1840 400" width="100%" style="margin-top:4px">
     <g font-size="30">
-      <text x="10" y="55">single machine</text><rect x="470" y="25" width="1100" height="44" fill="#9aa0a8"/><text x="1590" y="58" font-weight="700">159.0 s</text>
-      <text x="10" y="145">1 worker</text><rect class="fragment grow-x" x="470" y="115" width="1040" height="44" fill="#257de0"/><text x="1520" y="148" font-weight="700">150.3 s</text>
-      <text x="10" y="235">2 workers</text><rect class="fragment grow-x" x="470" y="205" width="578" height="44" fill="#257de0"/><text x="1058" y="238" font-weight="700">83.7 s</text>
-      <text x="10" y="325">3 workers</text><rect class="fragment grow-x" x="470" y="295" width="442" height="44" fill="#257de0"/><text x="922" y="328" font-weight="700">64.0 s</text>
+      <text x="10" y="55">single machine</text><rect x="470" y="25" width="1100" height="44" fill="#682c94"/><text x="1590" y="58" font-weight="700">159.0 s</text>
+      <text x="10" y="145">1 worker</text><rect class="fragment grow-x" x="470" y="115" width="1040" height="44" fill="#0073ae"/><text x="1520" y="148" font-weight="700">150.3 s</text>
+      <text x="10" y="235">2 workers</text><rect class="fragment grow-x" x="470" y="205" width="578" height="44" fill="#0073ae"/><text x="1058" y="238" font-weight="700">83.7 s</text>
+      <text x="10" y="325">3 workers</text><rect class="fragment grow-x" x="470" y="295" width="442" height="44" fill="#0073ae"/><text x="922" y="328" font-weight="700">64.0 s</text>
     </g>
   </svg>
   <p class="small fragment slide-up" style="margin-top:6px">One aggregation over 117,174,368 Open Payments rows, median of repeated runs. Against 1 worker: 2 workers 1.79 times and 3 workers 2.35 times faster. <b>Output identical</b> in all 9 cluster runs.</p>
@@ -191,18 +235,18 @@
   </aside>
 </section>
 
-<!-- 10 NEXT -->
+<!-- 12 NEXT -->
 <section id="s10">
-  <p class="kicker">10 · Next steps</p>
+  <p class="kicker">12 · Next steps</p>
   <h2>What happens next</h2>
   <div class="grid g3" style="margin-top:14px">
-    <div class="card blue fragment slide-up"><h3>Owner decisions</h3><p>The statistics cheatsheet has not been supplied, so the Welch and chi-square tests use standard textbook forms. The definitions used for analyses 2 to 5 need confirming.</p></div>
+    <div class="card blue fragment slide-up"><h3>Owner decisions</h3><p>The cheatsheet arrived after the tests; they were checked against it and no conclusion changed. The definitions used for analyses 2 to 5 need confirming.</p></div>
     <div class="card orange fragment slide-up"><h3>No new main design</h3><p>No design was added after the failed checks. Anything new would be exploratory and dated before it is run.</p></div>
     <div class="card fragment slide-up"><h3>Final report</h3><p>Bring the Summary and planned-model text, written before the estimates, in line with the Results, and finish the final report and presentation.</p></div>
   </div>
   <div class="src">Report: Model diagnostics, Assumption audit; docs/depose_log.md (questions for the owner).</div>
   <aside class="notes">
-    Three things come next. First, two decisions belong to the project owner, not to the analysis. The statistics cheatsheet that should define the exact test forms has not been supplied, so for the Welch test, which compares averages between two groups when their spread differs, and the chi-square test, which asks whether two categories are related, we used the standard textbook forms. We also need the owner to confirm some definitions we filled in for those analyses. Second, we did not add a new main design after the checks failed; adding one after seeing results would be a way of fishing for a result. Anything new would be labelled exploratory and written down with a date before it is run. Third, the final report still has a Summary and planned-model sections written before the estimates, so they need to be brought in line with the Results, and then the report and presentation need to be finished. The headline stays: not confirmed.
+    Three things come next. First, two decisions belong to the project owner, not to the analysis. The course statistics cheatsheet arrived only after the tests were run, so the Welch test, which compares averages between two groups when their spread differs, and the chi-square test, which asks whether two categories are related, first used the standard textbook forms. We then checked both against the cheatsheet and ran the extra tests it asks for, as shown on the cheatsheet slide, and no conclusion changed. We also need the owner to confirm some definitions we filled in for those analyses. Second, we did not add a new main design after the checks failed; adding one after seeing results would be a way of fishing for a result. Anything new would be labelled exploratory and written down with a date before it is run. Third, the final report still has a Summary and planned-model sections written before the estimates, so they need to be brought in line with the Results, and then the report and presentation need to be finished. The headline stays: not confirmed.
   </aside>
 </section>
 

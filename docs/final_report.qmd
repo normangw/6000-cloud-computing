@@ -1315,3 +1315,31 @@ One Spark job (`scripts/34_op_aggregation_job.py`: Open Payments payments by doc
 | 1 worker | 150.3 |
 | 2 workers | 83.7 |
 | 3 workers | 64.0 |
+
+## Cheatsheet checks (amendment A8, run 2026-11-28; exploratory, unadjusted)
+
+The statistics cheatsheet (`docs/stats_cheatsheet.html`) was supplied after the estimates, so the Welch and chi-square tests were checked against it afterwards. Three gaps were found and filled under amendment A8 (`docs/spec_freeze_20261126.md`), written before the run: a Fisher's exact test where expected counts were too small, a Fisher's exact test where every share in one group was 0, and the normality and outlier checks the cheatsheet asks for. Before anything new was run, `scripts/46_cheatsheet_checks.R` reran the original two Welch tests and three chi-square tests on the rebuilt extract and reproduced every stored value. No earlier number changed. Source: `outputs/tables/results_08_cheatsheet_checks_20261128.csv`.
+
+| Check | Comparison | Result | Strength (cheatsheet rule) |
+|---|---|---|---|
+| Fisher's exact, rituximab rheumatology (replaces the chi-square that failed X1) | 5 payment groups x adopter / non-adopter, 321 doctors; adopters 2, 2, 1, 1, 3 | p = 0.750 (chi-square had given p = 0.685) | little or no evidence |
+| Fisher's exact, bevacizumab ophthalmology (next to the Welch test) | any biosimilar use: top quartile 0 of 143, no payment 8 of 1,392 | odds ratio 0 (95% interval 0 to 5.73), p = 1.000 | little or no evidence |
+| Shapiro-Wilk, rituximab oncology | within-group residuals, 395 doctors | W = 0.787, p < 0.001; shares pile up at 0 (20-25%) and 1 (33-46%) | normality fails |
+| Shapiro-Wilk, bevacizumab ophthalmology | within-group residuals, 1,535 doctors | W = 0.019, p < 0.001; every top-quartile share is 0 (test not computable for that group), 99.4% of unpaid shares are 0 | normality fails |
+| Outliers, standardized residuals with abs(z) > 3 | rituximab oncology; bevacizumab ophthalmology | 0 of 395; 2 of 1,535 (largest 31.0: the few eye doctors with any biosimilar use, real values, not data errors) | none / 2 real values |
+
+**What this means.** Normality fails clearly for both Welch comparisons: the biosimilar share is mostly exactly 0 or exactly 1, not bell-shaped (Q-Q plots: `outputs/figures/results_08_qq_rituximab_oncology_20261128.png`, `results_08_qq_bevacizumab_ophthalmology_20261128.png`). The cheatsheet's fallback for two groups is the Wilcoxon rank-sum test. It was already run in the assumption audit and agreed with the Welch test in direction and decision (p = 0.135 rituximab oncology, p = 0.364 bevacizumab ophthalmology), so the Welch conclusions stand. For bevacizumab ophthalmology the Welch test compares two groups of almost all zeros, so the Fisher's exact test on any use is the better-suited result; it also shows little or no evidence. For rituximab rheumatology the Fisher's exact test replaces the chi-square and agrees with it. **No conclusion of the report changes.** Not run (optional, not approved): Welch ANOVA or Kruskal-Wallis across all three payment groups, and a permutation test.
+
+### Optional cheatsheet tests (amendment A9, run 2026-11-28; exploratory, unadjusted)
+
+The cheatsheet's route for three or more groups uses all three payment groups (none = $0, mid, top = at or above the payee 75th percentile) instead of top against none only, and it lists a permutation test as the fallback when normality fails. `scripts/47_cheatsheet_optional_tests.R` first reproduced both stored Welch tests, then ran these tests once (amendment A9, written before the run). Source: `outputs/tables/results_09_cheatsheet_optional_20261128.csv`.
+
+| Test | Rituximab oncology (none 310, mid 251, top 85) | Bevacizumab ophthalmology (none 1,392, mid 432, top 143) |
+|---|---|---|
+| Mean biosimilar share, none / mid / top | 0.682 / 0.588 / 0.627 | 0.001 / 0.000 / 0.000 |
+| Welch one-way ANOVA (3 groups) | F = 3.96 (df 2 and 234.2), p = 0.020: moderate evidence | not computable: every top-quartile share is 0 (zero variance) |
+| Kruskal-Wallis (3 groups) | H = 8.04 (df 2), p = 0.018: moderate evidence | H = 3.32 (df 2), p = 0.190: little or no evidence |
+| Post hoc, pairwise Wilcoxon with Holm adjustment (run because Kruskal-Wallis p < 0.05) | mid vs none p = 0.017 (moderate); top vs none p = 0.271; top vs mid p = 0.628 | not run |
+| Permutation test, top minus none (10,000 shuffles) | difference -0.056, p = 0.245: little or no evidence | difference -0.001, p = 0.630: little or no evidence |
+
+**What this means.** In rituximab oncology the three payment groups differ (moderate evidence by both the Welch ANOVA and the rank-based Kruskal-Wallis test). The difference comes from the middle group: doctors with some but not top-level payments from the originator's maker have a lower biosimilar share than unpaid doctors (0.588 against 0.682), while top-paid doctors do not differ from either group. That is not the steady "more money, less switching" pattern H3 expects; it matches the irregular quartile pattern already seen in the model diagnostics. It is one more unadjusted test among more than 100, so a result at this level can arise by chance. The permutation test agrees with the Welch and Wilcoxon tests: top-paid and unpaid doctors show little or no evidence of a difference in either class. Dunn's post hoc test, which the cheatsheet names, needs the FSA package, which is not installed; the pairwise Wilcoxon test with Holm adjustment, also in the cheatsheet, was used instead. **No conclusion of the report changes.** Association only, not a causal effect.

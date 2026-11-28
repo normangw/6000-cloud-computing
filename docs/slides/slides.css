@@ -1,8 +1,8 @@
-/* Deck styling. Palette: validated categorical slots 1 (blue) and 2 (orange); text always in ink colours, never the series colour. */
+/* Deck styling. Palette (owner, 2026-11-28): blue #0073ae main, purple #682c94 accent; no green or red; PASS and FAIL always written out. Variable names kept (--orange now holds the purple accent). */
 :root {
   --surface: #ffffff; --panel: #f4f5f7; --line: #d6d9df;
-  --ink: #191919; --ink2: #5b5f66; --blue: #257de0; --orange: #f47230; --green: #008a17;
-  --blue-soft: #e6f0fc; --orange-soft: #fdeee6; --warn: #fff6d6;
+  --ink: #191919; --ink2: #5b5f66; --blue: #0073ae; --orange: #682c94; --green: #0073ae;
+  --blue-soft: #e5f1f7; --orange-soft: #f0e9f4; --warn: #f0e9f4;
   --font: "Helvetica Neue", Helvetica, Arial, "DejaVu Sans", sans-serif;
 }
 html, body { background: var(--surface); }
@@ -67,11 +67,15 @@ svg { max-width: 100%; }
 /* final-deck slide-specific sizes */
 .reveal table.tbl { font-size: 27px; } .reveal table.tbl td, .reveal table.tbl th { padding: 8px 12px; }
 .bigq { font-size: 72px; line-height: 1.12; font-weight: 700; margin: 40px 0 20px; } .bigq span { color: var(--orange); }
-.pass { color: var(--green); font-weight: 700; } .fail { color: #b3261e; font-weight: 700; }
-.card.pass { border-color: var(--green); background: #e8f5ea; } .card.fail { border-color: #b3261e; background: #fdeceb; }
+.pass { color: var(--blue); font-weight: 700; } .fail { color: var(--orange); font-weight: 700; }
+.card.pass { border-color: var(--blue); background: var(--blue-soft); } .card.fail { border-color: var(--orange); background: var(--orange-soft); }
+.fn { font-size: 21px; color: var(--ink2); margin: 10px 0 0; }
 .card.pass, .card.fail, .card.pass h3, .card.fail h3 { color: var(--ink); font-weight: 400; } .card.pass h3, .card.fail h3 { font-weight: 700; }
 #s01 .card p, #s06 .card p, #s08 .card p, #s10 .card p { font-size: 29px; } #s01 .card h3, #s06 .card h3, #s08 .card h3, #s10 .card h3 { font-size: 34px; }
 #s06 .card li { font-size: 31px; margin: 12px 0; }
 #s03 .small, #s04 .small { font-size: 28px; }
 /* print-pdf layout: give every section the full slide height so the source line sits at the bottom */
 html.print-pdf .reveal .slides .pdf-page > section { height: 1080px !important; min-height: 1080px; }
+
+/* reveal.js navigation in the deck palette */
+.reveal .controls { color: var(--blue); } .reveal .progress { color: var(--blue); } .reveal a { color: var(--blue); }
