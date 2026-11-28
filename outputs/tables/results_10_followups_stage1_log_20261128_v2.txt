@@ -1,0 +1,11 @@
+gate bevacizumab: OR 0.9759 (stored 0.9759), rows 322, switches 220, volume factor(dec) -> TRUE
+gate rituximab: OR 0.8700 (stored 0.8700), rows 946, switches 492, volume factor(dec) -> TRUE
+(4) bevacizumab: 1020 doctor-years, 387 doctors; contributing doctors 2016/2017/2018 = 193/199/241; joint Wald chi2(3) = 0.389, p = 0.9424 -> PASS
+(4) rituximab: 3034 doctor-years, 982 doctors; contributing doctors 2016/2017/2018 = 627/698/727; joint Wald chi2(3) = 0.115, p = 0.9900 -> PASS
+C bevacizumab: LPM E = -0.00389 (doctor-clustered 95% -0.02543 to 0.01765); classical t = -0.374, df = 304; partial R2(Y~D|X) = 0.0005; RV = 0.0212; RV(alpha 0.05) = 0.0000
+C bevacizumab: strongest benchmark at k=1 = volume, adjusted 0.00326 (-0.01700 to 0.02353) -> INCONCLUSIVE
+C rituximab: LPM E = -0.01984 (doctor-clustered 95% -0.03567 to -0.00400); classical t = -3.185, df = 928; partial R2(Y~D|X) = 0.0108; RV = 0.0992; RV(alpha 0.05) = 0.0393
+C rituximab: strongest benchmark at k=1 = volume, adjusted -0.01499 (-0.02726 to -0.00273) -> PASS
+D bevacizumab: 301 rows, 200 switches; corr(Lead, E) = 0.499; Lead OR 1.098 (95% 0.908 to 1.329) -> INCONCLUSIVE
+D rituximab: 852 rows, 417 switches; corr(Lead, E) = 0.496; Lead OR 1.016 (95% 0.912 to 1.132) -> INCONCLUSIVE
+specifications run in Stage 1: 6 (count before: 123; after: 129)

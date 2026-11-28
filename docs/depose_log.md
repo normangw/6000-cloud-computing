@@ -118,3 +118,9 @@ No analysis was dropped.
 
 ## Assumption audit note, 2026-11-27 (A7, post hoc rules)
 - Result on the attacks: the main H3 hazard fails at least one pre-declared check in both classes (bevacizumab linearity and calibration, rituximab link function), so the attack that the hazard rests on untested functional-form assumptions is **partly upheld**: neither class remains in the confirmatory family and the earlier "partly supported" label is superseded. The attacks on targeting, who chooses, practice contracts and hospital claims (U1, U2, U4, U5) remain unanswerable by data. The rules are post hoc (declared after A6 diagnostics).
+
+## Exploratory follow-ups note, 2026-11-28 (A10 Stage 1, post hoc)
+- Attack on targeting via volume (pre-launch trend, equation (4)): tested on volume only; joint lead tests p = 0.942 (bevacizumab) and 0.990 (rituximab), so no volume pre-trend by exposure. The targeting attack (U2) is **not settled**: companies can target on things other than volume trends.
+- Attack on unobserved confounding (C, Cinelli and Hazlett bound on a linear-probability version): rituximab robustness value 0.099 (0.039 at alpha 0.05); survives a confounder as strong as baseline volume (k = 1) but not twice as strong; bevacizumab has no association to explain away. The attack is **partly answered**: only very weak hidden confounding is ruled out; a bound, not identification.
+- Attack on reverse timing (D, next-year payment): lead odds ratios 1.098 and 1.016, intervals include 1; lead and 2019 payment correlate 0.50; **uninformative**, the attack stands.
+- None of this changes the status: not confirmed; Stage 2 (within-doctor with Amgen role reversal) not run.

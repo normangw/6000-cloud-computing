@@ -2381,6 +2381,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted" id="toc-optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted" class="nav-link" data-scroll-target="#optional-cheatsheet-tests-amendment-a9-run-2026-11-28-exploratory-unadjusted">Optional cheatsheet tests (amendment A9, run 2026-11-28; exploratory, unadjusted)</a></li>
   </ul></li>
+  <li><a href="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" id="toc-exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" class="nav-link" data-scroll-target="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory">Exploratory follow-ups (amendment A10, Stage 1, run 2026-11-28; post hoc, exploratory)</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final_report.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
 </div>
@@ -7336,6 +7337,50 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </table>
 <p><strong>What this means.</strong> In rituximab oncology the three payment groups differ (moderate evidence by both the Welch ANOVA and the rank-based Kruskal-Wallis test). The difference comes from the middle group: doctors with some but not top-level payments from the originator’s maker have a lower biosimilar share than unpaid doctors (0.588 against 0.682), while top-paid doctors do not differ from either group. That is not the steady “more money, less switching” pattern H3 expects; it matches the irregular quartile pattern already seen in the model diagnostics. It is one more unadjusted test among more than 100, so a result at this level can arise by chance. The permutation test agrees with the Welch and Wilcoxon tests: top-paid and unpaid doctors show little or no evidence of a difference in either class. Dunn’s post hoc test, which the cheatsheet names, needs the FSA package, which is not installed; the pairwise Wilcoxon test with Holm adjustment, also in the cheatsheet, was used instead. <strong>No conclusion of the report changes.</strong> Association only, not a causal effect.</p>
 </section>
+</section>
+<section id="exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory">Exploratory follow-ups (amendment A10, Stage 1, run 2026-11-28; post hoc, exploratory)</h2>
+<p>These three analyses were chosen <strong>after</strong> the failed assumption audit, so they are post hoc. They are diagnostics: they cannot make any result confirmatory, and no model of the frozen set was changed. The rules (specification, sample, decision rule, what counts as inconclusive) were written in <code>docs/spec_freeze_20261126.md</code> (A10) before anything was run. Before any new model, <code>scripts/49_followups_stage1.R</code> refitted both frozen main models and reproduced their odds ratios (0.870 rituximab, 0.976 bevacizumab). Samples: the two oncology groups of the main analysis (bevacizumab 387 doctors, rituximab 982). Source: <code>outputs/tables/results_10_followups_stage1_20261128_v2.csv</code> (a first run had a coding slip in one reported number, the robustness value at alpha 0.05; it was fixed before reporting and no decision depended on it). <strong>Specification count: 108 in the frozen run, 123 after the cheatsheet checks (A8: 7, A9: 8), 129 after these 6.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Analysis</th>
+<th>Question in plain words</th>
+<th>Bevacizumab oncology</th>
+<th>Rituximab oncology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(4) Pre-launch volume trend</td>
+<td>Before the biosimilars arrived (2016-2018 against 2019), did doctors with higher 2019 payments already bill more of the brand drug over time?</td>
+<td>joint test chi-square 0.389 (3 df), p = 0.942: <strong>PASS</strong></td>
+<td>joint test chi-square 0.115 (3 df), p = 0.990: <strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>C. Hidden confounding (linear-probability version of the main model)</td>
+<td>How strong would an unmeasured factor have to be to explain the association away?</td>
+<td>estimate -0.0039 per log-dollar unit (95% interval -0.0254 to 0.0177): no association to explain away, <strong>INCONCLUSIVE</strong></td>
+<td>estimate -0.0198 (95% interval -0.0357 to -0.0040); a factor as strong as billing volume would leave -0.0150 (-0.0273 to -0.0027): <strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>D. Next-year payments (lead)</td>
+<td>Do payments in the following year line up with switching? That would suggest payments follow prescribing</td>
+<td>lead odds ratio 1.098 (95% interval 0.908 to 1.329): <strong>INCONCLUSIVE</strong></td>
+<td>lead odds ratio 1.016 (95% interval 0.912 to 1.132): <strong>INCONCLUSIVE</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>(4) Pre-launch volume trend: PASS in both classes.</strong> None of the three yearly differences is distinguishable from zero (log-volume difference per log-dollar unit, bevacizumab: -0.0112, -0.0025 and -0.0003 for 2016, 2017 and 2018; rituximab: -0.0007, -0.0003 and 0.0016; all 95% intervals include zero), with 193 to 241 (bevacizumab) and 627 to 727 (rituximab) doctors contributing to each year. So there is no sign that higher-paid doctors were already on a different path in brand-drug volume before launch. This does not prove that companies did not target doctors: they could target on things other than volume trends.</p>
+<p><strong>C. Hidden confounding: INCONCLUSIVE for bevacizumab, PASS for rituximab, but thin.</strong> For rituximab the robustness value is 0.099: an unmeasured factor would have to explain about 9.9% of the remaining variation in both the payments and switching to bring the estimate to zero, and 3.9% (robustness value at alpha 0.05) to make its interval include zero. For comparison, billing volume, the strongest measured factor, explains 2.7% of the payments and 2.1% of switching (after the other controls). A factor as strong as billing volume leaves the association in place (the PASS rule); a factor <strong>twice</strong> as strong makes the interval include zero (-0.0100, interval -0.0223 to 0.0023). Specialty is a weak benchmark (0.3% and 0.1%). This is a bound under stated assumptions, not identification: it says how strong confounding would need to be, not whether it exists. The request named specialty-by-year as a benchmark; the frozen model has a specialty indicator only, so that indicator was used (stated in A10 before the run).</p>
+<p><strong>D. Next-year payments: INCONCLUSIVE in both classes.</strong> Outcome years 2020-2022 (2023 excluded because Amgen makes a biosimilar in both classes and its later payment series is broken; 2024 has no next-year payment). The next-year payment is not associated with switching, but that is uninformative rather than reassuring: it correlates 0.50 with the 2019 payment in both classes, so the model has little power to tell them apart. In the same models (with the next-year payment and placebo A included), the 2019 payment has odds ratio 0.962 (95% interval 0.847 to 1.093) for bevacizumab and 0.879 (0.787 to 0.981) for rituximab, close to the main estimates; placebo A (makers with no product in any class) has 1.016 (0.902 to 1.146) and 0.987 (0.913 to 1.067).</p>
+<p><strong>What this means for the main result.</strong> Nothing here contradicts the yearly switching (hazard) model, and nothing makes it confirmatory. The pre-launch check finds no volume pre-trend; the confounding bound shows that the rituximab association would survive an unmeasured factor as strong as billing volume but not one twice as strong; the timing check cannot tell. The overall status is unchanged: <strong>not confirmed</strong>, one suggestive, fragile association in rituximab. Association only, not a causal effect. Stage 2 (the within-doctor comparison with Amgen’s role reversal) has not been run.</p>
 </section>
 
 </main>
