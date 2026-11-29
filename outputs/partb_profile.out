@@ -91,3 +91,116 @@ py4j.protocol.Py4JJavaError: An error occurred while calling o1156.approxQuantil
 	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
+FAILED 2022
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 115, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 56, in download
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/partb_full_2022/MUP_PHY_R25_P05_V20_D22_Prov_Svc.csv'
+FAILED 2021
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+FAILED 2020
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+FAILED 2019
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+FAILED 2018
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+FAILED 2017
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+FAILED 2016
+Traceback (most recent call last):
+  File "/home/ubuntu/opan_project/scripts/01_partb.py", line 11, in <module>
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 114, in process_year
+  File "/home/ubuntu/opan_project/src/opan/partb.py", line 26, in catalog_urls
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/opan_project/raw/catalog/data.json'
+26/11/17 22:37:52 ERROR Configuration: error parsing conf core-default.xml
+java.nio.file.NoSuchFileException: /home/ubuntu/opan_project/.venv/lib/python3.12/site-packages/pyspark/jars/hadoop-client-api-3.5.0.jar
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileAttributeViews$Basic.readAttributes(UnixFileAttributeViews.java:55)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.readAttributes(UnixFileSystemProvider.java:171)
+	at java.base/sun.nio.fs.LinuxFileSystemProvider.readAttributes(LinuxFileSystemProvider.java:99)
+	at java.base/java.nio.file.Files.readAttributes(Files.java:1854)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1445)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:724)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:251)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:180)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:345)
+	at java.base/sun.net.www.protocol.jar.URLJarFile.<init>(URLJarFile.java:100)
+	at java.base/sun.net.www.protocol.jar.URLJarFile.getJarFile(URLJarFile.java:69)
+	at java.base/sun.net.www.protocol.jar.JarFileFactory.get(JarFileFactory.java:168)
+	at java.base/sun.net.www.protocol.jar.JarFileFactory.getOrCreate(JarFileFactory.java:91)
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.connect(JarURLConnection.java:117)
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.getInputStream(JarURLConnection.java:160)
+	at org.apache.hadoop.conf.Configuration.parse(Configuration.java:3049)
+	at org.apache.hadoop.conf.Configuration.getStreamReader(Configuration.java:3145)
+	at org.apache.hadoop.conf.Configuration.loadResource(Configuration.java:3103)
+	at org.apache.hadoop.conf.Configuration.loadResources(Configuration.java:3076)
+	at org.apache.hadoop.conf.Configuration.loadProps(Configuration.java:2954)
+	at org.apache.hadoop.conf.Configuration.getProps(Configuration.java:2936)
+	at org.apache.hadoop.conf.Configuration.get(Configuration.java:1258)
+	at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1892)
+	at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1869)
+	at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:184)
+	at org.apache.hadoop.util.ShutdownHookManager.shutdownExecutor(ShutdownHookManager.java:146)
+	at org.apache.hadoop.util.ShutdownHookManager$1.work(ShutdownHookManager.java:103)
+	at org.apache.hadoop.util.concurrent.SubjectInheritingThread.run(SubjectInheritingThread.java:209)
+Exception in thread "Thread-0" java.lang.RuntimeException: java.nio.file.NoSuchFileException: /home/ubuntu/opan_project/.venv/lib/python3.12/site-packages/pyspark/jars/hadoop-client-api-3.5.0.jar
+	at org.apache.hadoop.conf.Configuration.loadResource(Configuration.java:3129)
+	at org.apache.hadoop.conf.Configuration.loadResources(Configuration.java:3076)
+	at org.apache.hadoop.conf.Configuration.loadProps(Configuration.java:2954)
+	at org.apache.hadoop.conf.Configuration.getProps(Configuration.java:2936)
+	at org.apache.hadoop.conf.Configuration.get(Configuration.java:1258)
+	at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1892)
+	at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1869)
+	at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:184)
+	at org.apache.hadoop.util.ShutdownHookManager.shutdownExecutor(ShutdownHookManager.java:146)
+	at org.apache.hadoop.util.ShutdownHookManager$1.work(ShutdownHookManager.java:103)
+	at org.apache.hadoop.util.concurrent.SubjectInheritingThread.run(SubjectInheritingThread.java:209)
+Caused by: java.nio.file.NoSuchFileException: /home/ubuntu/opan_project/.venv/lib/python3.12/site-packages/pyspark/jars/hadoop-client-api-3.5.0.jar
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileAttributeViews$Basic.readAttributes(UnixFileAttributeViews.java:55)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.readAttributes(UnixFileSystemProvider.java:171)
+	at java.base/sun.nio.fs.LinuxFileSystemProvider.readAttributes(LinuxFileSystemProvider.java:99)
+	at java.base/java.nio.file.Files.readAttributes(Files.java:1854)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1445)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:724)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:251)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:180)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:345)
+	at java.base/sun.net.www.protocol.jar.URLJarFile.<init>(URLJarFile.java:100)
+	at java.base/sun.net.www.protocol.jar.URLJarFile.getJarFile(URLJarFile.java:69)
+	at java.base/sun.net.www.protocol.jar.JarFileFactory.get(JarFileFactory.java:168)
+	at java.base/sun.net.www.protocol.jar.JarFileFactory.getOrCreate(JarFileFactory.java:91)
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.connect(JarURLConnection.java:117)
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.getInputStream(JarURLConnection.java:160)
+	at org.apache.hadoop.conf.Configuration.parse(Configuration.java:3049)
+	at org.apache.hadoop.conf.Configuration.getStreamReader(Configuration.java:3145)
+	at org.apache.hadoop.conf.Configuration.loadResource(Configuration.java:3103)
+	... 10 more

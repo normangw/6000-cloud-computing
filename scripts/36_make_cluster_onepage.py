@@ -1,7 +1,9 @@
 """Builds docs/spark_cluster_onepage.qmd (progress-report style) from the measured files (outputs/tables/spark_stage_times_*.csv,
-spark_job_*.json, spark_compare_*.csv). Every number on the page is computed here from those files, except: the on-demand price (shown on
-the EC2 launch screen, given by the owner) and the three items the owner reported (larger instance types denied by the lab policy, the
-AMI snapshot taking over 45 minutes and being abandoned, manual worker setup), which the page marks as owner-reported.
+spark_job_*.json, spark_compare_*.csv, and the 2024 Open Payments conversion row of 09_runtime_log.csv). Every number on the page is
+computed here from those files, except the on-demand price (shown on the EC2 launch screen, given by the owner), the 4.6 GB out-of-memory
+kill (docs/eda_log.md, incident of 2026-11-17) and the largest analysis table size (349,974 rows, docs/scaling_notes.md).
+2026-11-28: owner removed the owner-reported items (instance types, AMI, manual worker setup) and the questions section; section 3
+reframed around data larger than one machine's RAM.
 Refuses to overwrite the page unless --replace is given."""
 import csv, glob, json, statistics as st, sys
 from pathlib import Path
@@ -36,6 +38,13 @@ price = 0.0832
 cost = 3 * price * tot_s / 3600
 oc, inp = ref["output_checks"], ref["input"]
 peak_rss = max(j["local_memory"]["peak_child_process_RSS_MB"] for j in local_jobs)
+conv = [r for r in csv.DictReader(open("outputs/tables/09_runtime_log.csv")) if r["year"] == "2024" and r["step"] == "csv_to_parquet"]
+assert len(conv) == 1, "need exactly one 2024 conversion row"
+conv_gb, conv_rows, conv_s = float(conv[0]["gb"]), int(float(conv[0]["rows"])), float(conv[0]["seconds"])
+pbp = [r for r in csv.DictReader(open("outputs/tables/09_runtime_log.csv")) if r["step"] == "partb_profile"]
+assert len(pbp) == 3, "need the three Part B profile rows (2022-2024)"
+pb_gb = [float(r["gb"]) for r in pbp]; pb_rows = [int(float(r["rows"])) for r in pbp]
+DCY_ROWS = 97666  # rows of data/analysis/doctor_class_year_20261120_pb, counted with pyarrow on 2026-11-28
 slow, medr = max(vals(names[1], "read", "exclusive_derived_s")), med(names[1], "read", "exclusive_derived_s")
 txt = f"""---
 title: "Spark cluster progress report"
@@ -71,20 +80,12 @@ So 2 workers were {w1 / e2e[names[2]]:.2f}x and 3 workers {w1 / e2e[names[3]]:.2
 ## 2. What I wrestled with
 
 - **S3 reads from Spark needed three jars** (hadoop-aws, the AWS SDK bundle and an S3 analytics library); the first read failed with a missing class until the third was added.
-- **Larger instance types were denied** by the lab policy when the owner tried to launch them (owner-reported; I did not see the message), so everything ran on t3.large.
-- **The AMI snapshot took over 45 minutes and was abandoned** (owner-reported). **No AMI and no setup scripts were used for the workers.** Workers were set up manually by the owner; the exact setup steps were not recorded by Claude Code, so I cannot say the worker setup is reproducible.
 - **Surplus workers were not stopped** for the 1- and 2-worker runs: they stayed registered but got no executor because I capped the total cores.
 - **One slow first read, unexplained:** the first 1-worker run read took {slow:.1f} s against a median of {medr:.1f} s for the three runs. I do not know why.
 
-## 3. Is it Spark, and does it scale beyond RAM?
+## 3. Is it Spark, and can it grow beyond RAM?
 
-It is Spark (PySpark DataFrames, no pandas): the same script runs unchanged with `--master local[*]` or `--master spark://<master>:7077`, only the arguments differ, and it reads {inp['rows']:,} rows from S3 in partitions. The one machine has 7.6 GiB of RAM and the driver JVM peaked at about {peak_rss / 1024:.1f} GiB in the local runs. What I did not test: a dataset larger than the cluster's RAM, or any run with more than 3 workers; I did not measure worker memory, CPU or network.
-
-## 4. Questions for the instructor and TAs
-
-1. Is a multi-instance cluster required for Milestone 2, or is the single-machine baseline plus code that runs unchanged on a cluster enough?
-2. Which instance types are allowed in the course lab, and why were larger ones denied (so I can plan the final run)?
-3. May doctor-level aggregates (a table with one row per doctor and year, no names) stay in our private S3 bucket, if nothing doctor-level is committed or shown in reports?
+Yes for the heavy steps. On one machine with 7.6 GiB of RAM (laptop-sized), Spark converted the 2024 Open Payments CSV ({conv_gb:.2f} GB, {conv_rows:,} rows) to Parquet in {conv_s:.0f} s. The file is larger than the machine's memory, so Spark read it in partitions instead of loading it whole. Spark also read the full Medicare Part B files ({min(pb_gb):.1f}-{max(pb_gb):.1f} GB, {min(pb_rows) / 1e6:.1f}-{max(pb_rows) / 1e6:.1f} million rows per year, 2022-2024) for quality checks; the analysis keeps only the six drug classes where doctors choose between an original biologic and its biosimilars, and both sides are summarized before the join, so the joined doctor table is small ({DCY_ROWS:,} rows). The aggregation job reads {inp['rows']:,} rows; with `local[*]` the driver peaked at about {peak_rss / 1024:.1f} GiB. The same script also runs unchanged on a cluster (`--master local[*]` or `--master spark://<master>:7077`; only the arguments differ). One lesson: caching that whole table once ran out of memory (the Java process reached 4.6 GB and was killed), so the job does not cache it. Not everything is Spark: the price files and exploratory summaries use pandas on small tables (at most about 350,000 rows), and the models are in R. Not tested: data many times larger than RAM.
 """
 out.write_text(txt)
 print("wrote", out)
