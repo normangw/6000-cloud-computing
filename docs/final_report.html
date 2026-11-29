@@ -2384,6 +2384,7 @@ window.Quarto = {
   <li><a href="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" id="toc-exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory" class="nav-link" data-scroll-target="#exploratory-follow-ups-amendment-a10-stage-1-run-2026-11-28-post-hoc-exploratory">Exploratory follow-ups (amendment A10, Stage 1, run 2026-11-28; post hoc, exploratory)</a></li>
   <li><a href="#erratum-2026-11-28-equation-5-against-the-model-as-run" id="toc-erratum-2026-11-28-equation-5-against-the-model-as-run" class="nav-link" data-scroll-target="#erratum-2026-11-28-equation-5-against-the-model-as-run">Erratum (2026-11-28): equation (5) against the model as run</a></li>
   <li><a href="#follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count" id="toc-follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count" class="nav-link" data-scroll-target="#follow-up-details-2026-11-28-specialty-by-year-sensitivity-test-details-full-run-count">Follow-up details (2026-11-28): specialty-by-year sensitivity, test details, full run count</a></li>
+  <li><a href="#specialty-by-year-terms-and-the-unreported-runs-of-2026-11-27-added-2026-11-28" id="toc-specialty-by-year-terms-and-the-unreported-runs-of-2026-11-27-added-2026-11-28" class="nav-link" data-scroll-target="#specialty-by-year-terms-and-the-unreported-runs-of-2026-11-27-added-2026-11-28">Specialty-by-year terms and the unreported runs of 2026-11-27 (added 2026-11-28)</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final_report.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
 </div>
@@ -7531,6 +7532,80 @@ Y_{ict} = \beta\,E_{i,m(c),t-1} + \varphi\,E_{i,m(c),t+1} + \alpha_{it} + \alpha
 </tbody>
 </table>
 <p><strong>Reconciling the correlations 0.595 and 0.50.</strong> They measure different things. 0.595 (feasibility table, PLANNED MODELS) is the correlation of a doctor’s payments in year t-1 with year t+1 (two years apart), pooled over all six classes and all class physicians with both years available (28,579 rows); by class it is lower, 0.467 for bevacizumab and 0.445 for rituximab. 0.50 (test D) is the correlation of the 2019 payment with the payment in year t+1 for t = 2020-2022 (two to four years apart), in the oncology doctor-years of test D only: 0.499 (bevacizumab) and 0.496 (rituximab). The class-specific figures are close (0.47 against 0.50; 0.45 against 0.50); the pooled 0.595 is higher because classes such as infliximab (0.654) pull it up. The A10 request’s “about 0.6” refers to the pooled figure.</p>
+</section>
+<section id="specialty-by-year-terms-and-the-unreported-runs-of-2026-11-27-added-2026-11-28" class="level2">
+<h2 class="anchored" data-anchor-id="specialty-by-year-terms-and-the-unreported-runs-of-2026-11-27-added-2026-11-28">Specialty-by-year terms and the unreported runs of 2026-11-27 (added 2026-11-28)</h2>
+<p><strong>Specialty-by-year sensitivity: which terms were estimated.</strong> Both A11 models were refitted to list their terms (<code>scripts/51_specialty_by_year_terms.R</code>, a reproduction with the same odds ratios, not a new specification; source <code>outputs/tables/results_11b_specialty_by_year_terms_20261128.csv</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Bevacizumab oncology</th>
+<th>Rituximab oncology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parameters estimated</td>
+<td>21 of 22 terms</td>
+<td>22 of 22 terms</td>
+</tr>
+<tr class="even">
+<td>Specialty-by-year terms estimated</td>
+<td>3 of 4 (2021, 2022, 2023 x medical oncology)</td>
+<td>4 of 4 (2021-2024 x medical oncology)</td>
+</tr>
+<tr class="odd">
+<td>Dropped for collinearity</td>
+<td>2024 x medical oncology: the cell has 0 doctor-years (medical oncologists not yet switched in 2024)</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Other problems</td>
+<td>2023 x medical oncology is estimated but separated: all 5 doctor-years in that cell switched, so its coefficient (15.4) is not meaningful; the same holds for the 2024 year term (2 doctor-years, both switched)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>So the rituximab specialty-by-year model estimated every term, and its odds ratio (0.870) is unaffected. The bevacizumab version is thin in its last years: one cell is empty and one is separated, which is why its estimate should be read as a check, not as a better model.</p>
+<p><strong>Did the three completed but unreported runs of 2026-11-27 give the same estimates as the reported run?</strong> Mostly yes, with one known difference. <em>Limitation: this is reconstructed from the command history and printed output of the session that ran them; the runs’ output files were not kept, so only the estimates that were printed to the screen can be compared, at the precision they were printed (three or four decimals).</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Run (time, 2026-11-27)</th>
+<th>Estimates compared with the reported run 7</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run 4 (15:59)</td>
+<td>48 yearly switching (hazard) estimates, 22 OLS gradient estimates, 20 fractional-logit gradient estimates</td>
+<td>hazard 48 of 48 equal; OLS gradient 22 of 22 equal; fractional logit 8 of 20 equal. The 12 that differ are the <strong>weighted</strong> fractional-logit models, which had not converged (raw weights; coefficients up to about 1e14) before the weight rescaling of amendment A5</td>
+</tr>
+<tr class="even">
+<td>Run 5 (16:00)</td>
+<td>46 fractional-logit gradient estimates (after the A5 rescaling)</td>
+<td>46 of 46 equal</td>
+</tr>
+<tr class="odd">
+<td>Run 6 (16:01, written to <code>outputs/tables</code>, then overwritten by run 7)</td>
+<td>210 printed values: yearly switching sensitivities, placebo models and gradient estimates</td>
+<td>210 of 210 equal. Run 7 changed only the weight scaling of the fractional logits inside the gradient placebo models; run 6’s values for those were not printed, so that one difference cannot be checked</td>
+</tr>
+</tbody>
+</table>
+<p>No hazard estimate differed in any comparison. The only estimates known to differ are the non-converged weighted fractional logits of run 4, which A5 already reports.</p>
 </section>
 
 </main>

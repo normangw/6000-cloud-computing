@@ -1,0 +1,19 @@
+"class","term","status","est","se_doctor_clustered","parameters_estimated","terms_in_model","doctor_years_in_cell","switches_in_cell"
+"bevacizumab","yr2021","estimated",2.27498603852678,0.510016679858708,21,22,NA,NA
+"bevacizumab","yr2022","estimated",3.26193842637802,1.06403284407438,21,22,NA,NA
+"bevacizumab","yr2023","estimated",2.6382159860282,1.08218059361889,21,22,NA,NA
+"bevacizumab","yr2024","estimated",15.75834644037,1.08850391436784,21,22,NA,NA
+"bevacizumab","spMedical Oncology","estimated",-1.05041599356517,0.387210912168038,21,22,NA,NA
+"bevacizumab","yr2021:spMedical Oncology","estimated",1.21134326719937,0.855319952451864,21,22,30,27
+"bevacizumab","yr2022:spMedical Oncology","estimated",0.0163165169755206,1.62861300060932,21,22,10,9
+"bevacizumab","yr2023:spMedical Oncology","estimated",15.3630684580987,1.30620021625792,21,22,5,5
+"bevacizumab","yr2024:spMedical Oncology","dropped (aliased: collinear)",NA,NA,21,22,0,0
+"rituximab","yr2021","estimated",3.14138099263202,0.235631036586589,22,22,NA,NA
+"rituximab","yr2022","estimated",3.1721842642139,0.319438539634302,22,22,NA,NA
+"rituximab","yr2023","estimated",3.18711467696148,0.401202959965124,22,22,NA,NA
+"rituximab","yr2024","estimated",3.21053906874127,0.466597253194237,22,22,NA,NA
+"rituximab","spMedical Oncology","estimated",0.184171668561816,0.316090066383508,22,22,NA,NA
+"rituximab","yr2021:spMedical Oncology","estimated",0.156533027826985,0.461401484559826,22,22,82,69
+"rituximab","yr2022:spMedical Oncology","estimated",-0.155299360312501,0.645445317814468,22,22,31,26
+"rituximab","yr2023:spMedical Oncology","estimated",-0.291539943750535,0.805427203290865,22,22,16,13
+"rituximab","yr2024:spMedical Oncology","estimated",-0.321217883763646,1.31679711397639,22,22,5,4

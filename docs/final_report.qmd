@@ -1416,3 +1416,26 @@ Coefficients are the change in log brand-drug volume, relative to 2019, per log-
 | **Total** | **131** | 3 completed discarded runs of 108 + 6 discarded A10 specifications; reproduction refits identical to the stored values |
 
 **Reconciling the correlations 0.595 and 0.50.** They measure different things. 0.595 (feasibility table, PLANNED MODELS) is the correlation of a doctor's payments in year t-1 with year t+1 (two years apart), pooled over all six classes and all class physicians with both years available (28,579 rows); by class it is lower, 0.467 for bevacizumab and 0.445 for rituximab. 0.50 (test D) is the correlation of the 2019 payment with the payment in year t+1 for t = 2020-2022 (two to four years apart), in the oncology doctor-years of test D only: 0.499 (bevacizumab) and 0.496 (rituximab). The class-specific figures are close (0.47 against 0.50; 0.45 against 0.50); the pooled 0.595 is higher because classes such as infliximab (0.654) pull it up. The A10 request's "about 0.6" refers to the pooled figure.
+
+## Specialty-by-year terms and the unreported runs of 2026-11-27 (added 2026-11-28)
+
+**Specialty-by-year sensitivity: which terms were estimated.** Both A11 models were refitted to list their terms (`scripts/51_specialty_by_year_terms.R`, a reproduction with the same odds ratios, not a new specification; source `outputs/tables/results_11b_specialty_by_year_terms_20261128.csv`).
+
+| | Bevacizumab oncology | Rituximab oncology |
+|---|---|---|
+| Parameters estimated | 21 of 22 terms | 22 of 22 terms |
+| Specialty-by-year terms estimated | 3 of 4 (2021, 2022, 2023 x medical oncology) | 4 of 4 (2021-2024 x medical oncology) |
+| Dropped for collinearity | 2024 x medical oncology: the cell has 0 doctor-years (medical oncologists not yet switched in 2024) | none |
+| Other problems | 2023 x medical oncology is estimated but separated: all 5 doctor-years in that cell switched, so its coefficient (15.4) is not meaningful; the same holds for the 2024 year term (2 doctor-years, both switched) | none |
+
+So the rituximab specialty-by-year model estimated every term, and its odds ratio (0.870) is unaffected. The bevacizumab version is thin in its last years: one cell is empty and one is separated, which is why its estimate should be read as a check, not as a better model.
+
+**Did the three completed but unreported runs of 2026-11-27 give the same estimates as the reported run?** Mostly yes, with one known difference. *Limitation: this is reconstructed from the command history and printed output of the session that ran them; the runs' output files were not kept, so only the estimates that were printed to the screen can be compared, at the precision they were printed (three or four decimals).*
+
+| Run (time, 2026-11-27) | Estimates compared with the reported run 7 | Result |
+|---|---|---|
+| Run 4 (15:59) | 48 yearly switching (hazard) estimates, 22 OLS gradient estimates, 20 fractional-logit gradient estimates | hazard 48 of 48 equal; OLS gradient 22 of 22 equal; fractional logit 8 of 20 equal. The 12 that differ are the **weighted** fractional-logit models, which had not converged (raw weights; coefficients up to about 1e14) before the weight rescaling of amendment A5 |
+| Run 5 (16:00) | 46 fractional-logit gradient estimates (after the A5 rescaling) | 46 of 46 equal |
+| Run 6 (16:01, written to `outputs/tables`, then overwritten by run 7) | 210 printed values: yearly switching sensitivities, placebo models and gradient estimates | 210 of 210 equal. Run 7 changed only the weight scaling of the fractional logits inside the gradient placebo models; run 6's values for those were not printed, so that one difference cannot be checked |
+
+No hazard estimate differed in any comparison. The only estimates known to differ are the non-converged weighted fractional logits of run 4, which A5 already reports.
