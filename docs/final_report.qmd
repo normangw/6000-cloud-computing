@@ -41,6 +41,8 @@ Owner-approved wording (2026-11-22). **No hypothesis is estimated yet**; Milesto
 | H3 | High-payment doctors adopt biosimilars more slowly | speed of biosimilar adoption (hazard) | \(\beta < 0\), lower hazard | Discrete-time hazard, equation (5) | main specification (confirmed by owner 2026-11-22); not estimated |
 | H4 | The October 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products | biosimilar use for qualifying products | positive (expected direction, not tested) | Class-level event-study picture | descriptive only, because design E was dropped; not estimated |
 
+*Status update (erratum, 2026-11-29): the "not estimated" entries above describe the plan as written on 2026-11-22. H1 (gradient) and H3 (yearly switching model) were estimated on 2026-11-27; after the assumption audit both are exploratory and H3 is not confirmed (see Results). H2 and H4 remain descriptive only.*
+
 On the payment channel behind H1 and H3: in Medicare Part D, payments to physicians raised prescribing of the promoted anticoagulant by about 23% over three years, and spillovers to the paid physicians' peers made up about a quarter of that increase (Agha and Zeltzer 2022). That evidence is one reason this report does not conclude that payments have no effect where it finds no clear association. It is also a limit on generalising: those are pharmacy-dispensed Part D drugs, with no ASP add-on, so the result may not carry over to Part B drugs bought and billed by the doctor.
 
 ## Changes from the proposal
@@ -1327,6 +1329,8 @@ One Spark job (`scripts/34_op_aggregation_job.py`: Open Payments payments by doc
 | 1 worker | 150.3 |
 | 2 workers | 83.7 |
 | 3 workers | 64.0 |
+
+Against 1 worker, 2 workers were 1.79 times and 3 workers 2.35 times faster (median end-to-end times; `docs/scaling_notes.md`, Milestone 2 section).
 
 ## Cheatsheet checks (amendment A8, run 2026-11-28; exploratory, unadjusted)
 
