@@ -21,6 +21,7 @@ format:
 - **Question.** Are choices between an originator biologic and its biosimilars in Medicare Part B associated with manufacturer payments to doctors (H1 and H3) or with the ASP add-on (H2 and H4)? Associations only, no causal claim.
 - **Data.** Part B by Provider and Service for six drug classes, 2013-2024 (97,666 doctor-class-years, 13,292 doctors); Open Payments general payments 2015-2024 (2014 has no NPI; 2013 not requested); ASP payment limits 2019Q1-2024Q4; the FDA Purple Book (October 2026) to link payers to the originator and biosimilar sides.
 - **Uptake differs by class** (2024 biosimilar unit share): filgrastim 0.94, pegfilgrastim 0.89, trastuzumab 0.73, bevacizumab 0.72, rituximab 0.44, infliximab 0.065.
+- **Why a doctor-level design.** Earlier work on Part B found that the infliximab biosimilar share rose only from 0.5% to 10.5% over 2017-2018, and that 72.8% of 4,289 prescribing physicians used no biosimilar while 23.7% used both, so adoption differs between doctors and not only between drugs (Chen et al. 2020). A government report (HHS Office of Inspector General; not peer reviewed) gives biosimilar shares of use in Q4 2021 by class: filgrastim 82% (biosimilars plus an alternative biologic), bevacizumab 69%, trastuzumab 67%, rituximab 51%, pegfilgrastim 38%, infliximab 23% (HHS OIG 2024).
 - **Payments are widespread but rarely name the drug:** 79.5% to 89.1% of class doctors have a payment row in a year, yet only 0.08% of 2024 payment rows name a class drug, so exposure is measured at the manufacturer level.
 - **Payments declined before biosimilar entry:** the share of class doctors with a prior-year originator-side payment fell from 2016 to 2020 in every class (rituximab 0.734 to 0.575); 2020 payments are COVID-shaped.
 - **No consistent direction within classes:** comparing top and bottom payment groups gives no consistent sign across classes or years; this is not evidence for or against H3.
@@ -39,6 +40,8 @@ Owner-approved wording (2026-11-22). **No hypothesis is estimated yet**; Milesto
 | H2 | A larger add-on spread is associated with more use of the higher-priced option | use of the higher-priced option | positive (expected direction, not tested) | ASP ratio trajectories and margin arithmetic | descriptive only; not estimated |
 | H3 | High-payment doctors adopt biosimilars more slowly | speed of biosimilar adoption (hazard) | \(\beta < 0\), lower hazard | Discrete-time hazard, equation (5) | main specification (confirmed by owner 2026-11-22); not estimated |
 | H4 | The October 2022 change from 6% to 8% is associated with more biosimilar use for qualifying products | biosimilar use for qualifying products | positive (expected direction, not tested) | Class-level event-study picture | descriptive only, because design E was dropped; not estimated |
+
+On the payment channel behind H1 and H3: in Medicare Part D, payments to physicians raised prescribing of the promoted anticoagulant by about 23% over three years, and spillovers to the paid physicians' peers made up about a quarter of that increase (Agha and Zeltzer 2022). That evidence is one reason this report does not conclude that payments have no effect where it finds no clear association. It is also a limit on generalising: those are pharmacy-dispensed Part D drugs, with no ASP add-on, so the result may not carry over to Part B drugs bought and billed by the doctor.
 
 ## Changes from the proposal
 
@@ -268,18 +271,20 @@ Frozen main model (logistic discrete-time hazard, no state indicators), oncology
 
 | Table | Section heading | PDF page | CSV file (`outputs/tables/`) |
 |---|---|---|---|
-| Hazard regressions, both classes side by side (this subsection) | Results, "Hazard regressions (exploratory, assumption checks failed)" | 16 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
-| Hazard, main model coefficients (all covariates) and per-SD odds ratio | Appendix, "1. Discrete-time hazard" | 70 | `results_01_hazard_coefficients_20261127.csv`, `results_01_hazard_models_20261127.csv` |
-| Support rule | Appendix, "1." (Support rule (frozen)) | 71 | `results_01_hazard_support_rule_20261127.csv` |
-| Hazard robustness and sensitivity | Appendix, "1." (Robustness and sensitivity) | 72 | `results_01_hazard_coefficients_20261127.csv` |
-| Hazard placebo diagnostic | Appendix, "1." (Placebo diagnostic (R6-S3)) | 73 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
-| Gradient (OLS and fractional logit) | Appendix, "2. Post-launch gradient" | 75 | `results_02_gradient_coefficients_20261127.csv`, `results_02_gradient_models_20261127.csv` |
-| Gradient event study | Appendix, "2." (Event study) | 77 | `results_02_gradient_coefficients_20261127.csv` |
-| Attrition check | Appendix, "2." (Attrition check (required)) | 79 | `results_02_attrition_20261127.csv` |
-| Gradient placebos | Appendix, "2." (Placebos in the gradient) | 79 | `results_02_gradient_coefficients_20261127.csv` |
-| Hazard linearity (quartiles, quadratic term) | Model diagnostics, "Linearity of ln(1 + dollars)" | 24 | `results_06_hazard_linearity_20261127.csv` |
-| Hazard leave-out-top-1% of exposure | Model diagnostics, "Influential doctors" | 23 | `results_06_hazard_leave_out_top1pct_20261127.csv` |
-| Assumption-audit tables (one per model) | Assumption audit | 28 | `results_07_assumption_audit_checks_20261127.csv`, `results_07_assumption_audit_overall_20261127.csv` |
+| Hazard regressions, both classes side by side (this subsection) | Results, "Hazard regressions (exploratory, assumption checks failed)" | 17 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
+| Hazard, main model coefficients (all covariates) and per-SD odds ratio | Appendix, "1. Discrete-time hazard" | 72 | `results_01_hazard_coefficients_20261127.csv`, `results_01_hazard_models_20261127.csv` |
+| Support rule | Appendix, "1." (Support rule (frozen)) | 73 | `results_01_hazard_support_rule_20261127.csv` |
+| Hazard robustness and sensitivity | Appendix, "1." (Robustness and sensitivity) | 73 | `results_01_hazard_coefficients_20261127.csv` |
+| Hazard placebo diagnostic | Appendix, "1." (Placebo diagnostic (R6-S3)) | 75 | `results_01_hazard_models_20261127.csv`, `results_01_hazard_coefficients_20261127.csv` |
+| Gradient (OLS and fractional logit) | Appendix, "2. Post-launch gradient" | 77 | `results_02_gradient_coefficients_20261127.csv`, `results_02_gradient_models_20261127.csv` |
+| Gradient event study | Appendix, "2." (Event study) | 79 | `results_02_gradient_coefficients_20261127.csv` |
+| Attrition check | Appendix, "2." (Attrition check (required)) | 80 | `results_02_attrition_20261127.csv` |
+| Gradient placebos | Appendix, "2." (Placebos in the gradient) | 81 | `results_02_gradient_coefficients_20261127.csv` |
+| Hazard linearity (quartiles, quadratic term) | Model diagnostics, "Linearity of ln(1 + dollars)" | 25 | `results_06_hazard_linearity_20261127.csv` |
+| Hazard leave-out-top-1% of exposure | Model diagnostics, "Influential doctors" | 24 | `results_06_hazard_leave_out_top1pct_20261127.csv` |
+| Assumption-audit tables (one per model) | Assumption audit | 29 | `results_07_assumption_audit_checks_20261127.csv`, `results_07_assumption_audit_overall_20261127.csv` |
+
+**Related evidence.** A fragile, non-monotonic association, with prior-year versions near zero, is consistent with the closest study's null result within physicians (Mitchell et al. 2023) and with evidence that originator makers sharply reduced direct-to-physician marketing after biosimilar launch, while biosimilar marketing intensity showed no apparent relation to market penetration (Hyland and Carey 2023). These results are consistent with that literature; they do not extend it.
 
 ### 3. Welch t-test by specialty (exploratory)
 
@@ -334,6 +339,7 @@ Reading. The 8% flag appears in 2022Q4 for the codes that qualify. In bevacizuma
 
 - **U1.** Practice-level formulary and contract decisions are not in any data set and may drive both payments and switching; the results do not show that payments, rather than purchasing arrangements, are associated with how fast doctors adopt biosimilars.
 - **U2.** Originator-maker payments cannot be separated from the manufacturer's overall relationship with a practice or from targeting of high-volume prescribers; the outcome is zero before launch, so there is no pre-period to test; placebos are only partly informative. No causal or "effect of payments" reading follows, and no statement that the association is specific to the originator's maker.
+- **Links to other studies (U1, U2).** Plan type matters for uptake: Medicare Advantage had higher biosimilar uptake than traditional Medicare for 6 of 7 product types (Kozlowski et al. 2023), so plan- and practice-level formulary choices, which are not in these data, could shape switching. On targeting, the closest study attributes its cross-physician association to practice setting (academic oncologists receive more payments and adopt biosimilars earlier), which its physician fixed-effects model absorbs (Mitchell et al. 2023).
 - **U3.** The October 2022 change cannot be separated from the uptake trend (annual data, a mixed year, no comparison group).
 - **U4.** Doctors below the Part B reporting floor (under 11 beneficiaries) cannot be seen adopting, and hospital-billed claims are excluded; 134 of 387 at-risk bevacizumab doctors and 336 of 982 rituximab doctors never appear in the risk set because they have no visible row from 2020, and nothing here speaks about them.
 - **U5.** Doctors in the same practice or state are not independent and practice identifiers are absent; only doctor- and state-level clustering is possible.
@@ -634,6 +640,8 @@ Nurse practitioners alone: 84 (2016), 111 (2019), 153 (2021), 211 (2024). Physic
 
 ## Economic framework
 
+Prior evidence makes the add-on channel plausible: after the 2005 cuts to Part B chemotherapy payments, physicians shifted from the drugs whose margins fell most toward other higher-margin drugs (Jacobson et al. 2010). That supports H2 and H4 as plausible mechanisms; it says nothing about manufacturer payments. Relative prices can confound any add-on story: the government report above found that in 2021 the pegfilgrastim reference product almost always had a lower Part B payment rate than its biosimilars (HHS OIG 2024).
+
 Four descriptive market-structure questions follow from how the drugs are paid for (see the illustration above). All are descriptive; none is a test, and none supports a causal reading. **Definitions below were written in this build** (they were stated in one line each in the request): concentration is measured across manufacturer families (and, for comparison, across brands), and "payments after entry" is the originator maker's payments per class doctor by **payment year** 2015-2024, physicians only, relative to the launch year (launch year = first year with at least 11 doctors billing a biosimilar; 2020 for bevacizumab, rituximab and trastuzumab, 2018 for infliximab and pegfilgrastim, 2016 for filgrastim).
 
 ### Stylized profit function (STYLIZED, NOT ESTIMATED)
@@ -761,6 +769,8 @@ Window: outcome years 2016-2024 (rows with prior-year payments available). Launc
 
 Physicians only; rows are billing rows with \(t \ge L\) (\(L = 2020\)); counts from `outputs/tables/sample_filters_efg_20261120.csv`. Filters (e) and (f) require a row in \(L-1\) (2019) and at least two outcome years with \(t \ge L\) (e) or \(t > L\) (f).
 
+Stratifying by specialty follows evidence that pooling can mislead: comparing Medicare Advantage with traditional Medicare, the aggregate bevacizumab result runs the other way from the oncology-only result, because low-uptake ophthalmic use dilutes the pooled share (Kozlowski et al. 2023). Hence bevacizumab is analysed in oncology separately from ophthalmology, and rituximab oncology separately from rheumatology.
+
 | Class | Filter | Doctors | Rows with \(t \ge L\) | Share of (a) doctors |
 |---|---|---|---|---|
 | Bevacizumab | (a) all physicians with a billing row | 4,853 | 10,961 | 100% |
@@ -883,6 +893,8 @@ Y_{ict} = \sum_{k\neq 2021}\theta_k\,\big(\mathbf{1}[t=k]\times A_c\big) + \alph
 | \(\Lambda\) | link function of the hazard model (proposed: logistic) |
 | \(\delta_k\), \(\theta_k\) | pre-trend (volume) and the descriptive October 2022 event-study coefficients |
 | \(A_c\) | October 2022 descriptive intensity: \(\mathrm{ASP}_o\) is the originator's average sales price and \(L_b\) the biosimilar's payment limit; qualification comes from the ASP Notes flag ("8% of reference add-on applied"); the qualification rule is the CMS test in assumption (iii). `04_design2_intensity_by_class.csv` holds one row per drug class (originator code, payment limit, dosage, the class intensity \(0.02 \times\) limit \(/\,1.06\) per unit, the 6% add-on per unit, a confidence label; pegfilgrastim is labelled low confidence and its intensity is left empty, with the value if computed in a separate column). **A per-product \(A_c\) is not computed and is not planned**, because the product-level comparison is dropped; no estimating equation uses \(A_c\) |
+
+**Exposure, compared with the closest study.** In a Medicare cohort of 13,386 patients and 7,409 oncologists, payments for a branded drug from its own manufacturer were associated with lower branded use where a generic or biosimilar was available (odds ratio 0.68), but the association disappeared in a physician fixed-effects model (1.2%, 95% CI -6.0% to 8.5%); the authors note that they did not account for payments from competing biosimilar makers (Mitchell et al. 2023). Their exposure is drug-specific (payments for the branded drug, reported by its manufacturer); ours is company-level (any payment from the originator's maker, for any product). That difference may be why the signs differ; this is a hypothesis, not tested here.
 
 **What identifies \(\beta\).** The outcome is zero before launch, so (3) is approximately (1) in a balanced panel, parallel trends on \(Y\) cannot be tested, and only (4) tests a pre-trend, on volume. H3 (CLAUDE.md): high-payment doctors adopt biosimilars more slowly, so \(\beta < 0\) and \(\beta_k < 0\) in the early post-launch years; the hazard (5) is the direct test of "more slowly". Association only.
 
@@ -1463,4 +1475,28 @@ Amgen payments by role (reported, not judged: they are separated only through di
 
 **Dropped and separated cells.** In every model one class-year indicator per year is dropped (pegfilgrastim 2018 and 2019, trastuzumab 2020 to 2024): with doctor-by-year effects, one class per year is the reference, so this is the normal normalisation, not a data problem. No class-year has all shares 0 or all shares 1 among the rows that identify the model. Doctor-years with a single class carry no information under doctor-by-year effects and are left out (point estimates unaffected).
 
-**What this means.** (A) Within the same doctor and year, the class whose brand maker paid the doctor more before launch has a slightly lower biosimilar share: about 0.006 lower per log-dollar unit (about 0.6 percentage points per 2.7-fold payment), with an interval that only just excludes zero, on 621 identifying doctors; the comparable-maturity version points the same way but is thin. This removes anything constant about a doctor in a year (busyness, general attitude to biosimilars), but not the maker's choice of whom to pay in which class. (F) **The sign flip predicted by the role-reversal test is not seen:** Amgen payments go with slower switching in Amgen's biosimilar classes as well as its brand classes, and the contrast is inconclusive. This is compatible with general payment-proneness or with companies targeting brand-loyal doctors, but it does not rule out influence; this test cannot tell these explanations apart. **Reverse causality:** baseline payments are measured before each class's launch, but Amgen's bevacizumab biosimilar (Mvasi, Q5107) was already billed on 6 doctor rows in 2019 (Part B class pulls), so a few 2019 Amgen payments in bevacizumab could follow early adoption; and payments in the year before launch may themselves respond to a doctor's brand-drug prescribing (targeting), which no design here can rule out. **Overall status unchanged: not confirmed.** Association only, not a causal effect.
+**What this means.** (A) Within the same doctor and year, the class whose brand maker paid the doctor more before launch has a slightly lower biosimilar share: about 0.006 lower per log-dollar unit (about 0.6 percentage points per 2.7-fold payment), with an interval that only just excludes zero, on 621 identifying doctors; the comparable-maturity version points the same way but is thin. This removes anything constant about a doctor in a year (busyness, general attitude to biosimilars), but not the maker's choice of whom to pay in which class. (F) **The sign flip predicted by the role-reversal test is not seen:** Amgen payments go with slower switching in Amgen's biosimilar classes as well as its brand classes, and the contrast is inconclusive. This is compatible with general payment-proneness or with companies targeting brand-loyal doctors, but it does not rule out influence; this test cannot tell these explanations apart. **Reverse causality:** baseline payments are measured before each class's launch, but Amgen's bevacizumab biosimilar (Mvasi, Q5107) was already billed on 6 doctor rows in 2019 (Part B class pulls), so a few 2019 Amgen payments in bevacizumab could follow early adoption; and payments in the year before launch may themselves respond to a doctor's brand-drug prescribing (targeting), which no design here can rule out. Set beside other studies, this small within-doctor estimate is consistent with the closest study's null within physicians (a different comparison: the same physician over time, not across classes) and with originator makers cutting marketing after launch (Mitchell et al. 2023; Hyland and Carey 2023); it does not extend that literature. **Overall status unchanged: not confirmed.** Association only, not a causal effect.
+
+## References
+
+Agha L, Zeltzer D. Drug diffusion through peer networks: the influence of industry payments. *American Economic Journal: Economic Policy*. 2022;14(2):1-33. doi:10.1257/pol.20200044
+
+Chen AJ, Gascue L, Ribero R, Van Nuys K. Uptake of infliximab biosimilars among the Medicare population. *JAMA Internal Medicine*. 2020;180(9):1255-1256. doi:10.1001/jamainternmed.2020.3188
+
+Cinelli C, Hazlett C. Making sense of sensitivity: extending omitted variable bias. *Journal of the Royal Statistical Society Series B: Statistical Methodology*. 2020;82(1):39-67. doi:10.1111/rssb.12348
+
+Hausman C, Rapson DS. Regression discontinuity in time: considerations for empirical applications. *Annual Review of Resource Economics*. 2018;10:533-552. doi:10.1146/annurev-resource-121517-033306
+
+HHS Office of Inspector General. *Data Snapshot: Biosimilar Cost and Use Trends in Medicare Part B*. OEI-05-22-00141. February 2024. Government report, not peer reviewed. https://oig.hhs.gov/reports/all/2024/data-snapshot-biosimilar-cost-and-use-trends-in-medicare-part-b/
+
+Hyland MF, Carey CM. Biosimilars engage in low levels of direct-to-physician marketing relative to reference biologics. *Health Affairs Scholar*. 2023;1(6):qxad069. doi:10.1093/haschl/qxad069
+
+Jacobson M, Earle CC, Price M, Newhouse JP. How Medicare's payment cuts for cancer chemotherapy drugs changed patterns of treatment. *Health Affairs*. 2010;29(7):1391-1399. doi:10.1377/hlthaff.2009.0563
+
+Kozlowski S, Kwist A, McEvoy R, Koirala N, Chillarige Y, Kelman JA, Graham DJ. Biosimilar uptake in Medicare Advantage vs traditional Medicare. *JAMA Health Forum*. 2023;4(12):e234335. doi:10.1001/jamahealthforum.2023.4335
+
+Mitchell AP, Dusetzina SB, Mishra Meza A, Trivedi NU, Bach PB, Winn AN. Pharmaceutical industry payments and delivery of non-recommended and low value cancer drugs: population based cohort study. *BMJ*. 2023;383:e075512. doi:10.1136/bmj-2023-075512
+
+Oster E. Unobservable selection and coefficient stability: theory and evidence. *Journal of Business & Economic Statistics*. 2019;37(2):187-204. doi:10.1080/07350015.2016.1227711
+
+Other sources cited in the text (web pages, not peer reviewed): CMS Biosimilar FAQ (https://www.cms.gov/files/document/biosimilar-faqs.pdf); CMS news alert on program year 2021 Open Payments data and the Open Payments glossary (links given where cited).
