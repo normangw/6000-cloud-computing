@@ -124,3 +124,7 @@ No analysis was dropped.
 - Attack on unobserved confounding (C, Cinelli and Hazlett bound on a linear-probability version): rituximab robustness value 0.099 (0.039 at alpha 0.05); survives a confounder as strong as baseline volume (k = 1) but not twice as strong; bevacizumab has no association to explain away. The attack is **partly answered**: only very weak hidden confounding is ruled out; a bound, not identification.
 - Attack on reverse timing (D, next-year payment): lead odds ratios 1.098 and 1.016, intervals include 1; lead and 2019 payment correlate 0.50; **uninformative**, the attack stands.
 - None of this changes the status: not confirmed; Stage 2 (within-doctor with Amgen role reversal) not run.
+
+## Stage 2 note, 2026-11-29 (A10 Stage 2: within-doctor comparison and Amgen role reversal; post hoc)
+- Attack "doctor-level confounding (busy or brand-loyal doctors)": the within-doctor, within-year comparison removes it; brand-maker payments still go with a slightly lower biosimilar share (-0.0060, 95% -0.0118 to -0.0002, 621 identifying doctors); the comparable-maturity version is thin (306) and inconclusive. Partly answered.
+- Attack "payment-proneness / targeting rather than influence" (U2): the Amgen role-reversal sign flip is not seen (contrast +0.0045, -0.0049 to 0.0139, inconclusive); Amgen payments go with slower switching in its biosimilar classes too. The attack stands, and the pattern leans toward payment-proneness or targeting; a sign flip could not have separated targeting from influence in any case.

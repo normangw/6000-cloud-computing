@@ -1,0 +1,10 @@
+count,stored_value,this_run
+"time-varying E, all pairs (feasibility A(iii))",541.0,541
+"time-varying E, comparable maturity (A(iv))",246.0,246
+"baseline-fixed E, all pairs (A(v))",621.0,621
+"baseline-fixed E, comparable maturity (new)",,306
+"baseline-fixed Amgen exposure A, all pairs (new)",,596
+"baseline-fixed Amgen exposure A, comparable maturity (new)",,291
+rows in the Stage 2 panel,,31860
+doctors in the Stage 2 panel,,6184
+"rows excluded as Amgen 2024 outcomes (filgrastim, pegfilgrastim)",,1146
