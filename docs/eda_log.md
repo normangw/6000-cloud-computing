@@ -561,3 +561,7 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 - Removed every fragment class and data-fragment-index, the PNG masks, the morph and bar-race scripts (final states written into the SVG), the build CSS and slide transitions (`fragments: false`, `transition: 'none'`); speaker notes and source lines no longer mention clicks.
 - `node scripts/54_slides_graphic_check.js <scratch> --pdf <scratch>/b5.pdf`: 16 slides, 0 fragments, 0 overflow, 0 source-line overlap, no external requests, no page errors. Number check (scratch copy of scripts/38 on slides_graphic.html): 16 slides, 0 unmatched tokens. PDF copied to `docs/slides/slides_graphic.pdf`.
 - Current deck (`index.html`, `slides.css`, `slides.pdf`, `SOURCES.md`) not edited.
+
+## 2026-12-03 Old deck file deleted (owner authorized)
+
+- Owner chose "Delete index.html only": `git rm docs/slides/index.html` (41,546 bytes, the old 13-slide deck; last changed in d74c823, recoverable from git history). `slides.css` kept (used by slides_graphic.html); `slides.pdf` and `SOURCES.md` kept as asked. `scripts/37_slides_check.js` and `scripts/38_check_slide_numbers.py` still point at index.html and will fail until repointed. df -h before and after: 43G free.
