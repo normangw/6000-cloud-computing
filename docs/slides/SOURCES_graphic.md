@@ -37,6 +37,26 @@ pointed at this file.
 | 9 | Boxplots kept as is (`img/box_share_by_payment_group.png`); masks uncover unpaid, then middle, then top; then the p-values (0.020 and 0.018, unadjusted) | `results_08_cheatsheet_checks_20261128.csv`, `results_09_cheatsheet_optional_20261128.csv` |
 | 11 | Hidden-factor diagram: contracts and targeting point to payments and switching, measured association in blue, reverse arrow; labelled "judgment, not measured" | report U1-U5 text (no numbers) |
 
+## Graphics by slide (batch 3) and the new slide order (15 slides)
+
+Two slides were split to make room (no content dropped): the design slide became 4 (design) and 5 (frozen plan); the results slide became 6 (results) and 7 (the gradient-check equation). Slide numbers in the batch 1 and 2 tables above refer to the old 13-slide order.
+
+| New | Old | Graphic | Values and source |
+|---|---|---|---|
+| 1 | 1 | Flow diagram: maker pays doctor, doctor picks originator or biosimilar, Medicare pays ASP + 6%; arrows one at a time | existing slide text |
+| 2 | 2 | Four sources feed one panel in turn (row counts as on the slide); bars of payment-match coverage 2015-2024, 2020 in purple | report number table; `05_op_summary_by_year.csv`, `op_year_report_<year>_20261120.csv` |
+| 3 | 3 | (batch 1) | |
+| 4 | 4 | Timeline: 2019 exposure, then each year 2020-2024, then "switch = 50%"; switching clock = doctor-years not yet switched and switches per year | `results_06_hazard_categories_20261127.csv` (yr rows; totals 322/220 and 946/492) |
+| 5 | 4 | Amendments as dated markers (2026-11-26 freeze, 11-27 A1-A7 and the 108-specification run, 11-28 A8-A11, 11-29 A10 Stage 2 and the 137 total), in date order | `docs/spec_freeze_20261126.md`; report run count |
+| 6 | 5 | Switches-per-parameter bars (12.2, 27.3) grow, then the rule line at 10 | `results_06_hazard_events_per_param_20261127.csv` |
+| 7 | 5 | Gradient-check equation moved to its own slide, unchanged | as before |
+| 8-11 | 6-9 | (batches 1-2) | |
+| 12 | 10 | Evidence ladder: confirmed (none), exploratory (all four estimated findings), not tested (H2, H4 add-on) | report statuses |
+| 13-14 | 11-12 | (batches 1-2) | |
+| 15 | 13 | Next steps as an ordered timeline, each marked "not run" | existing text |
+
+The switching clock is drawn as outlined bars, not dots: one dot per doctor-year would need up to 413 dots per year, and grouping dots would round the counts.
+
 ## Skipped and why
 
 | Requested | Why skipped |
