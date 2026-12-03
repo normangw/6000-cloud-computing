@@ -232,11 +232,25 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <section id="s5b">
   <p class="kicker">6 · Robustness checks at a glance</p>
   <h2>The yearly switching estimates under every check</h2>
-  <img class="fragment slide-up" src="img/forest_yearly_switching.png" alt="Forest plot of odds ratios with 97.5% intervals for bevacizumab and rituximab oncology: main model, state-clustered errors, two other exposure measures, per-SD main model with placebo A and B, and any payment versus none" style="width:100%; max-height:640px; object-fit:contain; display:block; margin-top:4px">
-  <p class="small fragment slide-up" style="font-size:24px; margin-top:4px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
-  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R.</div>
+  <div class="figwrap" style="width:1340px; margin-top:2px">
+    <img src="img/forest_yearly_switching.png" alt="Forest plot of odds ratios with 97.5% intervals for bevacizumab and rituximab oncology: main model, state-clustered errors, two other exposure measures, per-SD main model with placebo A and B, and any payment versus none">
+    <svg class="masks" viewBox="0 0 2000 958" preserveAspectRatio="none" aria-hidden="true">
+<g class="fragment fade-out mask" data-fragment-index="1"><rect x="0" y="100" width="855" height="87"/><rect x="866" y="100" width="527" height="87"/><rect x="1445" y="100" width="529" height="87"/></g>
+<g class="fragment fade-out mask" data-fragment-index="2"><rect x="0" y="187" width="855" height="83"/><rect x="866" y="187" width="527" height="83"/><rect x="1445" y="187" width="529" height="83"/></g>
+<g class="fragment fade-out mask" data-fragment-index="3"><rect x="0" y="270" width="855" height="81"/><rect x="866" y="270" width="527" height="81"/><rect x="1445" y="270" width="529" height="81"/></g>
+<g class="fragment fade-out mask" data-fragment-index="4"><rect x="0" y="351" width="855" height="94"/><rect x="866" y="351" width="527" height="94"/><rect x="1445" y="351" width="529" height="94"/></g>
+<g class="fragment fade-out mask" data-fragment-index="5"><rect x="0" y="450" width="855" height="97"/><rect x="866" y="450" width="527" height="97"/><rect x="1445" y="450" width="529" height="97"/></g>
+<g class="fragment fade-out mask" data-fragment-index="6"><rect x="0" y="547" width="855" height="82"/><rect x="866" y="547" width="527" height="82"/><rect x="1445" y="547" width="529" height="82"/></g>
+<g class="fragment fade-out mask" data-fragment-index="7"><rect x="0" y="629" width="855" height="93"/><rect x="866" y="629" width="527" height="93"/><rect x="1445" y="629" width="529" height="93"/></g>
+<g class="fragment fade-out mask" data-fragment-index="8"><rect x="0" y="735" width="855" height="100"/><rect x="866" y="735" width="527" height="100"/><rect x="1445" y="735" width="529" height="100"/></g>
+<line x1="1198" y1="77" x2="1198" y2="853" stroke="#5b5f66" stroke-width="2.5" stroke-dasharray="11 8"/><line x1="1777" y1="77" x2="1777" y2="853" stroke="#5b5f66" stroke-width="2.5" stroke-dasharray="11 8"/>
+    </svg>
+  </div>
+  <p class="cap" style="margin:0 0 2px">Each row is one existing estimate; rows to the left of 1 mean a lower yearly chance of switching. Placebos are purple; any payment vs none comes last.</p>
+  <p class="small fragment slide-up" data-fragment-index="9" style="font-size:22px; margin-top:2px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
+  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R (unchanged; rows are uncovered on click).</div>
   <aside class="notes">
-    This chart is called a forest plot. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
+    This chart is called a forest plot; each click adds one row, from the top. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
   </aside>
 </section>
 
@@ -308,19 +322,56 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <section id="s6c">
   <p class="kicker">8 · The assumption audit (2 of 2): gradient and tests</p>
   <h2>The other analyses</h2>
-  <table class="tbl" style="font-size:22px; margin-top:6px">
-    <tr><th style="width:20%">Check</th><th style="width:26%">What it tests</th><th style="width:24%">Result</th><th>What a failure means for the claim</th></tr>
-    <tr class="fragment"><td>Gradient bounds, bevacizumab</td><td>The straight-line share model stays between 0 and 1</td><td class="fail">FAIL: 23.8% of fitted shares fall outside 0-1</td><td>The linear gradient numbers for bevacizumab are only approximate.</td></tr>
-    <tr class="fragment"><td>Gradient agreement, bevacizumab</td><td>The two gradient models (OLS and fractional logit) agree in sign</td><td class="fail">FAIL: signs differ (unweighted: -0.000 vs 0.001), both near zero</td><td>No reliable direction for bevacizumab.</td></tr>
-    <tr class="fragment"><td>Gradient, rituximab</td><td>Bounds and agreement</td><td class="pass">PASS</td><td>n/a</td></tr>
-    <tr class="fragment"><td>Welch tests</td><td>One row per doctor; agrees with the rank test</td><td class="pass">PASS in the two tested groups</td><td>n/a</td></tr>
-    <tr class="fragment"><td>Chi-square, rituximab rheumatology</td><td>Enough doctors in each cell (expected count at least 5)</td><td class="fail">FAIL: 5 of 10 cells below 5 (smallest 1.49)</td><td>The chi-square p-value is unreliable; Fisher's exact test (p = 0.750) replaces it and agrees.</td></tr>
-    <tr class="fragment"><td>Chi-square, oncology groups</td><td>Same rule</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
+  <div class="grid" style="grid-template-columns: 1010px 1fr; gap:40px; margin-top:4px">
+    <div>
+      <svg viewBox="0 0 1100 330" width="1000" role="img" aria-label="Gradient coefficients from OLS and fractional logit for bevacizumab and rituximab, weighted and unweighted">
+        <g font-size="21"><text x="0" y="96" class="bevt">bevacizumab, weighted</text><text x="0" y="146" class="bevt">bevacizumab, unweighted</text><text x="0" y="216" class="ritt">rituximab, weighted</text><text x="0" y="266" class="ritt">rituximab, unweighted</text></g>
+        <g class="fragment" data-fragment-index="1">
+          <text x="435" y="30" text-anchor="middle" class="labb">OLS (share points)</text>
+          <line class="ax" x1="250" y1="295" x2="620" y2="295"/><line class="zero" x1="435" y1="50" x2="435" y2="295"/>
+          <g class="lab" text-anchor="middle"><text x="250" y="322">-0.03</text><text x="435" y="322">0</text><text x="620" y="322">0.03</text></g>
+          <line class="seg bev" x1="361" y1="90" x2="509" y2="90" stroke-width="5"/><circle class="bev" cx="435" cy="90" r="8"/><line class="seg bev" x1="373.3" y1="140" x2="496.7" y2="140" stroke-width="5"/><circle class="bev" cx="435" cy="140" r="8"/><line class="seg rit" x1="262.3" y1="210" x2="416.5" y2="210" stroke-width="5"/><circle class="rit" cx="342.5" cy="210" r="8"/><line class="seg rit" x1="280.8" y1="260" x2="416.5" y2="260" stroke-width="5"/><circle class="rit" cx="348.7" cy="260" r="8"/>
+        </g>
+        <g class="fragment" data-fragment-index="2">
+          <text x="880" y="30" text-anchor="middle" class="labb">Fractional logit (log-odds)</text>
+          <line class="ax" x1="680" y1="295" x2="1080" y2="295"/><line class="zero" x1="880" y1="50" x2="880" y2="295"/>
+          <g class="lab" text-anchor="middle"><text x="680" y="322">-0.25</text><text x="880" y="322">0</text><text x="1080" y="322">0.25</text></g>
+          <line class="seg bev" x1="772" y1="90" x2="997.6" y2="90" stroke-width="5"/><circle class="bev" cx="884.8" cy="90" r="8"/><line class="seg bev" x1="789.6" y1="140" x2="972" y2="140" stroke-width="5"/><circle class="bev" cx="880.8" cy="140" r="8"/><line class="seg rit" x1="693.6" y1="210" x2="860.8" y2="210" stroke-width="5"/><circle class="rit" cx="776.8" cy="210" r="8"/><line class="seg rit" x1="699.2" y1="260" x2="860" y2="260" stroke-width="5"/><circle class="rit" cx="780" cy="260" r="8"/>
+        </g>
+        <g class="fragment" data-fragment-index="3">
+          <rect x="262" y="116" width="832" height="48" rx="10" fill="none" stroke="#682c94" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="520" y="132" font-size="20" class="tf">-0.000</text><text x="900" y="132" font-size="20" class="tf">0.001</text>
+          <text x="665" y="185" text-anchor="middle" font-size="20" class="tf">FAIL: signs differ, both near zero</text>
+        </g>
+      </svg>
+      <p class="cap">The two models agree for rituximab (PASS), not in sign for bevacizumab (FAIL): no reliable direction.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 660 350" width="640" role="img" aria-label="Illustration, not data: a straight line leaves the 0 to 1 band, an S-curve stays inside">
+        <text x="0" y="24" class="labb">Why bounds matter</text><text x="650" y="24" text-anchor="end" font-size="20" class="tf">illustration, not data</text>
+        <g transform="translate(0,16)"><rect x="40" y="20" width="580" height="40" fill="#f0e9f4"/><rect x="40" y="290" width="580" height="40" fill="#f0e9f4"/>
+        <line class="grid" x1="40" y1="60" x2="620" y2="60"/><line class="grid" x1="40" y1="290" x2="620" y2="290"/>
+        <g class="lab" text-anchor="end"><text x="34" y="67">1</text><text x="34" y="297">0</text></g>
+        <text x="330" y="318" text-anchor="middle" class="lab" font-size="18">share outside 0-1 is impossible</text>
+        <g class="fragment" data-fragment-index="4"><line x1="40" y1="330" x2="620" y2="20" stroke="#0073ae" stroke-width="5"/><text x="300" y="232" font-size="20" class="bevt">straight line (OLS): 23.8% of</text><text x="300" y="256" font-size="20" class="bevt">bevacizumab fitted shares outside 0-1</text></g>
+        <g class="fragment" data-fragment-index="5"><polyline points="40,288.8 50,288.6 60,288.3 70,288.0 80,287.6 90,287.1 100,286.5 110,285.9 120,285.1 130,284.1 140,283.0 150,281.6 160,280.0 170,278.1 180,275.9 190,273.3 200,270.2 210,266.7 220,262.6 230,257.9 240,252.5 250,246.5 260,239.7 270,232.2 280,223.9 290,215.1 300,205.6 310,195.7 320,185.4 330,175.0 340,164.6 350,154.3 360,144.4 370,134.9 380,126.1 390,117.8 400,110.3 410,103.5 420,97.5 430,92.1 440,87.4 450,83.3 460,79.8 470,76.7 480,74.1 490,71.9 500,70.0 510,68.4 520,67.0 530,65.9 540,64.9 550,64.1 560,63.5 570,62.9 580,62.4 590,62.0 600,61.7 610,61.4 620,61.2" fill="none" stroke="#682c94" stroke-width="5"/><text x="60" y="110" font-size="20" class="ritt">S-curve (fractional logit)</text><text x="60" y="134" font-size="20" class="ritt">stays inside 0-1</text></g>
+      </g></svg>
+      <p class="cap">A straight line can leave 0-1; an S-curve cannot.</p>
+    </div>
+  </div>
+  <table class="tbl fragment" data-fragment-index="6" style="font-size:20px; margin-top:0">
+    <tr><th style="width:24%">Check</th><th style="width:34%">Result</th><th>What a failure means for the claim</th></tr>
+    <tr><td>Gradient bounds, bevacizumab</td><td class="fail">FAIL: 23.8% of fitted shares fall outside 0-1</td><td>The linear gradient numbers for bevacizumab are only approximate.</td></tr>
+    <tr><td>Gradient agreement, bevacizumab</td><td class="fail">FAIL: signs differ (unweighted: -0.000 vs 0.001), both near zero</td><td>No reliable direction for bevacizumab.</td></tr>
+    <tr><td>Gradient, rituximab (bounds and agreement)</td><td class="pass">PASS</td><td>n/a</td></tr>
+    <tr><td>Welch tests (one row per doctor; agrees with the rank test)</td><td class="pass">PASS in the two tested groups</td><td>n/a</td></tr>
+    <tr><td>Chi-square, rituximab rheumatology (expected count at least 5)</td><td class="fail">FAIL: 5 of 10 cells below 5 (smallest 1.49)</td><td>The chi-square p-value is unreliable; Fisher's exact test (p = 0.750) replaces it and agrees.</td></tr>
+    <tr><td>Chi-square, oncology groups (same rule)</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
   </table>
-  <p class="lead fragment slide-up" style="margin-top:12px; font-size:28px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
-  <div class="src">Report: Assumption audit; Cheatsheet checks (A8); outputs/tables/results_07_assumption_audit_checks_20261127.csv, results_08_cheatsheet_checks_20261128.csv.</div>
+  <p class="lead fragment slide-up" data-fragment-index="7" style="margin:6px 0 0; font-size:26px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
+  <div class="src">Source: outputs/tables/results_07_assumption_audit_checks_20261127.csv (G1, G2: coefficients and intervals, bounds), results_08_cheatsheet_checks_20261128.csv; report Assumption audit. The S-curve panel is a drawing, not data.</div>
   <aside class="notes">
-    The same audit covered the other analyses. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
+    The same audit covered the other analyses. The left chart shows the two gradient models one at a time: ordinary least squares, then the fractional logit, for both classes, weighted and unweighted. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
   </aside>
 </section>
 
@@ -328,18 +379,26 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <section id="s6b">
   <p class="kicker">9 · Checks against the course statistics cheatsheet</p>
   <h2>The cheatsheet checks change no conclusion</h2>
-  <table class="tbl" style="margin-top:10px; font-size:24px">
+  <table class="tbl" style="margin-top:6px; font-size:22px">
     <tr><th style="width:42%">Check (run after the results)</th><th>Result</th><th style="width:16%">Evidence</th></tr>
-    <tr class="fragment"><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
-    <tr class="fragment"><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
-    <tr class="fragment"><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
-    <tr class="fragment"><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
+    <tr class="fragment" data-fragment-index="1"><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
+    <tr class="fragment" data-fragment-index="2"><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
+    <tr class="fragment" data-fragment-index="3"><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
+    <tr class="fragment" data-fragment-index="4"><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
   </table>
-  <div class="fragment slide-up" style="margin-top:8px">
-    <img src="img/box_share_by_payment_group.png" alt="Boxplots of post-launch biosimilar share by 2019 payment group (unpaid, middle, top-paid) for rituximab oncology, bevacizumab oncology and bevacizumab eye doctors, same axes, doctors as faint dots" style="width:100%; max-height:400px; object-fit:contain; display:block">
-    <p class="small" style="font-size:23px; margin:2px 0">In rituximab oncology the three payment groups differ (Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018; unadjusted, suggestive). The difference comes from the middle group (share 0.588 against 0.682 unpaid), while top-paid doctors do not differ from either group: not the steady "more money, less switching" pattern H3 expects, and one unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
+  <div class="fragment" data-fragment-index="5" style="margin-top:6px">
+    <div class="figwrap" style="width:1066px">
+      <img src="img/box_share_by_payment_group.png" alt="Boxplots of post-launch biosimilar share by 2019 payment group (unpaid, middle, top-paid) for rituximab oncology, bevacizumab oncology and bevacizumab eye doctors, same axes, doctors as faint dots">
+      <svg class="masks" viewBox="0 0 2000 750" preserveAspectRatio="none" aria-hidden="true">
+<g class="fragment fade-out mask" data-fragment-index="6"><rect x="207" y="144" width="132" height="494"/><rect x="874" y="144" width="132" height="494"/><rect x="1540" y="144" width="132" height="494"/></g>
+<g class="fragment fade-out mask" data-fragment-index="7"><rect x="347" y="144" width="132" height="494"/><rect x="1014" y="144" width="132" height="494"/><rect x="1680" y="144" width="132" height="494"/></g>
+<g class="fragment fade-out mask" data-fragment-index="8"><rect x="487" y="144" width="132" height="494"/><rect x="1154" y="144" width="132" height="494"/><rect x="1820" y="144" width="132" height="494"/></g>
+      </svg>
+    </div>
+    <p class="cap" style="margin:0">Each box is one payment group's post-launch biosimilar share; dots are doctors. Unpaid, then middle, then top-paid.</p>
   </div>
-  <div class="src">Report: Cheatsheet checks (A8, A9). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
+  <p class="small fragment slide-up" data-fragment-index="9" style="font-size:22px; margin:2px 0">In rituximab oncology the three payment groups differ (Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018; unadjusted, suggestive). The difference comes from the middle group (share 0.588 against 0.682 unpaid), while top-paid doctors do not differ from either group: not the steady "more money, less switching" pattern H3 expects, and one unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
+  <div class="src">Source: report Cheatsheet checks (A8, A9); figure scripts/48_slide_figures.R (unchanged; groups uncovered on click). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
   <aside class="notes">
     The course statistics cheatsheet arrived after our tests were run, so we checked our tests against it afterwards and ran what it asks for. First row: one chi-square test had cells with very few doctors, and the cheatsheet says to use Fisher's exact test then; it gives the same answer, little or no evidence. Second row: for eye doctors using bevacizumab, every top-paid doctor had a biosimilar share of zero, so comparing averages makes little sense; counting who used any biosimilar at all, zero of 143 against 8 of 1,392, again shows little or no evidence. Third row: the t-test assumes roughly bell-shaped data, and ours is not, because most doctors use either no biosimilar or only biosimilar. The cheatsheet's fallback, a rank test, was already run and agreed. Fourth row: a permutation test shuffles the group labels thousands of times to see how unusual the real difference is; it also finds little or no evidence. The picture shows each doctor as a faint dot, by payment group, with the same axes for all three panels: unpaid, middle and top-paid. Comparing all three groups at once in rituximab oncology, the groups differ, with p-values of 0.020 and 0.018, which we treat as suggestive because they are unadjusted and come from one of many tests; the difference comes from doctors with some payments, not from the top-paid doctors. Bevacizumab oncology was not tested, because fewer than 100 doctors were top-paid; it is shown for completeness. The eye-doctor panel is flat at zero: those doctors almost never used the biosimilar, whatever they were paid. That is not the steady pattern our hypothesis expects, and with more than a hundred tests run, one result at this level can happen by chance. None of this changes the conclusion.
   </aside>
@@ -365,17 +424,35 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <section id="s08">
   <p class="kicker">11 · What the analysis cannot show</p>
   <h2>Five questions the data cannot answer</h2>
-  <div class="grid g2" style="margin-top:10px">
-    <div class="card fragment slide-up"><h3>Contracts</h3><p>Practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching.</p></div>
-    <div class="card fragment slide-up"><h3>Targeting</h3><p>Payments cannot be separated from a company's wider relationship with a practice, or from who it chooses to pay. There is no pre-launch outcome to test it.</p></div>
-    <div class="card fragment slide-up"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
-    <div class="card fragment slide-up"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
-    <div class="card fragment slide-up"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
+  <div class="grid" style="grid-template-columns: 1080px 1fr; gap:36px; margin-top:4px">
+    <div>
+      <svg viewBox="0 0 1060 500" width="1060" role="img" aria-label="Diagram, judgment not measured: contracts and targeting point to both payments and switching; payments to switching is the measured association; a reverse arrow from switching to payments">
+        <defs>
+          <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0073ae"/></marker>
+          <marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#682c94"/></marker>
+        </defs>
+        <rect x="60" y="30" width="320" height="80" rx="14" fill="#f0e9f4" stroke="#682c94" stroke-width="3" stroke-dasharray="10 7"/><text x="220" y="80" text-anchor="middle" font-size="30" font-weight="700">Contracts</text>
+        <rect x="680" y="30" width="320" height="80" rx="14" fill="#f0e9f4" stroke="#682c94" stroke-width="3" stroke-dasharray="10 7"/><text x="840" y="80" text-anchor="middle" font-size="30" font-weight="700">Targeting</text>
+        <text x="530" y="62" text-anchor="middle" font-size="21" class="tf">hidden factors:</text><text x="530" y="88" text-anchor="middle" font-size="21" class="tf">judgment, not measured</text>
+        <rect x="60" y="380" width="320" height="80" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="220" y="430" text-anchor="middle" font-size="30" font-weight="700">Payments</text>
+        <rect x="680" y="380" width="320" height="80" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="840" y="430" text-anchor="middle" font-size="30" font-weight="700">Switching</text>
+        <g class="fragment" data-fragment-index="1"><line x1="384" y1="405" x2="672" y2="405" stroke="#0073ae" stroke-width="5" marker-end="url(#ahB)"/><text x="530" y="393" text-anchor="middle" font-size="20" class="bevt">association measured</text></g>
+        <g class="fragment" data-fragment-index="2"><line x1="220" y1="114" x2="220" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="320" y1="114" x2="740" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
+        <g class="fragment" data-fragment-index="3"><line x1="840" y1="114" x2="840" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="740" y1="114" x2="320" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
+        <g class="fragment" data-fragment-index="4"><line x1="672" y1="445" x2="388" y2="445" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><text x="530" y="474" text-anchor="middle" font-size="20" class="ritt">reverse: who a company</text><text x="530" y="496" text-anchor="middle" font-size="20" class="ritt">chooses to pay</text></g>
+      </svg>
+      <p class="cap"><b>Contracts:</b> practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching. <b>Targeting:</b> payments cannot be separated from a company's wider relationship with a practice, or from who it chooses to pay. There is no pre-launch outcome to test it.</p>
+    </div>
+    <div>
+      <div class="card fragment slide-up" data-fragment-index="5"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
+      <div class="card fragment slide-up" data-fragment-index="6" style="margin-top:14px"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
+      <div class="card fragment slide-up" data-fragment-index="7" style="margin-top:14px"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
+    </div>
   </div>
-  <p class="small fragment slide-up" style="margin-top:12px; font-size:26px"><b>Closest comparable study (Mitchell, BMJ 2023): association disappears with physician fixed effects.</b></p>
-  <div class="src">Report: "What this analysis cannot show" (U1-U5) and Assumptions that cannot be tested (docs/final_report.qmd); Mitchell et al., BMJ 2023;383:e075512.</div>
+  <p class="small fragment slide-up" data-fragment-index="8" style="margin-top:6px; font-size:26px"><b>Closest comparable study (Mitchell, BMJ 2023): association disappears with physician fixed effects.</b></p>
+  <div class="src">Report: "What this analysis cannot show" (U1-U5) and Assumptions that cannot be tested (docs/final_report.qmd); Mitchell et al., BMJ 2023;383:e075512. The diagram is a judgment, not a measurement.</div>
   <aside class="notes">
-    These are five limits that no amount of statistics on this data can fix. First, contracts: a hospital system or buying group may decide which product its doctors use, and may also be the target of company payments, and none of that is in the data. Second, targeting: companies may choose to pay the doctors who are already likely to prescribe their product, so payments and prescribing could go together for that reason. We also have no outcome before the biosimilars launched, so we cannot check it. Third, the October 2022 add-on change comes in the middle of a year, in annual data, with no comparison group, and uptake was already rising, so we cannot separate the two. Fourth, Part B hides doctors with fewer than eleven beneficiaries and leaves out claims billed by hospitals, so we say nothing about those prescribers. Fifth, doctors in the same practice make related choices, but we have no practice identifiers, so we can only group errors by doctor and by state. For these reasons, we use the word associated throughout.
+    These are five limits that no amount of statistics on this data can fix. The diagram is our judgment, not something we measured: the blue arrow is the association we estimate; the purple arrows are hidden paths that could produce it. First, contracts: a hospital system or buying group may decide which product its doctors use, and may also be the target of company payments, and none of that is in the data. Second, targeting: companies may choose to pay the doctors who are already likely to prescribe their product, so payments and prescribing could go together for that reason. We also have no outcome before the biosimilars launched, so we cannot check it. Third, the October 2022 add-on change comes in the middle of a year, in annual data, with no comparison group, and uptake was already rising, so we cannot separate the two. Fourth, Part B hides doctors with fewer than eleven beneficiaries and leaves out claims billed by hospitals, so we say nothing about those prescribers. Fifth, doctors in the same practice make related choices, but we have no practice identifiers, so we can only group errors by doctor and by state. For these reasons, we use the word associated throughout.
   </aside>
 </section>
 
