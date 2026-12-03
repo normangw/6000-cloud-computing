@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pharma payments, the ASP add-on and biosimilar choice: final results (graphic version)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+<link rel="stylesheet" href="slides.css">
+<style>
+/* Graphic version (2026-12-03). Same palette as slides.css: blue #0073ae, purple #682c94, neutral greys for text and axes. */
+.cap { font-size: 22px; color: var(--ink2); margin: 2px 0 6px; line-height: 1.25; }
+.cap b { color: var(--ink); }
+svg .ax { stroke: #8a8f97; stroke-width: 1.5; fill: none; }
+svg .grid { stroke: #e3e5e9; stroke-width: 1; }
+svg .zero { stroke: #5b5f66; stroke-width: 2; stroke-dasharray: 7 6; }
+svg .lab { font-size: 22px; fill: var(--ink2); }
+svg .labb { font-size: 22px; font-weight: 700; }
+svg .bev { stroke: #0073ae; fill: #0073ae; } svg .rit { stroke: #682c94; fill: #682c94; }
+svg .bevt { fill: #0073ae; font-weight: 700; } svg .ritt { fill: #682c94; font-weight: 700; }
+svg line.seg { stroke-width: 5; stroke-linecap: round; }
+svg .tile-pass { fill: #e5f1f7; stroke: #0073ae; stroke-width: 2.5; }
+svg .tile-fail { fill: #f0e9f4; stroke: #682c94; stroke-width: 2.5; }
+svg .tp { fill: #0073ae; font-weight: 700; font-size: 21px; } svg .tf { fill: #682c94; font-weight: 700; font-size: 21px; }
+/* SVG fragments: scale from their own box */
+.reveal svg .fragment { transform-box: fill-box; }
+.reveal .fragment.grow-y { transform: scaleY(0); transform-origin: center bottom; opacity: 1; transition: transform .8s ease; }
+.reveal .fragment.grow-y.visible { transform: none; }
+.reveal svg .fragment.grow-x { transform-origin: left center; }
+/* staggered tiles inside one fragment */
+.reveal .stagger > * { opacity: 0; transition: opacity .35s ease; }
+.reveal .stagger.visible > * { opacity: 1; }
+.reveal .stagger.visible > *:nth-child(2) { transition-delay: .08s } .reveal .stagger.visible > *:nth-child(3) { transition-delay: .16s }
+.reveal .stagger.visible > *:nth-child(4) { transition-delay: .24s } .reveal .stagger.visible > *:nth-child(5) { transition-delay: .32s }
+.reveal .stagger.visible > *:nth-child(6) { transition-delay: .40s } .reveal .stagger.visible > *:nth-child(7) { transition-delay: .48s }
+.reveal .stagger.visible > *:nth-child(8) { transition-delay: .56s } .reveal .stagger.visible > *:nth-child(9) { transition-delay: .64s }
+/* masks over existing PNG figures: visible at first, removed on click */
+.figwrap { position: relative; margin: 0 auto; }
+.figwrap img { display: block; width: 100%; height: auto; }
+.figwrap svg.masks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.figwrap svg.masks rect { fill: #ffffff; }
+.status { display: inline-block; font-size: 20px; font-weight: 700; padding: 2px 12px; border-radius: 999px; border: 2px dashed var(--orange); background: var(--orange-soft); }
+/* final state for print and for reduced motion */
+@media print { .reveal .fragment.mask, .reveal svg .fragment.mask { opacity: 0 !important; visibility: hidden !important; } .reveal .stagger > * { opacity: 1 !important; } }
+html.print-pdf .reveal .fragment.mask { opacity: 0 !important; visibility: hidden !important; }
+html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .fragment { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
+  .reveal .fragment.mask { opacity: 0 !important; visibility: hidden !important; }
+  .reveal .stagger > * { opacity: 1 !important; transition: none !important; }
+}
+#s03 .small { font-size: 24px; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 QUESTION -->
+<section id="s01">
+  <p class="kicker">1 · The question</p>
+  <h2>Are doctors' choices between a brand biologic and its biosimilar associated with drug-company payments and the Medicare add-on?</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card blue fragment slide-up"><h3>Medicare pays ASP + 6%</h3><p>For drugs given in a doctor's office (Medicare Part B), Medicare pays the average sales price plus a 6% add-on.</p></div>
+    <div class="card orange fragment slide-up"><h3>Companies pay doctors</h3><p>Drug makers report their payments to doctors in a public database (Open Payments).</p></div>
+    <div class="card fragment slide-up"><h3>Six drug classes</h3><p>Infliximab, trastuzumab, bevacizumab, rituximab, filgrastim and pegfilgrastim.</p></div>
+  </div>
+  <p class="lead fragment slide-up" style="margin-top:22px"><span class="term">Biosimilar:</span> a later, FDA-approved product that is highly similar to a brand biologic (the originator), usually sold at a lower price.</p>
+  <p class="fragment slide-up"><span class="badge blue">Associations only</span><span class="badge">No causal claim</span></p>
+  <div class="src">Report: Summary and Hypotheses (docs/final_report.qmd). Classes: configs/classes.yaml.</div>
+  <aside class="notes">
+    Here is the question in plain words. Some medicines, called biologics, are made from living cells. The first one on the market is the originator, the brand-name product. Later, the FDA approves look-alike products called biosimilars, which usually cost less. Medicare Part B covers drugs that are given in a doctor's office, such as infusions for cancer. Medicare pays the average sales price of the drug, which is called the ASP, plus a six percent add-on. Separately, drug companies pay doctors for things like consulting, meals and travel, and by law they report those payments in a public database called Open Payments. We ask whether a doctor's choice between the brand and the biosimilar is associated with those two things: the payments the doctor received, and the add-on. The word associated is deliberate. We can only see that two things go together in the data. We cannot show that one makes the other happen. We look at six drug classes, each made of one originator and its biosimilars.
+  </aside>
+</section>
+
+<!-- 2 DATA -->
+<section id="s02">
+  <p class="kicker">2 · Data and joins</p>
+  <h2>Four public data sets, joined by doctor, drug code and paying company</h2>
+  <table class="tbl" style="margin-top:12px">
+    <tr><th>Source</th><th>Size</th><th>How it joins</th></tr>
+    <tr class="fragment"><td>Medicare Part B by Provider and Service, 2013-2024</td><td>99,948 class-code rows; 13,292 doctors</td><td>doctor ID (NPI) and billing code</td></tr>
+    <tr class="fragment"><td>Open Payments general payments, 2015-2024</td><td>117,174,368 rows</td><td>doctor ID: 79.5% (2020) to 89.1% (2015) of class doctors have a payment row</td></tr>
+    <tr class="fragment"><td>ASP payment limits, 2019Q1-2024Q4</td><td>16,363 rows</td><td>billing code: match 100%</td></tr>
+    <tr class="fragment"><td>FDA Purple Book, October 2026</td><td>2,256 rows</td><td>paying company to the originator or biosimilar side</td></tr>
+  </table>
+  <p class="small fragment slide-up" style="margin-top:16px">Only 0.08% of 2024 payment rows name a class drug, so payments are linked by <b>paying company</b>, not by drug. Counts under 11 patients are hidden in Part B.</p>
+  <div class="src">Report: Data processing diagram and number table; Summary (docs/final_report.qmd).</div>
+  <aside class="notes">
+    This slide shows where the numbers come from and how the pieces fit together. Medicare Part B by Provider and Service tells us, for each doctor, which billing codes they billed and how many units. Every doctor has a national identification number called an NPI, and that number is the key we use to join data sets. Open Payments lists payments from companies to doctors, again with the NPI, so we can join it to the doctor. About eighty to eighty-nine percent of the doctors in our drug classes have at least one payment row in a year; the lowest year is 2020, which was unusual because of the pandemic. The ASP file gives the Medicare payment limit for each billing code each quarter, and it matches our Part B codes one hundred percent. The Purple Book is an FDA list that tells us which company holds the license for each product, and we use it to say whether a paying company is on the originator side or the biosimilar side. One important limit: only about one in a thousand payment rows names a drug in our classes, so we link by the paying company, not the drug. That makes our payment measure coarse. Also, Part B hides counts under eleven patients, so some doctors are invisible in some years.
+  </aside>
+</section>
+
+<!-- 3 DESCRIPTIVE: year-by-year charts -->
+<section id="s03">
+  <p class="kicker">3 · What the descriptive data shows</p>
+  <h2>Before and after biosimilar entry (launch 2020)</h2>
+  <p class="small" style="margin:2px 0 4px"><span class="tag-before">Before</span> = 2019 (or before launch) &nbsp;·&nbsp; <span class="tag-after">After</span> = 2020-2024 &nbsp;·&nbsp; <span style="color:#0073ae;font-weight:700">bevacizumab</span> &nbsp;<span style="color:#682c94;font-weight:700">rituximab</span> &nbsp;·&nbsp; each step is descriptive, not a cause</p>
+  <div class="grid g2" style="gap:24px">
+    <div>
+      <svg viewBox="0 0 900 400" width="100%" role="img" aria-label="Biosimilar share of units by year, 2019 to 2024, bevacizumab and rituximab">
+        <text x="20" y="26" class="labb">Biosimilar share of class units</text>
+        <g class="grid"><line x1="90" y1="360" x2="830" y2="360"/><line x1="90" y1="280" x2="830" y2="280"/><line x1="90" y1="200" x2="830" y2="200"/><line x1="90" y1="120" x2="830" y2="120"/><line x1="90" y1="40" x2="830" y2="40"/></g>
+        <g class="lab" text-anchor="end"><text x="80" y="367">0</text><text x="80" y="207">0.5</text><text x="80" y="47">1</text></g>
+        <g class="lab" text-anchor="middle"><text x="110" y="392">2019</text><text x="250" y="392">2020</text><text x="390" y="392">2021</text><text x="530" y="392">2022</text><text x="670" y="392">2023</text><text x="810" y="392">2024</text></g>
+        <g class="fragment" data-fragment-index="1"><text x="110" y="316" text-anchor="middle" class="labb" style="fill:#0073ae">0 before</text><text x="110" y="340" text-anchor="middle" class="labb" style="fill:#0073ae">launch</text></g>
+        <g class="fragment" data-fragment-index="2"><circle class="bev" cx="250" cy="257.9" r="7"/><circle class="rit" cx="250" cy="333.1" r="7"/></g>
+        <g class="fragment" data-fragment-index="3"><line class="seg bev" x1="250" y1="257.9" x2="390" y2="175.7"/><line class="seg rit" x1="250" y1="333.1" x2="390" y2="236.9"/><circle class="bev" cx="390" cy="175.7" r="7"/><circle class="rit" cx="390" cy="236.9" r="7"/></g>
+        <g class="fragment" data-fragment-index="4"><line class="seg bev" x1="390" y1="175.7" x2="530" y2="154.1"/><line class="seg rit" x1="390" y1="236.9" x2="530" y2="205.2"/><circle class="bev" cx="530" cy="154.1" r="7"/><circle class="rit" cx="530" cy="205.2" r="7"/></g>
+        <g class="fragment" data-fragment-index="5"><line class="seg bev" x1="530" y1="154.1" x2="670" y2="163.1"/><line class="seg rit" x1="530" y1="205.2" x2="670" y2="209.3"/><circle class="bev" cx="670" cy="163.1" r="7"/><circle class="rit" cx="670" cy="209.3" r="7"/></g>
+        <g class="fragment" data-fragment-index="6"><line class="seg bev" x1="670" y1="163.1" x2="810" y2="129.6"/><line class="seg rit" x1="670" y1="209.3" x2="810" y2="219.6"/><circle class="bev" cx="810" cy="129.6" r="8"/><circle class="rit" cx="810" cy="219.6" r="8"/>
+          <text x="822" y="122" class="bevt" font-size="24">0.72</text><text x="822" y="232" class="ritt" font-size="24">0.44</text></g>
+      </svg>
+      <p class="cap fragment" data-fragment-index="6">Biosimilars took a large share within five years (2024: bevacizumab 0.72, rituximab 0.44).</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 900 400" width="100%" role="img" aria-label="Concentration (HHI) by year, 2019 to 2024, bevacizumab and rituximab">
+        <text x="20" y="26" class="labb">Concentration (HHI): 10,000 = one seller</text>
+        <g class="grid"><line x1="90" y1="360" x2="830" y2="360"/><line x1="90" y1="215" x2="830" y2="215"/><line x1="90" y1="70" x2="830" y2="70"/></g>
+        <g class="lab" text-anchor="end"><text x="80" y="367">0</text><text x="80" y="222">5,000</text><text x="80" y="77">10,000</text></g>
+        <g class="lab" text-anchor="middle"><text x="110" y="392">2019</text><text x="250" y="392">2020</text><text x="390" y="392">2021</text><text x="530" y="392">2022</text><text x="670" y="392">2023</text><text x="810" y="392">2024</text></g>
+        <g class="fragment" data-fragment-index="1"><circle class="bev" cx="110" cy="72.8" r="8"/><circle class="rit" cx="110" cy="70" r="6"/>
+          <text x="104" y="56" font-size="22"><tspan class="ritt">10,000</tspan><tspan class="lab"> and </tspan><tspan class="bevt">9,902</tspan></text></g>
+        <g class="fragment" data-fragment-index="2"><line class="seg bev" x1="110" y1="72.8" x2="250" y2="197.8"/><line class="seg rit" x1="110" y1="70" x2="250" y2="115.5"/><circle class="bev" cx="250" cy="197.8" r="7"/><circle class="rit" cx="250" cy="115.5" r="7"/></g>
+        <g class="fragment" data-fragment-index="3"><line class="seg bev" x1="250" y1="197.8" x2="390" y2="249.5"/><line class="seg rit" x1="250" y1="115.5" x2="390" y2="223.3"/><circle class="bev" cx="390" cy="249.5" r="7"/><circle class="rit" cx="390" cy="223.3" r="7"/></g>
+        <g class="fragment" data-fragment-index="4"><line class="seg bev" x1="390" y1="249.5" x2="530" y2="261.5"/><line class="seg rit" x1="390" y1="223.3" x2="530" y2="243.3"/><circle class="bev" cx="530" cy="261.5" r="7"/><circle class="rit" cx="530" cy="243.3" r="7"/></g>
+        <g class="fragment" data-fragment-index="5"><line class="seg bev" x1="530" y1="261.5" x2="670" y2="271.9"/><line class="seg rit" x1="530" y1="243.3" x2="670" y2="244.3"/><circle class="bev" cx="670" cy="271.9" r="7"/><circle class="rit" cx="670" cy="244.3" r="7"/></g>
+        <g class="fragment" data-fragment-index="6"><line class="seg bev" x1="670" y1="271.9" x2="810" y2="294.1"/><line class="seg rit" x1="670" y1="244.3" x2="810" y2="245.9"/><circle class="bev" cx="810" cy="294.1" r="8"/><circle class="rit" cx="810" cy="245.9" r="8"/>
+          <text x="822" y="311" class="bevt" font-size="22">2,274</text><text x="822" y="238" class="ritt" font-size="22">3,933</text></g>
+      </svg>
+      <p class="cap fragment" data-fragment-index="6">The market went from (nearly) one seller to several: 2019 rituximab 10,000, bevacizumab 9,902; 2024 rituximab 3,933, bevacizumab 2,274.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="gap:24px; margin-top:2px">
+    <div class="fragment" data-fragment-index="7">
+      <svg viewBox="0 0 900 215" width="100%" role="img" aria-label="Brand allowed amount per unit, 2019 and 2024">
+        <text x="20" y="24" class="labb">Brand's allowed amount per unit</text>
+        <g class="lab" text-anchor="middle"><text x="300" y="208">2019</text><text x="640" y="208">2024</text></g>
+        <line class="ax" x1="300" y1="40" x2="300" y2="185"/><line class="ax" x1="640" y1="40" x2="640" y2="185"/>
+        <line class="seg bev" x1="300" y1="111.6" x2="640" y2="153.2"/><circle class="bev" cx="300" cy="111.6" r="7"/><circle class="bev" cx="640" cy="153.2" r="7"/>
+        <line class="seg rit" x1="300" y1="51.2" x2="640" y2="125"/><circle class="rit" cx="300" cy="51.2" r="7"/><circle class="rit" cx="640" cy="125" r="7"/>
+        <text x="288" y="119" text-anchor="end" class="bevt" font-size="22">bevacizumab $78.54</text><text x="652" y="161" class="bevt" font-size="22">$69.30</text>
+        <text x="288" y="58" text-anchor="end" class="ritt" font-size="22">rituximab $92.04</text><text x="652" y="122" class="ritt" font-size="22">$75.61</text>
+      </svg>
+      <p class="cap">Medicare allowed less per unit of the brand after entry. Descriptive, not a cause.</p>
+    </div>
+    <div class="fragment" data-fragment-index="8">
+      <svg viewBox="0 0 900 215" width="100%" role="img" aria-label="Share of rituximab doctors with a payment from the brand's maker, 2019, 2020 and 2024">
+        <text x="20" y="24" class="labb">Payments, shown separately: rituximab doctors paid by the brand's maker</text>
+        <line class="ax" x1="200" y1="185" x2="760" y2="185"/>
+        <rect class="rit" x="250" y="60" width="100" height="125"/><rect class="rit" x="430" y="103.5" width="100" height="81.5"/><rect class="rit" x="610" y="96.1" width="100" height="88.9"/>
+        <g text-anchor="middle" class="ritt" font-size="24"><text x="300" y="52">0.564</text><text x="480" y="95">0.368</text><text x="660" y="88">0.401</text></g>
+        <g class="lab" text-anchor="middle"><text x="300" y="208">2019</text><text x="480" y="208">2020</text><text x="660" y="208">2024</text></g>
+      </svg>
+      <p class="cap">Share fell from 0.564 to 0.368, then 0.401. Kept apart from uptake because same-year payments and uptake can each drive the other.</p>
+    </div>
+  </div>
+  <div class="src">Source: outputs/tables/results_05_class_share_by_year_20261127.csv, 11_concentration_hhi_by_class_year_20261120.csv, 12_allowed_per_unit_by_class_year_20261120.csv, 11_originator_maker_payments_by_payment_year_20261120.csv; report Readings 1-3. Descriptive only: no test.</div>
+  <aside class="notes">
+    This slide shows the market before and after the biosimilars arrived in 2020, one year per click. Blue is bevacizumab, purple is rituximab. On the left, the biosimilar share of units: zero before launch, and by 2024 about seventy-two percent for bevacizumab and forty-four percent for rituximab. On the right, concentration, measured by the HHI, where ten thousand means a single seller: rituximab went from ten thousand to 3,933, and bevacizumab from 9,902 to 2,274, so several sellers now share the market. Next, price: the amount Medicare allowed per unit of the brand fell, for bevacizumab from 78.54 to 69.30 dollars and for rituximab from 92.04 to 75.61 dollars. Last, payments, shown in their own panel: the share of rituximab doctors with a payment from the brand's maker fell from 0.564 in 2019 to 0.368 in 2020 and was 0.401 in 2024. All of these moved together with entry, but this slide only describes; it does not show that one thing caused another. Specialty still matters a lot: most bevacizumab doctors are eye doctors, who almost never use the biosimilar.
+  </aside>
+</section>
+
+<!-- 4 DESIGN -->
+<section id="s04">
+  <p class="kicker">4 · The design and the plan frozen before results</p>
+  <h2>The main design: how fast does a doctor switch?</h2>
+  <p class="small" style="margin-top:6px">A <b>yearly switching model</b>* asks, each year, whether a doctor who has not yet switched reaches a 50% biosimilar share (a <b>switch</b>). Oncology physicians who billed the originator in 2019; exposure = originator maker's 2019 payments to the doctor. The plan was frozen on 2026-11-26, before any model was run. <b>108 specifications</b> were run and counted in the frozen estimation; with the cheatsheet checks of 2026-11-28 and the exploratory follow-ups, the report counts <b>137</b> in total.</p>
+  <table class="tbl" style="margin-top:8px; font-size:24px">
+    <tr><th style="width:26%">Amendment (A1-A7 dated 2026-11-27)</th><th>What it says</th></tr>
+    <tr class="fragment"><td>A1</td><td>also run the 30% and 70% thresholds</td></tr>
+    <tr class="fragment"><td>A2</td><td>report the yearly switching model with and without state indicators</td></tr>
+    <tr class="fragment"><td>A3</td><td>all models and tests estimated in R 4.3.3 (Python only prepared inputs)</td></tr>
+    <tr class="fragment"><td>A4</td><td>fill gaps (18 parameters, placebo controls, extra data extract)</td></tr>
+    <tr class="fragment"><td>A5</td><td>after seeing a result: rescale weights so one model converges</td></tr>
+    <tr class="fragment"><td>A6</td><td>diagnostics only, no model changed</td></tr>
+    <tr class="fragment"><td>A7</td><td>assumption audit rules, written after the diagnostics (post hoc)</td></tr>
+    <tr class="fragment"><td>A8, A9 (2026-11-28)</td><td>checks against the course statistics cheatsheet, run after the results</td></tr>
+    <tr class="fragment"><td>A10, A11 (2026-11-28)</td><td>exploratory follow-ups after the audit, and the specialty-by-year sensitivity</td></tr>
+  </table>
+  <p class="fn">* Technical name: discrete-time hazard model, equation (5) in the report, estimated as frozen (amendment A4: a specialty indicator, not specialty-by-year). Specification counts: report, "Full count of runs" (131) and Stage 2 (137 = 131 + 6).</p>
+  <div class="src">Report: Results, Assumption audit, Cheatsheet checks, Stage 2; docs/spec_freeze_20261126.md (A1-A11).</div>
+  <aside class="notes">
+    We call the main design a yearly switching model; its technical name, given once in the footnote, is a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The model estimates the chance of that happening in a given year for a doctor who has not yet switched. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment. The table lists seven amendments on November 27, and later rows for the amendments of November 28, when we checked the tests against the course statistics cheatsheet and ran exploratory follow-ups; those came after the results. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. The frozen estimation ran and counted one hundred and eight specifications; counting the cheatsheet checks and the exploratory follow-ups as well, the report counts one hundred and thirty-seven, so the reader can see how many things were tried.
+  </aside>
+</section>
+
+<!-- 5 RESULTS -->
+<section id="s05">
+  <p class="kicker">5 · Results</p>
+  <h2>Summary of results</h2>
+  <table class="tbl" style="margin-top:8px; font-size:24px">
+    <tr><th>Analysis</th><th>Class</th><th>Estimate (interval)</th><th>Assumption checks</th><th>Status</th></tr>
+    <tr class="fragment"><td>Yearly switching (H3)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Yearly switching (H3)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Gradient (H1)</td><td>rituximab</td><td>-0.0154 (95%: -0.0277 to -0.0031)</td><td class="pass">PASS</td><td>exploratory</td></tr>
+    <tr class="fragment"><td>Gradient (H1)</td><td>bevacizumab</td><td>0.0000 (95%: -0.0122 to 0.0122), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: bounds, agreement</td><td>exploratory</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px; gap:28px">
+    <div class="fragment slide-up">
+      <h3>Yearly switching model (exploratory, assumption checks failed)</h3>
+      <table class="tbl" style="font-size:22px; margin-top:4px">
+        <tr><th></th><th>bevacizumab oncology</th><th>rituximab oncology</th></tr>
+        <tr><td>Odds ratio (97.5% interval)</td><td>0.976 (0.840 to 1.134)</td><td>0.870 (0.767 to 0.987)</td></tr>
+        <tr><td>Doctors&Dagger; / doctor-years / switches</td><td>253 / 322 / 220</td><td>646 / 946 / 492</td></tr>
+        <tr><td>Switches per parameter</td><td>12.2</td><td>27.3</td></tr>
+        <tr><td>Failed check</td><td class="fail">FAIL: linearity, calibration</td><td class="fail">FAIL: link</td></tr>
+      </table>
+      <p class="fn" style="font-size:19px; margin-top:4px">&Dagger; Doctors in the model: at-risk doctors with at least one visible year from 2020. Of the 387 (bevacizumab) and 982 (rituximab) at-risk doctors in results_sample_check_20261127.csv, 134 and 336 have no visible row from 2020 (Part B hides counts under 11), so they never enter the model.</p>
+    </div>
+    <div class="fragment slide-up">
+      <h3>The gradient check (OLS)</h3>
+      <div class="eq" style="font-size:23px">\[\begin{aligned}\text{Share}_{it} = {}&\alpha + \beta\,\ln(1+\text{Pay}_{i,2019}) + \lambda_t + \mu_{s(i),t} + \gamma' X_i + \varepsilon_{it}\end{aligned}\]</div>
+      <ul class="small" style="font-size:20px; margin:2px 0 0 1em; line-height:1.25">
+        <li>\(\text{Share}_{it}\): doctor \(i\)'s biosimilar share of class units in year \(t\) (2020-2024)</li>
+        <li>\(\text{Pay}_{i,2019}\): 2019 payments to the doctor from the brand (originator) maker, entered as ln(1 + Pay)&dagger;</li>
+        <li>\(\lambda_t\): year indicators; \(\mu_{s(i),t}\): specialty-by-year indicators</li>
+        <li>\(X_i\): baseline-volume deciles, ln(1 + other makers' 2019 payments), ln(1 + biosimilar makers' 2019 payments)</li>
+        <li>\(\beta\): the association reported, rituximab -0.0154 (95% -0.0277 to -0.0031); weighted by baseline units, errors clustered by doctor</li>
+      </ul>
+      <p class="small" style="font-size:20px; margin:4px 0">The headline odds ratios (rituximab 0.870, bevacizumab 0.976) come from the <b>yearly switching model (logistic)</b>; this OLS is the gradient check. Association only.</p>
+    </div>
+  </div>
+  <p class="fn" style="margin-top:6px; font-size:19px">&dagger; ln(1 + Pay): payments are heavily skewed, with many doctors at $0 and a few very large. The log compresses the large values, and adding 1 keeps $0 defined (ln 0 is undefined). A one-unit change means payment (plus $1) multiplied by about 2.7. Because many doctors are at zero, this measure behaves close to a paid-or-not indicator (correlation 0.90 to 0.92).</p>
+  <div class="src">Report: Results, Summary of results and their status; Assumption audit (docs/final_report.qmd); outputs/tables/results_sample_check_20261127.csv.</div>
+  <aside class="notes">
+    This is the one table with the main results. Start with the odds ratio. Odds are a way of expressing a chance: odds of one means even, and an odds ratio below one means lower odds. The exposure is measured on a log scale, so one step on it means a payment about two and a half to three times larger, for example about a hundred dollars compared with about two hundred seventy. For rituximab the odds ratio is 0.870. In words: for each such step up in the brand maker's payments, the odds that a doctor reaches a fifty percent biosimilar share in a given year are about thirteen percent lower. The interval, called a ninety-seven and a half percent interval, is the range of values that fits the data reasonably; here it runs from 0.767 to 0.987, so it just excludes one. We used ninety-seven and a half percent because we planned two tests and split the five percent error between them, a standard correction called Bonferroni. For bevacizumab the odds ratio is 0.976 and the interval runs from 0.840 to 1.134, which includes one, so we say there is no association distinguishable from zero at this sample size. We do not say there is no association; we may simply lack enough data. The gradient rows ask a related question about the share after launch. The last two columns are the important ones: three of the four rows failed one or more of our assumption checks, and every row is labelled exploratory. The small second table repeats the two yearly switching results side by side with the sample sizes: doctors, doctor-years (one row per doctor per year not yet switched), switches, and switches per parameter. A note on the doctor counts: 387 bevacizumab and 982 rituximab oncology doctors were at risk, but 134 and 336 of them have no visible row from 2020, because Part B hides small counts, so the models use 253 and 646 doctors. The equation on the right is the gradient check, an ordinary least squares model of the doctor's biosimilar share in each year from 2020 to 2024; its payment coefficient for rituximab is minus 0.0154. The headline odds ratios, 0.870 and 0.976, come from the yearly switching model, which is logistic. Because many doctors are at zero dollars, the log payment measure behaves close to a paid-or-not indicator, with a correlation of 0.90 to 0.92.
+  </aside>
+</section>
+
+<!-- 6 FOREST -->
+<section id="s5b">
+  <p class="kicker">6 · Robustness checks at a glance</p>
+  <h2>The yearly switching estimates under every check</h2>
+  <img class="fragment slide-up" src="img/forest_yearly_switching.png" alt="Forest plot of odds ratios with 97.5% intervals for bevacizumab and rituximab oncology: main model, state-clustered errors, two other exposure measures, per-SD main model with placebo A and B, and any payment versus none" style="width:100%; max-height:640px; object-fit:contain; display:block; margin-top:4px">
+  <p class="small fragment slide-up" style="font-size:24px; margin-top:4px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
+  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R.</div>
+  <aside class="notes">
+    This chart is called a forest plot. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
+  </aside>
+</section>
+
+<!-- 7 AUDIT, PART 1 -->
+<section id="s06">
+  <p class="kicker">7 · The assumption audit (1 of 2): yearly switching models</p>
+  <h2>Rules written down, one run, nothing changed to pass</h2>
+  <div class="grid" style="grid-template-columns: 840px 1fr; gap:30px; margin-top:6px">
+    <div class="fragment stagger" data-fragment-index="1">
+      <svg viewBox="0 0 840 640" width="840" role="img" aria-label="PASS and FAIL grid: eight checks by two classes">
+        <g><text x="0" y="28" class="labb">Check (rule)</text><text x="510" y="28" text-anchor="middle" class="bevt" font-size="22">bevacizumab</text><text x="730" y="28" text-anchor="middle" class="ritt" font-size="22">rituximab</text></g>
+        <g><text x="0" y="82" font-size="22">Switches per parameter (at least 10)</text><rect class="tile-pass" x="405" y="50" width="210" height="54" rx="8"/><text x="510" y="85" text-anchor="middle" class="tp">PASS: 12.2</text><rect class="tile-pass" x="625" y="50" width="210" height="54" rx="8"/><text x="730" y="85" text-anchor="middle" class="tp">PASS: 27.3</text></g>
+        <g><text x="0" y="152" font-size="22">Collinearity, largest VIF (at most 5)</text><rect class="tile-pass" x="405" y="120" width="210" height="54" rx="8"/><text x="510" y="155" text-anchor="middle" class="tp">PASS: 2.33</text><rect class="tile-pass" x="625" y="120" width="210" height="54" rx="8"/><text x="730" y="155" text-anchor="middle" class="tp">PASS: 1.91</text></g>
+        <g><text x="0" y="222" font-size="22">Separation (no empty cells)</text><rect class="tile-pass" x="405" y="190" width="210" height="54" rx="8"/><text x="510" y="225" text-anchor="middle" class="tp">PASS</text><rect class="tile-pass" x="625" y="190" width="210" height="54" rx="8"/><text x="730" y="225" text-anchor="middle" class="tp">PASS</text></g>
+        <g><text x="0" y="292" font-size="22">Linearity (straight line in log dollars)</text><rect class="tile-fail" x="405" y="260" width="210" height="54" rx="8"/><text x="510" y="295" text-anchor="middle" class="tf">FAIL</text><rect class="tile-pass" x="625" y="260" width="210" height="54" rx="8"/><text x="730" y="295" text-anchor="middle" class="tp">PASS</text></g>
+        <g><text x="0" y="362" font-size="22">Time form (exposure x year)</text><rect class="tile-pass" x="405" y="330" width="210" height="54" rx="8"/><text x="510" y="365" text-anchor="middle" class="tp">PASS</text><rect class="tile-pass" x="625" y="330" width="210" height="54" rx="8"/><text x="730" y="365" text-anchor="middle" class="tp">PASS</text></g>
+        <g><text x="0" y="432" font-size="22">Link (same answer with cloglog)</text><rect class="tile-pass" x="405" y="400" width="210" height="54" rx="8"/><text x="510" y="435" text-anchor="middle" class="tp">PASS</text><rect class="tile-fail" x="625" y="400" width="210" height="54" rx="8"/><text x="730" y="435" text-anchor="middle" class="tf">FAIL</text></g>
+        <g><text x="0" y="502" font-size="22">Influence (drop top 1% of payments)</text><rect class="tile-pass" x="405" y="470" width="210" height="54" rx="8"/><text x="510" y="505" text-anchor="middle" class="tp">PASS</text><rect class="tile-pass" x="625" y="470" width="210" height="54" rx="8"/><text x="730" y="505" text-anchor="middle" class="tp">PASS</text></g>
+        <g><text x="0" y="572" font-size="22">Calibration (gap at most 10 points)</text><rect class="tile-fail" x="405" y="540" width="210" height="54" rx="8"/><text x="510" y="575" text-anchor="middle" class="tf">FAIL: 21.6</text><rect class="tile-pass" x="625" y="540" width="210" height="54" rx="8"/><text x="730" y="575" text-anchor="middle" class="tp">PASS: 7.3</text></g>
+        <g><text x="0" y="630" class="lab" font-size="20">Three failures in 16 checks; each moves that model to exploratory.</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="fragment" data-fragment-index="2">
+        <svg viewBox="0 0 900 200" width="100%" role="img" aria-label="Rituximab link check: the logit interval moves to the complementary log-log interval, which crosses zero">
+          <text x="0" y="24" class="labb">Link, rituximab: <tspan class="tf" font-size="22">FAIL</tspan><tspan class="lab"> (log-odds per log-dollar unit)</tspan></text>
+          <line class="ax" x1="60" y1="135" x2="860" y2="135"/>
+          <g class="lab" text-anchor="middle"><text x="60" y="160">-0.3</text><text x="260" y="160">-0.2</text><text x="460" y="160">-0.1</text><text x="660" y="160">0</text><text x="860" y="160">0.1</text></g>
+          <line class="zero" x1="660" y1="40" x2="660" y2="135"/>
+          <line x1="128" y1="62" x2="634" y2="62" stroke="#0073ae" stroke-width="6" opacity=".35"/><circle cx="382" cy="62" r="7" fill="#0073ae" opacity=".35"/>
+          <text x="128" y="50" font-size="20" fill="#0073ae">logit (main): -0.139, interval -0.266 to -0.013</text>
+          <line id="morphLine" x1="128" y1="96" x2="634" y2="96" stroke="#682c94" stroke-width="8"/><circle id="morphDot" cx="382" cy="96" r="9" fill="#682c94"/>
+          <text id="morphLab" x="300" y="122" font-size="20" fill="#682c94" opacity="0">cloglog: interval -0.163 to 0.014 includes zero; the sign agrees</text>
+          <rect class="fragment" data-fragment-index="3" id="morphTrigger" x="0" y="0" width="1" height="1" fill="none"/>
+        </svg>
+        <p class="cap">With an equally valid formula, rituximab's interval crosses zero.</p>
+      </div>
+      <div class="fragment" data-fragment-index="4">
+        <svg viewBox="0 0 900 270" width="100%" role="img" aria-label="Quartile odds ratios for bevacizumab and rituximab against no payment, log scale">
+          <text x="0" y="22" class="labb">Linearity: payment-quartile odds ratios vs no payment (Q1 to Q4)</text>
+          <text x="253" y="255" text-anchor="middle" class="bevt" font-size="21">bevacizumab: <tspan class="tf">FAIL</tspan></text><text x="693" y="52" text-anchor="middle" class="ritt" font-size="21">rituximab: <tspan class="tp">PASS</tspan></text>
+          <line class="zero" x1="80" y1="90" x2="880" y2="90"/><text x="70" y="97" text-anchor="end" class="lab">1</text>
+          <g class="bev"><rect x="120" y="61.6" width="56" height="28.4"/><rect x="190" y="90" width="56" height="97.6"/><rect x="260" y="90" width="56" height="26.8"/><rect x="330" y="90" width="56" height="4"/></g>
+          <g class="bevt" font-size="20" text-anchor="middle"><text x="148" y="56">1.329</text><text x="218" y="208">0.377</text><text x="288" y="137">0.765</text><text x="358" y="115">0.961</text></g>
+          <g class="rit"><rect x="560" y="90" width="56" height="19.1"/><rect x="630" y="90" width="56" height="41.6"/><rect x="700" y="90" width="56" height="152.8"/><rect x="770" y="90" width="56" height="49.8"/></g>
+          <g class="ritt" font-size="20" text-anchor="middle"><text x="588" y="130">0.826</text><text x="658" y="152">0.660</text><text x="728" y="263">0.217</text><text x="798" y="160">0.608</text></g>
+        </svg>
+        <p class="cap">Rule: all four bars on one side of 1. Bevacizumab fails: they fall on both sides.</p>
+      </div>
+      <div class="fragment" data-fragment-index="5">
+        <svg viewBox="0 0 900 138" width="100%" role="img" aria-label="Largest calibration gap: bevacizumab 21.6 points, rituximab 7.3 points, limit 10">
+          <text x="0" y="22" class="labb">Calibration: largest gap, predicted vs observed (points)</text>
+          <text x="180" y="62" text-anchor="end" class="bevt" font-size="21">bevacizumab</text><rect class="bev" x="200" y="44" width="518.4" height="26"/><text x="728" y="65" class="tf">FAIL: 21.6</text>
+          <text x="180" y="104" text-anchor="end" class="ritt" font-size="21">rituximab</text><rect class="rit" x="200" y="86" width="175.2" height="26"/><text x="455" y="107" class="tp">PASS: 7.3</text>
+          <line class="zero" x1="440" y1="36" x2="440" y2="116"/><text x="440" y="131" text-anchor="middle" class="lab" font-size="18">limit 10</text>
+        </svg>
+        <p class="cap">Bevacizumab's predicted chances miss the observed ones by up to 21.6 points.</p>
+      </div>
+    </div>
+  </div>
+  <p class="lead fragment slide-up" data-fragment-index="6" style="margin:-6px 0 0; font-size:25px">Failing a check moves a result to <b>exploratory</b>; it does not mean the model is wrong. The rules were written after the diagnostics (post hoc).</p>
+  <div class="src">Source: outputs/tables/results_07_assumption_audit_checks_20261127.csv (all tiles, link intervals, calibration gaps), results_06_hazard_linearity_20261127.csv (quartile odds ratios); report Assumption audit, A7.</div>
+  <aside class="notes">
+    After the results, we checked whether the assumptions behind the yearly switching models hold, using pass or fail rules written down first. The grid shows all eight checks for both classes; blue tiles passed, purple tiles failed, and the words PASS and FAIL are always written out. Most checks passed in both classes: enough switches for the number of terms, 12.2 and 27.3 against a rule of ten; no two controls so alike that the model cannot separate them, with largest values 2.33 and 1.91; and a result that survives dropping the most heavily paid one percent. Three checks failed. Next click, for rituximab, the link check: we refit the model with a different but equally standard formula, the complementary log-log. Watch the interval move: it runs from minus 0.163 to 0.014, so it now includes zero, although the sign is the same. Next, for bevacizumab, linearity: the model assumes each step up in payments has the same effect, but the four payment quartiles give odds ratios of 1.329, 0.377, 0.765 and 0.961, on both sides of one, so a single number cannot summarise the pattern. Last, also for bevacizumab, calibration: in some risk groups the predicted chance of switching differs from what actually happened by up to 21.6 points, against a limit of ten. Failing a check does not mean the model is wrong; it means we no longer treat the result as confirmatory, only as exploratory.
+  </aside>
+</section>
+
+<!-- 8 AUDIT, PART 2 -->
+<section id="s6c">
+  <p class="kicker">8 · The assumption audit (2 of 2): gradient and tests</p>
+  <h2>The other analyses</h2>
+  <table class="tbl" style="font-size:22px; margin-top:6px">
+    <tr><th style="width:20%">Check</th><th style="width:26%">What it tests</th><th style="width:24%">Result</th><th>What a failure means for the claim</th></tr>
+    <tr class="fragment"><td>Gradient bounds, bevacizumab</td><td>The straight-line share model stays between 0 and 1</td><td class="fail">FAIL: 23.8% of fitted shares fall outside 0-1</td><td>The linear gradient numbers for bevacizumab are only approximate.</td></tr>
+    <tr class="fragment"><td>Gradient agreement, bevacizumab</td><td>The two gradient models (OLS and fractional logit) agree in sign</td><td class="fail">FAIL: signs differ (unweighted: -0.000 vs 0.001), both near zero</td><td>No reliable direction for bevacizumab.</td></tr>
+    <tr class="fragment"><td>Gradient, rituximab</td><td>Bounds and agreement</td><td class="pass">PASS</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Welch tests</td><td>One row per doctor; agrees with the rank test</td><td class="pass">PASS in the two tested groups</td><td>n/a</td></tr>
+    <tr class="fragment"><td>Chi-square, rituximab rheumatology</td><td>Enough doctors in each cell (expected count at least 5)</td><td class="fail">FAIL: 5 of 10 cells below 5 (smallest 1.49)</td><td>The chi-square p-value is unreliable; Fisher's exact test (p = 0.750) replaces it and agrees.</td></tr>
+    <tr class="fragment"><td>Chi-square, oncology groups</td><td>Same rule</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
+  </table>
+  <p class="lead fragment slide-up" style="margin-top:12px; font-size:28px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
+  <div class="src">Report: Assumption audit; Cheatsheet checks (A8); outputs/tables/results_07_assumption_audit_checks_20261127.csv, results_08_cheatsheet_checks_20261128.csv.</div>
+  <aside class="notes">
+    The same audit covered the other analyses. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
+  </aside>
+</section>
+
+<!-- 9 CHEATSHEET CHECKS -->
+<section id="s6b">
+  <p class="kicker">9 · Checks against the course statistics cheatsheet</p>
+  <h2>The cheatsheet checks change no conclusion</h2>
+  <table class="tbl" style="margin-top:10px; font-size:24px">
+    <tr><th style="width:42%">Check (run after the results)</th><th>Result</th><th style="width:16%">Evidence</th></tr>
+    <tr class="fragment"><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
+    <tr class="fragment"><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
+    <tr class="fragment"><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
+    <tr class="fragment"><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
+  </table>
+  <div class="fragment slide-up" style="margin-top:8px">
+    <img src="img/box_share_by_payment_group.png" alt="Boxplots of post-launch biosimilar share by 2019 payment group (unpaid, middle, top-paid) for rituximab oncology, bevacizumab oncology and bevacizumab eye doctors, same axes, doctors as faint dots" style="width:100%; max-height:400px; object-fit:contain; display:block">
+    <p class="small" style="font-size:23px; margin:2px 0">In rituximab oncology the three payment groups differ (Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018; unadjusted, suggestive). The difference comes from the middle group (share 0.588 against 0.682 unpaid), while top-paid doctors do not differ from either group: not the steady "more money, less switching" pattern H3 expects, and one unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
+  </div>
+  <div class="src">Report: Cheatsheet checks (A8, A9). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
+  <aside class="notes">
+    The course statistics cheatsheet arrived after our tests were run, so we checked our tests against it afterwards and ran what it asks for. First row: one chi-square test had cells with very few doctors, and the cheatsheet says to use Fisher's exact test then; it gives the same answer, little or no evidence. Second row: for eye doctors using bevacizumab, every top-paid doctor had a biosimilar share of zero, so comparing averages makes little sense; counting who used any biosimilar at all, zero of 143 against 8 of 1,392, again shows little or no evidence. Third row: the t-test assumes roughly bell-shaped data, and ours is not, because most doctors use either no biosimilar or only biosimilar. The cheatsheet's fallback, a rank test, was already run and agreed. Fourth row: a permutation test shuffles the group labels thousands of times to see how unusual the real difference is; it also finds little or no evidence. The picture shows each doctor as a faint dot, by payment group, with the same axes for all three panels: unpaid, middle and top-paid. Comparing all three groups at once in rituximab oncology, the groups differ, with p-values of 0.020 and 0.018, which we treat as suggestive because they are unadjusted and come from one of many tests; the difference comes from doctors with some payments, not from the top-paid doctors. Bevacizumab oncology was not tested, because fewer than 100 doctors were top-paid; it is shown for completeness. The eye-doctor panel is flat at zero: those doctors almost never used the biosimilar, whatever they were paid. That is not the steady pattern our hypothesis expects, and with more than a hundred tests run, one result at this level can happen by chance. None of this changes the conclusion.
+  </aside>
+</section>
+
+<!-- 10 HEADLINE -->
+<section id="s07">
+  <p class="kicker">10 · The headline</p>
+  <p class="bigq"><span>Not confirmed.</span></p>
+  <p class="lead" style="font-size:40px">One suggestive association in rituximab that did not pass all assumption checks.</p>
+  <ul class="small" style="margin-top:24px">
+    <li class="fragment">Rituximab: higher 2019 payments are associated with a lower yearly chance of adopting (odds ratio 0.870), exploratory.</li>
+    <li class="fragment">Bevacizumab: no association distinguishable from zero at this sample size.</li>
+    <li class="fragment">No analysis is confirmatory. October 2022 add-on change: described only, not tested.</li>
+  </ul>
+  <div class="src">Report: Assumption audit, "What the results can support, by hypothesis" (docs/final_report.qmd).</div>
+  <aside class="notes">
+    Here is the honest headline. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty switches we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
+  </aside>
+</section>
+
+<!-- 11 CANNOT SHOW -->
+<section id="s08">
+  <p class="kicker">11 · What the analysis cannot show</p>
+  <h2>Five questions the data cannot answer</h2>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card fragment slide-up"><h3>Contracts</h3><p>Practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching.</p></div>
+    <div class="card fragment slide-up"><h3>Targeting</h3><p>Payments cannot be separated from a company's wider relationship with a practice, or from who it chooses to pay. There is no pre-launch outcome to test it.</p></div>
+    <div class="card fragment slide-up"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
+    <div class="card fragment slide-up"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
+    <div class="card fragment slide-up"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
+  </div>
+  <p class="small fragment slide-up" style="margin-top:12px; font-size:26px"><b>Closest comparable study (Mitchell, BMJ 2023): association disappears with physician fixed effects.</b></p>
+  <div class="src">Report: "What this analysis cannot show" (U1-U5) and Assumptions that cannot be tested (docs/final_report.qmd); Mitchell et al., BMJ 2023;383:e075512.</div>
+  <aside class="notes">
+    These are five limits that no amount of statistics on this data can fix. First, contracts: a hospital system or buying group may decide which product its doctors use, and may also be the target of company payments, and none of that is in the data. Second, targeting: companies may choose to pay the doctors who are already likely to prescribe their product, so payments and prescribing could go together for that reason. We also have no outcome before the biosimilars launched, so we cannot check it. Third, the October 2022 add-on change comes in the middle of a year, in annual data, with no comparison group, and uptake was already rising, so we cannot separate the two. Fourth, Part B hides doctors with fewer than eleven beneficiaries and leaves out claims billed by hospitals, so we say nothing about those prescribers. Fifth, doctors in the same practice make related choices, but we have no practice identifiers, so we can only group errors by doctor and by state. For these reasons, we use the word associated throughout.
+  </aside>
+</section>
+
+<!-- 12 SPARK -->
+<section id="s09">
+  <p class="kicker">12 · Spark and scaling</p>
+  <h2>The same job on more machines: faster, with identical output</h2>
+  <div class="grid" style="grid-template-columns: 1160px 1fr; gap:40px; margin-top:8px">
+    <div>
+      <svg viewBox="0 0 1160 400" width="1160" role="img" aria-label="Bar race of run times: single machine 159.0 s, 1 worker 150.3 s, 2 workers 83.7 s, 3 workers 64.0 s">
+        <text x="0" y="26" class="labb">Run time of one aggregation (seconds; median of repeated runs)</text>
+        <text id="raceClock" x="1150" y="26" text-anchor="end" class="lab">click to start: real seconds, played 20 times faster</text>
+        <g font-size="28">
+          <text x="0" y="98">single machine</text><rect class="race" data-t="159.0" data-w="760" x="240" y="70" width="0" height="44" fill="#682c94"/><text class="race-lab" data-t="159.0" x="1010" y="102" font-weight="700">159.0 s</text>
+          <text x="0" y="188">1 worker</text><rect class="race" data-t="150.3" data-w="718.4" x="240" y="160" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="150.3" x="968" y="192" font-weight="700">150.3 s</text>
+          <text x="0" y="278">2 workers</text><rect class="race" data-t="83.7" data-w="400.1" x="240" y="250" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="83.7" x="650" y="282" font-weight="700">83.7 s</text>
+          <text x="0" y="368">3 workers</text><rect class="race" data-t="64.0" data-w="305.9" x="240" y="340" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="64.0" x="556" y="372" font-weight="700">64.0 s</text>
+        </g>
+        <rect class="fragment" id="raceTrigger" data-fragment-index="1" x="0" y="0" width="1" height="1" fill="none"/>
+      </svg>
+      <p class="cap">Each bar grows for its real run time, 20 times faster: more workers finish sooner.</p>
+    </div>
+    <div class="fragment" data-fragment-index="2">
+      <svg viewBox="0 0 620 400" width="100%" role="img" aria-label="Speedup against 1 worker: 1.00, 1.79, 2.35, with the ideal line">
+        <text x="0" y="26" class="labb">Speedup against 1 worker</text>
+        <g class="grid"><line x1="90" y1="330" x2="580" y2="330"/><line x1="90" y1="235" x2="580" y2="235"/><line x1="90" y1="140" x2="580" y2="140"/><line x1="90" y1="45" x2="580" y2="45"/></g>
+        <g class="lab" text-anchor="end"><text x="80" y="337">0</text><text x="80" y="242">1</text><text x="80" y="147">2</text><text x="80" y="52">3</text></g>
+        <g class="lab" text-anchor="middle"><text x="140" y="362">1 worker</text><text x="330" y="362">2 workers</text><text x="520" y="362">3 workers</text></g>
+        <line x1="140" y1="235" x2="520" y2="45" stroke="#682c94" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="100" text-anchor="end" font-size="22" fill="#682c94">ideal (twice, three times)</text>
+        <polyline points="140,235 330,160 520,106.75" fill="none" stroke="#0073ae" stroke-width="5"/>
+        <g class="bev"><circle cx="140" cy="235" r="8"/><circle cx="330" cy="160" r="8"/><circle cx="520" cy="106.75" r="8"/></g>
+        <g class="bevt" font-size="24" text-anchor="middle"><text x="140" y="270">1.00</text><text x="330" y="195">1.79</text><text x="520" y="141">2.35</text></g>
+      </svg>
+      <p class="cap">Faster, but short of the ideal line: some steps, such as writing the result, did not speed up.</p>
+    </div>
+  </div>
+  <p class="small fragment slide-up" data-fragment-index="3" style="margin-top:4px">One aggregation over 117,174,368 Open Payments rows, median of repeated runs. Against 1 worker: 2 workers 1.79 times and 3 workers 2.35 times faster. <b>Output identical</b> in all 9 cluster runs.</p>
+  <div class="src">Source: docs/scaling_notes.md and docs/spark_cluster_onepage.qmd (these timings are not in docs/final_report.qmd).</div>
+  <aside class="notes">
+    This slide is about the computing side of the project. Spark is a tool that splits a big data job into pieces and runs the pieces on several computers at once. We ran one job that aggregates all one hundred seventeen million Open Payments rows. On the click, each bar grows for its real run time, played twenty times faster. On a single machine it took 159.0 seconds. With one worker machine it took 150.3 seconds, which is about the same, because there is some overhead. With two workers it took 83.7 seconds, and with three workers 64.0 seconds. On the right, compared with one worker, two workers were 1.79 times faster and three workers 2.35 times faster. That is faster, but short of the ideal two and three times shown by the dashed line, because some steps, such as writing the result, did not speed up. We also checked that the answers were identical to the single-machine run in all nine cluster runs, so going faster did not change the results. These timings come from our scaling notes, not from the statistics report.
+  </aside>
+</section>
+
+<!-- 13 NEXT -->
+<section id="s10">
+  <p class="kicker">13 · Next steps</p>
+  <h2>What would come next (none of it run)</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card blue fragment slide-up"><h3>Confirm the definitions</h3><p>The definitions used for analyses 2 to 5 are confirmed before any rerun. The tests were already checked against the course statistics cheatsheet; no conclusion changed.</p><p><span class="status">not run</span></p></div>
+    <div class="card orange fragment slide-up"><h3>No new main design</h3><p>No design was added after the failed checks. Any new analysis would be exploratory, written down and dated before it is run.</p><p><span class="status">not run</span></p></div>
+    <div class="card fragment slide-up"><h3>Final report</h3><p>The Summary and planned-model text, written before the estimates, are brought in line with the Results. The headline stays: not confirmed.</p><p><span class="status">not run</span></p></div>
+  </div>
+  <div class="src">Report: Model diagnostics, Assumption audit; docs/depose_log.md.</div>
+  <aside class="notes">
+    Three things would come next, and none of them has been run yet. First, the definitions we used for analyses two to five need to be confirmed before anything is rerun. The course statistics cheatsheet arrived only after the tests were run; we then checked our tests against it and ran the extra tests it asks for, as shown on the cheatsheet slide, and no conclusion changed. Second, we did not add a new main design after the checks failed; adding one after seeing results would be a way of fishing for a result. Anything new would be labelled exploratory and written down with a date before it is run. Third, the final report still has a Summary and planned-model sections written before the estimates, so they need to be brought in line with the Results. The headline stays: not confirmed.
+  </aside>
+</section>
+
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="vendor/reveal/plugin/math/math.js"></script>
+<script>
+  const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PRINT = /print-pdf/gi.test(window.location.search);
+  const FINAL = REDUCE || PRINT;   // show every graphic in its final state
+  Reveal.initialize({
+    width: 1920, height: 1080, margin: 0.02, center: false,
+    hash: true, slideNumber: 'c/t', controls: true, progress: true, transition: REDUCE ? 'none' : 'fade', transitionSpeed: 'fast',
+    fragments: !REDUCE, pdfSeparateFragments: false, pdfMaxPagesPerSlide: 1, showNotes: false,
+    plugins: [RevealNotes, RevealMath.KaTeX],
+    katex: { local: 'vendor/katex', delimiters: [ { left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true } ] }
+  });
+
+  /* ---- slide 7: link-check interval moves from logit to cloglog ---- */
+  const MORPH = { from: { x1: 128, x2: 634, c: 382 }, to: { x1: 334, x2: 688, c: 510 } };
+  let morphRaf = null;
+  function setMorph(t) {
+    const L = document.getElementById('morphLine'), D = document.getElementById('morphDot'), T = document.getElementById('morphLab');
+    if (!L) return;
+    const f = MORPH.from, g = MORPH.to, k = t * t * (3 - 2 * t);
+    L.setAttribute('x1', f.x1 + (g.x1 - f.x1) * k); L.setAttribute('x2', f.x2 + (g.x2 - f.x2) * k);
+    D.setAttribute('cx', f.c + (g.c - f.c) * k); T.setAttribute('opacity', t >= 1 ? 1 : 0);
+  }
+  function runMorph(forward) {
+    cancelAnimationFrame(morphRaf);
+    if (FINAL) { setMorph(forward ? 1 : 0); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = now => { const p = Math.min(1, (now - t0) / dur); setMorph(forward ? p : 1 - p); if (p < 1) morphRaf = requestAnimationFrame(step); };
+    morphRaf = requestAnimationFrame(step);
+  }
+
+  /* ---- slide 12: bar race at real run times, 20 times faster ---- */
+  const SPEED = 20; let raceRaf = null;
+  function setRace(elapsed) {   // elapsed in real seconds
+    document.querySelectorAll('rect.race').forEach(r => { const t = +r.dataset.t, w = +r.dataset.w; r.setAttribute('width', w * Math.min(1, elapsed / t)); });
+    document.querySelectorAll('text.race-lab').forEach(l => l.setAttribute('opacity', elapsed >= +l.dataset.t ? 1 : 0));
+    const c = document.getElementById('raceClock');
+    if (c) c.textContent = elapsed <= 0 ? 'click to start: real seconds, played 20 times faster' : (elapsed >= 159 ? 'all runs finished (played 20 times faster)' : 'elapsed ' + elapsed.toFixed(0) + ' s (played 20 times faster)');
+  }
+  function runRace(forward) {
+    cancelAnimationFrame(raceRaf); raceRaf = null;
+    if (!forward) { setRace(0); return; }
+    if (FINAL) { setRace(159); return; }
+    const t0 = performance.now();
+    const step = now => { const e = Math.max(0, (now - t0) / 1000 * SPEED); setRace(Math.min(e, 159)); if (e < 159) raceRaf = requestAnimationFrame(step); else raceRaf = null; };
+    raceRaf = requestAnimationFrame(step);
+  }
+
+  Reveal.on('fragmentshown', e => { e.fragments.forEach(f => { if (f.id === 'morphTrigger') runMorph(true); if (f.id === 'raceTrigger') runRace(true); }); });
+  Reveal.on('fragmenthidden', e => { e.fragments.forEach(f => { if (f.id === 'morphTrigger') runMorph(false); if (f.id === 'raceTrigger') runRace(false); }); });
+  function syncStates() {   // e.g. after jumping straight to a slide: match each animation to its trigger
+    const m = document.getElementById('morphTrigger'), r = document.getElementById('raceTrigger');
+    if (m) setMorph(FINAL || m.classList.contains('visible') ? 1 : 0);
+    if (r && !raceRaf) setRace(FINAL || r.classList.contains('visible') ? 159 : 0);
+  }
+  Reveal.on('ready', syncStates);
+  Reveal.on('slidechanged', () => { cancelAnimationFrame(raceRaf); raceRaf = null; syncStates(); });
+</script>
+</body>
+</html>
