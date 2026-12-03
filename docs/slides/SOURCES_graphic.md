@@ -5,10 +5,14 @@ No new analysis, no number changed, no specification added: every value drawn co
 Palette: blue `#0073ae` and purple `#682c94` (plus the existing neutral greys for text and axes); PASS and FAIL always written out.
 Colour key in the charts: bevacizumab blue, rituximab purple.
 
-Animations run in the HTML only and advance on click; the arrow keys move forward and back. The PDF (`?print-pdf`) and `prefers-reduced-motion`
-show the final state of every slide. Check script: `scripts/54_slides_graphic_check.js` (frame at every build step, overflow and source-line
-overlap per step, one step back per slide, reduced-motion final state, no external request). Number check: `scripts/38_check_slide_numbers.py`
-pointed at this file.
+**Revision (2026-12-03, later): all animations removed and one slide added (16 slides).** Every slide now shows its final state
+at once: no click builds, no masks over the PNG figures, no tweens (link interval, bar race), no slide transitions. Speaker notes no
+longer mention clicks. New slide 7, "Where the odds ratios come from: a logistic regression": the yearly switching model as frozen
+and run (`docs/spec_freeze_20261126.md` item 1 and A4), logit coefficients -0.024 and -0.139 with their odds ratios (report Results
+and Assumption audit); slide 6 now labels those rows "logistic". Slides after 6 move down one (old 7-15 are now 8-16). The batch
+tables below describe the click builds as first built; the graphics themselves are unchanged. Check script:
+`scripts/54_slides_graphic_check.js` (overflow and source-line overlap per slide, no external request). Number check:
+`scripts/38_check_slide_numbers.py` pointed at this file.
 
 ## Fixes applied to the text (checked first: none was in the current deck)
 

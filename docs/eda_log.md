@@ -553,3 +553,11 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 ## 2026-12-03 - Graphic deck, batch 3 (slides 1, 2, 4, 5, 10, 13); deck now 15 slides
 - `docs/slides/slides_graphic.html`: flow diagram (1); sources-to-panel funnel and payment-match bars 2015-2024 (2); design timeline with a switching clock from `results_06_hazard_categories_20261127.csv` (4); new slide 5 with the amendments as dated markers; results slide with switches-per-parameter bars and rule line (6); gradient equation moved to its own slide (7); evidence ladder (12); next-steps timeline marked "not run" (15). Old slides 4 and 5 were each split in two; no content dropped. No analysis run, no number changed.
 - Checks: `scripts/54_slides_graphic_check.js` 15 slides, 103 frames (one per build step), 0 overflow, 0 source-line overlap, back step PASS on every slide with builds, reduced motion 0 hidden fragments / 0 visible masks / final states, 0 external requests, 0 page errors; PDF 15 pages read by eye. `scripts/38` on the new file: 0 unmatched tokens on 15 slides.
+
+## 2026-12-03 Graphic deck revision: logistic model slide, all animations removed
+
+- Owner: slide 6 never says the odds ratios come from a logistic regression; then: remove all animations (none are graph animations).
+- `docs/slides/slides_graphic.html`: new slide 7 (s05h) with the frozen yearly switching model written as a logistic regression (spec_freeze item 1, A4; logit coefficients -0.024 and -0.139 and odds ratios 0.976 and 0.870 from the report); slide 6 rows labelled "logistic"; kickers renumbered (16 slides).
+- Removed every fragment class and data-fragment-index, the PNG masks, the morph and bar-race scripts (final states written into the SVG), the build CSS and slide transitions (`fragments: false`, `transition: 'none'`); speaker notes and source lines no longer mention clicks.
+- `node scripts/54_slides_graphic_check.js <scratch> --pdf <scratch>/b5.pdf`: 16 slides, 0 fragments, 0 overflow, 0 source-line overlap, no external requests, no page errors. Number check (scratch copy of scripts/38 on slides_graphic.html): 16 slides, 0 unmatched tokens. PDF copied to `docs/slides/slides_graphic.pdf`.
+- Current deck (`index.html`, `slides.css`, `slides.pdf`, `SOURCES.md`) not edited.

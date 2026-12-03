@@ -23,35 +23,10 @@ svg line.seg { stroke-width: 5; stroke-linecap: round; }
 svg .tile-pass { fill: #e5f1f7; stroke: #0073ae; stroke-width: 2.5; }
 svg .tile-fail { fill: #f0e9f4; stroke: #682c94; stroke-width: 2.5; }
 svg .tp { fill: #0073ae; font-weight: 700; font-size: 21px; } svg .tf { fill: #682c94; font-weight: 700; font-size: 21px; }
-/* SVG fragments: scale from their own box */
-.reveal svg .fragment { transform-box: fill-box; }
-.reveal .fragment.grow-y { transform: scaleY(0); transform-origin: center bottom; opacity: 1; transition: transform .8s ease; }
-.reveal .fragment.grow-y.visible { transform: none; }
-.reveal svg .fragment.grow-x { transform-origin: left center; }
-/* staggered tiles inside one fragment */
-.reveal .stagger > * { opacity: 0; transition: opacity .35s ease; }
-.reveal .stagger.visible > * { opacity: 1; }
-.reveal .stagger.visible > *:nth-child(2) { transition-delay: .08s } .reveal .stagger.visible > *:nth-child(3) { transition-delay: .16s }
-.reveal .stagger.visible > *:nth-child(4) { transition-delay: .24s } .reveal .stagger.visible > *:nth-child(5) { transition-delay: .32s }
-.reveal .stagger.visible > *:nth-child(6) { transition-delay: .40s } .reveal .stagger.visible > *:nth-child(7) { transition-delay: .48s }
-.reveal .stagger.visible > *:nth-child(8) { transition-delay: .56s } .reveal .stagger.visible > *:nth-child(9) { transition-delay: .64s }
-.reveal .fragment.drop { opacity: 0; transform: translateY(-60px); transition: opacity .4s ease, transform .6s cubic-bezier(.2,.9,.3,1.2); }
-.reveal .fragment.drop.visible { opacity: 1; transform: none; }
-/* masks over existing PNG figures: visible at first, removed on click */
+/* existing PNG figures */
 .figwrap { position: relative; margin: 0 auto; }
 .figwrap img { display: block; width: 100%; height: auto; }
-.figwrap svg.masks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.figwrap svg.masks rect { fill: #ffffff; }
 .status { display: inline-block; font-size: 20px; font-weight: 700; padding: 2px 12px; border-radius: 999px; border: 2px dashed var(--orange); background: var(--orange-soft); }
-/* final state for print and for reduced motion */
-@media print { .reveal .fragment.mask, .reveal svg .fragment.mask { opacity: 0 !important; visibility: hidden !important; } .reveal .stagger > * { opacity: 1 !important; } }
-html.print-pdf .reveal .fragment.mask { opacity: 0 !important; visibility: hidden !important; }
-html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal .fragment { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
-  .reveal .fragment.mask { opacity: 0 !important; visibility: hidden !important; }
-  .reveal .stagger > * { opacity: 1 !important; transition: none !important; }
-}
 #s03 .small { font-size: 24px; }
 </style>
 </head>
@@ -71,20 +46,20 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
     <rect x="1080" y="20" width="330" height="110" rx="16" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="1245" y="70" text-anchor="middle" font-size="30" font-weight="700">Originator</text><text x="1245" y="104" text-anchor="middle" font-size="22" class="lab">the brand biologic</text>
     <rect x="1080" y="240" width="330" height="110" rx="16" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="1245" y="290" text-anchor="middle" font-size="30" font-weight="700">Biosimilar</text><text x="1245" y="324" text-anchor="middle" font-size="22" class="lab">usually lower price</text>
     <rect x="1530" y="125" width="280" height="120" rx="16" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="1670" y="180" text-anchor="middle" font-size="30" font-weight="700">Medicare</text><text x="1670" y="216" text-anchor="middle" font-size="22" class="lab">Part B</text>
-    <g class="fragment" data-fragment-index="1"><line x1="344" y1="185" x2="612" y2="185" stroke="#682c94" stroke-width="5" marker-end="url(#ah2)"/><text x="478" y="168" text-anchor="middle" font-size="22" class="ritt">payments</text><text x="478" y="222" text-anchor="middle" font-size="20" class="lab">public: Open Payments</text></g>
-    <g class="fragment" data-fragment-index="2"><line x1="954" y1="165" x2="1072" y2="90" stroke="#5b5f66" stroke-width="5" marker-end="url(#ah3)"/><line x1="954" y1="205" x2="1072" y2="280" stroke="#5b5f66" stroke-width="5" marker-end="url(#ah3)"/><text x="1000" y="190" font-size="22" class="lab">or</text></g>
-    <g class="fragment" data-fragment-index="3"><line x1="1414" y1="90" x2="1524" y2="160" stroke="#0073ae" stroke-width="5" marker-end="url(#ah1)"/><line x1="1414" y1="290" x2="1524" y2="215" stroke="#0073ae" stroke-width="5" marker-end="url(#ah1)"/><text x="1670" y="290" text-anchor="middle" font-size="24" class="bevt">pays ASP + 6%</text><text x="1670" y="320" text-anchor="middle" font-size="20" class="lab">price + add-on</text></g>
+    <g><line x1="344" y1="185" x2="612" y2="185" stroke="#682c94" stroke-width="5" marker-end="url(#ah2)"/><text x="478" y="168" text-anchor="middle" font-size="22" class="ritt">payments</text><text x="478" y="222" text-anchor="middle" font-size="20" class="lab">public: Open Payments</text></g>
+    <g><line x1="954" y1="165" x2="1072" y2="90" stroke="#5b5f66" stroke-width="5" marker-end="url(#ah3)"/><line x1="954" y1="205" x2="1072" y2="280" stroke="#5b5f66" stroke-width="5" marker-end="url(#ah3)"/><text x="1000" y="190" font-size="22" class="lab">or</text></g>
+    <g><line x1="1414" y1="90" x2="1524" y2="160" stroke="#0073ae" stroke-width="5" marker-end="url(#ah1)"/><line x1="1414" y1="290" x2="1524" y2="215" stroke="#0073ae" stroke-width="5" marker-end="url(#ah1)"/><text x="1670" y="290" text-anchor="middle" font-size="24" class="bevt">pays ASP + 6%</text><text x="1670" y="320" text-anchor="middle" font-size="20" class="lab">price + add-on</text></g>
   </svg>
   <p class="cap" style="margin-top:4px">The money flow in one picture: the maker pays the doctor, the doctor picks a product, Medicare pays for it.</p>
-  <div class="grid g3 fragment slide-up" data-fragment-index="4" style="margin-top:8px">
+  <div class="grid g3" style="margin-top:8px">
     <p class="small" style="margin:0"><b>Medicare pays ASP + 6%:</b> for drugs given in a doctor's office (Medicare Part B), Medicare pays the average sales price plus a 6% add-on.</p>
     <p class="small" style="margin:0"><b>Companies pay doctors:</b> drug makers report their payments to doctors in a public database (Open Payments).</p>
     <p class="small" style="margin:0"><b>Six drug classes:</b> infliximab, trastuzumab, bevacizumab, rituximab, filgrastim and pegfilgrastim.</p>
   </div>
-  <p class="small fragment slide-up" data-fragment-index="5" style="margin-top:12px"><span class="term">Biosimilar:</span> a later, FDA-approved product that is highly similar to a brand biologic (the originator), usually sold at a lower price. &nbsp;<span class="badge blue">Associations only</span><span class="badge">No causal claim</span></p>
+  <p class="small" style="margin-top:12px"><span class="term">Biosimilar:</span> a later, FDA-approved product that is highly similar to a brand biologic (the originator), usually sold at a lower price. &nbsp;<span class="badge blue">Associations only</span><span class="badge">No causal claim</span></p>
   <div class="src">Source: report Summary and Hypotheses (docs/final_report.qmd); classes: configs/classes.yaml. Diagram of the existing text, no data.</div>
   <aside class="notes">
-    Here is the question in plain words; each click adds one arrow of the money flow. Some medicines, called biologics, are made from living cells. The first one on the market is the originator, the brand-name product. Later, the FDA approves look-alike products called biosimilars, which usually cost less. Medicare Part B covers drugs that are given in a doctor's office, such as infusions for cancer. Medicare pays the average sales price of the drug, which is called the ASP, plus a six percent add-on. Separately, drug companies pay doctors for things like consulting, meals and travel, and by law they report those payments in a public database called Open Payments. We ask whether a doctor's choice between the brand and the biosimilar is associated with those two things: the payments the doctor received, and the add-on. The word associated is deliberate. We can only see that two things go together in the data. We cannot show that one makes the other happen. We look at six drug classes, each made of one originator and its biosimilars.
+    Here is the question in plain words. Some medicines, called biologics, are made from living cells. The first one on the market is the originator, the brand-name product. Later, the FDA approves look-alike products called biosimilars, which usually cost less. Medicare Part B covers drugs that are given in a doctor's office, such as infusions for cancer. Medicare pays the average sales price of the drug, which is called the ASP, plus a six percent add-on. Separately, drug companies pay doctors for things like consulting, meals and travel, and by law they report those payments in a public database called Open Payments. We ask whether a doctor's choice between the brand and the biosimilar is associated with those two things: the payments the doctor received, and the add-on. The word associated is deliberate. We can only see that two things go together in the data. We cannot show that one makes the other happen. We look at six drug classes, each made of one originator and its biosimilars.
   </aside>
 </section>
 
@@ -98,16 +73,16 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0073ae"/></marker>
 <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#682c94"/></marker>
 <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5f66"/></marker></defs>
-        <g class="fragment" data-fragment-index="1"><rect x="0" y="10" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
+        <g><rect x="0" y="10" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
       <text x="18" y="44" font-size="23" font-weight="700">Medicare Part B by Provider and Service, 2013-2024</text><text x="18" y="76" font-size="23" class="bevt">99,948 class-code rows; 13,292 doctors</text><text x="18" y="106" font-size="20" class="lab">joins on doctor ID (NPI) and billing code</text>
       <path d="M644,66 C720,66 720,265 790,265" fill="none" stroke="#0073ae" stroke-width="4" marker-end="url(#ah1)"/></g>
-<g class="fragment" data-fragment-index="2"><rect x="0" y="140" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
+<g><rect x="0" y="140" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
       <text x="18" y="174" font-size="23" font-weight="700">Open Payments general payments, 2015-2024</text><text x="18" y="206" font-size="23" class="bevt">117,174,368 rows</text><text x="18" y="236" font-size="20" class="lab">joins on doctor ID (NPI)</text>
       <path d="M644,196 C720,196 720,265 790,265" fill="none" stroke="#0073ae" stroke-width="4" marker-end="url(#ah1)"/></g>
-<g class="fragment" data-fragment-index="3"><rect x="0" y="270" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
+<g><rect x="0" y="270" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
       <text x="18" y="304" font-size="23" font-weight="700">ASP payment limits, 2019Q1-2024Q4</text><text x="18" y="336" font-size="23" class="bevt">16,363 rows</text><text x="18" y="366" font-size="20" class="lab">joins on billing code: match 100%</text>
       <path d="M644,326 C720,326 720,265 790,265" fill="none" stroke="#0073ae" stroke-width="4" marker-end="url(#ah1)"/></g>
-<g class="fragment" data-fragment-index="4"><rect x="0" y="400" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
+<g><rect x="0" y="400" width="640" height="112" rx="12" fill="#e5f1f7" stroke="#0073ae" stroke-width="2.5"/>
       <text x="18" y="434" font-size="23" font-weight="700">FDA Purple Book, October 2026</text><text x="18" y="466" font-size="23" class="bevt">2,256 rows</text><text x="18" y="496" font-size="20" class="lab">paying company to the originator or biosimilar side</text>
       <path d="M644,456 C720,456 720,265 790,265" fill="none" stroke="#0073ae" stroke-width="4" marker-end="url(#ah1)"/></g>
 
@@ -120,25 +95,25 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <text x="0" y="24" class="labb">Class doctors with a payment row (%)</text>
         <g class="grid"><line x1="60" y1="430" x2="690" y2="430"/><line x1="60" y1="250" x2="690" y2="250"/><line x1="60" y1="70" x2="690" y2="70"/></g>
         <g class="lab" text-anchor="end" font-size="18"><text x="52" y="436">0</text><text x="52" y="256">50</text><text x="52" y="76">100</text></g>
-        <rect class="fragment grow-y" data-fragment-index="5" x="70" y="109.2" width="46" height="320.8" fill="#0073ae"/><text x="93" y="101.2" text-anchor="middle" font-size="17" class="bevt">89.1</text><text x="93" y="456" text-anchor="middle" font-size="17" class="lab">2015</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="132" y="112.5" width="46" height="317.5" fill="#0073ae"/><text x="155" y="104.5" text-anchor="middle" font-size="17" class="bevt">88.2</text><text x="155" y="456" text-anchor="middle" font-size="17" class="lab">2016</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="194" y="114.6" width="46" height="315.4" fill="#0073ae"/><text x="217" y="106.6" text-anchor="middle" font-size="17" class="bevt">87.6</text><text x="217" y="456" text-anchor="middle" font-size="17" class="lab">2017</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="256" y="116.4" width="46" height="313.6" fill="#0073ae"/><text x="279" y="108.4" text-anchor="middle" font-size="17" class="bevt">87.1</text><text x="279" y="456" text-anchor="middle" font-size="17" class="lab">2018</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="318" y="118.2" width="46" height="311.8" fill="#0073ae"/><text x="341" y="110.2" text-anchor="middle" font-size="17" class="bevt">86.6</text><text x="341" y="456" text-anchor="middle" font-size="17" class="lab">2019</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="380" y="143.8" width="46" height="286.2" fill="#682c94"/><text x="403" y="135.8" text-anchor="middle" font-size="17" class="ritt">79.5</text><text x="403" y="456" text-anchor="middle" font-size="17" class="lab">2020</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="442" y="121.5" width="46" height="308.5" fill="#0073ae"/><text x="465" y="113.5" text-anchor="middle" font-size="17" class="bevt">85.7</text><text x="465" y="456" text-anchor="middle" font-size="17" class="lab">2021</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="504" y="114.3" width="46" height="315.7" fill="#0073ae"/><text x="527" y="106.3" text-anchor="middle" font-size="17" class="bevt">87.7</text><text x="527" y="456" text-anchor="middle" font-size="17" class="lab">2022</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="566" y="110.7" width="46" height="319.3" fill="#0073ae"/><text x="589" y="102.7" text-anchor="middle" font-size="17" class="bevt">88.7</text><text x="589" y="456" text-anchor="middle" font-size="17" class="lab">2023</text>
-<rect class="fragment grow-y" data-fragment-index="5" x="628" y="112.5" width="46" height="317.5" fill="#0073ae"/><text x="651" y="104.5" text-anchor="middle" font-size="17" class="bevt">88.2</text><text x="651" y="456" text-anchor="middle" font-size="17" class="lab">2024</text>
+        <rect  x="70" y="109.2" width="46" height="320.8" fill="#0073ae"/><text x="93" y="101.2" text-anchor="middle" font-size="17" class="bevt">89.1</text><text x="93" y="456" text-anchor="middle" font-size="17" class="lab">2015</text>
+<rect  x="132" y="112.5" width="46" height="317.5" fill="#0073ae"/><text x="155" y="104.5" text-anchor="middle" font-size="17" class="bevt">88.2</text><text x="155" y="456" text-anchor="middle" font-size="17" class="lab">2016</text>
+<rect  x="194" y="114.6" width="46" height="315.4" fill="#0073ae"/><text x="217" y="106.6" text-anchor="middle" font-size="17" class="bevt">87.6</text><text x="217" y="456" text-anchor="middle" font-size="17" class="lab">2017</text>
+<rect  x="256" y="116.4" width="46" height="313.6" fill="#0073ae"/><text x="279" y="108.4" text-anchor="middle" font-size="17" class="bevt">87.1</text><text x="279" y="456" text-anchor="middle" font-size="17" class="lab">2018</text>
+<rect  x="318" y="118.2" width="46" height="311.8" fill="#0073ae"/><text x="341" y="110.2" text-anchor="middle" font-size="17" class="bevt">86.6</text><text x="341" y="456" text-anchor="middle" font-size="17" class="lab">2019</text>
+<rect  x="380" y="143.8" width="46" height="286.2" fill="#682c94"/><text x="403" y="135.8" text-anchor="middle" font-size="17" class="ritt">79.5</text><text x="403" y="456" text-anchor="middle" font-size="17" class="lab">2020</text>
+<rect  x="442" y="121.5" width="46" height="308.5" fill="#0073ae"/><text x="465" y="113.5" text-anchor="middle" font-size="17" class="bevt">85.7</text><text x="465" y="456" text-anchor="middle" font-size="17" class="lab">2021</text>
+<rect  x="504" y="114.3" width="46" height="315.7" fill="#0073ae"/><text x="527" y="106.3" text-anchor="middle" font-size="17" class="bevt">87.7</text><text x="527" y="456" text-anchor="middle" font-size="17" class="lab">2022</text>
+<rect  x="566" y="110.7" width="46" height="319.3" fill="#0073ae"/><text x="589" y="102.7" text-anchor="middle" font-size="17" class="bevt">88.7</text><text x="589" y="456" text-anchor="middle" font-size="17" class="lab">2023</text>
+<rect  x="628" y="112.5" width="46" height="317.5" fill="#0073ae"/><text x="651" y="104.5" text-anchor="middle" font-size="17" class="bevt">88.2</text><text x="651" y="456" text-anchor="middle" font-size="17" class="lab">2024</text>
 
       </svg>
       <p class="cap">79.5% (2020) to 89.1% (2015) of class doctors have a payment row; 2020 is the lowest year.</p>
     </div>
   </div>
-  <p class="small fragment slide-up" data-fragment-index="6" style="margin-top:4px">Only 0.08% of 2024 payment rows name a class drug, so payments are linked by <b>paying company</b>, not by drug. Counts under 11 patients are hidden in Part B.</p>
+  <p class="small" style="margin-top:4px">Only 0.08% of 2024 payment rows name a class drug, so payments are linked by <b>paying company</b>, not by drug. Counts under 11 patients are hidden in Part B.</p>
   <div class="src">Source: report Data processing diagram and number table (docs/final_report.qmd); coverage by year: outputs/tables/05_op_summary_by_year.csv and op_year_report_&lt;year&gt;_20261120.csv.</div>
   <aside class="notes">
-    This slide shows where the numbers come from and how the pieces fit together; each click feeds one source into the panel, and the bars on the right show the payment match by year. Medicare Part B by Provider and Service tells us, for each doctor, which billing codes they billed and how many units. Every doctor has a national identification number called an NPI, and that number is the key we use to join data sets. Open Payments lists payments from companies to doctors, again with the NPI, so we can join it to the doctor. About eighty to eighty-nine percent of the doctors in our drug classes have at least one payment row in a year; the lowest year is 2020, which was unusual because of the pandemic. The ASP file gives the Medicare payment limit for each billing code each quarter, and it matches our Part B codes one hundred percent. The Purple Book is an FDA list that tells us which company holds the license for each product, and we use it to say whether a paying company is on the originator side or the biosimilar side. One important limit: only about one in a thousand payment rows names a drug in our classes, so we link by the paying company, not the drug. That makes our payment measure coarse. Also, Part B hides counts under eleven patients, so some doctors are invisible in some years.
+    This slide shows where the numbers come from and how the pieces fit together; the four sources feed one panel, and the bars on the right show the payment match by year. Medicare Part B by Provider and Service tells us, for each doctor, which billing codes they billed and how many units. Every doctor has a national identification number called an NPI, and that number is the key we use to join data sets. Open Payments lists payments from companies to doctors, again with the NPI, so we can join it to the doctor. About eighty to eighty-nine percent of the doctors in our drug classes have at least one payment row in a year; the lowest year is 2020, which was unusual because of the pandemic. The ASP file gives the Medicare payment limit for each billing code each quarter, and it matches our Part B codes one hundred percent. The Purple Book is an FDA list that tells us which company holds the license for each product, and we use it to say whether a paying company is on the originator side or the biosimilar side. One important limit: only about one in a thousand payment rows names a drug in our classes, so we link by the paying company, not the drug. That makes our payment measure coarse. Also, Part B hides counts under eleven patients, so some doctors are invisible in some years.
   </aside>
 </section>
 
@@ -154,15 +129,15 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <g class="grid"><line x1="90" y1="360" x2="830" y2="360"/><line x1="90" y1="280" x2="830" y2="280"/><line x1="90" y1="200" x2="830" y2="200"/><line x1="90" y1="120" x2="830" y2="120"/><line x1="90" y1="40" x2="830" y2="40"/></g>
         <g class="lab" text-anchor="end"><text x="80" y="367">0</text><text x="80" y="207">0.5</text><text x="80" y="47">1</text></g>
         <g class="lab" text-anchor="middle"><text x="110" y="392">2019</text><text x="250" y="392">2020</text><text x="390" y="392">2021</text><text x="530" y="392">2022</text><text x="670" y="392">2023</text><text x="810" y="392">2024</text></g>
-        <g class="fragment" data-fragment-index="1"><text x="110" y="316" text-anchor="middle" class="labb" style="fill:#0073ae">0 before</text><text x="110" y="340" text-anchor="middle" class="labb" style="fill:#0073ae">launch</text></g>
-        <g class="fragment" data-fragment-index="2"><circle class="bev" cx="250" cy="257.9" r="7"/><circle class="rit" cx="250" cy="333.1" r="7"/></g>
-        <g class="fragment" data-fragment-index="3"><line class="seg bev" x1="250" y1="257.9" x2="390" y2="175.7"/><line class="seg rit" x1="250" y1="333.1" x2="390" y2="236.9"/><circle class="bev" cx="390" cy="175.7" r="7"/><circle class="rit" cx="390" cy="236.9" r="7"/></g>
-        <g class="fragment" data-fragment-index="4"><line class="seg bev" x1="390" y1="175.7" x2="530" y2="154.1"/><line class="seg rit" x1="390" y1="236.9" x2="530" y2="205.2"/><circle class="bev" cx="530" cy="154.1" r="7"/><circle class="rit" cx="530" cy="205.2" r="7"/></g>
-        <g class="fragment" data-fragment-index="5"><line class="seg bev" x1="530" y1="154.1" x2="670" y2="163.1"/><line class="seg rit" x1="530" y1="205.2" x2="670" y2="209.3"/><circle class="bev" cx="670" cy="163.1" r="7"/><circle class="rit" cx="670" cy="209.3" r="7"/></g>
-        <g class="fragment" data-fragment-index="6"><line class="seg bev" x1="670" y1="163.1" x2="810" y2="129.6"/><line class="seg rit" x1="670" y1="209.3" x2="810" y2="219.6"/><circle class="bev" cx="810" cy="129.6" r="8"/><circle class="rit" cx="810" cy="219.6" r="8"/>
+        <g><text x="110" y="316" text-anchor="middle" class="labb" style="fill:#0073ae">0 before</text><text x="110" y="340" text-anchor="middle" class="labb" style="fill:#0073ae">launch</text></g>
+        <g><circle class="bev" cx="250" cy="257.9" r="7"/><circle class="rit" cx="250" cy="333.1" r="7"/></g>
+        <g><line class="seg bev" x1="250" y1="257.9" x2="390" y2="175.7"/><line class="seg rit" x1="250" y1="333.1" x2="390" y2="236.9"/><circle class="bev" cx="390" cy="175.7" r="7"/><circle class="rit" cx="390" cy="236.9" r="7"/></g>
+        <g><line class="seg bev" x1="390" y1="175.7" x2="530" y2="154.1"/><line class="seg rit" x1="390" y1="236.9" x2="530" y2="205.2"/><circle class="bev" cx="530" cy="154.1" r="7"/><circle class="rit" cx="530" cy="205.2" r="7"/></g>
+        <g><line class="seg bev" x1="530" y1="154.1" x2="670" y2="163.1"/><line class="seg rit" x1="530" y1="205.2" x2="670" y2="209.3"/><circle class="bev" cx="670" cy="163.1" r="7"/><circle class="rit" cx="670" cy="209.3" r="7"/></g>
+        <g><line class="seg bev" x1="670" y1="163.1" x2="810" y2="129.6"/><line class="seg rit" x1="670" y1="209.3" x2="810" y2="219.6"/><circle class="bev" cx="810" cy="129.6" r="8"/><circle class="rit" cx="810" cy="219.6" r="8"/>
           <text x="822" y="122" class="bevt" font-size="24">0.72</text><text x="822" y="232" class="ritt" font-size="24">0.44</text></g>
       </svg>
-      <p class="cap fragment" data-fragment-index="6">Biosimilars took a large share within five years (2024: bevacizumab 0.72, rituximab 0.44).</p>
+      <p class="cap">Biosimilars took a large share within five years (2024: bevacizumab 0.72, rituximab 0.44).</p>
     </div>
     <div>
       <svg viewBox="0 0 900 400" width="100%" role="img" aria-label="Concentration (HHI) by year, 2019 to 2024, bevacizumab and rituximab">
@@ -170,20 +145,20 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <g class="grid"><line x1="90" y1="360" x2="830" y2="360"/><line x1="90" y1="215" x2="830" y2="215"/><line x1="90" y1="70" x2="830" y2="70"/></g>
         <g class="lab" text-anchor="end"><text x="80" y="367">0</text><text x="80" y="222">5,000</text><text x="80" y="77">10,000</text></g>
         <g class="lab" text-anchor="middle"><text x="110" y="392">2019</text><text x="250" y="392">2020</text><text x="390" y="392">2021</text><text x="530" y="392">2022</text><text x="670" y="392">2023</text><text x="810" y="392">2024</text></g>
-        <g class="fragment" data-fragment-index="1"><circle class="bev" cx="110" cy="72.8" r="8"/><circle class="rit" cx="110" cy="70" r="6"/>
+        <g><circle class="bev" cx="110" cy="72.8" r="8"/><circle class="rit" cx="110" cy="70" r="6"/>
           <text x="104" y="56" font-size="22"><tspan class="ritt">10,000</tspan><tspan class="lab"> and </tspan><tspan class="bevt">9,902</tspan></text></g>
-        <g class="fragment" data-fragment-index="2"><line class="seg bev" x1="110" y1="72.8" x2="250" y2="197.8"/><line class="seg rit" x1="110" y1="70" x2="250" y2="115.5"/><circle class="bev" cx="250" cy="197.8" r="7"/><circle class="rit" cx="250" cy="115.5" r="7"/></g>
-        <g class="fragment" data-fragment-index="3"><line class="seg bev" x1="250" y1="197.8" x2="390" y2="249.5"/><line class="seg rit" x1="250" y1="115.5" x2="390" y2="223.3"/><circle class="bev" cx="390" cy="249.5" r="7"/><circle class="rit" cx="390" cy="223.3" r="7"/></g>
-        <g class="fragment" data-fragment-index="4"><line class="seg bev" x1="390" y1="249.5" x2="530" y2="261.5"/><line class="seg rit" x1="390" y1="223.3" x2="530" y2="243.3"/><circle class="bev" cx="530" cy="261.5" r="7"/><circle class="rit" cx="530" cy="243.3" r="7"/></g>
-        <g class="fragment" data-fragment-index="5"><line class="seg bev" x1="530" y1="261.5" x2="670" y2="271.9"/><line class="seg rit" x1="530" y1="243.3" x2="670" y2="244.3"/><circle class="bev" cx="670" cy="271.9" r="7"/><circle class="rit" cx="670" cy="244.3" r="7"/></g>
-        <g class="fragment" data-fragment-index="6"><line class="seg bev" x1="670" y1="271.9" x2="810" y2="294.1"/><line class="seg rit" x1="670" y1="244.3" x2="810" y2="245.9"/><circle class="bev" cx="810" cy="294.1" r="8"/><circle class="rit" cx="810" cy="245.9" r="8"/>
+        <g><line class="seg bev" x1="110" y1="72.8" x2="250" y2="197.8"/><line class="seg rit" x1="110" y1="70" x2="250" y2="115.5"/><circle class="bev" cx="250" cy="197.8" r="7"/><circle class="rit" cx="250" cy="115.5" r="7"/></g>
+        <g><line class="seg bev" x1="250" y1="197.8" x2="390" y2="249.5"/><line class="seg rit" x1="250" y1="115.5" x2="390" y2="223.3"/><circle class="bev" cx="390" cy="249.5" r="7"/><circle class="rit" cx="390" cy="223.3" r="7"/></g>
+        <g><line class="seg bev" x1="390" y1="249.5" x2="530" y2="261.5"/><line class="seg rit" x1="390" y1="223.3" x2="530" y2="243.3"/><circle class="bev" cx="530" cy="261.5" r="7"/><circle class="rit" cx="530" cy="243.3" r="7"/></g>
+        <g><line class="seg bev" x1="530" y1="261.5" x2="670" y2="271.9"/><line class="seg rit" x1="530" y1="243.3" x2="670" y2="244.3"/><circle class="bev" cx="670" cy="271.9" r="7"/><circle class="rit" cx="670" cy="244.3" r="7"/></g>
+        <g><line class="seg bev" x1="670" y1="271.9" x2="810" y2="294.1"/><line class="seg rit" x1="670" y1="244.3" x2="810" y2="245.9"/><circle class="bev" cx="810" cy="294.1" r="8"/><circle class="rit" cx="810" cy="245.9" r="8"/>
           <text x="822" y="311" class="bevt" font-size="22">2,274</text><text x="822" y="238" class="ritt" font-size="22">3,933</text></g>
       </svg>
-      <p class="cap fragment" data-fragment-index="6">The market went from (nearly) one seller to several: 2019 rituximab 10,000, bevacizumab 9,902; 2024 rituximab 3,933, bevacizumab 2,274.</p>
+      <p class="cap">The market went from (nearly) one seller to several: 2019 rituximab 10,000, bevacizumab 9,902; 2024 rituximab 3,933, bevacizumab 2,274.</p>
     </div>
   </div>
   <div class="grid g2" style="gap:24px; margin-top:2px">
-    <div class="fragment" data-fragment-index="7">
+    <div>
       <svg viewBox="0 0 900 215" width="100%" role="img" aria-label="Brand allowed amount per unit, 2019 and 2024">
         <text x="20" y="24" class="labb">Brand's allowed amount per unit</text>
         <g class="lab" text-anchor="middle"><text x="300" y="208">2019</text><text x="640" y="208">2024</text></g>
@@ -195,7 +170,7 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
       </svg>
       <p class="cap">Medicare allowed less per unit of the brand after entry. Descriptive, not a cause.</p>
     </div>
-    <div class="fragment" data-fragment-index="8">
+    <div>
       <svg viewBox="0 0 900 215" width="100%" role="img" aria-label="Share of rituximab doctors with a payment from the brand's maker, 2019, 2020 and 2024">
         <text x="20" y="24" class="labb">Payments, shown separately: rituximab doctors paid by the brand's maker</text>
         <line class="ax" x1="200" y1="185" x2="760" y2="185"/>
@@ -208,7 +183,7 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
   </div>
   <div class="src">Source: outputs/tables/results_05_class_share_by_year_20261127.csv, 11_concentration_hhi_by_class_year_20261120.csv, 12_allowed_per_unit_by_class_year_20261120.csv, 11_originator_maker_payments_by_payment_year_20261120.csv; report Readings 1-3. Descriptive only: no test.</div>
   <aside class="notes">
-    This slide shows the market before and after the biosimilars arrived in 2020, one year per click. Blue is bevacizumab, purple is rituximab. On the left, the biosimilar share of units: zero before launch, and by 2024 about seventy-two percent for bevacizumab and forty-four percent for rituximab. On the right, concentration, measured by the HHI, where ten thousand means a single seller: rituximab went from ten thousand to 3,933, and bevacizumab from 9,902 to 2,274, so several sellers now share the market. Next, price: the amount Medicare allowed per unit of the brand fell, for bevacizumab from 78.54 to 69.30 dollars and for rituximab from 92.04 to 75.61 dollars. Last, payments, shown in their own panel: the share of rituximab doctors with a payment from the brand's maker fell from 0.564 in 2019 to 0.368 in 2020 and was 0.401 in 2024. All of these moved together with entry, but this slide only describes; it does not show that one thing caused another. Specialty still matters a lot: most bevacizumab doctors are eye doctors, who almost never use the biosimilar.
+    This slide shows the market before and after the biosimilars arrived in 2020. Blue is bevacizumab, purple is rituximab. On the left, the biosimilar share of units: zero before launch, and by 2024 about seventy-two percent for bevacizumab and forty-four percent for rituximab. On the right, concentration, measured by the HHI, where ten thousand means a single seller: rituximab went from ten thousand to 3,933, and bevacizumab from 9,902 to 2,274, so several sellers now share the market. Next, price: the amount Medicare allowed per unit of the brand fell, for bevacizumab from 78.54 to 69.30 dollars and for rituximab from 92.04 to 75.61 dollars. Last, payments, shown in their own panel: the share of rituximab doctors with a payment from the brand's maker fell from 0.564 in 2019 to 0.368 in 2020 and was 0.401 in 2024. All of these moved together with entry, but this slide only describes; it does not show that one thing caused another. Specialty still matters a lot: most bevacizumab doctors are eye doctors, who almost never use the biosimilar.
   </aside>
 </section>
 
@@ -222,27 +197,27 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#682c94"/></marker>
 <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5f66"/></marker></defs>
     <line x1="340" y1="60" x2="1800" y2="60" stroke="#5b5f66" stroke-width="3" marker-end="url(#ah3)"/>
-    <g class="fragment" data-fragment-index="1"><rect x="0" y="20" width="320" height="170" rx="14" fill="#f0e9f4" stroke="#682c94" stroke-width="3"/>
+    <g><rect x="0" y="20" width="320" height="170" rx="14" fill="#f0e9f4" stroke="#682c94" stroke-width="3"/>
       <text x="160" y="58" text-anchor="middle" font-size="26" font-weight="700">2019: exposure</text><text x="160" y="92" text-anchor="middle" font-size="20">brand maker's payments</text><text x="160" y="118" text-anchor="middle" font-size="20">to the doctor</text><text x="160" y="152" text-anchor="middle" font-size="19" class="lab">doctors who billed the</text><text x="160" y="176" text-anchor="middle" font-size="19" class="lab">originator in 2019</text></g>
-    <g class="fragment" data-fragment-index="2"><circle cx="520" cy="60" r="10" fill="#5b5f66"/><text x="520" y="38" text-anchor="middle" font-size="24" font-weight="700">2020</text>
+    <g><circle cx="520" cy="60" r="10" fill="#5b5f66"/><text x="520" y="38" text-anchor="middle" font-size="24" font-weight="700">2020</text>
       <rect x="448" y="216.2" width="64" height="83.8" fill="#e5f1f7" stroke="#0073ae" stroke-width="2"/><rect x="448" y="259.3" width="64" height="40.7" fill="#0073ae"/><text x="480" y="328" text-anchor="middle" font-size="20" class="bevt">84/173</text><rect x="528" y="100.0" width="64" height="200.0" fill="#f0e9f4" stroke="#682c94" stroke-width="2"/><rect x="528" y="268.5" width="64" height="31.5" fill="#682c94"/><text x="560" y="328" text-anchor="middle" font-size="20" class="ritt">65/413</text></g>
-<g class="fragment" data-fragment-index="3"><circle cx="800" cy="60" r="10" fill="#5b5f66"/><text x="800" y="38" text-anchor="middle" font-size="24" font-weight="700">2021</text>
+<g><circle cx="800" cy="60" r="10" fill="#5b5f66"/><text x="800" y="38" text-anchor="middle" font-size="24" font-weight="700">2021</text>
       <rect x="728" y="254.5" width="64" height="45.5" fill="#e5f1f7" stroke="#0073ae" stroke-width="2"/><rect x="728" y="259.3" width="64" height="40.7" fill="#0073ae"/><text x="760" y="328" text-anchor="middle" font-size="20" class="bevt">84/94</text><rect x="808" y="145.0" width="64" height="155.0" fill="#f0e9f4" stroke="#682c94" stroke-width="2"/><rect x="808" y="176.0" width="64" height="124.0" fill="#682c94"/><text x="840" y="328" text-anchor="middle" font-size="20" class="ritt">256/320</text></g>
-<g class="fragment" data-fragment-index="4"><circle cx="1080" cy="60" r="10" fill="#5b5f66"/><text x="1080" y="38" text-anchor="middle" font-size="24" font-weight="700">2022</text>
+<g><circle cx="1080" cy="60" r="10" fill="#5b5f66"/><text x="1080" y="38" text-anchor="middle" font-size="24" font-weight="700">2022</text>
       <rect x="1008" y="283.5" width="64" height="16.5" fill="#e5f1f7" stroke="#0073ae" stroke-width="2"/><rect x="1008" y="284.5" width="64" height="15.5" fill="#0073ae"/><text x="1040" y="328" text-anchor="middle" font-size="20" class="bevt">32/34</text><rect x="1088" y="242.4" width="64" height="57.6" fill="#f0e9f4" stroke="#682c94" stroke-width="2"/><rect x="1088" y="253.5" width="64" height="46.5" fill="#682c94"/><text x="1120" y="328" text-anchor="middle" font-size="20" class="ritt">96/119</text></g>
-<g class="fragment" data-fragment-index="5"><circle cx="1360" cy="60" r="10" fill="#5b5f66"/><text x="1360" y="38" text-anchor="middle" font-size="24" font-weight="700">2023</text>
+<g><circle cx="1360" cy="60" r="10" fill="#5b5f66"/><text x="1360" y="38" text-anchor="middle" font-size="24" font-weight="700">2023</text>
       <rect x="1288" y="290.8" width="64" height="9.2" fill="#e5f1f7" stroke="#0073ae" stroke-width="2"/><rect x="1288" y="291.3" width="64" height="8.7" fill="#0073ae"/><text x="1320" y="328" text-anchor="middle" font-size="20" class="bevt">18/19</text><rect x="1368" y="270.5" width="64" height="29.5" fill="#f0e9f4" stroke="#682c94" stroke-width="2"/><rect x="1368" y="276.3" width="64" height="23.7" fill="#682c94"/><text x="1400" y="328" text-anchor="middle" font-size="20" class="ritt">49/61</text></g>
-<g class="fragment" data-fragment-index="6"><circle cx="1640" cy="60" r="10" fill="#5b5f66"/><text x="1640" y="38" text-anchor="middle" font-size="24" font-weight="700">2024</text>
+<g><circle cx="1640" cy="60" r="10" fill="#5b5f66"/><text x="1640" y="38" text-anchor="middle" font-size="24" font-weight="700">2024</text>
       <rect x="1568" y="299.0" width="64" height="1.0" fill="#e5f1f7" stroke="#0073ae" stroke-width="2"/><rect x="1568" y="299.0" width="64" height="1.0" fill="#0073ae"/><text x="1600" y="328" text-anchor="middle" font-size="20" class="bevt">2/2</text><rect x="1648" y="284.0" width="64" height="16.0" fill="#f0e9f4" stroke="#682c94" stroke-width="2"/><rect x="1648" y="287.4" width="64" height="12.6" fill="#682c94"/><text x="1680" y="328" text-anchor="middle" font-size="20" class="ritt">26/33</text></g>
 
-    <g class="fragment" data-fragment-index="7"><rect x="0" y="230" width="320" height="120" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="160" y="270" text-anchor="middle" font-size="24" font-weight="700">switch</text><text x="160" y="302" text-anchor="middle" font-size="20">biosimilar reaches 50%</text><text x="160" y="328" text-anchor="middle" font-size="20">of class units</text></g>
+    <g><rect x="0" y="230" width="320" height="120" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="160" y="270" text-anchor="middle" font-size="24" font-weight="700">switch</text><text x="160" y="302" text-anchor="middle" font-size="20">biosimilar reaches 50%</text><text x="160" y="328" text-anchor="middle" font-size="20">of class units</text></g>
     <text x="1800" y="385" text-anchor="end" font-size="19" class="lab">switched / not yet switched at the start of the year (doctor-years); left blue = bevacizumab, right purple = rituximab</text>
   </svg>
   <p class="cap">The switching clock: each year, the doctors still on the brand and how many of them switched.</p>
   <p class="fn">* Technical name: discrete-time hazard model, equation (5) in the report, estimated as frozen (amendment A4: a specialty indicator, not specialty-by-year).</p>
   <div class="src">Source: outputs/tables/results_06_hazard_categories_20261127.csv (doctor-years and switches by year; totals 322 / 220 and 946 / 492); report Results; docs/spec_freeze_20261126.md.</div>
   <aside class="notes">
-    We call the main design a yearly switching model; its technical name, given once in the footnote, is a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The model estimates the chance of that happening in a given year for a doctor who has not yet switched. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. Each click adds one year of the switching clock: the outline is the number of doctor-years not yet switched at the start of that year, and the solid part is how many switched that year. Blue is bevacizumab, purple is rituximab. Most switches happen in the first two years, and very few doctors are left by 2024.
+    We call the main design a yearly switching model; its technical name, given once in the footnote, is a discrete-time hazard model. In plain words: every year we ask, for each doctor who has not switched yet, whether they now give mostly biosimilar, which we define as the biosimilar being at least half of their units in that drug class. The model estimates the chance of that happening in a given year for a doctor who has not yet switched. We include oncology physicians who billed the brand drug in 2019, the year before the biosimilars launched. The exposure is the dollars the brand maker paid that doctor in 2019, on a log scale. The switching clock shows each year: the outline is the number of doctor-years not yet switched at the start of that year, and the solid part is how many switched that year. Blue is bevacizumab, purple is rituximab. Most switches happen in the first two years, and very few doctors are left by 2024.
   </aside>
 </section>
 
@@ -252,13 +227,13 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
   <h2>Every change after the freeze is dated</h2>
   <svg viewBox="0 0 1816 440" width="1816" style="margin-top:16px" role="img" aria-label="Dated markers: plan frozen 2026-11-26; A1 to A7 and the frozen run 2026-11-27; A8 to A11 2026-11-28; A10 Stage 2 2026-11-29">
     <line x1="0" y1="60" x2="1810" y2="60" stroke="#c9ccd2" stroke-width="3"/>
-<g class="fragment" data-fragment-index="1"><circle cx="16" cy="60" r="14" fill="#0073ae"/><text x="0" y="28" font-size="26" class="bevt">2026-11-26</text>
+<g><circle cx="16" cy="60" r="14" fill="#0073ae"/><text x="0" y="28" font-size="26" class="bevt">2026-11-26</text>
       <rect class="tile-pass" x="0" y="88" width="270" height="46" rx="8"/><text x="10" y="119" font-size="23" font-weight="700">Plan frozen</text><text x="10" y="168" font-size="23">before any model was run</text></g>
-<g class="fragment" data-fragment-index="2"><circle cx="316" cy="60" r="14" fill="#0073ae"/><text x="300" y="28" font-size="26" class="bevt">2026-11-27</text>
+<g><circle cx="316" cy="60" r="14" fill="#0073ae"/><text x="300" y="28" font-size="26" class="bevt">2026-11-27</text>
       <rect class="tile-pass" x="300" y="88" width="680" height="46" rx="8"/><text x="310" y="119" font-size="23" font-weight="700">A1-A7; frozen run: 108 specifications</text><text x="310" y="168" font-size="23">A1 also run the 30% and 70% thresholds</text><text x="310" y="204" font-size="23">A2 with and without state indicators</text><text x="310" y="240" font-size="23">A3 all models and tests in R 4.3.3 (Python only prepared inputs)</text><text x="310" y="276" font-size="23">A4 fill gaps (18 parameters, placebo controls, extra data extract)</text><text x="310" y="312" font-size="23">A5 after seeing a result: rescale weights so one model converges</text><text x="310" y="348" font-size="23">A6 diagnostics only, no model changed</text><text x="310" y="384" font-size="23">A7 assumption audit rules, written after the diagnostics (post hoc)</text></g>
-<g class="fragment" data-fragment-index="3"><circle cx="1026" cy="60" r="14" fill="#682c94"/><text x="1010" y="28" font-size="26" class="ritt">2026-11-28</text>
+<g><circle cx="1026" cy="60" r="14" fill="#682c94"/><text x="1010" y="28" font-size="26" class="ritt">2026-11-28</text>
       <rect class="tile-fail" x="1010" y="88" width="440" height="46" rx="8"/><text x="1020" y="119" font-size="23" font-weight="700">A8-A11</text><text x="1020" y="168" font-size="23">A8, A9 checks against the course statistics</text><text x="1020" y="204" font-size="23">cheatsheet, run after the results</text><text x="1020" y="240" font-size="23">A10 exploratory follow-ups after the audit</text><text x="1020" y="276" font-size="23">A11 the specialty-by-year sensitivity</text></g>
-<g class="fragment" data-fragment-index="4"><circle cx="1496" cy="60" r="14" fill="#682c94"/><text x="1480" y="28" font-size="26" class="ritt">2026-11-29</text>
+<g><circle cx="1496" cy="60" r="14" fill="#682c94"/><text x="1480" y="28" font-size="26" class="ritt">2026-11-29</text>
       <rect class="tile-fail" x="1480" y="88" width="330" height="46" rx="8"/><text x="1490" y="119" font-size="23" font-weight="700">A10 Stage 2</text><text x="1490" y="168" font-size="23">exploratory, post hoc</text><text x="1490" y="204" font-size="23">the report counts 137</text><text x="1490" y="240" font-size="23">specifications in total</text></g>
   </svg>
   <p class="cap">Markers appear in date order; blue = up to the frozen run, purple = after the results were seen.</p>
@@ -266,7 +241,7 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
   <p class="fn">Specification counts: report, "Full count of runs" (131) and Stage 2 (137 = 131 + 6).</p>
   <div class="src">Source: docs/spec_freeze_20261126.md (A1-A11, A10 Stage 2); report Results, Assumption audit, Cheatsheet checks, Stage 2.</div>
   <aside class="notes">
-    We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment, and each click adds the next date. Seven amendments came on November 27, the day of the frozen run, which ran and counted one hundred and eight specifications. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. On November 28 we checked the tests against the course statistics cheatsheet and ran exploratory follow-ups; those came after the results. The second stage of the follow-ups ran on November 29. Counting everything, the report counts one hundred and thirty-seven specifications, so the reader can see how many things were tried. Blue markers are before or at the frozen run; purple markers came after the results.
+    We wrote down this plan and froze it on November 26, before running any model. After that, any change had to be written as a dated amendment; the markers show each date in order. Seven amendments came on November 27, the day of the frozen run, which ran and counted one hundred and eight specifications. Amendment five is the one to point out: it was made after we saw that one model did not converge, so we rescaled the weights; we say so openly. Amendment seven set the pass or fail rules for our assumption checks, and it was written after we had seen earlier diagnostics, so those rules are post hoc, meaning after the fact. On November 28 we checked the tests against the course statistics cheatsheet and ran exploratory follow-ups; those came after the results. The second stage of the follow-ups ran on November 29. Counting everything, the report counts one hundred and thirty-seven specifications, so the reader can see how many things were tried. Blue markers are before or at the frozen run; purple markers came after the results.
   </aside>
 </section>
 
@@ -276,14 +251,14 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
   <h2>Summary of results</h2>
   <table class="tbl" style="margin-top:8px; font-size:24px">
     <tr><th>Analysis</th><th>Class</th><th>Estimate (interval)</th><th>Assumption checks</th><th>Status</th></tr>
-    <tr class="fragment" data-fragment-index="1"><td>Yearly switching (H3)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
-    <tr class="fragment" data-fragment-index="2"><td>Yearly switching (H3)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
-    <tr class="fragment" data-fragment-index="3"><td>Gradient (H1)</td><td>rituximab</td><td>-0.0154 (95%: -0.0277 to -0.0031)</td><td class="pass">PASS</td><td>exploratory</td></tr>
-    <tr class="fragment" data-fragment-index="4"><td>Gradient (H1)</td><td>bevacizumab</td><td>0.0000 (95%: -0.0122 to 0.0122), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: bounds, agreement</td><td>exploratory</td></tr>
+    <tr><td>Yearly switching (H3, logistic)</td><td>rituximab</td><td>odds ratio 0.870 (97.5%: 0.767 to 0.987), associated with a lower yearly chance of adopting</td><td class="fail">FAIL: link</td><td>exploratory</td></tr>
+    <tr><td>Yearly switching (H3, logistic)</td><td>bevacizumab</td><td>odds ratio 0.976 (97.5%: 0.840 to 1.134), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: linearity, calibration</td><td>exploratory</td></tr>
+    <tr><td>Gradient (H1)</td><td>rituximab</td><td>-0.0154 (95%: -0.0277 to -0.0031)</td><td class="pass">PASS</td><td>exploratory</td></tr>
+    <tr><td>Gradient (H1)</td><td>bevacizumab</td><td>0.0000 (95%: -0.0122 to 0.0122), no association distinguishable from zero at this sample size</td><td class="fail">FAIL: bounds, agreement</td><td>exploratory</td></tr>
   </table>
   <div class="grid" style="grid-template-columns: 1fr 800px; margin-top:14px; gap:40px">
-    <div class="fragment slide-up" data-fragment-index="5">
-      <h3>Yearly switching model (exploratory, assumption checks failed)</h3>
+    <div>
+      <h3>Yearly switching model: logistic regression (exploratory, assumption checks failed)</h3>
       <table class="tbl" style="font-size:22px; margin-top:4px">
         <tr><th></th><th>bevacizumab oncology</th><th>rituximab oncology</th></tr>
         <tr><td>Odds ratio (97.5% interval)</td><td>0.976 (0.840 to 1.134)</td><td>0.870 (0.767 to 0.987)</td></tr>
@@ -296,10 +271,10 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
     <div>
       <svg viewBox="0 0 800 250" width="800" role="img" aria-label="Switches per parameter: bevacizumab 12.2, rituximab 27.3, rule at least 10">
       <text x="0" y="24" class="labb">Switches per parameter (rule: at least 10)</text>
-      <text x="190" y="88" text-anchor="end" class="bevt" font-size="22">bevacizumab</text><rect class="fragment grow-x bev" data-fragment-index="6" x="200" y="62" width="183" height="40"/><text class="fragment tp" data-fragment-index="6" x="393" y="90" font-size="22">PASS: 12.2</text>
-      <text x="190" y="158" text-anchor="end" class="ritt" font-size="22">rituximab</text><rect class="fragment grow-x rit" data-fragment-index="6" x="200" y="132" width="409.5" height="40"/><text class="fragment tp" data-fragment-index="6" x="619.5" y="160" font-size="22">PASS: 27.3</text>
+      <text x="190" y="88" text-anchor="end" class="bevt" font-size="22">bevacizumab</text><rect class="bev" x="200" y="62" width="183" height="40"/><text class="tp" x="393" y="90" font-size="22">PASS: 12.2</text>
+      <text x="190" y="158" text-anchor="end" class="ritt" font-size="22">rituximab</text><rect class="rit" x="200" y="132" width="409.5" height="40"/><text class="tp" x="619.5" y="160" font-size="22">PASS: 27.3</text>
       <line class="ax" x1="200" y1="190" x2="725" y2="190"/><g class="lab" text-anchor="middle" font-size="18"><text x="200" y="214">0</text><text x="350" y="214">10</text><text x="500" y="214">20</text><text x="650" y="214">30</text></g>
-      <g class="fragment" data-fragment-index="7"><line x1="350" y1="44" x2="350" y2="190" stroke="#682c94" stroke-width="4" stroke-dasharray="10 6"/><text x="358" y="240" font-size="20" class="tf">rule line: 10</text></g>
+      <g><line x1="350" y1="44" x2="350" y2="190" stroke="#682c94" stroke-width="4" stroke-dasharray="10 6"/><text x="358" y="240" font-size="20" class="tf">rule line: 10</text></g>
     </svg>
       <p class="cap">Both models have enough switches for their 18 parameters; this check passes in both classes.</p>
     </div>
@@ -311,8 +286,36 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 </section>
 
 <!-- 7 GRADIENT CHECK -->
+<section id="s05h">
+  <p class="kicker">7 · The main model</p>
+  <h2>Where the odds ratios come from: a logistic regression</h2>
+  <div style="max-width:1500px; margin-top:16px">
+    <h3>Yearly switching model (logistic regression on doctor-years)*</h3>
+    <div class="eq" style="font-size:30px">\[\ln\frac{p_{it}}{1-p_{it}} = \alpha + \beta\,\ln(1+\text{Pay}_{i,2019}) + \lambda_t + \delta\,\text{Spec}_i + \gamma' X_i\]</div>
+    <ul class="small" style="font-size:26px; margin:2px 0 0 1em; line-height:1.25">
+      <li>One row per doctor per year not yet switched (2020-2024); \(p_{it}\): chance that doctor \(i\)'s biosimilar share first reaches 50% in year \(t\)</li>
+      <li>\(\text{Pay}_{i,2019}\): 2019 payments from the brand (originator) maker, entered as ln(1 + Pay), as on the gradient slide</li>
+      <li>\(\lambda_t\): year indicators; \(\text{Spec}_i\): one specialty indicator (hematology-oncology vs medical oncology)</li>
+      <li>\(X_i\): baseline-volume deciles, ln(1 + other makers' 2019 payments), ln(1 + biosimilar makers' 2019 payments); 18 parameters; errors clustered by doctor</li>
+    </ul>
+  </div>
+  <div  style="margin-top:14px">
+    <table class="tbl" style="font-size:24px">
+      <tr><th></th><th>\(\beta\) (log-odds)</th><th>Odds ratio \(= e^{\beta}\) (97.5% interval)</th><th>Status</th></tr>
+      <tr><td class="bevt">bevacizumab oncology</td><td>-0.024</td><td>0.976 (0.840 to 1.134)</td><td>exploratory</td></tr>
+      <tr><td class="ritt">rituximab oncology</td><td>-0.139</td><td>0.870 (0.767 to 0.987)</td><td>exploratory</td></tr>
+    </table>
+    <p class="cap">An odds ratio below 1 means a lower yearly chance of switching for doctors paid more; both models failed at least one assumption check.</p>
+  </div>
+  <p class="fn" style="margin-top:6px; font-size:20px">* Technical name: logistic discrete-time hazard model, as frozen in docs/spec_freeze_20261126.md (item 1, amendment A4). It has one specialty indicator, not the specialty-by-year terms in the report's equation (5) (erratum 2026-11-28).</p>
+  <div class="src">Source: docs/spec_freeze_20261126.md item 1 and A4; report Results and Assumption audit (logit coefficients -0.024 and -0.139); outputs/tables/results_01_hazard_coefficients_20261127.csv.</div>
+  <aside class="notes">
+    This slide answers where the odds ratios on the previous slide come from. The yearly switching model is a logistic regression. The data have one row for each doctor in each year that doctor has not yet switched, from 2020 to 2024. The outcome is whether the doctor's biosimilar share first reaches fifty percent that year. The left-hand side is the log of the odds of switching. The term we care about is beta, on the log of one plus the brand maker's 2019 payments. The controls are year indicators, one specialty indicator, baseline volume deciles, and payments from other companies and from the biosimilar makers, eighteen parameters in all, with errors clustered by doctor. Beta is on the log-odds scale; raising e to beta gives the odds ratio. For rituximab beta is minus 0.139, which gives an odds ratio of 0.870; for bevacizumab beta is minus 0.024, which gives 0.976. Both are exploratory, because each model failed at least one assumption check, which we show on the audit slide. One honesty note: the report's written equation five has specialty-by-year terms, but the model as frozen and run has a single specialty indicator; the report records this as an erratum, and a sensitivity run with specialty-by-year gives practically the same odds ratios.
+  </aside>
+</section>
+
 <section id="s05g">
-  <p class="kicker">7 · The gradient check</p>
+  <p class="kicker">8 · The gradient check</p>
   <h2>A second model of the same question</h2>
   <div style="max-width:1500px; margin-top:16px">
     <h3>The gradient check (OLS)</h3>
@@ -337,36 +340,25 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 
 <!-- 6 FOREST -->
 <section id="s5b">
-  <p class="kicker">8 · Robustness checks at a glance</p>
+  <p class="kicker">9 · Robustness checks at a glance</p>
   <h2>The yearly switching estimates under every check</h2>
   <div class="figwrap" style="width:1340px; margin-top:2px">
     <img src="img/forest_yearly_switching.png" alt="Forest plot of odds ratios with 97.5% intervals for bevacizumab and rituximab oncology: main model, state-clustered errors, two other exposure measures, per-SD main model with placebo A and B, and any payment versus none">
-    <svg class="masks" viewBox="0 0 2000 958" preserveAspectRatio="none" aria-hidden="true">
-<g class="fragment fade-out mask" data-fragment-index="1"><rect x="0" y="100" width="855" height="87"/><rect x="866" y="100" width="527" height="87"/><rect x="1445" y="100" width="529" height="87"/></g>
-<g class="fragment fade-out mask" data-fragment-index="2"><rect x="0" y="187" width="855" height="83"/><rect x="866" y="187" width="527" height="83"/><rect x="1445" y="187" width="529" height="83"/></g>
-<g class="fragment fade-out mask" data-fragment-index="3"><rect x="0" y="270" width="855" height="81"/><rect x="866" y="270" width="527" height="81"/><rect x="1445" y="270" width="529" height="81"/></g>
-<g class="fragment fade-out mask" data-fragment-index="4"><rect x="0" y="351" width="855" height="94"/><rect x="866" y="351" width="527" height="94"/><rect x="1445" y="351" width="529" height="94"/></g>
-<g class="fragment fade-out mask" data-fragment-index="5"><rect x="0" y="450" width="855" height="97"/><rect x="866" y="450" width="527" height="97"/><rect x="1445" y="450" width="529" height="97"/></g>
-<g class="fragment fade-out mask" data-fragment-index="6"><rect x="0" y="547" width="855" height="82"/><rect x="866" y="547" width="527" height="82"/><rect x="1445" y="547" width="529" height="82"/></g>
-<g class="fragment fade-out mask" data-fragment-index="7"><rect x="0" y="629" width="855" height="93"/><rect x="866" y="629" width="527" height="93"/><rect x="1445" y="629" width="529" height="93"/></g>
-<g class="fragment fade-out mask" data-fragment-index="8"><rect x="0" y="735" width="855" height="100"/><rect x="866" y="735" width="527" height="100"/><rect x="1445" y="735" width="529" height="100"/></g>
-<line x1="1198" y1="77" x2="1198" y2="853" stroke="#5b5f66" stroke-width="2.5" stroke-dasharray="11 8"/><line x1="1777" y1="77" x2="1777" y2="853" stroke="#5b5f66" stroke-width="2.5" stroke-dasharray="11 8"/>
-    </svg>
   </div>
   <p class="cap" style="margin:0 0 2px">Each row is one existing estimate; rows to the left of 1 mean a lower yearly chance of switching. Placebos are purple; any payment vs none comes last.</p>
-  <p class="small fragment slide-up" data-fragment-index="9" style="font-size:22px; margin-top:2px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
-  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R (unchanged; rows are uncovered on click).</div>
+  <p class="small" style="font-size:22px; margin-top:2px">A display of the existing regression results: <b>no new model was run</b>. Dots are odds ratios, lines 97.5% intervals; left of the dashed line means a lower yearly chance of switching. Rituximab's main interval just excludes 1 but includes it with state-clustered errors and with the 3-year-average and prior-year exposures; the placebos (purple) sit near 1, but the placebo comparison cannot separate the brand maker's payments from general payment-proneness. Scales differ by group, so compare within a group.</p>
+  <div class="src">Source: outputs/tables/results_01_hazard_coefficients_20261127.csv; report Appendix, "1. Discrete-time hazard" (robustness, placebo diagnostic). Figure: scripts/48_slide_figures.R (unchanged).</div>
   <aside class="notes">
-    This chart is called a forest plot; each click adds one row, from the top. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
+    This chart is called a forest plot. It is not a new model; it simply draws the regression results we already have. Each dot is an odds ratio, and the line through it is its interval. The dashed vertical line is an odds ratio of one, meaning no association; dots to the left mean a lower yearly chance of switching for more highly paid doctors. The top group repeats the main model and three checks: grouping the errors by state, and two other ways of measuring payments. For rituximab the main interval just stays left of one, but with state-grouped errors, or with the three-year average or prior-year payments, it crosses one, which is why we call the result fragile. The middle group puts the main payment and two placebo payments on a common scale; placebo payments come from companies that should not matter for this drug. They sit near one, but the comparison is not sharp enough to say the brand maker's money is special. The bottom row compares any payment against none. The groups use different scales, so compare dots only within a group.
   </aside>
 </section>
 
 <!-- 7 AUDIT, PART 1 -->
 <section id="s06">
-  <p class="kicker">9 · The assumption audit (1 of 2): yearly switching models</p>
+  <p class="kicker">10 · The assumption audit (1 of 2): yearly switching models</p>
   <h2>Rules written down, one run, nothing changed to pass</h2>
   <div class="grid" style="grid-template-columns: 840px 1fr; gap:30px; margin-top:6px">
-    <div class="fragment stagger" data-fragment-index="1">
+    <div>
       <svg viewBox="0 0 840 640" width="840" role="img" aria-label="PASS and FAIL grid: eight checks by two classes">
         <g><text x="0" y="28" class="labb">Check (rule)</text><text x="510" y="28" text-anchor="middle" class="bevt" font-size="22">bevacizumab</text><text x="730" y="28" text-anchor="middle" class="ritt" font-size="22">rituximab</text></g>
         <g><text x="0" y="82" font-size="22">Switches per parameter (at least 10)</text><rect class="tile-pass" x="405" y="50" width="210" height="54" rx="8"/><text x="510" y="85" text-anchor="middle" class="tp">PASS: 12.2</text><rect class="tile-pass" x="625" y="50" width="210" height="54" rx="8"/><text x="730" y="85" text-anchor="middle" class="tp">PASS: 27.3</text></g>
@@ -381,7 +373,7 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
       </svg>
     </div>
     <div>
-      <div class="fragment" data-fragment-index="2">
+      <div>
         <svg viewBox="0 0 900 200" width="100%" role="img" aria-label="Rituximab link check: the logit interval moves to the complementary log-log interval, which crosses zero">
           <text x="0" y="24" class="labb">Link, rituximab: <tspan class="tf" font-size="22">FAIL</tspan><tspan class="lab"> (log-odds per log-dollar unit)</tspan></text>
           <line class="ax" x1="60" y1="135" x2="860" y2="135"/>
@@ -389,13 +381,12 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
           <line class="zero" x1="660" y1="40" x2="660" y2="135"/>
           <line x1="128" y1="62" x2="634" y2="62" stroke="#0073ae" stroke-width="6" opacity=".35"/><circle cx="382" cy="62" r="7" fill="#0073ae" opacity=".35"/>
           <text x="128" y="50" font-size="20" fill="#0073ae">logit (main): -0.139, interval -0.266 to -0.013</text>
-          <line id="morphLine" x1="128" y1="96" x2="634" y2="96" stroke="#682c94" stroke-width="8"/><circle id="morphDot" cx="382" cy="96" r="9" fill="#682c94"/>
-          <text id="morphLab" x="300" y="122" font-size="20" fill="#682c94" opacity="0">cloglog: interval -0.163 to 0.014 includes zero; the sign agrees</text>
-          <rect class="fragment" data-fragment-index="3" id="morphTrigger" x="0" y="0" width="1" height="1" fill="none"/>
+          <line id="morphLine" x1="334" y1="96" x2="688" y2="96" stroke="#682c94" stroke-width="8"/><circle id="morphDot" cx="510" cy="96" r="9" fill="#682c94"/>
+          <text id="morphLab" x="300" y="122" font-size="20" fill="#682c94">cloglog: interval -0.163 to 0.014 includes zero; the sign agrees</text>
         </svg>
         <p class="cap">With an equally valid formula, rituximab's interval crosses zero.</p>
       </div>
-      <div class="fragment" data-fragment-index="4">
+      <div>
         <svg viewBox="0 0 900 270" width="100%" role="img" aria-label="Quartile odds ratios for bevacizumab and rituximab against no payment, log scale">
           <text x="0" y="22" class="labb">Linearity: payment-quartile odds ratios vs no payment (Q1 to Q4)</text>
           <text x="253" y="255" text-anchor="middle" class="bevt" font-size="21">bevacizumab: <tspan class="tf">FAIL</tspan></text><text x="693" y="52" text-anchor="middle" class="ritt" font-size="21">rituximab: <tspan class="tp">PASS</tspan></text>
@@ -407,7 +398,7 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         </svg>
         <p class="cap">Rule: all four bars on one side of 1. Bevacizumab fails: they fall on both sides.</p>
       </div>
-      <div class="fragment" data-fragment-index="5">
+      <div>
         <svg viewBox="0 0 900 138" width="100%" role="img" aria-label="Largest calibration gap: bevacizumab 21.6 points, rituximab 7.3 points, limit 10">
           <text x="0" y="22" class="labb">Calibration: largest gap, predicted vs observed (points)</text>
           <text x="180" y="62" text-anchor="end" class="bevt" font-size="21">bevacizumab</text><rect class="bev" x="200" y="44" width="518.4" height="26"/><text x="728" y="65" class="tf">FAIL: 21.6</text>
@@ -418,34 +409,34 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
       </div>
     </div>
   </div>
-  <p class="lead fragment slide-up" data-fragment-index="6" style="margin:-6px 0 0; font-size:25px">Failing a check moves a result to <b>exploratory</b>; it does not mean the model is wrong. The rules were written after the diagnostics (post hoc).</p>
+  <p class="lead" style="margin:-6px 0 0; font-size:25px">Failing a check moves a result to <b>exploratory</b>; it does not mean the model is wrong. The rules were written after the diagnostics (post hoc).</p>
   <div class="src">Source: outputs/tables/results_07_assumption_audit_checks_20261127.csv (all tiles, link intervals, calibration gaps), results_06_hazard_linearity_20261127.csv (quartile odds ratios); report Assumption audit, A7.</div>
   <aside class="notes">
-    After the results, we checked whether the assumptions behind the yearly switching models hold, using pass or fail rules written down first. The grid shows all eight checks for both classes; blue tiles passed, purple tiles failed, and the words PASS and FAIL are always written out. Most checks passed in both classes: enough switches for the number of terms, 12.2 and 27.3 against a rule of ten; no two controls so alike that the model cannot separate them, with largest values 2.33 and 1.91; and a result that survives dropping the most heavily paid one percent. Three checks failed. Next click, for rituximab, the link check: we refit the model with a different but equally standard formula, the complementary log-log. Watch the interval move: it runs from minus 0.163 to 0.014, so it now includes zero, although the sign is the same. Next, for bevacizumab, linearity: the model assumes each step up in payments has the same effect, but the four payment quartiles give odds ratios of 1.329, 0.377, 0.765 and 0.961, on both sides of one, so a single number cannot summarise the pattern. Last, also for bevacizumab, calibration: in some risk groups the predicted chance of switching differs from what actually happened by up to 21.6 points, against a limit of ten. Failing a check does not mean the model is wrong; it means we no longer treat the result as confirmatory, only as exploratory.
+    After the results, we checked whether the assumptions behind the yearly switching models hold, using pass or fail rules written down first. The grid shows all eight checks for both classes; blue tiles passed, purple tiles failed, and the words PASS and FAIL are always written out. Most checks passed in both classes: enough switches for the number of terms, 12.2 and 27.3 against a rule of ten; no two controls so alike that the model cannot separate them, with largest values 2.33 and 1.91; and a result that survives dropping the most heavily paid one percent. Three checks failed. First, for rituximab, the link check: we refit the model with a different but equally standard formula, the complementary log-log. The new interval runs from minus 0.163 to 0.014, so it now includes zero, although the sign is the same. Next, for bevacizumab, linearity: the model assumes each step up in payments has the same effect, but the four payment quartiles give odds ratios of 1.329, 0.377, 0.765 and 0.961, on both sides of one, so a single number cannot summarise the pattern. Last, also for bevacizumab, calibration: in some risk groups the predicted chance of switching differs from what actually happened by up to 21.6 points, against a limit of ten. Failing a check does not mean the model is wrong; it means we no longer treat the result as confirmatory, only as exploratory.
   </aside>
 </section>
 
 <!-- 8 AUDIT, PART 2 -->
 <section id="s6c">
-  <p class="kicker">10 · The assumption audit (2 of 2): gradient and tests</p>
+  <p class="kicker">11 · The assumption audit (2 of 2): gradient and tests</p>
   <h2>The other analyses</h2>
   <div class="grid" style="grid-template-columns: 1010px 1fr; gap:40px; margin-top:4px">
     <div>
       <svg viewBox="0 0 1100 330" width="1000" role="img" aria-label="Gradient coefficients from OLS and fractional logit for bevacizumab and rituximab, weighted and unweighted">
         <g font-size="21"><text x="0" y="96" class="bevt">bevacizumab, weighted</text><text x="0" y="146" class="bevt">bevacizumab, unweighted</text><text x="0" y="216" class="ritt">rituximab, weighted</text><text x="0" y="266" class="ritt">rituximab, unweighted</text></g>
-        <g class="fragment" data-fragment-index="1">
+        <g>
           <text x="435" y="30" text-anchor="middle" class="labb">OLS (share points)</text>
           <line class="ax" x1="250" y1="295" x2="620" y2="295"/><line class="zero" x1="435" y1="50" x2="435" y2="295"/>
           <g class="lab" text-anchor="middle"><text x="250" y="322">-0.03</text><text x="435" y="322">0</text><text x="620" y="322">0.03</text></g>
           <line class="seg bev" x1="361" y1="90" x2="509" y2="90" stroke-width="5"/><circle class="bev" cx="435" cy="90" r="8"/><line class="seg bev" x1="373.3" y1="140" x2="496.7" y2="140" stroke-width="5"/><circle class="bev" cx="435" cy="140" r="8"/><line class="seg rit" x1="262.3" y1="210" x2="416.5" y2="210" stroke-width="5"/><circle class="rit" cx="342.5" cy="210" r="8"/><line class="seg rit" x1="280.8" y1="260" x2="416.5" y2="260" stroke-width="5"/><circle class="rit" cx="348.7" cy="260" r="8"/>
         </g>
-        <g class="fragment" data-fragment-index="2">
+        <g>
           <text x="880" y="30" text-anchor="middle" class="labb">Fractional logit (log-odds)</text>
           <line class="ax" x1="680" y1="295" x2="1080" y2="295"/><line class="zero" x1="880" y1="50" x2="880" y2="295"/>
           <g class="lab" text-anchor="middle"><text x="680" y="322">-0.25</text><text x="880" y="322">0</text><text x="1080" y="322">0.25</text></g>
           <line class="seg bev" x1="772" y1="90" x2="997.6" y2="90" stroke-width="5"/><circle class="bev" cx="884.8" cy="90" r="8"/><line class="seg bev" x1="789.6" y1="140" x2="972" y2="140" stroke-width="5"/><circle class="bev" cx="880.8" cy="140" r="8"/><line class="seg rit" x1="693.6" y1="210" x2="860.8" y2="210" stroke-width="5"/><circle class="rit" cx="776.8" cy="210" r="8"/><line class="seg rit" x1="699.2" y1="260" x2="860" y2="260" stroke-width="5"/><circle class="rit" cx="780" cy="260" r="8"/>
         </g>
-        <g class="fragment" data-fragment-index="3">
+        <g>
           <rect x="262" y="116" width="832" height="48" rx="10" fill="none" stroke="#682c94" stroke-width="3" stroke-dasharray="8 6"/>
           <text x="520" y="132" font-size="20" class="tf">-0.000</text><text x="900" y="132" font-size="20" class="tf">0.001</text>
           <text x="665" y="185" text-anchor="middle" font-size="20" class="tf">FAIL: signs differ, both near zero</text>
@@ -460,13 +451,13 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <line class="grid" x1="40" y1="60" x2="620" y2="60"/><line class="grid" x1="40" y1="290" x2="620" y2="290"/>
         <g class="lab" text-anchor="end"><text x="34" y="67">1</text><text x="34" y="297">0</text></g>
         <text x="330" y="318" text-anchor="middle" class="lab" font-size="18">share outside 0-1 is impossible</text>
-        <g class="fragment" data-fragment-index="4"><line x1="40" y1="330" x2="620" y2="20" stroke="#0073ae" stroke-width="5"/><text x="300" y="232" font-size="20" class="bevt">straight line (OLS): 23.8% of</text><text x="300" y="256" font-size="20" class="bevt">bevacizumab fitted shares outside 0-1</text></g>
-        <g class="fragment" data-fragment-index="5"><polyline points="40,288.8 50,288.6 60,288.3 70,288.0 80,287.6 90,287.1 100,286.5 110,285.9 120,285.1 130,284.1 140,283.0 150,281.6 160,280.0 170,278.1 180,275.9 190,273.3 200,270.2 210,266.7 220,262.6 230,257.9 240,252.5 250,246.5 260,239.7 270,232.2 280,223.9 290,215.1 300,205.6 310,195.7 320,185.4 330,175.0 340,164.6 350,154.3 360,144.4 370,134.9 380,126.1 390,117.8 400,110.3 410,103.5 420,97.5 430,92.1 440,87.4 450,83.3 460,79.8 470,76.7 480,74.1 490,71.9 500,70.0 510,68.4 520,67.0 530,65.9 540,64.9 550,64.1 560,63.5 570,62.9 580,62.4 590,62.0 600,61.7 610,61.4 620,61.2" fill="none" stroke="#682c94" stroke-width="5"/><text x="60" y="110" font-size="20" class="ritt">S-curve (fractional logit)</text><text x="60" y="134" font-size="20" class="ritt">stays inside 0-1</text></g>
+        <g><line x1="40" y1="330" x2="620" y2="20" stroke="#0073ae" stroke-width="5"/><text x="300" y="232" font-size="20" class="bevt">straight line (OLS): 23.8% of</text><text x="300" y="256" font-size="20" class="bevt">bevacizumab fitted shares outside 0-1</text></g>
+        <g><polyline points="40,288.8 50,288.6 60,288.3 70,288.0 80,287.6 90,287.1 100,286.5 110,285.9 120,285.1 130,284.1 140,283.0 150,281.6 160,280.0 170,278.1 180,275.9 190,273.3 200,270.2 210,266.7 220,262.6 230,257.9 240,252.5 250,246.5 260,239.7 270,232.2 280,223.9 290,215.1 300,205.6 310,195.7 320,185.4 330,175.0 340,164.6 350,154.3 360,144.4 370,134.9 380,126.1 390,117.8 400,110.3 410,103.5 420,97.5 430,92.1 440,87.4 450,83.3 460,79.8 470,76.7 480,74.1 490,71.9 500,70.0 510,68.4 520,67.0 530,65.9 540,64.9 550,64.1 560,63.5 570,62.9 580,62.4 590,62.0 600,61.7 610,61.4 620,61.2" fill="none" stroke="#682c94" stroke-width="5"/><text x="60" y="110" font-size="20" class="ritt">S-curve (fractional logit)</text><text x="60" y="134" font-size="20" class="ritt">stays inside 0-1</text></g>
       </g></svg>
       <p class="cap">A straight line can leave 0-1; an S-curve cannot.</p>
     </div>
   </div>
-  <table class="tbl fragment" data-fragment-index="6" style="font-size:20px; margin-top:0">
+  <table class="tbl" style="font-size:20px; margin-top:0">
     <tr><th style="width:24%">Check</th><th style="width:34%">Result</th><th>What a failure means for the claim</th></tr>
     <tr><td>Gradient bounds, bevacizumab</td><td class="fail">FAIL: 23.8% of fitted shares fall outside 0-1</td><td>The linear gradient numbers for bevacizumab are only approximate.</td></tr>
     <tr><td>Gradient agreement, bevacizumab</td><td class="fail">FAIL: signs differ (unweighted: -0.000 vs 0.001), both near zero</td><td>No reliable direction for bevacizumab.</td></tr>
@@ -475,37 +466,32 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
     <tr><td>Chi-square, rituximab rheumatology (expected count at least 5)</td><td class="fail">FAIL: 5 of 10 cells below 5 (smallest 1.49)</td><td>The chi-square p-value is unreliable; Fisher's exact test (p = 0.750) replaces it and agrees.</td></tr>
     <tr><td>Chi-square, oncology groups (same rule)</td><td class="pass">PASS in both classes</td><td>n/a</td></tr>
   </table>
-  <p class="lead fragment slide-up" data-fragment-index="7" style="margin:6px 0 0; font-size:26px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
+  <p class="lead" style="margin:6px 0 0; font-size:26px">So both main yearly switching models leave the confirmatory family and are reported as <b>exploratory</b>: <b>not confirmed</b>.</p>
   <div class="src">Source: outputs/tables/results_07_assumption_audit_checks_20261127.csv (G1, G2: coefficients and intervals, bounds), results_08_cheatsheet_checks_20261128.csv; report Assumption audit. The S-curve panel is a drawing, not data.</div>
   <aside class="notes">
-    The same audit covered the other analyses. The left chart shows the two gradient models one at a time: ordinary least squares, then the fractional logit, for both classes, weighted and unweighted. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
+    The same audit covered the other analyses. The left chart shows the two gradient models side by side: ordinary least squares and the fractional logit, for both classes, weighted and unweighted. For bevacizumab, the gradient, a straight-line model of the biosimilar share, predicts shares below zero or above one for 23.8 percent of rows, which a share cannot be, so its numbers are only approximate; and the two versions of the gradient, ordinary least squares and the fractional logit, disagree in sign in the unweighted version, both close to zero, so there is no reliable direction. The rituximab gradient passed. The Welch tests passed. One chi-square test failed: in rituximab rheumatology, five of ten cells had fewer than five expected doctors, so its p-value is unreliable; the Fisher exact test replaces it and gives the same answer. The conclusion is the same as before: both main yearly switching models are exploratory, and the headline is not confirmed.
   </aside>
 </section>
 
 <!-- 9 CHEATSHEET CHECKS -->
 <section id="s6b">
-  <p class="kicker">11 · Checks against the course statistics cheatsheet</p>
+  <p class="kicker">12 · Checks against the course statistics cheatsheet</p>
   <h2>The cheatsheet checks change no conclusion</h2>
   <table class="tbl" style="margin-top:6px; font-size:22px">
     <tr><th style="width:42%">Check (run after the results)</th><th>Result</th><th style="width:16%">Evidence</th></tr>
-    <tr class="fragment" data-fragment-index="1"><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
-    <tr class="fragment" data-fragment-index="2"><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
-    <tr class="fragment" data-fragment-index="3"><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
-    <tr class="fragment" data-fragment-index="4"><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
+    <tr><td>Fisher's exact, rituximab rheumatology (replaces a chi-square with too-small counts)</td><td>p = 0.750; agrees with the chi-square</td><td>little or none</td></tr>
+    <tr><td>Fisher's exact, bevacizumab eye doctors: any biosimilar use</td><td>top-paid 0 of 143, unpaid 8 of 1,392; p = 1.000</td><td>little or none</td></tr>
+    <tr><td>Normality of the two Welch tests (Shapiro-Wilk, Q-Q plot)</td><td class="fail">FAIL: shares pile up at 0 and 1</td><td>rank test agrees</td></tr>
+    <tr><td>Permutation test, top-paid vs unpaid</td><td>p = 0.245 (rituximab), 0.630 (bevacizumab)</td><td>little or none</td></tr>
   </table>
-  <div class="fragment" data-fragment-index="5" style="margin-top:6px">
+  <div  style="margin-top:6px">
     <div class="figwrap" style="width:1066px">
       <img src="img/box_share_by_payment_group.png" alt="Boxplots of post-launch biosimilar share by 2019 payment group (unpaid, middle, top-paid) for rituximab oncology, bevacizumab oncology and bevacizumab eye doctors, same axes, doctors as faint dots">
-      <svg class="masks" viewBox="0 0 2000 750" preserveAspectRatio="none" aria-hidden="true">
-<g class="fragment fade-out mask" data-fragment-index="6"><rect x="207" y="144" width="132" height="494"/><rect x="874" y="144" width="132" height="494"/><rect x="1540" y="144" width="132" height="494"/></g>
-<g class="fragment fade-out mask" data-fragment-index="7"><rect x="347" y="144" width="132" height="494"/><rect x="1014" y="144" width="132" height="494"/><rect x="1680" y="144" width="132" height="494"/></g>
-<g class="fragment fade-out mask" data-fragment-index="8"><rect x="487" y="144" width="132" height="494"/><rect x="1154" y="144" width="132" height="494"/><rect x="1820" y="144" width="132" height="494"/></g>
-      </svg>
     </div>
     <p class="cap" style="margin:0">Each box is one payment group's post-launch biosimilar share; dots are doctors. Unpaid, then middle, then top-paid.</p>
   </div>
-  <p class="small fragment slide-up" data-fragment-index="9" style="font-size:22px; margin:2px 0">In rituximab oncology the three payment groups differ (Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018; unadjusted, suggestive). The difference comes from the middle group (share 0.588 against 0.682 unpaid), while top-paid doctors do not differ from either group: not the steady "more money, less switching" pattern H3 expects, and one unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
-  <div class="src">Source: report Cheatsheet checks (A8, A9); figure scripts/48_slide_figures.R (unchanged; groups uncovered on click). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
+  <p class="small" style="font-size:22px; margin:2px 0">In rituximab oncology the three payment groups differ (Welch ANOVA p = 0.020, Kruskal-Wallis p = 0.018; unadjusted, suggestive). The difference comes from the middle group (share 0.588 against 0.682 unpaid), while top-paid doctors do not differ from either group: not the steady "more money, less switching" pattern H3 expects, and one unadjusted test among more than 100. Eye doctors: Kruskal-Wallis p = 0.190.</p>
+  <div class="src">Source: report Cheatsheet checks (A8, A9); figure scripts/48_slide_figures.R (unchanged). Cheatsheet: docs/stats_cheatsheet.html. Tables: outputs/tables/results_08 and results_09 (2026-11-28).</div>
   <aside class="notes">
     The course statistics cheatsheet arrived after our tests were run, so we checked our tests against it afterwards and ran what it asks for. First row: one chi-square test had cells with very few doctors, and the cheatsheet says to use Fisher's exact test then; it gives the same answer, little or no evidence. Second row: for eye doctors using bevacizumab, every top-paid doctor had a biosimilar share of zero, so comparing averages makes little sense; counting who used any biosimilar at all, zero of 143 against 8 of 1,392, again shows little or no evidence. Third row: the t-test assumes roughly bell-shaped data, and ours is not, because most doctors use either no biosimilar or only biosimilar. The cheatsheet's fallback, a rank test, was already run and agreed. Fourth row: a permutation test shuffles the group labels thousands of times to see how unusual the real difference is; it also finds little or no evidence. The picture shows each doctor as a faint dot, by payment group, with the same axes for all three panels: unpaid, middle and top-paid. Comparing all three groups at once in rituximab oncology, the groups differ, with p-values of 0.020 and 0.018, which we treat as suggestive because they are unadjusted and come from one of many tests; the difference comes from doctors with some payments, not from the top-paid doctors. Bevacizumab oncology was not tested, because fewer than 100 doctors were top-paid; it is shown for completeness. The eye-doctor panel is flat at zero: those doctors almost never used the biosimilar, whatever they were paid. That is not the steady pattern our hypothesis expects, and with more than a hundred tests run, one result at this level can happen by chance. None of this changes the conclusion.
   </aside>
@@ -513,15 +499,15 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 
 <!-- 10 HEADLINE -->
 <section id="s07">
-  <p class="kicker">12 · The headline</p>
+  <p class="kicker">13 · The headline</p>
   <div class="grid" style="grid-template-columns: 820px 1fr; gap:50px">
     <div>
       <p class="bigq" style="margin-top:30px"><span>Not confirmed.</span></p>
       <p class="lead" style="font-size:36px">One suggestive association in rituximab that did not pass all assumption checks.</p>
       <ul class="small" style="margin-top:18px">
-        <li class="fragment" data-fragment-index="6">Rituximab: higher 2019 payments are associated with a lower yearly chance of adopting (odds ratio 0.870), exploratory.</li>
-        <li class="fragment" data-fragment-index="6">Bevacizumab: no association distinguishable from zero at this sample size.</li>
-        <li class="fragment" data-fragment-index="6">No analysis is confirmatory. October 2022 add-on change: described only, not tested.</li>
+        <li>Rituximab: higher 2019 payments are associated with a lower yearly chance of adopting (odds ratio 0.870), exploratory.</li>
+        <li>Bevacizumab: no association distinguishable from zero at this sample size.</li>
+        <li>No analysis is confirmatory. October 2022 add-on change: described only, not tested.</li>
       </ul>
     </div>
     <div>
@@ -529,25 +515,25 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <rect x="0" y="0" width="940" height="120" rx="14" fill="#f4f5f7" stroke="#c9ccd2" stroke-width="2"/><text x="20" y="40" font-size="28" font-weight="700">Confirmed</text><text x="20" y="90" font-size="24" class="lab">none</text>
         <rect x="0" y="140" width="940" height="250" rx="14" fill="#f0e9f4" stroke="#682c94" stroke-width="3"/><text x="20" y="172" font-size="28" font-weight="700">Exploratory</text>
         <rect x="0" y="410" width="940" height="160" rx="14" fill="#f4f5f7" stroke="#c9ccd2" stroke-width="2"/><text x="20" y="450" font-size="28" font-weight="700">Not tested (described only)</text>
-        <g class="fragment drop" data-fragment-index="1"><rect x="20" y="186" width="440" height="86" rx="12" fill="#ffffff" stroke="#682c94" stroke-width="3"/><text x="36" y="220" font-size="21" font-weight="700">H3 yearly switching, rituximab</text><text x="36" y="246" font-size="20" class="ritt">odds ratio 0.870; FAIL: link</text></g>
-<g class="fragment drop" data-fragment-index="2"><rect x="480" y="186" width="440" height="86" rx="12" fill="#ffffff" stroke="#0073ae" stroke-width="3"/><text x="496" y="220" font-size="21" font-weight="700">H3 yearly switching, bevacizumab</text><text x="496" y="246" font-size="20" class="bevt">no association distinguishable from zero</text></g>
-<g class="fragment drop" data-fragment-index="3"><rect x="20" y="280" width="440" height="86" rx="12" fill="#ffffff" stroke="#682c94" stroke-width="3"/><text x="36" y="314" font-size="21" font-weight="700">H1 gradient, rituximab</text><text x="36" y="346" font-size="20" class="ritt">-0.0154; checks PASS</text></g>
-<g class="fragment drop" data-fragment-index="4"><rect x="480" y="280" width="440" height="86" rx="12" fill="#ffffff" stroke="#0073ae" stroke-width="3"/><text x="496" y="314" font-size="21" font-weight="700">H1 gradient, bevacizumab</text><text x="496" y="346" font-size="20" class="bevt">0.0000; FAIL: bounds, agreement</text></g>
+        <g><rect x="20" y="186" width="440" height="86" rx="12" fill="#ffffff" stroke="#682c94" stroke-width="3"/><text x="36" y="220" font-size="21" font-weight="700">H3 yearly switching, rituximab</text><text x="36" y="246" font-size="20" class="ritt">odds ratio 0.870; FAIL: link</text></g>
+<g><rect x="480" y="186" width="440" height="86" rx="12" fill="#ffffff" stroke="#0073ae" stroke-width="3"/><text x="496" y="220" font-size="21" font-weight="700">H3 yearly switching, bevacizumab</text><text x="496" y="246" font-size="20" class="bevt">no association distinguishable from zero</text></g>
+<g><rect x="20" y="280" width="440" height="86" rx="12" fill="#ffffff" stroke="#682c94" stroke-width="3"/><text x="36" y="314" font-size="21" font-weight="700">H1 gradient, rituximab</text><text x="36" y="346" font-size="20" class="ritt">-0.0154; checks PASS</text></g>
+<g><rect x="480" y="280" width="440" height="86" rx="12" fill="#ffffff" stroke="#0073ae" stroke-width="3"/><text x="496" y="314" font-size="21" font-weight="700">H1 gradient, bevacizumab</text><text x="496" y="346" font-size="20" class="bevt">0.0000; FAIL: bounds, agreement</text></g>
 
-        <g class="fragment drop" data-fragment-index="5"><rect x="20" y="470" width="900" height="80" rx="12" fill="#ffffff" stroke="#5b5f66" stroke-width="3"/><text x="36" y="503" font-size="21" font-weight="700">H2 add-on spread; H4 October 2022 change</text><text x="36" y="535" font-size="20" class="lab">expected directions only; no design could separate them from the trend</text></g>
+        <g><rect x="20" y="470" width="900" height="80" rx="12" fill="#ffffff" stroke="#5b5f66" stroke-width="3"/><text x="36" y="503" font-size="21" font-weight="700">H2 add-on spread; H4 October 2022 change</text><text x="36" y="535" font-size="20" class="lab">expected directions only; no design could separate them from the trend</text></g>
         <text x="940" y="615" text-anchor="end" font-size="19" class="lab">every estimated finding sits on "exploratory"</text>
       </svg>
     </div>
   </div>
   <div class="src">Source: report Assumption audit, "What the results can support, by hypothesis"; Summary of results and their status (docs/final_report.qmd).</div>
   <aside class="notes">
-    Here is the honest headline. On the right, each click drops one finding onto the evidence ladder: nothing reaches confirmed, all four estimated findings sit on exploratory, and the add-on hypotheses were described only. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty switches we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
+    Here is the honest headline. On the right, the evidence ladder: nothing reaches confirmed, all four estimated findings sit on exploratory, and the add-on hypotheses were described only. Our main hypothesis was that doctors who get more money from the brand maker adopt biosimilars more slowly. We did not confirm it. In rituximab there is one suggestive association: higher payments go with a lower yearly chance of switching, with an odds ratio of 0.870. But the model failed one of our assumption checks, the link function check, so we call it exploratory and we do not rely on it. In bevacizumab there is no association distinguishable from zero at this sample size, which is different from saying there is none; with two hundred and twenty switches we may not have enough data to see a small one. After the audit, none of our analyses is confirmatory. The October 2022 change in the add-on, from six to eight percent for qualifying biosimilars, was only described with prices and class-level shares, because no design in these data could separate it from the trend that was already under way. The signs we expect for the add-on hypotheses are expectations, not tested results.
   </aside>
 </section>
 
 <!-- 11 CANNOT SHOW -->
 <section id="s08">
-  <p class="kicker">13 · What the analysis cannot show</p>
+  <p class="kicker">14 · What the analysis cannot show</p>
   <h2>Five questions the data cannot answer</h2>
   <div class="grid" style="grid-template-columns: 1080px 1fr; gap:36px; margin-top:4px">
     <div>
@@ -561,20 +547,20 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
         <text x="530" y="62" text-anchor="middle" font-size="21" class="tf">hidden factors:</text><text x="530" y="88" text-anchor="middle" font-size="21" class="tf">judgment, not measured</text>
         <rect x="60" y="380" width="320" height="80" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="220" y="430" text-anchor="middle" font-size="30" font-weight="700">Payments</text>
         <rect x="680" y="380" width="320" height="80" rx="14" fill="#e5f1f7" stroke="#0073ae" stroke-width="3"/><text x="840" y="430" text-anchor="middle" font-size="30" font-weight="700">Switching</text>
-        <g class="fragment" data-fragment-index="1"><line x1="384" y1="405" x2="672" y2="405" stroke="#0073ae" stroke-width="5" marker-end="url(#ahB)"/><text x="530" y="393" text-anchor="middle" font-size="20" class="bevt">association measured</text></g>
-        <g class="fragment" data-fragment-index="2"><line x1="220" y1="114" x2="220" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="320" y1="114" x2="740" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
-        <g class="fragment" data-fragment-index="3"><line x1="840" y1="114" x2="840" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="740" y1="114" x2="320" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
-        <g class="fragment" data-fragment-index="4"><line x1="672" y1="445" x2="388" y2="445" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><text x="530" y="474" text-anchor="middle" font-size="20" class="ritt">reverse: who a company</text><text x="530" y="496" text-anchor="middle" font-size="20" class="ritt">chooses to pay</text></g>
+        <g><line x1="384" y1="405" x2="672" y2="405" stroke="#0073ae" stroke-width="5" marker-end="url(#ahB)"/><text x="530" y="393" text-anchor="middle" font-size="20" class="bevt">association measured</text></g>
+        <g><line x1="220" y1="114" x2="220" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="320" y1="114" x2="740" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
+        <g><line x1="840" y1="114" x2="840" y2="372" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><line x1="740" y1="114" x2="320" y2="374" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/></g>
+        <g><line x1="672" y1="445" x2="388" y2="445" stroke="#682c94" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahP)"/><text x="530" y="474" text-anchor="middle" font-size="20" class="ritt">reverse: who a company</text><text x="530" y="496" text-anchor="middle" font-size="20" class="ritt">chooses to pay</text></g>
       </svg>
       <p class="cap"><b>Contracts:</b> practice-level purchasing and health-system contracts are in no data set and may shape both payments and switching. <b>Targeting:</b> payments cannot be separated from a company's wider relationship with a practice, or from who it chooses to pay. There is no pre-launch outcome to test it.</p>
     </div>
     <div>
-      <div class="card fragment slide-up" data-fragment-index="5"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
-      <div class="card fragment slide-up" data-fragment-index="6" style="margin-top:14px"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
-      <div class="card fragment slide-up" data-fragment-index="7" style="margin-top:14px"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
+      <div class="card"><h3>October 2022</h3><p>The add-on change cannot be separated from the uptake trend: annual data, a mixed year, no comparison group.</p></div>
+      <div class="card" style="margin-top:14px"><h3>Who is invisible</h3><p>Doctors under 11 beneficiaries and hospital-billed claims are not seen.</p></div>
+      <div class="card" style="margin-top:14px"><h3>Practices</h3><p>Doctors in one practice are not independent, and practice identifiers are absent.</p></div>
     </div>
   </div>
-  <p class="small fragment slide-up" data-fragment-index="8" style="margin-top:6px; font-size:26px"><b>Closest comparable study (Mitchell, BMJ 2023): association disappears with physician fixed effects.</b></p>
+  <p class="small" style="margin-top:6px; font-size:26px"><b>Closest comparable study (Mitchell, BMJ 2023): association disappears with physician fixed effects.</b></p>
   <div class="src">Report: "What this analysis cannot show" (U1-U5) and Assumptions that cannot be tested (docs/final_report.qmd); Mitchell et al., BMJ 2023;383:e075512. The diagram is a judgment, not a measurement.</div>
   <aside class="notes">
     These are five limits that no amount of statistics on this data can fix. The diagram is our judgment, not something we measured: the blue arrow is the association we estimate; the purple arrows are hidden paths that could produce it. First, contracts: a hospital system or buying group may decide which product its doctors use, and may also be the target of company payments, and none of that is in the data. Second, targeting: companies may choose to pay the doctors who are already likely to prescribe their product, so payments and prescribing could go together for that reason. We also have no outcome before the biosimilars launched, so we cannot check it. Third, the October 2022 add-on change comes in the middle of a year, in annual data, with no comparison group, and uptake was already rising, so we cannot separate the two. Fourth, Part B hides doctors with fewer than eleven beneficiaries and leaves out claims billed by hospitals, so we say nothing about those prescribers. Fifth, doctors in the same practice make related choices, but we have no practice identifiers, so we can only group errors by doctor and by state. For these reasons, we use the word associated throughout.
@@ -583,24 +569,23 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 
 <!-- 12 SPARK -->
 <section id="s09">
-  <p class="kicker">14 · Spark and scaling</p>
+  <p class="kicker">15 · Spark and scaling</p>
   <h2>The same job on more machines: faster, with identical output</h2>
   <div class="grid" style="grid-template-columns: 1160px 1fr; gap:40px; margin-top:8px">
     <div>
       <svg viewBox="0 0 1160 400" width="1160" role="img" aria-label="Bar race of run times: single machine 159.0 s, 1 worker 150.3 s, 2 workers 83.7 s, 3 workers 64.0 s">
         <text x="0" y="26" class="labb">Run time of one aggregation (seconds; median of repeated runs)</text>
-        <text id="raceClock" x="1150" y="26" text-anchor="end" class="lab">click to start: real seconds, played 20 times faster</text>
+        <text id="raceClock" x="1150" y="26" text-anchor="end" class="lab">bar length = run time</text>
         <g font-size="28">
-          <text x="0" y="98">single machine</text><rect class="race" data-t="159.0" data-w="760" x="240" y="70" width="0" height="44" fill="#682c94"/><text class="race-lab" data-t="159.0" x="1010" y="102" font-weight="700">159.0 s</text>
-          <text x="0" y="188">1 worker</text><rect class="race" data-t="150.3" data-w="718.4" x="240" y="160" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="150.3" x="968" y="192" font-weight="700">150.3 s</text>
-          <text x="0" y="278">2 workers</text><rect class="race" data-t="83.7" data-w="400.1" x="240" y="250" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="83.7" x="650" y="282" font-weight="700">83.7 s</text>
-          <text x="0" y="368">3 workers</text><rect class="race" data-t="64.0" data-w="305.9" x="240" y="340" width="0" height="44" fill="#0073ae"/><text class="race-lab" data-t="64.0" x="556" y="372" font-weight="700">64.0 s</text>
+          <text x="0" y="98">single machine</text><rect class="race" data-t="159.0" data-w="760" x="240" y="70" width="760" height="44" fill="#682c94"/><text class="race-lab" data-t="159.0" x="1010" y="102" font-weight="700">159.0 s</text>
+          <text x="0" y="188">1 worker</text><rect class="race" data-t="150.3" data-w="718.4" x="240" y="160" width="718.4" height="44" fill="#0073ae"/><text class="race-lab" data-t="150.3" x="968" y="192" font-weight="700">150.3 s</text>
+          <text x="0" y="278">2 workers</text><rect class="race" data-t="83.7" data-w="400.1" x="240" y="250" width="400.1" height="44" fill="#0073ae"/><text class="race-lab" data-t="83.7" x="650" y="282" font-weight="700">83.7 s</text>
+          <text x="0" y="368">3 workers</text><rect class="race" data-t="64.0" data-w="305.9" x="240" y="340" width="305.9" height="44" fill="#0073ae"/><text class="race-lab" data-t="64.0" x="556" y="372" font-weight="700">64.0 s</text>
         </g>
-        <rect class="fragment" id="raceTrigger" data-fragment-index="1" x="0" y="0" width="1" height="1" fill="none"/>
       </svg>
-      <p class="cap">Each bar grows for its real run time, 20 times faster: more workers finish sooner.</p>
+      <p class="cap">Bar length is the run time: more workers finish sooner.</p>
     </div>
-    <div class="fragment" data-fragment-index="2">
+    <div>
       <svg viewBox="0 0 620 400" width="100%" role="img" aria-label="Speedup against 1 worker: 1.00, 1.79, 2.35, with the ideal line">
         <text x="0" y="26" class="labb">Speedup against 1 worker</text>
         <g class="grid"><line x1="90" y1="330" x2="580" y2="330"/><line x1="90" y1="235" x2="580" y2="235"/><line x1="90" y1="140" x2="580" y2="140"/><line x1="90" y1="45" x2="580" y2="45"/></g>
@@ -614,26 +599,26 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
       <p class="cap">Faster, but short of the ideal line: some steps, such as writing the result, did not speed up.</p>
     </div>
   </div>
-  <p class="small fragment slide-up" data-fragment-index="3" style="margin-top:4px">One aggregation over 117,174,368 Open Payments rows, median of repeated runs. Against 1 worker: 2 workers 1.79 times and 3 workers 2.35 times faster. <b>Output identical</b> in all 9 cluster runs.</p>
+  <p class="small" style="margin-top:4px">One aggregation over 117,174,368 Open Payments rows, median of repeated runs. Against 1 worker: 2 workers 1.79 times and 3 workers 2.35 times faster. <b>Output identical</b> in all 9 cluster runs.</p>
   <div class="src">Source: docs/scaling_notes.md and docs/spark_cluster_onepage.qmd (these timings are not in docs/final_report.qmd).</div>
   <aside class="notes">
-    This slide is about the computing side of the project. Spark is a tool that splits a big data job into pieces and runs the pieces on several computers at once. We ran one job that aggregates all one hundred seventeen million Open Payments rows. On the click, each bar grows for its real run time, played twenty times faster. On a single machine it took 159.0 seconds. With one worker machine it took 150.3 seconds, which is about the same, because there is some overhead. With two workers it took 83.7 seconds, and with three workers 64.0 seconds. On the right, compared with one worker, two workers were 1.79 times faster and three workers 2.35 times faster. That is faster, but short of the ideal two and three times shown by the dashed line, because some steps, such as writing the result, did not speed up. We also checked that the answers were identical to the single-machine run in all nine cluster runs, so going faster did not change the results. These timings come from our scaling notes, not from the statistics report.
+    This slide is about the computing side of the project. Spark is a tool that splits a big data job into pieces and runs the pieces on several computers at once. We ran one job that aggregates all one hundred seventeen million Open Payments rows. Each bar's length is its run time. On a single machine it took 159.0 seconds. With one worker machine it took 150.3 seconds, which is about the same, because there is some overhead. With two workers it took 83.7 seconds, and with three workers 64.0 seconds. On the right, compared with one worker, two workers were 1.79 times faster and three workers 2.35 times faster. That is faster, but short of the ideal two and three times shown by the dashed line, because some steps, such as writing the result, did not speed up. We also checked that the answers were identical to the single-machine run in all nine cluster runs, so going faster did not change the results. These timings come from our scaling notes, not from the statistics report.
   </aside>
 </section>
 
 <!-- 13 NEXT -->
 <section id="s10">
-  <p class="kicker">15 · Next steps</p>
+  <p class="kicker">16 · Next steps</p>
   <h2>What would come next (none of it run)</h2>
   <div style="position:relative; margin-top:26px">
     <svg viewBox="0 0 1816 60" width="1816" style="position:absolute; left:0; top:0" aria-hidden="true"><line x1="28" y1="28" x2="1790" y2="28" stroke="#c9ccd2" stroke-width="4"/></svg>
     <div class="grid g3" style="position:relative; gap:40px">
-      <div class="fragment slide-up" data-fragment-index="1"><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#0073ae; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">1</span><span class="status">not run</span></div>
+      <div><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#0073ae; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">1</span><span class="status">not run</span></div>
       <div class="card blue"><h3>Confirm the definitions</h3><p>The definitions used for analyses 2 to 5 are confirmed before any rerun. The tests were already checked against the course statistics cheatsheet; no conclusion changed.</p></div></div>
-<div class="fragment slide-up" data-fragment-index="2"><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#682c94; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">2</span><span class="status">not run</span></div>
+<div><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#682c94; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">2</span><span class="status">not run</span></div>
       <div class="card orange"><h3>No new main design</h3><p>No design was added after the failed checks. Any new analysis would be exploratory, written down and dated before it is run.</p></div></div>
-<div class="fragment slide-up" data-fragment-index="3"><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#0073ae; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">3</span><span class="status">not run</span></div>
-      <div class="card "><h3>Final report</h3><p>The Summary and planned-model text, written before the estimates, are brought in line with the Results. The headline stays: not confirmed.</p></div></div>
+<div><div style="display:flex; align-items:center; gap:14px; margin-bottom:10px"><span style="display:inline-block; width:56px; height:56px; border-radius:50%; background:#0073ae; color:#fff; font-size:30px; font-weight:700; text-align:center; line-height:56px">3</span><span class="status">not run</span></div>
+      <div class="card"><h3>Final report</h3><p>The Summary and planned-model text, written before the estimates, are brought in line with the Results. The headline stays: not confirmed.</p></div></div>
 
     </div>
   </div>
@@ -649,61 +634,14 @@ html.print-pdf .reveal .stagger > * { opacity: 1 !important; }
 <script src="vendor/reveal/plugin/notes/notes.js"></script>
 <script src="vendor/reveal/plugin/math/math.js"></script>
 <script>
-  const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PRINT = /print-pdf/gi.test(window.location.search);
-  const FINAL = REDUCE || PRINT;   // show every graphic in its final state
   Reveal.initialize({
     width: 1920, height: 1080, margin: 0.02, center: false,
-    hash: true, slideNumber: 'c/t', controls: true, progress: true, transition: REDUCE ? 'none' : 'fade', transitionSpeed: 'fast',
-    fragments: !REDUCE, pdfSeparateFragments: false, pdfMaxPagesPerSlide: 1, showNotes: false,
+    hash: true, slideNumber: 'c/t', controls: true, progress: true, transition: 'none',
+    fragments: false, pdfSeparateFragments: false, pdfMaxPagesPerSlide: 1, showNotes: false,
     plugins: [RevealNotes, RevealMath.KaTeX],
     katex: { local: 'vendor/katex', delimiters: [ { left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true } ] }
   });
 
-  /* ---- slide 7: link-check interval moves from logit to cloglog ---- */
-  const MORPH = { from: { x1: 128, x2: 634, c: 382 }, to: { x1: 334, x2: 688, c: 510 } };
-  let morphRaf = null;
-  function setMorph(t) {
-    const L = document.getElementById('morphLine'), D = document.getElementById('morphDot'), T = document.getElementById('morphLab');
-    if (!L) return;
-    const f = MORPH.from, g = MORPH.to, k = t * t * (3 - 2 * t);
-    L.setAttribute('x1', f.x1 + (g.x1 - f.x1) * k); L.setAttribute('x2', f.x2 + (g.x2 - f.x2) * k);
-    D.setAttribute('cx', f.c + (g.c - f.c) * k); T.setAttribute('opacity', t >= 1 ? 1 : 0);
-  }
-  function runMorph(forward) {
-    cancelAnimationFrame(morphRaf);
-    if (FINAL) { setMorph(forward ? 1 : 0); return; }
-    const t0 = performance.now(), dur = 1400;
-    const step = now => { const p = Math.min(1, (now - t0) / dur); setMorph(forward ? p : 1 - p); if (p < 1) morphRaf = requestAnimationFrame(step); };
-    morphRaf = requestAnimationFrame(step);
-  }
-
-  /* ---- slide 12: bar race at real run times, 20 times faster ---- */
-  const SPEED = 20; let raceRaf = null;
-  function setRace(elapsed) {   // elapsed in real seconds
-    document.querySelectorAll('rect.race').forEach(r => { const t = +r.dataset.t, w = +r.dataset.w; r.setAttribute('width', w * Math.min(1, elapsed / t)); });
-    document.querySelectorAll('text.race-lab').forEach(l => l.setAttribute('opacity', elapsed >= +l.dataset.t ? 1 : 0));
-    const c = document.getElementById('raceClock');
-    if (c) c.textContent = elapsed <= 0 ? 'click to start: real seconds, played 20 times faster' : (elapsed >= 159 ? 'all runs finished (played 20 times faster)' : 'elapsed ' + elapsed.toFixed(0) + ' s (played 20 times faster)');
-  }
-  function runRace(forward) {
-    cancelAnimationFrame(raceRaf); raceRaf = null;
-    if (!forward) { setRace(0); return; }
-    if (FINAL) { setRace(159); return; }
-    const t0 = performance.now();
-    const step = now => { const e = Math.max(0, (now - t0) / 1000 * SPEED); setRace(Math.min(e, 159)); if (e < 159) raceRaf = requestAnimationFrame(step); else raceRaf = null; };
-    raceRaf = requestAnimationFrame(step);
-  }
-
-  Reveal.on('fragmentshown', e => { e.fragments.forEach(f => { if (f.id === 'morphTrigger') runMorph(true); if (f.id === 'raceTrigger') runRace(true); }); });
-  Reveal.on('fragmenthidden', e => { e.fragments.forEach(f => { if (f.id === 'morphTrigger') runMorph(false); if (f.id === 'raceTrigger') runRace(false); }); });
-  function syncStates() {   // e.g. after jumping straight to a slide: match each animation to its trigger
-    const m = document.getElementById('morphTrigger'), r = document.getElementById('raceTrigger');
-    if (m) setMorph(FINAL || m.classList.contains('visible') ? 1 : 0);
-    if (r && !raceRaf) setRace(FINAL || r.classList.contains('visible') ? 159 : 0);
-  }
-  Reveal.on('ready', syncStates);
-  Reveal.on('slidechanged', () => { cancelAnimationFrame(raceRaf); raceRaf = null; syncStates(); });
 </script>
 </body>
 </html>
