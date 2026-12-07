@@ -652,3 +652,28 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 
 ## 2026-12-07 Title slide added (owner: "Norman Wang do it, blue background white text")
 - New section h00 before h01: blue background (#0073ae), white text, title "Paid to prescribe? Drug-maker payments and biosimilar use in Medicare", subtitle, "Norman Wang - December 7, 2026", data footer, speaker notes. data-visibility="uncounted" so slide numbers and kicker numbers still match; slide number hidden on the dark slide. Deck: 12 sections (11 counted). Check: no problems, no page errors.
+
+## 2026-12-07 Commit, push, temp cleanup (owner: "push to git and remove temp files")
+- Pre-commit: 5 staged files (largest eda_log.md 183 KB); secret grep on staged diff: no hits; outputs/tables/*.csv scan: identifier-like headers are counts (distinct_npis etc.) and company names, no 10-digit NPI values. Commit e5d7468 on milestone-1-eda, pushed (0f94cd3..e5d7468).
+- Removed my temp files: session scratchpad (583 MB: playwright, Chromium libs, screenshots) and docs/slides/slide6_mockup.png (232 KB, untracked). df before 58G used / 39G free; after the same (60%). Not touched: tracked deletion docs/slides/slides.pdf, untracked pid files, jars/, docs/.quarto/, contextual example txt files, results_10 files, econ-consultant-review.skill.
+- This log entry is uncommitted (written after the push).
+
+## 2026-12-07 Old PDF deleted, new PDF rendered (owner: "old rendering delete, and also render new one")
+- git rm docs/slides/slides.pdf (old deck render; already gone from the working tree; deletion staged, not committed).
+- Reinstalled playwright 1.47.2 + Chromium in the session scratchpad (libatk1.0-0t64, libatk-bridge2.0-0t64, libatspi2.0-0t64, libxdamage1 via apt-get download + dpkg -x, nothing system-wide). node scripts/54_slides_graphic_check.js <scratch> --pdf docs/slides/slides_graphic.pdf: no problems, no external requests, no page errors; PDF 149 KB, 12 pages (title + 11). Print view checked for title page and slide 8 (animations in final state, replay button hidden).
+
+## 2026-12-07 Slide 7 plain-numbers box
+- Owner request: one blue box for -0.0154; removed the doubling and "$0 versus $104" boxes, the $104 sentence in the notes and the $104/unpaid-mean citation in the source line.
+- New box: each 1-unit rise in log 2019 payments (about 2.7x dollars, $100 to $270) goes with a 1.5-point lower biosimilar share, on average over 2020-2024 (0.0154 x 100 = 1.54 points).
+- Reinstalled Playwright in the scratchpad; `node scripts/54_slides_graphic_check.js <scratch>/chk --pdf docs/slides/slides_graphic.pdf`: no problems, no external requests, no page errors; PDF re-rendered.
+
+## 2026-12-07 Speaker notes rewritten in a talk style
+- Owner request: notes "more flowy like a ted talk". Rewrote the notes for all 12 sections: patient-and-two-drugs story opens on the title slide and returns on the headline slide, closes with "Thank you". Kept every number and method choice (2019 timing, OLS, oncologists only, doctor clustering, pre-set rules, logit failure, 97.5% interval, bundling shares, robustness, Holm, cut-offs, placebo caution). h10 notes: replaced "seven points unpaid vs typical paid" with 1.5 points per 2.7-fold rise (about 1 per doubling), matching slide 7.
+- Check script: no problems, no external requests, no page errors; PDF re-rendered.
+
+## 2026-12-07 Literature review: docs/references.bib
+- Owner request: BibTeX file of reputable-journal literature for the future report. Web searches, then Crossref lookups for DOIs, then BibTeX fetched from doi.org by content negotiation (25 entries; one wrong candidate DOI for Carey, Lieber and Miller corrected to 10.1016/j.jpubeco.2021.104402 before fetching). Page-range en dashes converted to "--". Grouped: payments and prescribing (7), oncology and biologics payments (3), reimbursement incentives incl. 340B (5), biosimilar uptake and rebates (10). No study linking industry payments to biosimilar vs originator choice was found and confirmed, so none is listed.
+
+## 2026-12-07 Slide 10: Takeaways and Pfizer v. J&J
+- Owner request: kicker "10 · The headline" -> "10 · Takeaways"; added a blue card "Why it matters: Pfizer v. Johnson & Johnson (2017)" (alleged bundled rebates and discounts conditioned on not buying biosimilars for infliximab; settled, terms undisclosed; payments may mark the same kind of relationship) under the left column; case citation (No. 17-4180, E.D. Pa., 333 F. Supp. 3d 494 (2018)) added to the source line; matching sentences in the notes. Facts from web search (BioSpace, Fierce Pharma, CourtListener).
+- Check script: no problems, no external requests, no page errors; PDF re-rendered.
