@@ -677,3 +677,13 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 ## 2026-12-07 Slide 10: Takeaways and Pfizer v. J&J
 - Owner request: kicker "10 · The headline" -> "10 · Takeaways"; added a blue card "Why it matters: Pfizer v. Johnson & Johnson (2017)" (alleged bundled rebates and discounts conditioned on not buying biosimilars for infliximab; settled, terms undisclosed; payments may mark the same kind of relationship) under the left column; case citation (No. 17-4180, E.D. Pa., 333 F. Supp. 3d 494 (2018)) added to the source line; matching sentences in the notes. Facts from web search (BioSpace, Fierce Pharma, CourtListener).
 - Check script: no problems, no external requests, no page errors; PDF re-rendered.
+
+## 2026-12-07 Commit and push (owner request "push to github")
+- Pre-commit checks: staged files eda_log.md 187 KB, references.bib 14 KB, slides_graphic.html 79 KB, slides_graphic.pdf 150 KB, slides.pdf deleted (none over 25 MB); secret-pattern grep of the staged diff: none; outputs/tables CSV scan: 10-digit hits only in byte-count columns (01_data_inventory, 09_runtime_log, op_runtime), no NPIs; no tables staged. Committed on milestone-1-eda and pushed to origin.
+
+## 2026-12-07 Slides folder cleanup (owner request)
+- Goal: `docs/slides/` holds only what is needed to present, plus the PDF.
+- Moved (git mv) to `docs/slides_build/`: `SOURCES.md`, `SOURCES_graphic.md` (build notes, kept by owner decision).
+- Deleted (owner approved the exact paths; recoverable from git HEAD 13d81dd): `docs/slides/img/03_biosimilar_share_by_class_year.png` (copy of outputs/figures), `img/box_share_by_payment_group.png`, `img/forest_yearly_switching.png` (none referenced by slides_graphic.html); reveal plugin variants `plugin/math/{katex.js,math.esm.js,mathjax2.js,mathjax3.js,plugin.js}`, `plugin/notes/{notes.esm.js,plugin.js,speaker-view.html}` (the deck loads the bundles math.js and notes.js; the speaker view is built into notes.js). 461 KB total. df -h before/after: 39 GB free.
+- Check: all 7 src/href in slides_graphic.html resolve to files; KaTeX woff2 fonts present. The browser check (scripts/54) was not rerun: Playwright from the earlier scratch folder is gone.
+- `docs/slides/` now: slides_graphic.html, slides_graphic.pdf, slides.css, vendor/ (reveal.js + KaTeX), 1.1 MB. Not committed.
