@@ -565,3 +565,90 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 ## 2026-12-03 Old deck file deleted (owner authorized)
 
 - Owner chose "Delete index.html only": `git rm docs/slides/index.html` (41,546 bytes, the old 13-slide deck; last changed in d74c823, recoverable from git history). `slides.css` kept (used by slides_graphic.html); `slides.pdf` and `SOURCES.md` kept as asked. `scripts/37_slides_check.js` and `scripts/38_check_slide_numbers.py` still point at index.html and will fail until repointed. df -h before and after: 43G free.
+
+## 2026-12-03 Amendment A12: bevacizumab oncology group tests (owner: "test it like the other class")
+
+- A12 appended to `docs/spec_freeze_20261126.md` before the run: owner-requested exception to the 100-per-group rule (top group 52), exploratory, unadjusted; same tests as rituximab oncology.
+- Extract rebuilt outside the repo: `.venv/bin/python3 scripts/41_prepare_welch_extract.py <scratch>/ex` (bevacizumab oncology 387, ophthalmology 2,230, other 71; rituximab oncology 982, other 109, rheumatology 367).
+- `Rscript scripts/55_bev_oncology_group_tests.R <scratch>/ex outputs/tables`: step 0 reproduced the stored counts (387 doctors, top 52, none 179, cutoff $241.12). Doctors with a visible post-launch row: none 112, mid 102, top 39 (253 in all). Mean share none 0.776, mid 0.763, top 0.809 (medians all 1.000). Welch t top vs none: difference 0.033, 95% interval -0.092 to 0.159, t = 0.53, df 66.3, p = 0.599. Welch ANOVA F = 0.25 (2, 106.4), p = 0.780. Kruskal-Wallis H = 1.25 (2), p = 0.536 (no post hoc: p >= 0.05). Permutation p = 0.597. All "little or no" evidence. Output `outputs/tables/results_13_bev_oncology_group_tests_20261203.csv` (aggregate only; no NPI). Run count 137 -> 141. Not committed.
+
+## 2026-12-04 Largest yearly payment total to one doctor (owner question; descriptive, nothing written)
+
+- Python (-I, from scratch) over `data/interim/op_class_<2015-2024>.parquet` (4,396,539 rows with NPI), summed by doctor x year x company; no identifiers printed or saved. Largest: $15,822,423 from Boston Scientific (2018), almost all "current or prospective ownership or investment interest" (2 rows); next $8,474,877 Ethicon (2019, speaker/faculty compensation); $1,767,522 Alcon (2019, royalty). Largest all-company doctor-year total $15,822,797 (same doctor-year; matches `payments_doctor_year_20261120_pb` max). Largest from a class originator maker (the exposure): $204,188 in one doctor-class-year (`payments_doctor_class_year_20261120_pb`).
+
+## 2026-12-04 Distribution of 2019 brand-maker payments (owner question; descriptive, nothing written)
+
+- Python (-I) on the scratch extract from `scripts/41` (anonymous ids): percentiles of pay_orig_2019 among payees by class x specialty group. bevacizumab oncology 387 doctors, 46% unpaid, payees p25/median/p75/p90/p99/max $49/125/241/481/45,027/93,300; ophthalmology 2,230, 71% unpaid, $24/64/148/1,799/37,573/122,222; rituximab oncology 982, 47% unpaid, $37/104/201/380/12,253/47,350; rheumatology 367, 33% unpaid, $47/121/203/285/13,633/20,067. p75 values equal the stored q3 cutoffs.
+
+## 2026-12-06 Slide hook: top 2019 brand-maker payees (owner override of the no-names rule for the slides, public data)
+- Sample: 2019 bevacizumab/rituximab doctors with originator units > 0 and an Oncology specialty (1,156 doctors; 1,055 with a 2019 payments row), from `doctor_class_year_20261120_pb` and `payments_doctor_class_year_20261120_pb`.
+- Top 5 by `payments_from_originator_maker` (2019): NPIs 1538268438 ($93,300; total $704,212; NV), 1063478766 ($49,796; FL), 1508973447 ($47,350; AZ), 1184794414 ($39,272; DC), 1861468100 ($38,445; IL).
+- Names looked up in the public CMS NPI Registry API (version 2.1), one query per NPI; names used only on slides, not written to any table.
+
+## 2026-12-06 Deck rewrite (docs/slides/slides_graphic.html, owner request; previous version in git HEAD)
+- 16 slides replaced by 12: hook (top-5 brand-maker payees, named), biosimilar definition, incentive diagram with limits, data pipeline, Spark scaling (kept), descriptive trends (kept), OLS model for biosimilar share, why rank tests, Kruskal-Wallis + permutation, headline, 340B and Medicare Advantage context (outside cited sources), next steps. Logistic hazard, plan-freeze, forest, audit and cheatsheet slides removed (owner: drop models that failed checks).
+- New numbers recounted (doctor_class_year_20261120_pb, oncologists billing the brand in 2019, pooled 2020-2024 share): rituximab 645 doctors, 23.6% at 0, 39.7% at 1; bevacizumab 254, 12.2% at 0, 59.1% at 1; median 2019 brand-maker payment among paid: rituximab $112, bevacizumab $142. Other numbers from results_07, results_09, results_13.
+- Check: scripts/54_slides_graphic_check.js (playwright 1.47 in the session scratchpad): 12 slides, 0 overflow, 0 source-line overlap, 0 external requests, 0 page errors. No PDF rendered (owner).
+
+## 2026-12-06 Deck revision 2 (owner feedback)
+- Slide 1: two bars per doctor (brand maker, all companies); medians among paid in the 1,128-doctor hook sample: brand $182, all companies $1,231. Slide 2: 2024 pies, reason for choosing bevacizumab and rituximab. Slide 7: typical paid rituximab oncologist now $104 (median among paid, same sample as the tests; was $112 from 2020-visible doctors only). Slide 8: Kruskal-Wallis and permutation animations (24 sampled rituximab oncologists; 10,000 shuffles redrawn in Python, p 0.241 vs stored 0.245, stored value shown). Slide 9: group definitions; cut-offs recomputed with scripts/41 + the scripts/47 rule: rituximab top >= $200.89, bevacizumab >= $241.12 (counts and means match results_09/13 exactly). Slide 11 shortened; DMV example in notes.
+- Slide 6 not changed yet: mockup sent to owner for approval (brand + biosimilar share 2013-2024 with 2020 line; brand-maker $ by payment year replacing the paid-share panel).
+- Check: scripts/54: 12 slides, 0 overflow, 0 source overlap, 0 external requests, 0 page errors.
+- 2026-12-07: slide 6 mockup approved by owner and applied (docs/slides/slide6_mockup.png); scripts/54 rerun after the change.
+- 2026-12-07: owner saw slides 6-9 blurry; slide 8 dots animated with CSS transforms (compositing layers, likely rasterised at low scale on nearby slides). Replaced with JS cx/cy updates, slide 9 bar opacity with solid colours, pmReal opacity with visibility. Headless check: 0 transformed/opacity elements on slides 3-10, 0 overflow, 0 errors.
+
+## 2026-12-07 Blur diagnosis, slides 6, 7, 9, 10 (owner correction of slide list)
+- Geometry and SVG text size of slides 6, 7, 9 and 10 match the sharp slides (headless measure, scratchpad m.js and m2.js).
+- Pattern: 6, 7, 9 and 10 are the slides within two of slide 8, which reveal keeps loaded (stacked, hidden) next to it. The old slide-8 animation used CSS transforms and opacity (composited layers). Chrome then also promotes the overlapping neighbour slides to layers and can rasterise them at low scale under reveal's scale transform. That matches the reported set.
+- After yesterday's fix, a scan of every slide finds 0 elements with transform, opacity < 1, will-change, filter or CSS animation (m3.js). No deck change today; the owner is to hard-reload.
+
+## 2026-12-07 Slide 9 notes
+- Added a one-clause Holm explanation to the slide 9 (h09) speaker notes (each extra comparison adds false-positive risk; Holm keeps the overall risk at 5%). Notes only, no visible change.
+
+## 2026-12-07 Method-choice reasons added to speaker notes
+- Notes only: h04 (link by paying company, 0.08% of rows name a drug), h07 (why OLS, 2019 timing, oncologists only, doctor clustering, rules written before checks), h08 (one share per doctor; KW vs permutation roles; 10,000 shuffles), h09 (top quarter among paid only; cut-offs fixed in spec_freeze A9 before tests). Sources: spec_freeze_20261126.md, scripts/47.
+
+## 2026-12-07 Econ-consultant review of deck (no slide change)
+- Reviewed all 12 slides with econ-consultant-review lenses 4 and 6. Rituximab OLS 97.5% interval from the 95% interval: SE 0.00628, interval -0.0295 to -0.0013 (still excludes 0). Findings reported to owner; edits pending approval.
+
+## 2026-12-07 Review fixes 1-4 applied (owner: "apply")
+- h10 headline now "Rituximab: paid doctors used less biosimilar than unpaid doctors." (notes matched).
+- h08 subtitle "so we cross-check with rank-based tests"; body "So we also use"; notes say a t-test on means is roughly valid with hundreds of doctors. Original Welch top vs none rituximab oncology p = 0.248 (results_03_welch_20261127.csv) vs permutation 0.245.
+- h07: Pay bullet adds "(all its products)"; notes add that the planned main logit failed its checks, OLS was the pre-specified backup, the 97.5% interval is -0.0295 to -0.0013, and the manufacturer-level exposure caveat.
+- Check (scripts/54): 12 slides, no problems, no external requests, no page errors.
+
+## 2026-12-07 Second econ-consultant review (no slide change)
+- Sources checked: final_report.qmd gradient robustness table (lines 1218-1242), placebo table (1272-1294), verdict grid (1310-1320), attrition (results_02), audit G1/G2 (results_07), 11_originator_maker_payments_by_class_year_20261120.csv.
+- Findings: rituximab gradient near zero with 3-year-average exposure (OLS 0.0021 weighted, -0.0030 unweighted); hazard interval includes 1 with state-clustered errors; placebos cannot separate Genentech from general payment-proneness; G1 passes at 4.6% (rule < 5%); bevacizumab estimate is a precise zero (+-0.012); slide 6 payment totals fall partly because class doctors fall (1,650 to 933; per doctor $843 to $79). Edits pending owner approval.
+
+## 2026-12-07 Second-review fixes applied (owner: "1-7")
+- h07: third card now "How robust" (holds with prior-year payments and drop-out reweighting; near zero with 2017-2019 average); footnote: bevacizumab both versions about zero, interval +-0.012 excludes an effect as large as rituximab; rituximab 4.6% outside 0-1 vs 5% limit. Notes add robustness, state-clustering (logit) and bounds detail.
+- h10 notes: placebo caution (not provably Genentech-specific) and 3-year-average fade.
+- s03: payments caption per doctor ($843 in 2016, $79 in 2021, from 11_originator_maker_payments_by_class_year_20261120.csv); notes matched.
+- Fix 7 not needed: "0.018 :" was an artifact of my text extraction; the HTML reads "p = 0.018</b>: groups differ".
+- Check (scripts/54): no problems, no external requests, no page errors.
+
+## 2026-12-07 Genentech 2019 payments to oncology-specialty class doctors by type (owner question)
+- .venv/bin/python -I on data/interim/op_class_2019.parquet, maker contains Genentech, specialty contains Oncology: 2,255 doctors. Speaker fees 406 rows, $1.23M (61% of $), 55 doctors; food and beverage 15,074 rows (92% of rows), $0.30M, 2,237 doctors; travel and lodging $0.28M, 87 doctors; consulting $0.21M, 69 doctors; education $0.02M, 237 doctors. Aggregate only; nothing written.
+
+## 2026-12-07 Slide 8 Kruskal-Wallis animation in blue (owner request)
+- kwAnim dots now #0073ae / #4d9cc9 / #8cc4e3 (new kwCols; permutation animation unchanged, purple); step text class bevt. Title now "Doctors use all biosimilar or none, so we cross-check with rank tests" (one line, measured). Screenshot kept in scratchpad only; no page errors.
+
+## 2026-12-07 Slide 9 table
+- Bevacizumab pairwise cell "n/a" -> "not tested: rank test found no difference" (owner). Check: no problems.
+
+## 2026-12-07 Slide 12 removed; animation guard
+- Deleted section h12 (Next steps) on owner request ("cut slide 12"); deck now 11 slides. Note: its "none of it run yet" was wrong: Stage 2 within-doctor design ran 2026-11-29 (results_12_stage2_models_20261129.csv).
+- pmGrow: clamp f at 0 (rAF timestamp can precede performance.now(), giving a negative rect height, seen once in the check). Two check runs: no page errors.
+
+## 2026-12-07 Bundling check: 2019 payments to oncology-specialty class doctors by first named product (owner question)
+- .venv/bin/python -I on data/interim/op_class_2019.parquet (name_1 only; aggregate, nothing written). Genentech $2.03M, 2,255 doctors: Tecentriq 43%, Alecensa 10%, Rozlytrek 7%, Kadcyla 6%, Herceptin 6%, Gazyva 6%, Avastin 5%, Perjeta 4%, Venclexta 4%, Rituxan 2%. Amgen $1.74M, 2,084 doctors: Kyprolis 38%, Vectibix 16%, Nplate 16%, Xgeva 9%, Neulasta 3%, Kanjinti 2%, Mvasi 2%.
+
+## 2026-12-07 Bundling notes added
+- h03 notes: portfolio contracts and Oncology Care Model (2016 to mid-2022, about 200 practices; figure from memory, owner to verify). h07 notes: Rituxan 2%, Avastin 5%, Tecentriq 43% of Genentech 2019 payments (first named product). Notes only.
+
+## 2026-12-07 Slide 3 add-on correction (owner: "yeah fix, dont add any new slides")
+- Error found in review: slide said ASP + 6% of own ASP ("a pricier drug earns a bigger add-on", $60 vs $30). Biosimilar limit = ASP_b + 0.06 ASP_o (report margin equation; 8% of reference ASP for qualifying biosimilars from Oct 2022). Arrow label, footnote and notes corrected: same dollar add-on for either drug; 8% tilt since Oct 2022; practice discounts unseen. Screenshot checked (scratchpad s3.png); check: no problems. No new slides.
+
+## 2026-12-07 Title slide added (owner: "Norman Wang do it, blue background white text")
+- New section h00 before h01: blue background (#0073ae), white text, title "Paid to prescribe? Drug-maker payments and biosimilar use in Medicare", subtitle, "Norman Wang - December 7, 2026", data footer, speaker notes. data-visibility="uncounted" so slide numbers and kicker numbers still match; slide number hidden on the dark slide. Deck: 12 sections (11 counted). Check: no problems, no page errors.

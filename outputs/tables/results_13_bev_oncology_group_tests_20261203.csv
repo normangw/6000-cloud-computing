@@ -1,0 +1,5 @@
+"class","group","check","test","n","statistic","df1","df2","estimate","ci95_lo","ci95_hi","p","strength","note"
+"bevacizumab","oncology","A12-i","Welch t-test, top vs none",151,0.527680613831702,66.2565812814402,NA,0.0331823276962707,-0.0923592682691305,0.158723923661672,0.599483765943549,"little or no","difference = mean share top minus none; top 39, none 112"
+"bevacizumab","oncology","A12-ii","Welch one-way ANOVA",253,0.249498109346687,2,106.445411997175,NA,NA,NA,0.779646138918907,"little or no","none 112, mid 102, top 39 (doctors with a visible post-launch row) | mean share none 0.776, mid 0.763, top 0.809; median 1.000, 1.000, 1.000"
+"bevacizumab","oncology","A12-iii","Kruskal-Wallis",253,1.24739055045627,2,NA,NA,NA,NA,0.535960253151972,"little or no","none 112, mid 102, top 39 (doctors with a visible post-launch row)"
+"bevacizumab","oncology","A12-iv","Permutation test (10,000 shuffles)",151,0.0331823276962707,NA,NA,0.0331823276962707,NA,NA,0.596640335966403,"little or no","statistic = mean share top minus none; top 39, none 112"
