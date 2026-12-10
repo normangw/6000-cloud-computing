@@ -14,7 +14,7 @@ DSAN 6000 final project. We ask whether Medicare Part B drug choices are associa
 ## View the results
 
 - One-page EDA summary: [docs/eda_onepager.qmd](docs/eda_onepager.qmd) (renders to one PDF page)
-- Full EDA report: [docs/final_report.qmd](docs/final_report.qmd)
+- Full technical report (archived; removed from the working tree 2026-12-10): [final_report.qmd at d7b373e](https://github.com/normangw/6000-cloud-computing/blob/d7b373e/docs/final_report.qmd)
 - Figures: [outputs/figures/](outputs/figures/) (index: [docs/figures_index.md](docs/figures_index.md))
 - Checks: [outputs/qa_report.md](outputs/qa_report.md); column meanings: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - Summary tables: [outputs/tables/](outputs/tables/); run log: [docs/eda_log.md](docs/eda_log.md); how to run and restart: [docs/RUNBOOK.md](docs/RUNBOOK.md)

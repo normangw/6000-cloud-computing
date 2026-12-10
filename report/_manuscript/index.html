@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Norman Wang">
+<meta name="dcterms.date" content="2026-12-10">
+<meta name="keywords" content="Medicare Part B, biosimilars, Open Payments, industry payments, Spark">
+
+<title>Paid to Prescribe? Drug-Maker Payments and Biosimilar Use in Medicare Part B</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ea50389d35e77e2582df175b3a1baaaa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta name="citation_title" content="Paid to Prescribe? Drug-Maker Payments and Biosimilar Use in Medicare Part B">
+<meta name="citation_abstract" content="When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand's maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand's maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments (95% interval 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed (unrelated companies' payments show no association of their own but cannot be separated from the brand maker's; Amgen's payments go with less biosimilar use even where Amgen sells the biosimilar), leaning toward doctors who take industry payments in general. Medicare's add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.
+">
+<meta name="citation_keywords" content="Medicare Part B,biosimilars,Open Payments,industry payments,Spark">
+<meta name="citation_author" content="Norman Wang">
+<meta name="citation_publication_date" content="2026-12-10">
+<meta name="citation_cover_date" content="2026-12-10">
+<meta name="citation_year" content="2026">
+<meta name="citation_online_date" content="2026-12-10">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Are financial payments from the pharmaceutical industry associated with physician prescribing?: A systematic review; citation_author=Aaron P. Mitchell; citation_author=Niti U. Trivedi; citation_author=Renee L. Gennarelli; citation_author=Susan Chimonas; citation_author=Sara M. Tabatabai; citation_author=Johanna Goldberg; citation_author=Luis A. Diaz; citation_author=Deborah Korenstein; citation_publication_date=2021; citation_cover_date=2021; citation_year=2021; citation_fulltext_html_url=http://dx.doi.org/10.7326/M20-5665; citation_issue=3; citation_doi=10.7326/m20-5665; citation_issn=1539-3704; citation_volume=174; citation_firstpage=353; citation_lastpage=361; citation_journal_title=Annals of Internal Medicine; citation_publisher=American College of Physicians;">
+<meta name="citation_reference" content="citation_title=Pharmaceutical industry–sponsored meals and physician prescribing patterns for medicare beneficiaries; citation_author=Colette DeJong; citation_author=Thomas Aguilar; citation_author=Chien-Wen Tseng; citation_author=Grace A. Lin; citation_author=W. John Boscardin; citation_author=R. Adams Dudley; citation_publication_date=2016; citation_cover_date=2016; citation_year=2016; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamainternmed.2016.2765; citation_issue=8; citation_doi=10.1001/jamainternmed.2016.2765; citation_issn=2168-6106; citation_volume=176; citation_firstpage=1114; citation_journal_title=JAMA Internal Medicine; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Association of industry payments to physicians with the prescribing of brand-name statins in massachusetts; citation_author=James S. Yeh; citation_author=Jessica M. Franklin; citation_author=Jerry Avorn; citation_author=Joan Landon; citation_author=Aaron S. Kesselheim; citation_publication_date=2016; citation_cover_date=2016; citation_year=2016; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamainternmed.2016.1709; citation_issue=6; citation_doi=10.1001/jamainternmed.2016.1709; citation_issn=2168-6106; citation_volume=176; citation_firstpage=763; citation_journal_title=JAMA Internal Medicine; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Association between payments from manufacturers of pharmaceuticals to physicians and regional prescribing: Cross sectional ecological study; citation_author=William Fleischman; citation_author=Shantanu Agrawal; citation_author=Marissa King; citation_author=Arjun K Venkatesh; citation_author=Harlan M Krumholz; citation_author=Douglas McKee; citation_author=Douglas Brown; citation_author=Joseph S Ross; citation_publication_date=2016; citation_cover_date=2016; citation_year=2016; citation_fulltext_html_url=http://dx.doi.org/10.1136/bmj.i4189; citation_doi=10.1136/bmj.i4189; citation_issn=1756-1833; citation_firstpage=i4189; citation_journal_title=BMJ; citation_publisher=BMJ;">
+<meta name="citation_reference" content="citation_title=Drug firms’ payments and physicians’ prescribing behavior in medicare part d; citation_author=Colleen Carey; citation_author=Ethan M. J. Lieber; citation_author=Sarah Miller; citation_publication_date=2021; citation_cover_date=2021; citation_year=2021; citation_fulltext_html_url=http://dx.doi.org/10.1016/j.jpubeco.2021.104402; citation_doi=10.1016/j.jpubeco.2021.104402; citation_issn=0047-2727; citation_volume=197; citation_firstpage=104402; citation_journal_title=Journal of Public Economics; citation_publisher=Elsevier BV;">
+<meta name="citation_reference" content="citation_title=Drug diffusion through peer networks: The influence of industry payments; citation_author=Leila Agha; citation_author=Dan Zeltzer; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_fulltext_html_url=http://dx.doi.org/10.1257/pol.20200044; citation_issue=2; citation_doi=10.1257/pol.20200044; citation_issn=1945-774X; citation_volume=14; citation_firstpage=1; citation_lastpage=33; citation_journal_title=American Economic Journal: Economic Policy; citation_publisher=American Economic Association;">
+<meta name="citation_reference" content="citation_title=No free lunch? Welfare analysis of firms selling through expert intermediaries; citation_author=Matthew Grennan; citation_author=Kyle R Myers; citation_author=Ashley Swanson; citation_author=Aaron Chatterji; citation_publication_date=2024; citation_cover_date=2024; citation_year=2024; citation_fulltext_html_url=http://dx.doi.org/10.1093/restud/rdae090; citation_issue=4; citation_doi=10.1093/restud/rdae090; citation_issn=1467-937X; citation_volume=92; citation_firstpage=2537; citation_lastpage=2577; citation_journal_title=Review of Economic Studies; citation_publisher=Oxford University Press (OUP);">
+<meta name="citation_reference" content="citation_title=Pharmaceutical industry payments and oncologists’ selection of targeted cancer therapies in medicare beneficiaries; citation_author=Aaron P. Mitchell; citation_author=Aaron N. Winn; citation_author=Stacie B. Dusetzina; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamainternmed.2018.0776; citation_issue=6; citation_doi=10.1001/jamainternmed.2018.0776; citation_issn=2168-6106; citation_volume=178; citation_firstpage=854; citation_journal_title=JAMA Internal Medicine; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Pharmaceutical industry payments and delivery of non-recommended and low value cancer drugs: Population based cohort study; citation_author=Aaron P Mitchell; citation_author=Stacie B Dusetzina; citation_author=Akriti Mishra Meza; citation_author=Niti U Trivedi; citation_author=Peter B Bach; citation_author=Aaron N Winn; citation_publication_date=2023; citation_cover_date=2023; citation_year=2023; citation_fulltext_html_url=http://dx.doi.org/10.1136/bmj-2023-075512; citation_doi=10.1136/bmj-2023-075512; citation_issn=1756-1833; citation_firstpage=e075512; citation_journal_title=BMJ; citation_publisher=BMJ;">
+<meta name="citation_reference" content="citation_title=Association of biologic prescribing for inflammatory bowel disease with industry payments to physicians; citation_author=Rishad Khan; citation_author=Cameron M. Nugent; citation_author=Michael A. Scaffidi; citation_author=Nikko Gimpaya; citation_author=Samir C. Grover; citation_publication_date=2019; citation_cover_date=2019; citation_year=2019; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamainternmed.2019.0999; citation_issue=10; citation_doi=10.1001/jamainternmed.2019.0999; citation_issn=2168-6106; citation_volume=179; citation_firstpage=1424; citation_journal_title=JAMA Internal Medicine; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Do physicians’ financial incentives affect medical treatment and patient health?; citation_author=Jeffrey Clemens; citation_author=Joshua D. Gottlieb; citation_publication_date=2014; citation_cover_date=2014; citation_year=2014; citation_fulltext_html_url=http://dx.doi.org/10.1257/aer.104.4.1320; citation_issue=4; citation_doi=10.1257/aer.104.4.1320; citation_issn=0002-8282; citation_volume=104; citation_firstpage=1320; citation_lastpage=1349; citation_journal_title=American Economic Review; citation_publisher=American Economic Association;">
+<meta name="citation_reference" content="citation_title=Does reimbursement influence chemotherapy treatment for cancer patients?; citation_author=Mireille Jacobson; citation_author=A. James O’Malley; citation_author=Craig C. Earle; citation_author=Juliana Pakes; citation_author=Peter Gaccione; citation_author=Joseph P. Newhouse; citation_publication_date=2006; citation_cover_date=2006; citation_year=2006; citation_fulltext_html_url=http://dx.doi.org/10.1377/hlthaff.25.2.437; citation_issue=2; citation_doi=10.1377/hlthaff.25.2.437; citation_issn=1544-5208; citation_volume=25; citation_firstpage=437; citation_lastpage=443; citation_journal_title=Health Affairs; citation_publisher=Health Affairs Publishing, LLC;">
+<meta name="citation_reference" content="citation_title=How medicare’s payment cuts for cancer chemotherapy drugs changed patterns of treatment; citation_author=Mireille Jacobson; citation_author=Craig C. Earle; citation_author=Mary Price; citation_author=Joseph P. Newhouse; citation_publication_date=2010; citation_cover_date=2010; citation_year=2010; citation_fulltext_html_url=http://dx.doi.org/10.1377/hlthaff.2009.0563; citation_issue=7; citation_doi=10.1377/hlthaff.2009.0563; citation_issn=1544-5208; citation_volume=29; citation_firstpage=1391; citation_lastpage=1399; citation_journal_title=Health Affairs; citation_publisher=Health Affairs Publishing, LLC;">
+<meta name="citation_reference" content="citation_title=Consequences of the 340B drug pricing program; citation_author=Sunita Desai; citation_author=J. Michael McWilliams; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_fulltext_html_url=http://dx.doi.org/10.1056/NEJMsa1706475; citation_issue=6; citation_doi=10.1056/nejmsa1706475; citation_issn=1533-4406; citation_volume=378; citation_firstpage=539; citation_lastpage=548; citation_journal_title=New England Journal of Medicine; citation_publisher=Massachusetts Medical Society;">
+<meta name="citation_reference" content="citation_title=Cost consequences of the 340B drug discount program; citation_author=Rena M. Conti; citation_author=Peter B. Bach; citation_publication_date=2013; citation_cover_date=2013; citation_year=2013; citation_fulltext_html_url=http://dx.doi.org/10.1001/jama.2013.4156; citation_issue=19; citation_doi=10.1001/jama.2013.4156; citation_issn=0098-7484; citation_volume=309; citation_firstpage=1995; citation_journal_title=JAMA; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Biologic drug prices in medicare part b after entry of biosimilars to the market; citation_author=Abdullah Abdelaziz; citation_author=Aaron N. Winn; citation_author=Stacie B. Dusetzina; citation_author=Aaron P. Mitchell; citation_publication_date=2025; citation_cover_date=2025; citation_year=2025; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamanetworkopen.2025.42937; citation_issue=11; citation_doi=10.1001/jamanetworkopen.2025.42937; citation_issn=2574-3805; citation_volume=8; citation_firstpage=e2542937; citation_journal_title=JAMA Network Open; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Cancer biologics utilization after biosimilar entry and financial implications for payers and patients; citation_author=Xiaoyu Liu; citation_author=Xiaoyi Xu; citation_author=Z John Lu; citation_author=Ya-Chen Tina Shih; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamaoncol.2026.3128; citation_issue=10; citation_doi=10.1001/jamaoncol.2026.3128; citation_issn=2374-2437; citation_volume=12; citation_firstpage=1126; citation_journal_title=JAMA Oncology; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Hospital adoption and pricing for oncology biosimilars; citation_author=James C. Robinson; citation_author=Ari D. Kosorukov; citation_author=Christopher M. Whaley; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=http://dx.doi.org/10.1001/jama.2026.1777; citation_issue=14; citation_doi=10.1001/jama.2026.1777; citation_issn=0098-7484; citation_volume=335; citation_firstpage=1243; citation_journal_title=JAMA; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Uptake and competition among biosimilar biological products in the US medicare fee-for-service population; citation_author=Steven Kozlowski; citation_author=Natasha Flowers; citation_author=Andrew Kwist; citation_author=Sarah K. Dutcher; citation_author=Michael Wernecke; citation_author=Jeffrey A. Kelman; citation_author=David J. Graham; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_fulltext_html_url=http://dx.doi.org/10.1007/s11606-022-07670-7; citation_issue=16; citation_doi=10.1007/s11606-022-07670-7; citation_issn=1525-1497; citation_volume=37; citation_firstpage=4292; citation_lastpage=4294; citation_journal_title=Journal of General Internal Medicine; citation_publisher=Springer Science; Business Media LLC;">
+<meta name="citation_reference" content="citation_title=Changes in medicare part b spending for biologic drugs after biosimilar entry into the market; citation_author=Emma Boswell Dean; citation_author=Amelia M. Bond; citation_publication_date=2021; citation_cover_date=2021; citation_year=2021; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamahealthforum.2021.2634; citation_issue=9; citation_doi=10.1001/jamahealthforum.2021.2634; citation_issn=2689-0186; citation_volume=2; citation_firstpage=e212634; citation_journal_title=JAMA Health Forum; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Uptake of the biologic filgrastim and its biosimilar product among the medicare population; citation_author=Steven Kozlowski; citation_author=Noy Birger; citation_author=Stephaeno Brereton; citation_author=Stephen J. McKean; citation_author=Michael Wernecke; citation_author=Leah Christl; citation_author=Jeffrey A. Kelman; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_fulltext_html_url=http://dx.doi.org/10.1001/jama.2018.9014; citation_issue=9; citation_doi=10.1001/jama.2018.9014; citation_issn=0098-7484; citation_volume=320; citation_firstpage=929; citation_journal_title=JAMA; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Greater uptake, an alternative reimbursement methodology needed to realize cost-saving potential of oncology biosimilars in the united states; citation_author=Jingyan Yang; citation_author=Jennifer Carioto; citation_author=Bruce Pyenson; citation_author=Rebecca Smith; citation_author=Nathaniel Jacobson; citation_author=Sean Pittinger; citation_author=Ahmed Shelbaya; citation_publication_date=2021; citation_cover_date=2021; citation_year=2021; citation_fulltext_html_url=http://dx.doi.org/10.18553/jmcp.2021.21202; citation_issue=12; citation_doi=10.18553/jmcp.2021.21202; citation_issn=2376-1032; citation_volume=27; citation_firstpage=1642; citation_lastpage=1651; citation_journal_title=Journal of Managed Care &amp;amp; Specialty Pharmacy; citation_publisher=Academy of Managed Care Pharmacy;">
+<meta name="citation_reference" content="citation_title=Use of biosimilar medications in oncology; citation_author=Zeina Nahleh; citation_author=Gary H. Lyman; citation_author=Richard L. Schilsky; citation_author=Douglas E. Peterson; citation_author=Scott T. Tagawa; citation_author=Mariana Chavez-MacGregor; citation_author=R. Bryan Rumble; citation_author=Shilpi Gupta; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_fulltext_html_url=http://dx.doi.org/10.1200/OP.21.00771; citation_issue=3; citation_doi=10.1200/op.21.00771; citation_issn=2688-1535; citation_volume=18; citation_firstpage=177; citation_lastpage=186; citation_journal_title=JCO Oncology Practice; citation_publisher=American Society of Clinical Oncology (ASCO);">
+<meta name="citation_reference" content="citation_title=A situational analysis of the adoption of oncology, inflammation, and supportive care biosimilars in the united states; citation_author=Bhavesh Shah; citation_author=Josephine Kim; citation_author=Ann Wicker; citation_author=Joshua A. Roth; citation_author=Vatche Demirjian; citation_author=Mark Latymer; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=http://dx.doi.org/10.1080/14712598.2026.2621021; citation_issue=1; citation_doi=10.1080/14712598.2026.2621021; citation_issn=1744-7682; citation_volume=26; citation_firstpage=81; citation_lastpage=92; citation_journal_title=Expert Opinion on Biological Therapy; citation_publisher=Informa UK Limited;">
+<meta name="citation_reference" content="citation_title=Uptake of infliximab biosimilars among the medicare population; citation_author=Alice J. Chen; citation_author=Laura Gascue; citation_author=Rocio Ribero; citation_author=Karen Van Nuys; citation_publication_date=2020; citation_cover_date=2020; citation_year=2020; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamainternmed.2020.3188; citation_issue=9; citation_doi=10.1001/jamainternmed.2020.3188; citation_issn=2168-6106; citation_volume=180; citation_firstpage=1255; citation_journal_title=JAMA Internal Medicine; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Biosimilars engage in low levels of direct-to-physician marketing relative to reference biologics; citation_author=Megan F Hyland; citation_author=Colleen M Carey; citation_publication_date=2023; citation_cover_date=2023; citation_year=2023; citation_fulltext_html_url=http://dx.doi.org/10.1093/haschl/qxad069; citation_issue=6; citation_doi=10.1093/haschl/qxad069; citation_issn=2976-5390; citation_volume=1; citation_journal_title=Health Affairs Scholar; citation_publisher=Oxford University Press (OUP);">
+<meta name="citation_reference" content="citation_title=Biosimilar uptake in medicare advantage vs traditional medicare; citation_author=Steven Kozlowski; citation_author=Andrew Kwist; citation_author=Rowan McEvoy; citation_author=Nirabh Koirala; citation_author=Yoganand Chillarige; citation_author=Jeffrey A. Kelman; citation_author=David J. Graham; citation_publication_date=2023; citation_cover_date=2023; citation_year=2023; citation_fulltext_html_url=http://dx.doi.org/10.1001/jamahealthforum.2023.4335; citation_issue=12; citation_doi=10.1001/jamahealthforum.2023.4335; citation_issn=2689-0186; citation_volume=4; citation_firstpage=e234335; citation_journal_title=JAMA Health Forum; citation_publisher=American Medical Association (AMA);">
+<meta name="citation_reference" content="citation_title=Making sense of sensitivity: Extending omitted variable bias; citation_author=Carlos Cinelli; citation_author=Chad Hazlett; citation_publication_date=2019; citation_cover_date=2019; citation_year=2019; citation_fulltext_html_url=http://dx.doi.org/10.1111/rssb.12348; citation_issue=1; citation_doi=10.1111/rssb.12348; citation_issn=1467-9868; citation_volume=82; citation_firstpage=39; citation_lastpage=67; citation_journal_title=Journal of the Royal Statistical Society Series B: Statistical Methodology; citation_publisher=Oxford University Press (OUP);">
+<meta name="citation_reference" content="citation_title=Unobservable selection and coefficient stability: Theory and evidence; citation_author=Emily Oster; citation_publication_date=2017; citation_cover_date=2017; citation_year=2017; citation_fulltext_html_url=http://dx.doi.org/10.1080/07350015.2016.1227711; citation_issue=2; citation_doi=10.1080/07350015.2016.1227711; citation_issn=1537-2707; citation_volume=37; citation_firstpage=187; citation_lastpage=204; citation_journal_title=Journal of Business &amp;amp; Economic Statistics; citation_publisher=Informa UK Limited;">
+<meta name="citation_reference" content="citation_title=American hospital association v. Becerra, 596 u.s. 724; citation_author=Supreme Court of the United States; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022;">
+<meta name="citation_reference" content="citation_title=Medicare program; hospital outpatient prospective payment system: Remedy for the 340B-acquired drug payment policy for calendar years 2018-2022 (final rule); citation_author=Centers for Medicare &amp; Medicaid Services; citation_publication_date=2023-11; citation_cover_date=2023-11; citation_year=2023;">
+<meta name="citation_reference" content="citation_title=Report to the congress: Medicare payment policy; citation_author=Medicare Payment Advisory Commission; citation_publication_date=2024-03; citation_cover_date=2024-03; citation_year=2024; citation_technical_report_institution=MedPAC;">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Paid to Prescribe? Drug-Maker Payments and Biosimilar Use in Medicare Part B</h1>
+            <p class="subtitle lead">Rituximab and bevacizumab, 2015-2024</p>
+          </div>
+
+    
+    <div class="quarto-title-meta-container">
+      <div class="quarto-title-meta-column-start">
+            <div class="quarto-title-meta-author">
+          <div class="quarto-title-meta-heading">Author</div>
+          <div class="quarto-title-meta-heading">Affiliation</div>
+          
+                <div class="quarto-title-meta-contents">
+            <p class="author">Norman Wang </p>
+          </div>
+                <div class="quarto-title-meta-contents">
+                    <p class="affiliation">
+                        Georgetown University, DSAN 6000 (Big Data and Cloud Computing)
+                      </p>
+                  </div>
+                    </div>
+        
+        <div class="quarto-title-meta">
+
+                      
+                <div>
+            <div class="quarto-title-meta-heading">Published</div>
+            <div class="quarto-title-meta-contents">
+              <p class="date">December 10, 2026</p>
+            </div>
+          </div>
+          
+                
+              </div>
+      </div>
+      <div class="quarto-title-meta-column-end quarto-other-formats-target">
+      <div class="quarto-alternate-formats"><div class="quarto-title-meta-heading">Other Formats</div><div class="quarto-title-meta-contents"><p><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></p></div></div></div>
+    </div>
+
+    <div>
+      <div class="abstract">
+        <div class="block-title">Abstract</div>
+        <p>When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand’s maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand’s maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments (95% interval 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed (unrelated companies’ payments show no association of their own but cannot be separated from the brand maker’s; Amgen’s payments go with less biosimilar use even where Amgen sells the biosimilar), leaning toward doctors who take industry payments in general. Medicare’s add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="keywords">
+        <div class="block-title">Keywords</div>
+        <p>Medicare Part B, biosimilars, Open Payments, industry payments, Spark</p>
+      </div>
+    </div>
+
+    <div class="quarto-other-links-text-target">
+    </div>  </div>
+</header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#sec-incentives" id="toc-sec-incentives" class="nav-link" data-scroll-target="#sec-incentives"><span class="header-section-number">2</span> Background</a>
+  <ul class="collapse">
+  <li><a href="#how-medicare-pays-for-these-drugs" id="toc-how-medicare-pays-for-these-drugs" class="nav-link" data-scroll-target="#how-medicare-pays-for-these-drugs"><span class="header-section-number">2.1</span> How Medicare pays for these drugs</a></li>
+  <li><a href="#rebates-bundling-and-the-pfizer-v.-johnson-johnson-case" id="toc-rebates-bundling-and-the-pfizer-v.-johnson-johnson-case" class="nav-link" data-scroll-target="#rebates-bundling-and-the-pfizer-v.-johnson-johnson-case"><span class="header-section-number">2.2</span> Rebates, bundling and the Pfizer v. Johnson &amp; Johnson case</a></li>
+  <li><a href="#prior-evidence-on-prices-and-uptake" id="toc-prior-evidence-on-prices-and-uptake" class="nav-link" data-scroll-target="#prior-evidence-on-prices-and-uptake"><span class="header-section-number">2.3</span> Prior evidence on prices and uptake</a></li>
+  </ul></li>
+  <li><a href="#data-and-processing" id="toc-data-and-processing" class="nav-link" data-scroll-target="#data-and-processing"><span class="header-section-number">3</span> Data and processing</a>
+  <ul class="collapse">
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources"><span class="header-section-number">3.1</span> Sources</a></li>
+  <li><a href="#pipeline-and-cloud-computing" id="toc-pipeline-and-cloud-computing" class="nav-link" data-scroll-target="#pipeline-and-cloud-computing"><span class="header-section-number">3.2</span> Pipeline and cloud computing</a></li>
+  </ul></li>
+  <li><a href="#descriptive-patterns" id="toc-descriptive-patterns" class="nav-link" data-scroll-target="#descriptive-patterns"><span class="header-section-number">4</span> Descriptive patterns</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods"><span class="header-section-number">5</span> Methods</a>
+  <ul class="collapse">
+  <li><a href="#sample-and-exposure" id="toc-sample-and-exposure" class="nav-link" data-scroll-target="#sample-and-exposure"><span class="header-section-number">5.1</span> Sample and exposure</a></li>
+  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression"><span class="header-section-number">5.2</span> Regression</a></li>
+  <li><a href="#rank-and-permutation-tests" id="toc-rank-and-permutation-tests" class="nav-link" data-scroll-target="#rank-and-permutation-tests"><span class="header-section-number">5.3</span> Rank and permutation tests</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">6</span> Results</a>
+  <ul class="collapse">
+  <li><a href="#regression-1" id="toc-regression-1" class="nav-link" data-scroll-target="#regression-1"><span class="header-section-number">6.1</span> Regression</a></li>
+  <li><a href="#group-comparisons" id="toc-group-comparisons" class="nav-link" data-scroll-target="#group-comparisons"><span class="header-section-number">6.2</span> Group comparisons</a></li>
+  <li><a href="#sec-robust" id="toc-sec-robust" class="nav-link" data-scroll-target="#sec-robust"><span class="header-section-number">6.3</span> Robustness</a></li>
+  <li><a href="#the-october-2022-add-on-change" id="toc-the-october-2022-add-on-change" class="nav-link" data-scroll-target="#the-october-2022-add-on-change"><span class="header-section-number">6.4</span> The October 2022 add-on change</a></li>
+  </ul></li>
+  <li><a href="#sec-limits" id="toc-sec-limits" class="nav-link" data-scroll-target="#sec-limits"><span class="header-section-number">7</span> Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8</span> Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+  
+
+
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>Biologics are medicines made in living cells, often antibodies given by infusion. When the first version’s patents expire, other companies can sell a <strong>biosimilar</strong>: a product the FDA judges highly similar to the original, with no clinically meaningful difference in safety or effect, usually at a lower price. Biosimilars are meant to save Medicare and patients money, but uptake has been uneven: by 2024, biosimilars were 72% of bevacizumab units billed by doctors’ offices in our data but only 44% of rituximab units (<a href="#fig-uptake" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>Which version a patient receives is largely the doctor’s choice. At the same time, drug companies make legal, publicly reported payments to doctors for speaking, consulting, meals and travel. A large literature finds that doctors who receive payments prescribe more of the paying company’s drugs and more brand-name drugs <span class="citation" data-cites="Mitchell_2021 DeJong_2016 Yeh_2016 Fleischman_2016">(<a href="#ref-Mitchell_2021" role="doc-biblioref">Mitchell et al. 2021</a>; <a href="#ref-DeJong_2016" role="doc-biblioref">DeJong et al. 2016</a>; <a href="#ref-Yeh_2016" role="doc-biblioref">Yeh et al. 2016</a>; <a href="#ref-Fleischman_2016" role="doc-biblioref">Fleischman et al. 2016</a>)</span>, including in oncology <span class="citation" data-cites="Mitchell_2018 Mitchell_2023">(<a href="#ref-Mitchell_2018" role="doc-biblioref">Mitchell et al. 2018</a>; <a href="#ref-Mitchell_2023" role="doc-biblioref">Mitchell et al. 2023</a>)</span> and for biologics <span class="citation" data-cites="Khan_2019">(<a href="#ref-Khan_2019" role="doc-biblioref">Khan et al. 2019</a>)</span>. Whether this reflects influence or targeting is the central controversy. Critics read payments as buying loyalty; companies say the money follows existing prescribing. Economics studies try to separate the two <span class="citation" data-cites="Carey_2021 Agha_2022 Grennan_2024">(<a href="#ref-Carey_2021" role="doc-biblioref">Carey et al. 2021</a>; <a href="#ref-Agha_2022" role="doc-biblioref">Agha and Zeltzer 2022</a>; <a href="#ref-Grennan_2024" role="doc-biblioref">Grennan et al. 2024</a>)</span>.</p>
+<p>We ask a narrow version of this question for biosimilars:</p>
+<blockquote class="blockquote">
+<p>Among oncologists billing Medicare Part B, do doctors who received more money from the brand’s maker before biosimilars launched use a lower biosimilar share afterwards?</p>
+</blockquote>
+<p>We study rituximab and bevacizumab, the two drugs whose biosimilars launched in 2020, late enough that we can measure each doctor’s payments before any biosimilar existed. Genentech makes both brands. The other four biologics with biosimilars in Part B do not fit: filgrastim (2016), infliximab and pegfilgrastim (2018) launched too soon after Open Payments began to give enough pre-launch payment years, and trastuzumab is mostly given in hospitals, leaving only 41 office-billing doctors in 2024. Our rituximab biosimilars are Truxima, Ruxience and Riabni (brand Rituxan); our bevacizumab biosimilars are Mvasi, Zirabev, Alymsys and Vegzelma (brand Avastin). All results are associations between payments and choices; <a href="#sec-limits" class="quarto-xref">Section&nbsp;7</a> explains why a causal reading is not supported by these data.</p>
+<p><strong>Changes from the proposal.</strong> The proposal (November 15) asked whether the ASP add-on and payments push doctors toward higher-priced drugs. We made biosimilars central because they give a clean brand-versus-copy choice within one molecule; since the add-on is the same in dollars for both versions (<a href="#sec-incentives" class="quarto-xref">Section&nbsp;2</a>), the add-on questions became descriptive. The full record of decisions and amendments is in the project’s <a href="https://github.com/normangw/6000-cloud-computing/blob/d7b373e/docs/final_report.qmd">technical report</a>.</p>
+</section>
+<section id="sec-incentives" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Background</h1>
+<section id="how-medicare-pays-for-these-drugs" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="how-medicare-pays-for-these-drugs"><span class="header-section-number">2.1</span> How Medicare pays for these drugs</h2>
+<p>Part B covers drugs given in a doctor’s office under “buy and bill”: the practice buys the drug, gives it, and bills Medicare. Medicare pays the drug’s <strong>average sales price (ASP)</strong>, the manufacturer’s average price net of most discounts, plus an add-on. For a brand, the add-on is 6% of its own ASP. For a biosimilar, the add-on is 6% of the <strong>brand’s</strong> ASP, raised to 8% for qualifying biosimilars from October 2022.</p>
+<p>A stylized margin makes the incentive explicit. Let practice <span class="math inline">\(i\)</span> buy product <span class="math inline">\(j\)</span> (brand <span class="math inline">\(o\)</span> or biosimilar <span class="math inline">\(b\)</span>) at a discount <span class="math inline">\(d_{ij}\)</span> below its ASP:</p>
+<p><span class="math display">\[
+m_{io} = 0.06\,\mathrm{ASP}_o + d_{io}\,\mathrm{ASP}_o, \qquad
+m_{ib} = \tau_b\,\mathrm{ASP}_o + d_{ib}\,\mathrm{ASP}_b, \qquad \tau_b \in \{0.06,\ 0.08\}
+\]</span></p>
+<p>so the margin gap is</p>
+<p><span class="math display">\[
+m_{ib} - m_{io} = (\tau_b - 0.06)\,\mathrm{ASP}_o + d_{ib}\,\mathrm{ASP}_b - d_{io}\,\mathrm{ASP}_o .
+\]</span></p>
+<div id="tbl-margin" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-margin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Hypothetical example of the practice’s margin per unit, before October 2022. Since 2013 the Medicare sequester has trimmed the paid amount by 2%, which lowers both margins slightly but does not change the comparison.
+</figcaption>
+<div aria-describedby="tbl-margin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Brand (ASP $100)</th>
+<th>Biosimilar (ASP $80)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Medicare pays</td>
+<td>$100 + $6 = $106</td>
+<td>$80 + $6 = $86</td>
+</tr>
+<tr class="even">
+<td>Practice margin if bought at ASP (<span class="math inline">\(d = 0\)</span>)</td>
+<td>$6</td>
+<td>$6</td>
+</tr>
+<tr class="odd">
+<td>Practice margin if bought 10% below ASP</td>
+<td>$16</td>
+<td>$14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two points follow. First, the add-on itself does not reward the pricier drug: at <span class="math inline">\(d = 0\)</span> the margins are equal, and after October 2022 the add-on slightly favors a qualifying biosimilar. Second, what can favor the brand is the discount term: an equal percentage discount is worth more dollars on the more expensive drug, and brand makers can offer practices rebates and discounts tied to volume or to their whole product line. Biosimilar makers discount too, often steeply <span class="citation" data-cites="Yang_2021">(<a href="#ref-Yang_2021" role="doc-biblioref">Yang et al. 2021</a>)</span>, so which way the discount term points is an empirical question we cannot observe.</p>
+</section>
+<section id="rebates-bundling-and-the-pfizer-v.-johnson-johnson-case" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="rebates-bundling-and-the-pfizer-v.-johnson-johnson-case"><span class="header-section-number">2.2</span> Rebates, bundling and the Pfizer v. Johnson &amp; Johnson case</h2>
+<p>Professional and academic reviews name confidential brand rebates as a barrier to biosimilar use <span class="citation" data-cites="Nahleh_2022 Shah_2026 Yang_2021">(<a href="#ref-Nahleh_2022" role="doc-biblioref">Nahleh et al. 2022</a>; <a href="#ref-Shah_2026" role="doc-biblioref">Shah et al. 2026</a>; <a href="#ref-Yang_2021" role="doc-biblioref">Yang et al. 2021</a>)</span>. In <em>Pfizer Inc.&nbsp;v. Johnson &amp; Johnson</em> (E.D. Pa., No.&nbsp;17-4180), Pfizer alleged that J&amp;J kept its brand infliximab ahead of Pfizer’s biosimilar with exclusive contracts, bundled rebates, and discounts to providers on condition they not buy biosimilars. The court denied J&amp;J’s motion to dismiss in 2018 (333 F. Supp. 3d 494). Such contracts never appear in public data. This matters for interpretation: the same sales relationship that produces Open Payments money can also produce a rebate contract, so payments may partly mark that relationship.</p>
+</section>
+<section id="prior-evidence-on-prices-and-uptake" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="prior-evidence-on-prices-and-uptake"><span class="header-section-number">2.3</span> Prior evidence on prices and uptake</h2>
+<p>Reimbursement changes have shifted oncologists’ drug choices before <span class="citation" data-cites="Jacobson_2006 Jacobson_2010">(<a href="#ref-Jacobson_2006" role="doc-biblioref">Jacobson et al. 2006</a>, <a href="#ref-Jacobson_2010" role="doc-biblioref">2010</a>)</span>, and doctors’ treatment choices respond to payment rates more generally <span class="citation" data-cites="Clemens_2014">(<a href="#ref-Clemens_2014" role="doc-biblioref">Clemens and Gottlieb 2014</a>)</span>. After biosimilar entry, Part B prices for rituximab and bevacizumab fell <span class="citation" data-cites="Abdelaziz_2025">(<a href="#ref-Abdelaziz_2025" role="doc-biblioref">Abdelaziz et al. 2025</a>)</span>, spending fell <span class="citation" data-cites="Dean_2021">(<a href="#ref-Dean_2021" role="doc-biblioref">Dean and Bond 2021</a>)</span>, and originator market shares declined in both commercial and Medicare markets <span class="citation" data-cites="Liu_2026">(<a href="#ref-Liu_2026" role="doc-biblioref">Liu et al. 2026</a>)</span>. Uptake varies across doctors, not only across drugs <span class="citation" data-cites="Chen_2020 Kozlowski_2018 Kozlowski_2022">(<a href="#ref-Chen_2020" role="doc-biblioref">Chen et al. 2020</a>; <a href="#ref-Kozlowski_2018" role="doc-biblioref">Kozlowski et al. 2018</a>, <a href="#ref-Kozlowski_2022" role="doc-biblioref">2022</a>)</span>, and biosimilar makers do relatively little direct-to-physician marketing <span class="citation" data-cites="Hyland_2023">(<a href="#ref-Hyland_2023" role="doc-biblioref">Hyland and Carey 2023</a>)</span>. In hospitals, which are outside our data, oncology biosimilar adoption rose to 84-93% by 2024 <span class="citation" data-cites="Robinson_2026">(<a href="#ref-Robinson_2026" role="doc-biblioref">Robinson et al. 2026</a>)</span>; 340B hospitals face different incentives again <span class="citation" data-cites="Conti_2013 Desai_2018">(<a href="#ref-Conti_2013" role="doc-biblioref">Conti and Bach 2013</a>; <a href="#ref-Desai_2018" role="doc-biblioref">Desai and McWilliams 2018</a>)</span>.</p>
+</section>
+</section>
+<section id="data-and-processing" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Data and processing</h1>
+<section id="sources" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sources"><span class="header-section-number">3.1</span> Sources</h2>
+<div id="tbl-sources" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Data sources
+</figcaption>
+<div aria-describedby="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Content</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Medicare Part B by Provider and Service, 2013-2024</td>
+<td>Which doctor billed which drug code, and how many units</td>
+<td>99,948 rows for our 33 drug codes, pulled by API</td>
+</tr>
+<tr class="even">
+<td>Open Payments general payments, 2015-2024</td>
+<td>Every reported payment from a drug company to a doctor</td>
+<td>117,174,368 rows, about 9 GB of CSV per year</td>
+</tr>
+<tr class="odd">
+<td>ASP payment limit files, 2019Q1-2024Q4</td>
+<td>Medicare’s payment per billing unit each quarter</td>
+<td>16,363 rows</td>
+</tr>
+<tr class="even">
+<td>FDA Purple Book (October 2026)</td>
+<td>Which company holds each product’s license</td>
+<td>2,256 products; used to label payers as brand or biosimilar side</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Doctors are linked across sources by their National Provider Identifier (NPI). Payments are linked to drugs by the <strong>paying company</strong>, not by drug name, because only 0.08% of 2024 payment rows name one of our drugs. The cost of this choice is that a company’s payments for its other products are counted too (<a href="#sec-limits" class="quarto-xref">Section&nbsp;7</a>). 2014 Open Payments has no NPI, so payments start in 2015. Doctor names and addresses were dropped from every analysis table; NPIs are used only as join keys.</p>
+</section>
+<section id="pipeline-and-cloud-computing" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="pipeline-and-cloud-computing"><span class="header-section-number">3.2</span> Pipeline and cloud computing</h2>
+<ol type="1">
+<li><strong>Convert.</strong> Open Payments CSV files were converted to Parquet, a compressed column-based format (31 of 91 columns kept). One year took 392 seconds; afterwards each query reads only the columns it needs.</li>
+<li><strong>Join and build.</strong> Part B, ASP, Purple Book and payments were joined on NPI, billing code and paying company into one panel with a row per doctor, drug class and year (97,666 rows, 13,292 doctors). Part B matched ASP for 100% of codes and units; 79.5% to 89.1% of class doctors have a payment row in a given year.</li>
+<li><strong>Store.</strong> The analysis tables were copied to Amazon S3 (246 objects, verified against local counts and bytes) so every cluster node could read them.</li>
+<li><strong>Scale.</strong> The heaviest job, aggregating all 117 million payment rows, ran with Spark on a single machine and on clusters of one to three workers.</li>
+<li><strong>Estimate.</strong> All models and tests ran in R on the aggregated panel.</li>
+</ol>
+<div id="tbl-spark" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Spark scaling for the payment aggregation job
+</figcaption>
+<div aria-describedby="tbl-spark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Setup</th>
+<th>Run time (s)</th>
+<th>Speed-up vs one worker</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single machine</td>
+<td>159.0</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1 worker</td>
+<td>150.3</td>
+<td>1.00</td>
+</tr>
+<tr class="odd">
+<td>2 workers</td>
+<td>83.7</td>
+<td>1.79</td>
+</tr>
+<tr class="even">
+<td>3 workers</td>
+<td>64.0</td>
+<td>2.35</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Adding workers cut the run time, short of the ideal because some steps, such as writing the result, do not parallelize. In all nine cluster runs the output was identical to the single-machine run.</p>
+</section>
+</section>
+<section id="descriptive-patterns" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Descriptive patterns</h1>
+<div id="fig-uptake" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uptake-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/03_biosimilar_share_by_class_year.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Biosimilar share of class units by year, individual providers. Our two study drugs are bevacizumab and rituximab; the others are shown for context."><img src="figures/03_biosimilar_share_by_class_year.png" class="img-fluid figure-img" style="width:90.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uptake-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Biosimilar share of class units by year, individual providers. Our two study drugs are bevacizumab and rituximab; the others are shown for context.
+</figcaption>
+</figure>
+</div>
+<p>Before 2020 both markets had a single seller. Measured within each molecule (other drugs for the same cancers are ignored, which overstates concentration), by 2024 the Herfindahl-Hirschman index (HHI, the sum of squared market shares; 10,000 means one seller) fell from 10,000 to 3,933 for rituximab and from 9,902 to 2,274 for bevacizumab. Facing competition, the brand’s maker cut its price, so Medicare’s allowed amount per brand unit fell from $92.04 to $75.61 (rituximab) and from $78.54 to $69.30 (bevacizumab) between 2019 and 2024. Genentech’s payments to these doctors, for all its products, fell sharply after 2019; for rituximab doctors, from $843 per doctor in 2016 to $79 in 2021 (2020 also reflects the pandemic).</p>
+<p>Specialty dominates adoption. In 2024, 85.9% of bevacizumab doctors were ophthalmologists, who used essentially no biosimilar, against 97.9% biosimilar use among hematology-oncologists. Our analysis is therefore restricted to oncologists (hematology-oncology and medical oncology).</p>
+<p>Payments are common but mostly small. Among 1,156 oncologists who billed brand rituximab or bevacizumab in 2019, the median paid doctor received $182 from Genentech and $1,231 from all companies that year; the five highest-paid received $38,000 to $93,000 from Genentech alone (individual doctors are not analysed or named).</p>
+</section>
+<section id="methods" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Methods</h1>
+<section id="sample-and-exposure" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sample-and-exposure"><span class="header-section-number">5.1</span> Sample and exposure</h2>
+<p>The unit is an oncologist in a year after biosimilar launch, 2020-2024. Rituximab: 1,551 doctor-years from 646 doctors; bevacizumab: 639 doctor-years from 253 doctors. The outcome is the doctor’s <strong>biosimilar share</strong>, biosimilar units divided by all units of the drug that year (0 to 1).</p>
+<p>The exposure is <span class="math inline">\(E_i = \ln(1 + \text{Pay}_{i,2019})\)</span>, dollars paid to the doctor in 2019 by the brand’s maker for all its products. Measuring payments in 2019, before any biosimilar existed, means a later biosimilar choice cannot have produced them, although companies could already target doctors in anticipation of the 2020 launch. The log limits the influence of a few very large payments; the +1 keeps $0 defined. A one-unit increase in <span class="math inline">\(E\)</span> means about 2.7 times the dollars.</p>
+</section>
+<section id="regression" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="regression"><span class="header-section-number">5.2</span> Regression</h2>
+<p><span class="math display">\[
+\text{Share}_{it} = \alpha + \beta E_i + \lambda_t + \gamma_{s(i)t} + X_i'\delta + u_{it}
+\]</span></p>
+<p>with year effects <span class="math inline">\(\lambda_t\)</span>, specialty-by-year effects <span class="math inline">\(\gamma_{s(i)t}\)</span>, and controls <span class="math inline">\(X_i\)</span> for the doctor’s 2019 volume, payments from other companies and payments from biosimilar makers. We estimate it by ordinary least squares (OLS), weighted by 2019 units, because the coefficient reads directly in points of share. Standard errors are clustered by doctor, since the same doctor appears in up to five years; <a href="#sec-robust" class="quarto-xref">Section&nbsp;6.3</a> also clusters by state. A fractional logit, which keeps predictions inside 0 to 1, is the agreement check.</p>
+<p>Pass-or-fail rules for model checks were fixed before running them. Two matter here: (G1) fewer than 5% of OLS fitted values may fall outside 0 to 1; (G2) OLS and the fractional logit must agree on the sign and on whether the interval excludes zero. Our pre-planned main model, a discrete-time logit for when a doctor first reaches a 50% biosimilar share, failed its checks in both drugs and is reported only as exploratory; this OLS model was the pre-specified alternative.</p>
+</section>
+<section id="rank-and-permutation-tests" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="rank-and-permutation-tests"><span class="header-section-number">5.3</span> Rank and permutation tests</h2>
+<p>Most doctors sit at the extremes: 63% of rituximab oncologists (bevacizumab 71%) have a pooled share of exactly 0 or 1, and a Shapiro-Wilk test rejects a bell curve (W = 0.79, p &lt; 0.001). With hundreds of doctors a test of means is still roughly valid (the Welch ANOVA in <a href="#tbl-tests" class="quarto-xref">Table&nbsp;6</a> gives the same answer), but we also compare payment groups with tests that do not assume a bell curve, using one pooled share per doctor. Doctors are grouped as <strong>unpaid</strong> ($0 from Genentech in 2019), <strong>top-paid</strong> (top quarter among paid doctors: about $200 or more for rituximab, $241 for bevacizumab) and <strong>middle</strong> (all other paid doctors, from $11). Cut-offs were fixed before testing.</p>
+<ul>
+<li><strong>Kruskal-Wallis test</strong>: ranks all doctors by share and asks whether average ranks differ across the three groups.</li>
+<li><strong>Pairwise Wilcoxon tests with Holm adjustment</strong>: compares groups two at a time; the Holm method keeps the overall false-positive risk at 5% across the comparisons.</li>
+<li><strong>Permutation test</strong> (10,000 shuffles): compares top-paid with unpaid by randomly reshuffling group labels to see how often chance alone produces a gap as large as the real one.</li>
+</ul>
+</section>
+</section>
+<section id="results" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Results</h1>
+<section id="regression-1" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="regression-1"><span class="header-section-number">6.1</span> Regression</h2>
+<div id="tbl-ols" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Exposure coefficient from the weighted OLS model, errors clustered by doctor (state clustering in <a href="#tbl-robust" class="quarto-xref">Table&nbsp;7</a>)
+</figcaption>
+<div aria-describedby="tbl-ols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Drug</th>
+<th><span class="math inline">\(\beta\)</span> (95% interval)</th>
+<th>Checks</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rituximab</td>
+<td>-0.0154 (-0.0277 to -0.0031)</td>
+<td>passed</td>
+<td>negative; interval excludes 0</td>
+</tr>
+<tr class="even">
+<td>Bevacizumab</td>
+<td>0.0000 (-0.0122 to 0.0122)</td>
+<td>failed G1 and G2</td>
+<td>no reliable direction</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For rituximab, each 2.7-fold increase in 2019 payments from the brand’s maker goes with a biosimilar share about 1.5 percentage points lower, averaged over 2020-2024 (about 1 point per doubling). The interval also excludes zero at the stricter 97.5% level we set in advance (-0.0295 to -0.0013), and the model passed G1 narrowly (4.6% of fitted values outside 0 to 1, against a 5% limit). The coefficient is a summary, not a per-dollar slope: the exposure correlates 0.90 to 0.92 with a simple paid-or-not indicator, and the top-paid group’s share lies between the unpaid and middle groups (<a href="#tbl-groups" class="quarto-xref">Table&nbsp;5</a>), so the estimate mostly reflects paid versus unpaid doctors.</p>
+<p>For bevacizumab, 23.8% of fitted values fall outside 0 to 1 and the two estimators disagree in sign, both near zero, so the model failed G1 and G2. Rituximab’s point estimate lies outside the bevacizumab interval, but because that model failed its checks and the difference between drugs was not tested, we do not conclude that the drugs differ.</p>
+</section>
+<section id="group-comparisons" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="group-comparisons"><span class="header-section-number">6.2</span> Group comparisons</h2>
+<div id="tbl-groups" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Biosimilar share by 2019 payment group, oncologists, pooled 2020-2024
+</figcaption>
+<div aria-describedby="tbl-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Drug</th>
+<th>Group</th>
+<th>Doctors</th>
+<th>Mean biosimilar share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rituximab</td>
+<td>Unpaid</td>
+<td>310</td>
+<td>0.682</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Middle</td>
+<td>251</td>
+<td>0.588</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Top-paid</td>
+<td>85</td>
+<td>0.627</td>
+</tr>
+<tr class="even">
+<td>Bevacizumab</td>
+<td>Unpaid</td>
+<td>112</td>
+<td>0.776</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Middle</td>
+<td>102</td>
+<td>0.763</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Top-paid</td>
+<td>39</td>
+<td>0.809</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-tests" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Rank, permutation and mean tests
+</figcaption>
+<div aria-describedby="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Rituximab</th>
+<th>Bevacizumab</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kruskal-Wallis, three groups</td>
+<td>p = 0.018</td>
+<td>p = 0.536</td>
+</tr>
+<tr class="even">
+<td>Middle vs unpaid (Wilcoxon, Holm)</td>
+<td>p = 0.017</td>
+<td>not tested: rank test found no difference</td>
+</tr>
+<tr class="odd">
+<td>Top vs unpaid (Wilcoxon, Holm)</td>
+<td>p = 0.271</td>
+<td>not tested: rank test found no difference</td>
+</tr>
+<tr class="even">
+<td>Top vs unpaid, permutation (gap in mean share)</td>
+<td>-0.056, p = 0.245</td>
+<td>+0.033, p = 0.597</td>
+</tr>
+<tr class="odd">
+<td>Welch ANOVA (means, unequal variances)</td>
+<td>p = 0.020</td>
+<td>p = 0.780</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In rituximab, unpaid doctors have the highest share and the groups differ: paid doctors’ mean share is 5.5 (top-paid) and 9.4 (middle) points below the unpaid. The clear pairwise difference is middle versus unpaid; the 85 top-paid doctors alone cannot be distinguished from the unpaid. The order (unpaid, then top, then middle) is not a dose-response. In bevacizumab, the three groups are similar.</p>
+</section>
+<section id="sec-robust" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-robust"><span class="header-section-number">6.3</span> Robustness</h2>
+<div id="tbl-robust" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Robustness checks: rituximab oncologists unless marked multi-class (2,195 doctors across drug classes)
+</figcaption>
+<div aria-describedby="tbl-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Estimate (95% interval)</th>
+<th>Holds?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Errors clustered by state (44 states) instead of doctor</td>
+<td>-0.0154 (-0.0317 to 0.0010)</td>
+<td><strong>no</strong></td>
+</tr>
+<tr class="even">
+<td>State indicators added (doctor-clustered / state-clustered)</td>
+<td>-0.0118 (-0.0223 to -0.0014) / (-0.0261 to 0.0024)</td>
+<td>doctor: yes; state: <strong>no</strong></td>
+</tr>
+<tr class="odd">
+<td>Unweighted OLS</td>
+<td>-0.0139 (-0.0251 to -0.0027)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>Each year’s prior-year payments instead of 2019</td>
+<td>-0.0124 (-0.0225 to -0.0023)</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>Reweighting for doctors who drop out of the data (inverse probability weights)</td>
+<td>-0.0134 (-0.0259 to -0.0009)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>2017-2019 average payments</td>
+<td>+0.0021 (-0.0102 to 0.0145)</td>
+<td><strong>no</strong></td>
+</tr>
+<tr class="odd">
+<td>Placebo: brand-maker minus unrelated-company payments (per SD)</td>
+<td>-0.019 (-0.051 to 0.014)</td>
+<td>cannot separate</td>
+</tr>
+<tr class="even">
+<td>Placebo, hazard model: unrelated-company odds ratio (brand maker in same model: 0.879, 0.787 to 0.981)</td>
+<td>0.987 (0.913 to 1.067)</td>
+<td>placebo null</td>
+</tr>
+<tr class="odd">
+<td>Leads: 2016-2018 brand volume by 2019 payments</td>
+<td>all near 0; joint p = 0.99</td>
+<td>no pre-trend</td>
+</tr>
+<tr class="even">
+<td>Hidden factor 1x / 2x as strong as billing volume (linear-probability hazard)</td>
+<td>-0.0150 (-0.0273 to -0.0027) / -0.0100 (-0.0223 to 0.0023)</td>
+<td>1x yes, 2x no</td>
+</tr>
+<tr class="odd">
+<td>Hazard model, odds ratio per 2.7-fold payments (failed checks; exploratory)</td>
+<td>0.870 (97.5%: 0.767 to 0.987)</td>
+<td>same direction; interval includes 1 with state clustering</td>
+</tr>
+<tr class="even">
+<td><em>Multi-class</em>, within doctor: same doctor across classes whose brand makers paid different amounts (exploratory)</td>
+<td>-0.006 (-0.0118 to -0.0002)</td>
+<td>yes, smaller</td>
+</tr>
+<tr class="odd">
+<td><em>Multi-class</em>, Amgen role reversal: Amgen payments where it sells the biosimilar / the brand; difference (post hoc)</td>
+<td>-0.0121 (-0.0202 to -0.0040) / -0.0076 (-0.0156 to 0.0004); +0.0045 (-0.0049 to 0.0139)</td>
+<td>against brand-specific steering</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The most serious threat is shared influences within a state or practice. Doctors in one practice buy and choose together, and no data set has a practice identifier, so we cluster by state, the nearest grouping available (a post hoc check, run after the slides were finalized). The point estimate is unchanged, but the interval widens to include zero, and with state indicators the estimate shrinks to -0.0118 and includes zero again under state clustering. The fractional logit behaves the same way, and the hazard model’s interval also includes 1 with state clustering. With 44 clusters these intervals are, if anything, slightly too narrow. The association survives changes to payment timing, weighting and attrition, but not a three-year average of payments; averaging should reduce noise, so its vanishing fits chance or 2019-specific targeting. Pre-launch brand volume shows no differential trend (bevacizumab p = 0.94). An omitted-variable bound <span class="citation" data-cites="Cinelli_2019">(<a href="#ref-Cinelli_2019" role="doc-biblioref">Cinelli and Hazlett 2019</a>)</span> gives a robustness value of 0.099: a hidden factor would need to explain about 10% of the remaining variation in both payments and switching to erase the estimate (bevacizumab: inconclusive).</p>
+<p>Evidence that the association is specific to the brand maker is mixed. Unrelated-company payments show no association of their own, but the brand-minus-placebo contrast cannot be separated from zero. The Amgen check points against it. Amgen sells the brand in two classes and a biosimilar in four; if payments steered doctors toward the payer’s own product, Amgen money should go with <em>more</em> biosimilar use where Amgen sells it. Instead it goes with less, though the brand-minus-biosimilar difference is inconclusive, only 596 doctors carry it, and in a thinner subsample of classes with similar uptake (291 identifying doctors) the pattern reverses: Amgen payments go with less biosimilar use where Amgen sells the brand (-0.0131, -0.0224 to -0.0038) but not where it sells the biosimilar (-0.0022, -0.0148 to 0.0104), with the difference again inconclusive. On balance this leans, weakly, toward doctors who take industry money in general, or whom companies target, rather than the brand maker’s money in particular.</p>
+</section>
+<section id="the-october-2022-add-on-change" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="the-october-2022-add-on-change"><span class="header-section-number">6.4</span> The October 2022 add-on change</h2>
+<p>The change from a 6% to an 8% add-on for qualifying biosimilars could only be described. With annual Part B data, it cannot be separated from the uptake trend already under way, and a product-level comparison failed its feasibility check (only two non-qualifying products, both in one class).</p>
+</section>
+</section>
+<section id="sec-limits" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Limitations</h1>
+<ol type="1">
+<li><strong>Targeting versus influence.</strong> Companies may pay doctors who already favor their brand. Measuring payments in 2019 rules out reverse causation from realized biosimilar choices, but not selection on earlier preferences or targeting in anticipation of the 2020 launch; the null result with the 2017-2019 average is consistent with chance or 2019-specific targeting.</li>
+<li><strong>Payments are company-wide.</strong> Only 2% of Genentech’s 2019 payments to these oncologists named Rituxan and 5% named Avastin; 43% named Tecentriq, a lung-cancer drug. The exposure partly reflects which cancers a doctor treats and how much of Genentech’s portfolio they use.</li>
+<li><strong>Unobserved contracts and practices.</strong> Rebates, bundled contracts and group purchasing are unobserved (<a href="#sec-incentives" class="quarto-xref">Section&nbsp;2</a>), no data set identifies a doctor’s practice, and we do not know which practices joined the Oncology Care Model (2016 to mid-2022), which rewarded lower-cost drugs. Doctors who choose together make the evidence weaker than doctor-level counts suggest, which is why the result does not survive state clustering.</li>
+<li><strong>Missing patients and doctors.</strong> Part B suppresses small cells (under 11 patients) and excludes hospital claims and Medicare Advantage, so results describe office-based traditional Medicare billing only; biosimilar uptake differs between Medicare Advantage and traditional Medicare <span class="citation" data-cites="Kozlowski_2023">(<a href="#ref-Kozlowski_2023" role="doc-biblioref">Kozlowski et al. 2023</a>)</span>.</li>
+<li><strong>Specification sensitivity and multiple testing.</strong> The planned hazard model failed its checks. With about 150 specifications run (including the 12 state-clustering checks), all reported in the technical report or the result files (this report shows a subset), no single result should be read as confirmatory; the p-values are not adjusted across drugs (the rituximab Kruskal-Wallis p = 0.018 would still pass a two-drug Bonferroni level of 0.025).</li>
+<li><strong>Limited pre-period test.</strong> Biosimilar share is zero for every doctor before 2020, so pre-launch trends in share cannot be tested. Brand volume shows no differential pre-trend (rituximab p = 0.99, able to detect about 0.02 log points per 2.7-fold payments), but volume is not share, and the reference year, 2019, is also the exposure year, so anything moving both within 2019 is untested.</li>
+</ol>
+<p>These limits are the reason every result is stated as an association. The omitted-variable bound <span class="citation" data-cites="Cinelli_2019 Oster_2017">(<a href="#ref-Cinelli_2019" role="doc-biblioref">Cinelli and Hazlett 2019</a>; see also <a href="#ref-Oster_2017" role="doc-biblioref">Oster 2017</a>)</span> says how strong a hidden factor would need to be, not whether one exists.</p>
+</section>
+<section id="conclusion" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Conclusion</h1>
+<p>For rituximab, oncologists paid by the brand’s maker before biosimilars launched used less biosimilar afterwards than unpaid doctors, by about 5 to 9 points of mean share; the top-paid were not the lowest, so this is a paid-versus-unpaid gap, not a dose-response. For bevacizumab, there is no reliable association. The rituximab pattern is modest and fragile: it loses statistical support once doctors in the same state can share unobserved influences, and evidence that it is specific to the brand maker is mixed, leaning toward doctors who take industry payments in general. Public data cannot tell whether payments influence choices, mark doctors whom companies target, or stand in for the confidential rebate relationships that Medicare’s add-on rules leave as the main financial pull toward the brand. Linking practice-level contract data, or exploiting a payment ban or disclosure change, would be needed to move from association to cause.</p>
+<p><strong>The bigger picture.</strong> Two larger Medicare money flows sit outside our office-billing data. Hospitals in the 340B program buy drugs at deep discounts but are paid ASP plus 6%; a 2018 cut to ASP minus 22.5% was struck down by the Supreme Court in 2022 <span class="citation" data-cites="AHA_v_Becerra_2022">(<a href="#ref-AHA_v_Becerra_2022" role="doc-biblioref">Supreme Court of the United States 2022</a>)</span>, and CMS repaid about $9 billion <span class="citation" data-cites="CMS_340B_remedy_2023">(<a href="#ref-CMS_340B_remedy_2023" role="doc-biblioref">Centers for Medicare &amp; Medicaid Services 2023</a>)</span>. Medicare Advantage plans, which cover about half of beneficiaries, were paid about 122% of what traditional Medicare would have spent on the same people in 2024, about $83 billion more <span class="citation" data-cites="MedPAC_2024">(<a href="#ref-MedPAC_2024" role="doc-biblioref">Medicare Payment Advisory Commission 2024</a>)</span>. Both follow the same pattern as our question: payment rules shape what providers earn from each choice, and much of that money is hard to see.</p>
+<p><strong>Reproducibility.</strong> Code and logs are in the <a href="https://github.com/normangw/6000-cloud-computing/tree/milestone-1-eda">GitHub repository</a>; the full technical report is archived at <a href="https://github.com/normangw/6000-cloud-computing/blob/d7b373e/docs/final_report.qmd">commit d7b373e</a>. Raw data are public CMS and FDA files and are not redistributed.</p>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Abdelaziz_2025" class="csl-entry" role="listitem">
+Abdelaziz, Abdullah, Aaron N. Winn, Stacie B. Dusetzina, and Aaron P. Mitchell. 2025. <span>“Biologic Drug Prices in Medicare Part b After Entry of Biosimilars to the Market.”</span> <em>JAMA Network Open</em> 8 (11): e2542937. <a href="https://doi.org/10.1001/jamanetworkopen.2025.42937">https://doi.org/10.1001/jamanetworkopen.2025.42937</a>.
+</div>
+<div id="ref-Agha_2022" class="csl-entry" role="listitem">
+Agha, Leila, and Dan Zeltzer. 2022. <span>“Drug Diffusion Through Peer Networks: The Influence of Industry Payments.”</span> <em>American Economic Journal: Economic Policy</em> 14 (2): 1–33. <a href="https://doi.org/10.1257/pol.20200044">https://doi.org/10.1257/pol.20200044</a>.
+</div>
+<div id="ref-Carey_2021" class="csl-entry" role="listitem">
+Carey, Colleen, Ethan M. J. Lieber, and Sarah Miller. 2021. <span>“Drug Firms’ Payments and Physicians’ Prescribing Behavior in Medicare Part d.”</span> <em>Journal of Public Economics</em> 197: 104402. <a href="https://doi.org/10.1016/j.jpubeco.2021.104402">https://doi.org/10.1016/j.jpubeco.2021.104402</a>.
+</div>
+<div id="ref-CMS_340B_remedy_2023" class="csl-entry" role="listitem">
+Centers for Medicare &amp; Medicaid Services. 2023. <em>Medicare Program; Hospital Outpatient Prospective Payment System: Remedy for the 340B-Acquired Drug Payment Policy for Calendar Years 2018-2022 (Final Rule)</em>.
+</div>
+<div id="ref-Chen_2020" class="csl-entry" role="listitem">
+Chen, Alice J., Laura Gascue, Rocio Ribero, and Karen Van Nuys. 2020. <span>“Uptake of Infliximab Biosimilars Among the Medicare Population.”</span> <em>JAMA Internal Medicine</em> 180 (9): 1255. <a href="https://doi.org/10.1001/jamainternmed.2020.3188">https://doi.org/10.1001/jamainternmed.2020.3188</a>.
+</div>
+<div id="ref-Cinelli_2019" class="csl-entry" role="listitem">
+Cinelli, Carlos, and Chad Hazlett. 2019. <span>“Making Sense of Sensitivity: Extending Omitted Variable Bias.”</span> <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 82 (1): 39–67. <a href="https://doi.org/10.1111/rssb.12348">https://doi.org/10.1111/rssb.12348</a>.
+</div>
+<div id="ref-Clemens_2014" class="csl-entry" role="listitem">
+Clemens, Jeffrey, and Joshua D. Gottlieb. 2014. <span>“Do Physicians’ Financial Incentives Affect Medical Treatment and Patient Health?”</span> <em>American Economic Review</em> 104 (4): 1320–49. <a href="https://doi.org/10.1257/aer.104.4.1320">https://doi.org/10.1257/aer.104.4.1320</a>.
+</div>
+<div id="ref-Conti_2013" class="csl-entry" role="listitem">
+Conti, Rena M., and Peter B. Bach. 2013. <span>“Cost Consequences of the 340B Drug Discount Program.”</span> <em>JAMA</em> 309 (19): 1995. <a href="https://doi.org/10.1001/jama.2013.4156">https://doi.org/10.1001/jama.2013.4156</a>.
+</div>
+<div id="ref-Dean_2021" class="csl-entry" role="listitem">
+Dean, Emma Boswell, and Amelia M. Bond. 2021. <span>“Changes in Medicare Part b Spending for Biologic Drugs After Biosimilar Entry into the Market.”</span> <em>JAMA Health Forum</em> 2 (9): e212634. <a href="https://doi.org/10.1001/jamahealthforum.2021.2634">https://doi.org/10.1001/jamahealthforum.2021.2634</a>.
+</div>
+<div id="ref-DeJong_2016" class="csl-entry" role="listitem">
+DeJong, Colette, Thomas Aguilar, Chien-Wen Tseng, Grace A. Lin, W. John Boscardin, and R. Adams Dudley. 2016. <span>“Pharmaceutical Industry–Sponsored Meals and Physician Prescribing Patterns for Medicare Beneficiaries.”</span> <em>JAMA Internal Medicine</em> 176 (8): 1114. <a href="https://doi.org/10.1001/jamainternmed.2016.2765">https://doi.org/10.1001/jamainternmed.2016.2765</a>.
+</div>
+<div id="ref-Desai_2018" class="csl-entry" role="listitem">
+Desai, Sunita, and J. Michael McWilliams. 2018. <span>“Consequences of the 340B Drug Pricing Program.”</span> <em>New England Journal of Medicine</em> 378 (6): 539–48. <a href="https://doi.org/10.1056/nejmsa1706475">https://doi.org/10.1056/nejmsa1706475</a>.
+</div>
+<div id="ref-Fleischman_2016" class="csl-entry" role="listitem">
+Fleischman, William, Shantanu Agrawal, Marissa King, et al. 2016. <span>“Association Between Payments from Manufacturers of Pharmaceuticals to Physicians and Regional Prescribing: Cross Sectional Ecological Study.”</span> <em>BMJ</em>, i4189. <a href="https://doi.org/10.1136/bmj.i4189">https://doi.org/10.1136/bmj.i4189</a>.
+</div>
+<div id="ref-Grennan_2024" class="csl-entry" role="listitem">
+Grennan, Matthew, Kyle R Myers, Ashley Swanson, and Aaron Chatterji. 2024. <span>“No Free Lunch? Welfare Analysis of Firms Selling Through Expert Intermediaries.”</span> <em>Review of Economic Studies</em> 92 (4): 2537–77. <a href="https://doi.org/10.1093/restud/rdae090">https://doi.org/10.1093/restud/rdae090</a>.
+</div>
+<div id="ref-Hyland_2023" class="csl-entry" role="listitem">
+Hyland, Megan F, and Colleen M Carey. 2023. <span>“Biosimilars Engage in Low Levels of Direct-to-Physician Marketing Relative to Reference Biologics.”</span> <em>Health Affairs Scholar</em> 1 (6). <a href="https://doi.org/10.1093/haschl/qxad069">https://doi.org/10.1093/haschl/qxad069</a>.
+</div>
+<div id="ref-Jacobson_2010" class="csl-entry" role="listitem">
+Jacobson, Mireille, Craig C. Earle, Mary Price, and Joseph P. Newhouse. 2010. <span>“How Medicare’s Payment Cuts for Cancer Chemotherapy Drugs Changed Patterns of Treatment.”</span> <em>Health Affairs</em> 29 (7): 1391–99. <a href="https://doi.org/10.1377/hlthaff.2009.0563">https://doi.org/10.1377/hlthaff.2009.0563</a>.
+</div>
+<div id="ref-Jacobson_2006" class="csl-entry" role="listitem">
+Jacobson, Mireille, A. James O’Malley, Craig C. Earle, Juliana Pakes, Peter Gaccione, and Joseph P. Newhouse. 2006. <span>“Does Reimbursement Influence Chemotherapy Treatment for Cancer Patients?”</span> <em>Health Affairs</em> 25 (2): 437–43. <a href="https://doi.org/10.1377/hlthaff.25.2.437">https://doi.org/10.1377/hlthaff.25.2.437</a>.
+</div>
+<div id="ref-Khan_2019" class="csl-entry" role="listitem">
+Khan, Rishad, Cameron M. Nugent, Michael A. Scaffidi, Nikko Gimpaya, and Samir C. Grover. 2019. <span>“Association of Biologic Prescribing for Inflammatory Bowel Disease with Industry Payments to Physicians.”</span> <em>JAMA Internal Medicine</em> 179 (10): 1424. <a href="https://doi.org/10.1001/jamainternmed.2019.0999">https://doi.org/10.1001/jamainternmed.2019.0999</a>.
+</div>
+<div id="ref-Kozlowski_2018" class="csl-entry" role="listitem">
+Kozlowski, Steven, Noy Birger, Stephaeno Brereton, et al. 2018. <span>“Uptake of the Biologic Filgrastim and Its Biosimilar Product Among the Medicare Population.”</span> <em>JAMA</em> 320 (9): 929. <a href="https://doi.org/10.1001/jama.2018.9014">https://doi.org/10.1001/jama.2018.9014</a>.
+</div>
+<div id="ref-Kozlowski_2022" class="csl-entry" role="listitem">
+Kozlowski, Steven, Natasha Flowers, Andrew Kwist, et al. 2022. <span>“Uptake and Competition Among Biosimilar Biological Products in the US Medicare Fee-for-Service Population.”</span> <em>Journal of General Internal Medicine</em> 37 (16): 4292–94. <a href="https://doi.org/10.1007/s11606-022-07670-7">https://doi.org/10.1007/s11606-022-07670-7</a>.
+</div>
+<div id="ref-Kozlowski_2023" class="csl-entry" role="listitem">
+Kozlowski, Steven, Andrew Kwist, Rowan McEvoy, et al. 2023. <span>“Biosimilar Uptake in Medicare Advantage Vs Traditional Medicare.”</span> <em>JAMA Health Forum</em> 4 (12): e234335. <a href="https://doi.org/10.1001/jamahealthforum.2023.4335">https://doi.org/10.1001/jamahealthforum.2023.4335</a>.
+</div>
+<div id="ref-Liu_2026" class="csl-entry" role="listitem">
+Liu, Xiaoyu, Xiaoyi Xu, Z John Lu, and Ya-Chen Tina Shih. 2026. <span>“Cancer Biologics Utilization After Biosimilar Entry and Financial Implications for Payers and Patients.”</span> <em>JAMA Oncology</em> 12 (10): 1126. <a href="https://doi.org/10.1001/jamaoncol.2026.3128">https://doi.org/10.1001/jamaoncol.2026.3128</a>.
+</div>
+<div id="ref-MedPAC_2024" class="csl-entry" role="listitem">
+Medicare Payment Advisory Commission. 2024. <em>Report to the Congress: Medicare Payment Policy</em>. MedPAC.
+</div>
+<div id="ref-Mitchell_2023" class="csl-entry" role="listitem">
+Mitchell, Aaron P, Stacie B Dusetzina, Akriti Mishra Meza, Niti U Trivedi, Peter B Bach, and Aaron N Winn. 2023. <span>“Pharmaceutical Industry Payments and Delivery of Non-Recommended and Low Value Cancer Drugs: Population Based Cohort Study.”</span> <em>BMJ</em>, e075512. <a href="https://doi.org/10.1136/bmj-2023-075512">https://doi.org/10.1136/bmj-2023-075512</a>.
+</div>
+<div id="ref-Mitchell_2021" class="csl-entry" role="listitem">
+Mitchell, Aaron P., Niti U. Trivedi, Renee L. Gennarelli, et al. 2021. <span>“Are Financial Payments from the Pharmaceutical Industry Associated with Physician Prescribing?: A Systematic Review.”</span> <em>Annals of Internal Medicine</em> 174 (3): 353–61. <a href="https://doi.org/10.7326/m20-5665">https://doi.org/10.7326/m20-5665</a>.
+</div>
+<div id="ref-Mitchell_2018" class="csl-entry" role="listitem">
+Mitchell, Aaron P., Aaron N. Winn, and Stacie B. Dusetzina. 2018. <span>“Pharmaceutical Industry Payments and Oncologists’ Selection of Targeted Cancer Therapies in Medicare Beneficiaries.”</span> <em>JAMA Internal Medicine</em> 178 (6): 854. <a href="https://doi.org/10.1001/jamainternmed.2018.0776">https://doi.org/10.1001/jamainternmed.2018.0776</a>.
+</div>
+<div id="ref-Nahleh_2022" class="csl-entry" role="listitem">
+Nahleh, Zeina, Gary H. Lyman, Richard L. Schilsky, et al. 2022. <span>“Use of Biosimilar Medications in Oncology.”</span> <em>JCO Oncology Practice</em> 18 (3): 177–86. <a href="https://doi.org/10.1200/op.21.00771">https://doi.org/10.1200/op.21.00771</a>.
+</div>
+<div id="ref-Oster_2017" class="csl-entry" role="listitem">
+Oster, Emily. 2017. <span>“Unobservable Selection and Coefficient Stability: Theory and Evidence.”</span> <em>Journal of Business &amp;Amp; Economic Statistics</em> 37 (2): 187–204. <a href="https://doi.org/10.1080/07350015.2016.1227711">https://doi.org/10.1080/07350015.2016.1227711</a>.
+</div>
+<div id="ref-Robinson_2026" class="csl-entry" role="listitem">
+Robinson, James C., Ari D. Kosorukov, and Christopher M. Whaley. 2026. <span>“Hospital Adoption and Pricing for Oncology Biosimilars.”</span> <em>JAMA</em> 335 (14): 1243. <a href="https://doi.org/10.1001/jama.2026.1777">https://doi.org/10.1001/jama.2026.1777</a>.
+</div>
+<div id="ref-Shah_2026" class="csl-entry" role="listitem">
+Shah, Bhavesh, Josephine Kim, Ann Wicker, Joshua A. Roth, Vatche Demirjian, and Mark Latymer. 2026. <span>“A Situational Analysis of the Adoption of Oncology, Inflammation, and Supportive Care Biosimilars in the United States.”</span> <em>Expert Opinion on Biological Therapy</em> 26 (1): 81–92. <a href="https://doi.org/10.1080/14712598.2026.2621021">https://doi.org/10.1080/14712598.2026.2621021</a>.
+</div>
+<div id="ref-AHA_v_Becerra_2022" class="csl-entry" role="listitem">
+Supreme Court of the United States. 2022. <em>American Hospital Association v. Becerra, 596 u.s. 724</em>.
+</div>
+<div id="ref-Yang_2021" class="csl-entry" role="listitem">
+Yang, Jingyan, Jennifer Carioto, Bruce Pyenson, et al. 2021. <span>“Greater Uptake, an Alternative Reimbursement Methodology Needed to Realize Cost-Saving Potential of Oncology Biosimilars in the United States.”</span> <em>Journal of Managed Care &amp;Amp; Specialty Pharmacy</em> 27 (12): 1642–51. <a href="https://doi.org/10.18553/jmcp.2021.21202">https://doi.org/10.18553/jmcp.2021.21202</a>.
+</div>
+<div id="ref-Yeh_2016" class="csl-entry" role="listitem">
+Yeh, James S., Jessica M. Franklin, Jerry Avorn, Joan Landon, and Aaron S. Kesselheim. 2016. <span>“Association of Industry Payments to Physicians with the Prescribing of Brand-Name Statins in Massachusetts.”</span> <em>JAMA Internal Medicine</em> 176 (6): 763. <a href="https://doi.org/10.1001/jamainternmed.2016.1709">https://doi.org/10.1001/jamainternmed.2016.1709</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

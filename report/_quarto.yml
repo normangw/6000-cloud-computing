@@ -1,0 +1,22 @@
+project:
+  type: manuscript
+  output-dir: _manuscript
+  post-render: relabel_pdf.py   # the PDF is built with Typst; this labels its link "PDF" in Other Formats
+
+manuscript:
+  article: index.qmd
+
+execute:
+  freeze: auto
+
+format:
+  html:
+    from: markdown-tex_math_dollars+tex_math_single_backslash   # "$" is plain text (dollar amounts); math is \( \) and \[ \]
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 2
+    comments: false
+  typst:
+    from: markdown-tex_math_dollars+tex_math_single_backslash
+    toc: true
+    papersize: us-letter
