@@ -765,3 +765,5 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 - Limitation 3: "which is why" -> "which is consistent with".
 - Abstract: adds "3.9 points per standard deviation"; Amgen parenthetical dropped (258 words).
 - Checked: stars unchanged with t(G-1) p-values (0.070, 0.113, 0.069). Rendered HTML + PDF, no warnings.
+- 2026-12-10 Committed b189ec1 on milestone-1-eda and pushed (deploy key). Pre-commit: 7 staged files, largest 352K; secrets grep none; outputs/tables 10-digit hits are byte sizes in 01_data_inventory/09_runtime_log/op_runtime, header hits are manufacturer-name/NPI-count columns (aggregate); results_15 aggregate only.
+- 2026-12-10 GitHub Pages prep (owner: course requires gh_username.github.io/project-name): added root index.html (redirect to report/_manuscript/) and empty .nojekyll (Pages' Jekyll would skip the _manuscript folder). Owner must enable Settings > Pages, branch milestone-1-eda, / (root); gh CLI not installed here.
