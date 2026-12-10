@@ -7,7 +7,7 @@ author:
       - name: Georgetown University, DSAN 6000 (Big Data and Cloud Computing)
 date: 2026-12-10
 abstract: |
-  When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand's maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand's maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments (95% interval 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed (unrelated companies' payments show no association of their own but cannot be separated from the brand maker's; Amgen's payments go with less biosimilar use even where Amgen sells the biosimilar), leaning toward doctors who take industry payments in general. Medicare's add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.
+  When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand's maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand's maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments, or 3.9 points per standard deviation (95% interval for the 1.5 points: 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and, in a linear version of the time-to-switch model, it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed, leaning toward doctors who take industry payments in general. Medicare's add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.
 keywords: [Medicare Part B, biosimilars, Open Payments, industry payments, Spark]
 bibliography: references.bib
 number-sections: true
@@ -122,81 +122,103 @@ The exposure is \(E_i = \ln(1 + \text{Pay}_{i,2019})\), dollars paid to the doct
 \text{Share}_{it} = \alpha + \beta E_i + \lambda_t + \gamma_{s(i)t} + X_i'\delta + u_{it}
 \]
 
-with year effects \(\lambda_t\), specialty-by-year effects \(\gamma_{s(i)t}\), and controls \(X_i\) for the doctor's 2019 volume, payments from other companies and payments from biosimilar makers. We estimate it by ordinary least squares (OLS), weighted by 2019 units, because the coefficient reads directly in points of share. Standard errors are clustered by doctor, since the same doctor appears in up to five years; @sec-robust also clusters by state. A fractional logit, which keeps predictions inside 0 to 1, is the agreement check.
+with year effects \(\lambda_t\), specialty-by-year effects \(\gamma_{s(i)t}\), and controls \(X_i\) for the doctor's 2019 volume, payments from other companies and payments from biosimilar makers. This is a linear regression (ordinary least squares, OLS), weighted by 2019 units, so the coefficient reads directly in points of share. Standard errors are clustered by doctor, since the same doctor appears in up to five years. As a check, we refit it as a logistic regression, which keeps predictions between 0 and 1. A result counts only if the two versions agree.
 
-Pass-or-fail rules for model checks were fixed before running them. Two matter here: (G1) fewer than 5% of OLS fitted values may fall outside 0 to 1; (G2) OLS and the fractional logit must agree on the sign and on whether the interval excludes zero. Our pre-planned main model, a discrete-time logit for when a doctor first reaches a 50% biosimilar share, failed its checks in both drugs and is reported only as exploratory; this OLS model was the pre-specified alternative.
-
-## Rank and permutation tests
-
-Most doctors sit at the extremes: 63% of rituximab oncologists (bevacizumab 71%) have a pooled share of exactly 0 or 1, and a Shapiro-Wilk test rejects a bell curve (W = 0.79, p < 0.001). With hundreds of doctors a test of means is still roughly valid (the Welch ANOVA in @tbl-tests gives the same answer), but we also compare payment groups with tests that do not assume a bell curve, using one pooled share per doctor. Doctors are grouped as **unpaid** ($0 from Genentech in 2019), **top-paid** (top quarter among paid doctors: about $200 or more for rituximab, $241 for bevacizumab) and **middle** (all other paid doctors, from $11). Cut-offs were fixed before testing.
-
-- **Kruskal-Wallis test**: ranks all doctors by share and asks whether average ranks differ across the three groups.
-- **Pairwise Wilcoxon tests with Holm adjustment**: compares groups two at a time; the Holm method keeps the overall false-positive risk at 5% across the comparisons.
-- **Permutation test** (10,000 shuffles): compares top-paid with unpaid by randomly reshuffling group labels to see how often chance alone produces a gap as large as the real one.
-
-# Results
-
-## Regression
-
-| Drug | \(\beta\) (95% interval) | Checks | Reading |
-|---|---|---|---|
-| Rituximab | -0.0154 (-0.0277 to -0.0031) | passed | negative; interval excludes 0 |
-| Bevacizumab | 0.0000 (-0.0122 to 0.0122) | failed G1 and G2 | no reliable direction |
-
-: Exposure coefficient from the weighted OLS model, errors clustered by doctor (state clustering in @tbl-robust) {#tbl-ols}
-
-For rituximab, each 2.7-fold increase in 2019 payments from the brand's maker goes with a biosimilar share about 1.5 percentage points lower, averaged over 2020-2024 (about 1 point per doubling). The interval also excludes zero at the stricter 97.5% level we set in advance (-0.0295 to -0.0013), and the model passed G1 narrowly (4.6% of fitted values outside 0 to 1, against a 5% limit). The coefficient is a summary, not a per-dollar slope: the exposure correlates 0.90 to 0.92 with a simple paid-or-not indicator, and the top-paid group's share lies between the unpaid and middle groups (@tbl-groups), so the estimate mostly reflects paid versus unpaid doctors.
-
-For bevacizumab, 23.8% of fitted values fall outside 0 to 1 and the two estimators disagree in sign, both near zero, so the model failed G1 and G2. Rituximab's point estimate lies outside the bevacizumab interval, but because that model failed its checks and the difference between drugs was not tested, we do not conclude that the drugs differ.
+Our originally planned main model asked how quickly each doctor first switched to mostly biosimilar (50% of units). It failed its pre-set checks for both drugs, so it appears only as a side check, and the regression above, our pre-specified fallback, is the main model.
 
 ## Group comparisons
 
-| Drug | Group | Doctors | Mean biosimilar share |
-|---|---|---|---|
-| Rituximab | Unpaid | 310 | 0.682 |
-| | Middle | 251 | 0.588 |
-| | Top-paid | 85 | 0.627 |
-| Bevacizumab | Unpaid | 112 | 0.776 |
-| | Middle | 102 | 0.763 |
-| | Top-paid | 39 | 0.809 |
+Most doctors use all brand or all biosimilar: 63% of rituximab oncologists (bevacizumab 71%) have a pooled share of exactly 0 or 1. So we also compare payment groups with rank-based tests, which do not assume a bell curve, using one pooled share per doctor. Doctors are grouped as **unpaid** ($0 from Genentech in 2019), **top-paid** (top quarter among paid doctors: about $200 or more for rituximab, $241 for bevacizumab) and **middle** (all other paid doctors, from $11). Cut-offs were fixed before testing.
+
+- **Kruskal-Wallis test**: asks whether the three groups differ.
+- **Wilcoxon rank-sum test**: compares two groups at a time, adjusted for making several comparisons.
+
+# Results
+
+## Baseline results
+
+| | (1) | (2) | (3) | (4) |
+|:--------------------------------------|:---------:|:---------:|:---------:|:---------:|
+| *Estimator* | OLS | OLS | OLS | Logistic |
+| *Errors clustered by* | Doctor | State | State | Doctor |
+| **Panel A: Rituximab** | | | | |
+| Brand-maker payments, 2019 (log) | -0.0154\*\* | -0.0154\* | -0.0118 | -0.1288\*\* |
+| | (0.0063) | (0.0083) | (0.0073) | (0.0533) |
+| Other-company payments, 2019 (log) | -0.0005 | -0.0005 | -0.0015 | -0.0041 |
+| | (0.0053) | (0.0062) | (0.0052) | (0.0458) |
+| Biosimilar-maker payments, 2019 (log) | 0.0097 | 0.0097 | 0.0082 | 0.0838 |
+| | (0.0070) | (0.0066) | (0.0060) | (0.0591) |
+| R-squared | 0.509 | 0.509 | 0.592 | – |
+| Observations (doctor-years) | 1,551 | 1,551 | 1,551 | 1,551 |
+| Doctors / clusters | 646 / 646 | 646 / 44 | 646 / 44 | 646 / 646 |
+| Mean of outcome (unweighted) | 0.692 | 0.692 | 0.692 | 0.692 |
+| **Panel B: Bevacizumab** | | | | |
+| Brand-maker payments, 2019 (log) | 0.0000 | 0.0000 | 0.0092 | 0.0056 |
+| | (0.0062) | (0.0067) | (0.0064) | (0.0719) |
+| Other-company payments, 2019 (log) | 0.0063 | 0.0063 | 0.0002 | 0.0694 |
+| | (0.0062) | (0.0056) | (0.0057) | (0.0728) |
+| Biosimilar-maker payments, 2019 (log) | -0.0003 | -0.0003 | -0.0066\* | -0.0052 |
+| | (0.0066) | (0.0039) | (0.0035) | (0.0844) |
+| R-squared | 0.430 | 0.430 | 0.514 | – |
+| Observations (doctor-years) | 639 | 639 | 639 | 639 |
+| Doctors / clusters | 253 / 253 | 253 / 31 | 253 / 31 | 253 / 253 |
+| Mean of outcome (unweighted) | 0.831 | 0.831 | 0.831 | 0.831 |
+| *Controls in all columns:* | | | | |
+| Year and specialty-by-year effects | Yes | Yes | Yes | Yes |
+| 2019 volume deciles | Yes | Yes | Yes | Yes |
+| State indicators | No | No | Yes | No |
+
+: Brand-maker payments and biosimilar share after launch, oncologists, 2020-2024 {#tbl-ols}
+
+*Notes:* Standard errors in parentheses, clustered at the level shown; \*\*\* p<0.01, \*\* p<0.05, \* p<0.1. The outcome is the doctor's biosimilar share of the drug's units in the year (0 to 1). Payments are \(\ln(1+\text{dollars})\) paid to the doctor in 2019, before biosimilar launch; "brand maker" is Genentech, which pays for all its products. Columns 1-3 are linear regressions and column 4 a logistic regression for shares (coefficients in log-odds); all are weighted by the doctor's 2019 units. Source: Medicare Part B by Provider and Service; Open Payments general payments.
+
+@tbl-ols reports our main estimates. For rituximab, the coefficient in column 1 is negative and statistically different from zero: a one-standard-deviation increase in 2019 brand-maker payments (2.5 log points) is associated with a biosimilar share about 3.9 percentage points lower after launch, or 5.6% of the unweighted sample mean of 0.692 (5.8% of the mean weighted by 2019 units, 0.669). The logistic version in column 4 has the same sign and significance. Payments from other companies and from biosimilar makers show no association of their own.
+
+The estimate is less precise once errors are allowed to be correlated among doctors in the same state. Clustering by state (column 2) leaves the coefficient unchanged but raises its standard error by about a third, so it is significant only at the 10% level; adding state indicators (column 3) reduces the coefficient to -0.0118, which is no longer significant. For bevacizumab (Panel B), the payment coefficient is close to zero in every column. The bevacizumab linear model also fits poorly, with about a quarter of its predictions outside 0 to 1, so we do not read its coefficients beyond "no reliable association". We did not test whether the two drugs differ.
+
+## Paid and unpaid doctors
+
+| | Rituximab | | Bevacizumab | |
+|:----------------------------|:---------:|:---------:|:---------:|:---------:|
+| *2019 payment group* | Doctors | Mean share | Doctors | Mean share |
+| Unpaid ($0) | 310 | 0.682 | 112 | 0.776 |
+| Middle | 251 | 0.588 | 102 | 0.763 |
+| Top-paid (top quarter of paid) | 85 | 0.627 | 39 | 0.809 |
+| Kruskal-Wallis, three groups (p) | | 0.018 | | 0.536 |
+| Wilcoxon, middle vs unpaid (p) | | 0.017 | | – |
+| Wilcoxon, top-paid vs unpaid (p) | | 0.271 | | – |
 
 : Biosimilar share by 2019 payment group, oncologists, pooled 2020-2024 {#tbl-groups}
 
-| Test | Rituximab | Bevacizumab |
-|---|---|---|
-| Kruskal-Wallis, three groups | p = 0.018 | p = 0.536 |
-| Middle vs unpaid (Wilcoxon, Holm) | p = 0.017 | not tested: rank test found no difference |
-| Top vs unpaid (Wilcoxon, Holm) | p = 0.271 | not tested: rank test found no difference |
-| Top vs unpaid, permutation (gap in mean share) | -0.056, p = 0.245 | +0.033, p = 0.597 |
-| Welch ANOVA (means, unequal variances) | p = 0.020 | p = 0.780 |
+*Notes:* One pooled biosimilar share per doctor over 2020-2024. Groups by 2019 Genentech payments: unpaid ($0), top-paid (top quarter of paid doctors: about $200 or more for rituximab, $241 for bevacizumab), middle (all other paid doctors). Pairwise Wilcoxon p-values are Holm-adjusted and were computed only where the Kruskal-Wallis test rejected.
 
-: Rank, permutation and mean tests {#tbl-tests}
-
-In rituximab, unpaid doctors have the highest share and the groups differ: paid doctors' mean share is 5.5 (top-paid) and 9.4 (middle) points below the unpaid. The clear pairwise difference is middle versus unpaid; the 85 top-paid doctors alone cannot be distinguished from the unpaid. The order (unpaid, then top, then middle) is not a dose-response. In bevacizumab, the three groups are similar.
+@tbl-groups shows where the regression coefficient comes from. Among rituximab oncologists, unpaid doctors have the highest mean biosimilar share; middle-paid doctors are 9.4 points lower and top-paid doctors 5.5 points lower. The three groups differ (Kruskal-Wallis p = 0.018), and the clear pairwise difference is between middle-paid and unpaid doctors. Because the top-paid group lies between the other two, the pattern is a gap between paid and unpaid doctors rather than a dose-response, and the regression coefficient should be read as a summary of that gap. A comparison of means (ANOVA) and a permutation test give the same conclusions. Bevacizumab groups are similar.
 
 ## Robustness {#sec-robust}
 
-| Check | Estimate (95% interval) | Holds? |
-|---|---|---|
-| Errors clustered by state (44 states) instead of doctor | -0.0154 (-0.0317 to 0.0010) | **no** |
-| State indicators added (doctor-clustered / state-clustered) | -0.0118 (-0.0223 to -0.0014) / (-0.0261 to 0.0024) | doctor: yes; state: **no** |
-| Unweighted OLS | -0.0139 (-0.0251 to -0.0027) | yes |
-| Each year's prior-year payments instead of 2019 | -0.0124 (-0.0225 to -0.0023) | yes |
-| Reweighting for doctors who drop out of the data (inverse probability weights) | -0.0134 (-0.0259 to -0.0009) | yes |
-| 2017-2019 average payments | +0.0021 (-0.0102 to 0.0145) | **no** |
-| Placebo: brand-maker minus unrelated-company payments (per SD) | -0.019 (-0.051 to 0.014) | cannot separate |
-| Placebo, hazard model: unrelated-company odds ratio (brand maker in same model: 0.879, 0.787 to 0.981) | 0.987 (0.913 to 1.067) | placebo null |
-| Leads: 2016-2018 brand volume by 2019 payments | all near 0; joint p = 0.99 | no pre-trend |
-| Hidden factor 1x / 2x as strong as billing volume (linear-probability hazard) | -0.0150 (-0.0273 to -0.0027) / -0.0100 (-0.0223 to 0.0023) | 1x yes, 2x no |
-| Hazard model, odds ratio per 2.7-fold payments (failed checks; exploratory) | 0.870 (97.5%: 0.767 to 0.987) | same direction; interval includes 1 with state clustering |
-| *Multi-class*, within doctor: same doctor across classes whose brand makers paid different amounts (exploratory) | -0.006 (-0.0118 to -0.0002) | yes, smaller |
-| *Multi-class*, Amgen role reversal: Amgen payments where it sells the biosimilar / the brand; difference (post hoc) | -0.0121 (-0.0202 to -0.0040) / -0.0076 (-0.0156 to 0.0004); +0.0045 (-0.0049 to 0.0139) | against brand-specific steering |
+| | (1) | (2) | (3) | (4) |
+|:--------------------------------------|:---------:|:---------:|:---------:|:---------:|
+| *Payments / weights* | No weights | Prior year | Attrition weights | 2017-19 average |
+| **Panel A: Rituximab** | | | | |
+| Brand-maker payments (log) | -0.0139\*\* | -0.0124\*\* | -0.0134\*\* | 0.0021 |
+| | (0.0057) | (0.0052) | (0.0064) | (0.0063) |
+| Observations | 1,551 | 1,551 | 1,551 | 1,551 |
+| **Panel B: Bevacizumab** | | | | |
+| Brand-maker payments (log) | -0.0004 | -0.0016 | -0.0012 | 0.0121\* |
+| | (0.0052) | (0.0075) | (0.0049) | (0.0067) |
+| Observations | 639 | 639 | 639 | 639 |
 
-: Robustness checks: rituximab oncologists unless marked multi-class (2,195 doctors across drug classes) {#tbl-robust}
+: Robustness of the main estimate to alternative weights and payment measures {#tbl-robust}
 
-The most serious threat is shared influences within a state or practice. Doctors in one practice buy and choose together, and no data set has a practice identifier, so we cluster by state, the nearest grouping available (a post hoc check, run after the slides were finalized). The point estimate is unchanged, but the interval widens to include zero, and with state indicators the estimate shrinks to -0.0118 and includes zero again under state clustering. The fractional logit behaves the same way, and the hazard model's interval also includes 1 with state clustering. With 44 clusters these intervals are, if anything, slightly too narrow. The association survives changes to payment timing, weighting and attrition, but not a three-year average of payments; averaging should reduce noise, so its vanishing fits chance or 2019-specific targeting. Pre-launch brand volume shows no differential trend (bevacizumab p = 0.94). An omitted-variable bound [@Cinelli_2019] gives a robustness value of 0.099: a hidden factor would need to explain about 10% of the remaining variation in both payments and switching to erase the estimate (bevacizumab: inconclusive).
+*Notes:* Each column changes one feature of column 1 of @tbl-ols and keeps its controls; errors clustered by doctor; \*\*\* p<0.01, \*\* p<0.05, \* p<0.1. Column 1 drops the 2019-units weights. Column 2 replaces 2019 payments with each year's prior-year payments. Column 3 reweights by the inverse probability that a doctor remains visible in the data. Column 4 uses average payments over 2017-2019.
 
-Evidence that the association is specific to the brand maker is mixed. Unrelated-company payments show no association of their own, but the brand-minus-placebo contrast cannot be separated from zero. The Amgen check points against it. Amgen sells the brand in two classes and a biosimilar in four; if payments steered doctors toward the payer's own product, Amgen money should go with *more* biosimilar use where Amgen sells it. Instead it goes with less, though the brand-minus-biosimilar difference is inconclusive, only 596 doctors carry it, and in a thinner subsample of classes with similar uptake (291 identifying doctors) the pattern reverses: Amgen payments go with less biosimilar use where Amgen sells the brand (-0.0131, -0.0224 to -0.0038) but not where it sells the biosimilar (-0.0022, -0.0148 to 0.0104), with the difference again inconclusive. On balance this leans, weakly, toward doctors who take industry money in general, or whom companies target, rather than the brand maker's money in particular.
+@tbl-robust shows that the rituximab estimate is similar in size without weights (column 1), with each year's prior-year payments (column 2) and after reweighting for doctors who drop out of the data (column 3). It disappears with a three-year average of payments (column 4), where the bevacizumab coefficient also turns positive and marginally significant, the only such case. Averaging should reduce noise in the exposure rather than remove a true association, so this result is consistent with chance or with targeting specific to 2019.
+
+We ran several further checks, reported in the technical report. Pre-launch brand use (2016-2018) shows no differing trend by 2019 payment level. Applied to a linear version of the time-to-switch model, a standard omitted-variable sensitivity analysis [@Cinelli_2019] shows that a hidden factor as strong as billing volume would not erase the payment estimate, but one twice as strong would. Our originally planned time-to-switch model, which failed its pre-set checks, gives the same direction but is also not significant with state clustering. Comparing the same doctor across drug classes whose makers paid different amounts gives a smaller estimate in the same direction.
+
+## Is it the brand maker's money?
+
+If payments steer doctors toward the payer's own product, the association should be specific to the brand maker. The evidence is mixed. Payments from other companies show no association of their own (@tbl-ols), but in a direct comparison the brand maker's coefficient cannot be statistically distinguished from theirs. Amgen offers a natural test: it sells the brand in two drug classes and a biosimilar in four, so Amgen money should go with *more* biosimilar use where Amgen sells the biosimilar. Instead it goes with less, though the difference between the two roles is not significant and reverses in a narrower subsample. On balance this leans, weakly, toward doctors who take industry money in general, or whom companies target, rather than the brand maker's money in particular.
 
 ## The October 2022 add-on change
 
@@ -206,10 +228,10 @@ The change from a 6% to an 8% add-on for qualifying biosimilars could only be de
 
 1. **Targeting versus influence.** Companies may pay doctors who already favor their brand. Measuring payments in 2019 rules out reverse causation from realized biosimilar choices, but not selection on earlier preferences or targeting in anticipation of the 2020 launch; the null result with the 2017-2019 average is consistent with chance or 2019-specific targeting.
 2. **Payments are company-wide.** Only 2% of Genentech's 2019 payments to these oncologists named Rituxan and 5% named Avastin; 43% named Tecentriq, a lung-cancer drug. The exposure partly reflects which cancers a doctor treats and how much of Genentech's portfolio they use.
-3. **Unobserved contracts and practices.** Rebates, bundled contracts and group purchasing are unobserved (@sec-incentives), no data set identifies a doctor's practice, and we do not know which practices joined the Oncology Care Model (2016 to mid-2022), which rewarded lower-cost drugs. Doctors who choose together make the evidence weaker than doctor-level counts suggest, which is why the result does not survive state clustering.
+3. **Unobserved contracts and practices.** Rebates, bundled contracts and group purchasing are unobserved (@sec-incentives), no data set identifies a doctor's practice, and we do not know which practices joined the Oncology Care Model (2016 to mid-2022), which rewarded lower-cost drugs. Doctors who choose together make the evidence weaker than doctor-level counts suggest, which is consistent with the result not surviving state clustering.
 4. **Missing patients and doctors.** Part B suppresses small cells (under 11 patients) and excludes hospital claims and Medicare Advantage, so results describe office-based traditional Medicare billing only; biosimilar uptake differs between Medicare Advantage and traditional Medicare [@Kozlowski_2023].
-5. **Specification sensitivity and multiple testing.** The planned hazard model failed its checks. With about 150 specifications run (including the 12 state-clustering checks), all reported in the technical report or the result files (this report shows a subset), no single result should be read as confirmatory; the p-values are not adjusted across drugs (the rituximab Kruskal-Wallis p = 0.018 would still pass a two-drug Bonferroni level of 0.025).
-6. **Limited pre-period test.** Biosimilar share is zero for every doctor before 2020, so pre-launch trends in share cannot be tested. Brand volume shows no differential pre-trend (rituximab p = 0.99, able to detect about 0.02 log points per 2.7-fold payments), but volume is not share, and the reference year, 2019, is also the exposure year, so anything moving both within 2019 is untested.
+5. **Many specifications.** The planned time-to-switch model failed its checks, and we ran about 150 model variations in total (all in the result files; this report shows a subset). No single result should be read as confirmatory. The rituximab Kruskal-Wallis p = 0.018 would still pass a correction for testing two drugs (0.025).
+6. **Limited pre-launch test.** Biosimilar share is zero for every doctor before 2020, so pre-launch trends in share cannot be tested. Brand volume shows no differing trend by payment level, but volume is not share, and 2019 is both the payment year and the reference year, so anything moving both within 2019 is untested.
 
 These limits are the reason every result is stated as an association. The omitted-variable bound [@Cinelli_2019; see also @Oster_2017] says how strong a hidden factor would need to be, not whether one exists.
 

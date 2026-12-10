@@ -98,7 +98,7 @@ window.Quarto = {
 </script>
 
 <meta name="citation_title" content="Paid to Prescribe? Drug-Maker Payments and Biosimilar Use in Medicare Part B">
-<meta name="citation_abstract" content="When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand's maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand's maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments (95% interval 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed (unrelated companies' payments show no association of their own but cannot be separated from the brand maker's; Amgen's payments go with less biosimilar use even where Amgen sells the biosimilar), leaning toward doctors who take industry payments in general. Medicare's add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.
+<meta name="citation_abstract" content="When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand's maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand's maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments, or 3.9 points per standard deviation (95% interval for the 1.5 points: 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and, in a linear version of the time-to-switch model, it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed, leaning toward doctors who take industry payments in general. Medicare's add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.
 ">
 <meta name="citation_keywords" content="Medicare Part B,biosimilars,Open Payments,industry payments,Spark">
 <meta name="citation_author" content="Norman Wang">
@@ -187,7 +187,7 @@ window.Quarto = {
     <div>
       <div class="abstract">
         <div class="block-title">Abstract</div>
-        <p>When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand’s maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand’s maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments (95% interval 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed (unrelated companies’ payments show no association of their own but cannot be separated from the brand maker’s; Amgen’s payments go with less biosimilar use even where Amgen sells the biosimilar), leaning toward doctors who take industry payments in general. Medicare’s add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.</p>
+        <p>When a cheaper biosimilar copy of a biologic drug arrives, does a doctor who has been paid by the brand’s maker keep using the brand? We link Medicare Part B claims for two cancer biologics, rituximab and bevacizumab, to 117 million Open Payments records (2015-2024), processed with Spark on AWS. Among oncologists billing rituximab after biosimilars launched in 2020, doctors paid by the brand’s maker in 2019 used less biosimilar than unpaid doctors: a mean share of 59% (middle-paid) and 63% (top-paid) against 68% (unpaid; Kruskal-Wallis p = 0.018). The top-paid were not the lowest, so this is a paid-versus-unpaid gap rather than a dose-response; a regression summary gives about 1.5 percentage points lower share per 2.7-fold increase in payments, or 3.9 points per standard deviation (95% interval for the 1.5 points: 0.3 to 2.8 with errors clustered by doctor, but -0.1 to 3.2 when clustered by state). For bevacizumab we find no reliable association. The rituximab association is modest and fragile: its interval includes zero once doctors in the same state are allowed to share unobserved influences, it fades with a three-year payment average, and, in a linear version of the time-to-switch model, it would not survive a hidden factor twice as strong as billing volume. Evidence that it is specific to the brand maker is mixed, leaning toward doctors who take industry payments in general. Medicare’s add-on is the same in dollars for both versions, so any financial pull toward the brand runs through confidential rebates that no public data show. Our results are associations only.</p>
       </div>
     </div>
 
@@ -223,14 +223,15 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#sample-and-exposure" id="toc-sample-and-exposure" class="nav-link" data-scroll-target="#sample-and-exposure"><span class="header-section-number">5.1</span> Sample and exposure</a></li>
   <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression"><span class="header-section-number">5.2</span> Regression</a></li>
-  <li><a href="#rank-and-permutation-tests" id="toc-rank-and-permutation-tests" class="nav-link" data-scroll-target="#rank-and-permutation-tests"><span class="header-section-number">5.3</span> Rank and permutation tests</a></li>
+  <li><a href="#group-comparisons" id="toc-group-comparisons" class="nav-link" data-scroll-target="#group-comparisons"><span class="header-section-number">5.3</span> Group comparisons</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">6</span> Results</a>
   <ul class="collapse">
-  <li><a href="#regression-1" id="toc-regression-1" class="nav-link" data-scroll-target="#regression-1"><span class="header-section-number">6.1</span> Regression</a></li>
-  <li><a href="#group-comparisons" id="toc-group-comparisons" class="nav-link" data-scroll-target="#group-comparisons"><span class="header-section-number">6.2</span> Group comparisons</a></li>
+  <li><a href="#baseline-results" id="toc-baseline-results" class="nav-link" data-scroll-target="#baseline-results"><span class="header-section-number">6.1</span> Baseline results</a></li>
+  <li><a href="#paid-and-unpaid-doctors" id="toc-paid-and-unpaid-doctors" class="nav-link" data-scroll-target="#paid-and-unpaid-doctors"><span class="header-section-number">6.2</span> Paid and unpaid doctors</a></li>
   <li><a href="#sec-robust" id="toc-sec-robust" class="nav-link" data-scroll-target="#sec-robust"><span class="header-section-number">6.3</span> Robustness</a></li>
-  <li><a href="#the-october-2022-add-on-change" id="toc-the-october-2022-add-on-change" class="nav-link" data-scroll-target="#the-october-2022-add-on-change"><span class="header-section-number">6.4</span> The October 2022 add-on change</a></li>
+  <li><a href="#is-it-the-brand-makers-money" id="toc-is-it-the-brand-makers-money" class="nav-link" data-scroll-target="#is-it-the-brand-makers-money"><span class="header-section-number">6.4</span> Is it the brand maker’s money?</a></li>
+  <li><a href="#the-october-2022-add-on-change" id="toc-the-october-2022-add-on-change" class="nav-link" data-scroll-target="#the-october-2022-add-on-change"><span class="header-section-number">6.5</span> The October 2022 add-on change</a></li>
   </ul></li>
   <li><a href="#sec-limits" id="toc-sec-limits" class="nav-link" data-scroll-target="#sec-limits"><span class="header-section-number">7</span> Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8</span> Conclusion</a></li>
@@ -449,67 +450,253 @@ Figure&nbsp;1: Biosimilar share of class units by year, individual providers. Ou
 <p><span class="math display">\[
 \text{Share}_{it} = \alpha + \beta E_i + \lambda_t + \gamma_{s(i)t} + X_i'\delta + u_{it}
 \]</span></p>
-<p>with year effects <span class="math inline">\(\lambda_t\)</span>, specialty-by-year effects <span class="math inline">\(\gamma_{s(i)t}\)</span>, and controls <span class="math inline">\(X_i\)</span> for the doctor’s 2019 volume, payments from other companies and payments from biosimilar makers. We estimate it by ordinary least squares (OLS), weighted by 2019 units, because the coefficient reads directly in points of share. Standard errors are clustered by doctor, since the same doctor appears in up to five years; <a href="#sec-robust" class="quarto-xref">Section&nbsp;6.3</a> also clusters by state. A fractional logit, which keeps predictions inside 0 to 1, is the agreement check.</p>
-<p>Pass-or-fail rules for model checks were fixed before running them. Two matter here: (G1) fewer than 5% of OLS fitted values may fall outside 0 to 1; (G2) OLS and the fractional logit must agree on the sign and on whether the interval excludes zero. Our pre-planned main model, a discrete-time logit for when a doctor first reaches a 50% biosimilar share, failed its checks in both drugs and is reported only as exploratory; this OLS model was the pre-specified alternative.</p>
+<p>with year effects <span class="math inline">\(\lambda_t\)</span>, specialty-by-year effects <span class="math inline">\(\gamma_{s(i)t}\)</span>, and controls <span class="math inline">\(X_i\)</span> for the doctor’s 2019 volume, payments from other companies and payments from biosimilar makers. This is a linear regression (ordinary least squares, OLS), weighted by 2019 units, so the coefficient reads directly in points of share. Standard errors are clustered by doctor, since the same doctor appears in up to five years. As a check, we refit it as a logistic regression, which keeps predictions between 0 and 1. A result counts only if the two versions agree.</p>
+<p>Our originally planned main model asked how quickly each doctor first switched to mostly biosimilar (50% of units). It failed its pre-set checks for both drugs, so it appears only as a side check, and the regression above, our pre-specified fallback, is the main model.</p>
 </section>
-<section id="rank-and-permutation-tests" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="rank-and-permutation-tests"><span class="header-section-number">5.3</span> Rank and permutation tests</h2>
-<p>Most doctors sit at the extremes: 63% of rituximab oncologists (bevacizumab 71%) have a pooled share of exactly 0 or 1, and a Shapiro-Wilk test rejects a bell curve (W = 0.79, p &lt; 0.001). With hundreds of doctors a test of means is still roughly valid (the Welch ANOVA in <a href="#tbl-tests" class="quarto-xref">Table&nbsp;6</a> gives the same answer), but we also compare payment groups with tests that do not assume a bell curve, using one pooled share per doctor. Doctors are grouped as <strong>unpaid</strong> ($0 from Genentech in 2019), <strong>top-paid</strong> (top quarter among paid doctors: about $200 or more for rituximab, $241 for bevacizumab) and <strong>middle</strong> (all other paid doctors, from $11). Cut-offs were fixed before testing.</p>
+<section id="group-comparisons" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="group-comparisons"><span class="header-section-number">5.3</span> Group comparisons</h2>
+<p>Most doctors use all brand or all biosimilar: 63% of rituximab oncologists (bevacizumab 71%) have a pooled share of exactly 0 or 1. So we also compare payment groups with rank-based tests, which do not assume a bell curve, using one pooled share per doctor. Doctors are grouped as <strong>unpaid</strong> ($0 from Genentech in 2019), <strong>top-paid</strong> (top quarter among paid doctors: about $200 or more for rituximab, $241 for bevacizumab) and <strong>middle</strong> (all other paid doctors, from $11). Cut-offs were fixed before testing.</p>
 <ul>
-<li><strong>Kruskal-Wallis test</strong>: ranks all doctors by share and asks whether average ranks differ across the three groups.</li>
-<li><strong>Pairwise Wilcoxon tests with Holm adjustment</strong>: compares groups two at a time; the Holm method keeps the overall false-positive risk at 5% across the comparisons.</li>
-<li><strong>Permutation test</strong> (10,000 shuffles): compares top-paid with unpaid by randomly reshuffling group labels to see how often chance alone produces a gap as large as the real one.</li>
+<li><strong>Kruskal-Wallis test</strong>: asks whether the three groups differ.</li>
+<li><strong>Wilcoxon rank-sum test</strong>: compares two groups at a time, adjusted for making several comparisons.</li>
 </ul>
 </section>
 </section>
 <section id="results" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Results</h1>
-<section id="regression-1" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="regression-1"><span class="header-section-number">6.1</span> Regression</h2>
+<section id="baseline-results" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="baseline-results"><span class="header-section-number">6.1</span> Baseline results</h2>
 <div id="tbl-ols" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Exposure coefficient from the weighted OLS model, errors clustered by doctor (state clustering in <a href="#tbl-robust" class="quarto-xref">Table&nbsp;7</a>)
+Table&nbsp;4: Brand-maker payments and biosimilar share after launch, oncologists, 2020-2024
 </figcaption>
 <div aria-describedby="tbl-ols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 46%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Drug</th>
-<th><span class="math inline">\(\beta\)</span> (95% interval)</th>
-<th>Checks</th>
-<th>Reading</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">(1)</th>
+<th style="text-align: center;">(2)</th>
+<th style="text-align: center;">(3)</th>
+<th style="text-align: center;">(4)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Rituximab</td>
-<td>-0.0154 (-0.0277 to -0.0031)</td>
-<td>passed</td>
-<td>negative; interval excludes 0</td>
+<td style="text-align: left;"><em>Estimator</em></td>
+<td style="text-align: center;">OLS</td>
+<td style="text-align: center;">OLS</td>
+<td style="text-align: center;">OLS</td>
+<td style="text-align: center;">Logistic</td>
 </tr>
 <tr class="even">
-<td>Bevacizumab</td>
-<td>0.0000 (-0.0122 to 0.0122)</td>
-<td>failed G1 and G2</td>
-<td>no reliable direction</td>
+<td style="text-align: left;"><em>Errors clustered by</em></td>
+<td style="text-align: center;">Doctor</td>
+<td style="text-align: center;">State</td>
+<td style="text-align: center;">State</td>
+<td style="text-align: center;">Doctor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Panel A: Rituximab</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brand-maker payments, 2019 (log)</td>
+<td style="text-align: center;">-0.0154**</td>
+<td style="text-align: center;">-0.0154*</td>
+<td style="text-align: center;">-0.0118</td>
+<td style="text-align: center;">-0.1288**</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0063)</td>
+<td style="text-align: center;">(0.0083)</td>
+<td style="text-align: center;">(0.0073)</td>
+<td style="text-align: center;">(0.0533)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other-company payments, 2019 (log)</td>
+<td style="text-align: center;">-0.0005</td>
+<td style="text-align: center;">-0.0005</td>
+<td style="text-align: center;">-0.0015</td>
+<td style="text-align: center;">-0.0041</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0053)</td>
+<td style="text-align: center;">(0.0062)</td>
+<td style="text-align: center;">(0.0052)</td>
+<td style="text-align: center;">(0.0458)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biosimilar-maker payments, 2019 (log)</td>
+<td style="text-align: center;">0.0097</td>
+<td style="text-align: center;">0.0097</td>
+<td style="text-align: center;">0.0082</td>
+<td style="text-align: center;">0.0838</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0070)</td>
+<td style="text-align: center;">(0.0066)</td>
+<td style="text-align: center;">(0.0060)</td>
+<td style="text-align: center;">(0.0591)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R-squared</td>
+<td style="text-align: center;">0.509</td>
+<td style="text-align: center;">0.509</td>
+<td style="text-align: center;">0.592</td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Observations (doctor-years)</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Doctors / clusters</td>
+<td style="text-align: center;">646 / 646</td>
+<td style="text-align: center;">646 / 44</td>
+<td style="text-align: center;">646 / 44</td>
+<td style="text-align: center;">646 / 646</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean of outcome (unweighted)</td>
+<td style="text-align: center;">0.692</td>
+<td style="text-align: center;">0.692</td>
+<td style="text-align: center;">0.692</td>
+<td style="text-align: center;">0.692</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Panel B: Bevacizumab</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brand-maker payments, 2019 (log)</td>
+<td style="text-align: center;">0.0000</td>
+<td style="text-align: center;">0.0000</td>
+<td style="text-align: center;">0.0092</td>
+<td style="text-align: center;">0.0056</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0062)</td>
+<td style="text-align: center;">(0.0067)</td>
+<td style="text-align: center;">(0.0064)</td>
+<td style="text-align: center;">(0.0719)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other-company payments, 2019 (log)</td>
+<td style="text-align: center;">0.0063</td>
+<td style="text-align: center;">0.0063</td>
+<td style="text-align: center;">0.0002</td>
+<td style="text-align: center;">0.0694</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0062)</td>
+<td style="text-align: center;">(0.0056)</td>
+<td style="text-align: center;">(0.0057)</td>
+<td style="text-align: center;">(0.0728)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Biosimilar-maker payments, 2019 (log)</td>
+<td style="text-align: center;">-0.0003</td>
+<td style="text-align: center;">-0.0003</td>
+<td style="text-align: center;">-0.0066*</td>
+<td style="text-align: center;">-0.0052</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0066)</td>
+<td style="text-align: center;">(0.0039)</td>
+<td style="text-align: center;">(0.0035)</td>
+<td style="text-align: center;">(0.0844)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R-squared</td>
+<td style="text-align: center;">0.430</td>
+<td style="text-align: center;">0.430</td>
+<td style="text-align: center;">0.514</td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Observations (doctor-years)</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Doctors / clusters</td>
+<td style="text-align: center;">253 / 253</td>
+<td style="text-align: center;">253 / 31</td>
+<td style="text-align: center;">253 / 31</td>
+<td style="text-align: center;">253 / 253</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean of outcome (unweighted)</td>
+<td style="text-align: center;">0.831</td>
+<td style="text-align: center;">0.831</td>
+<td style="text-align: center;">0.831</td>
+<td style="text-align: center;">0.831</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Controls in all columns:</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Year and specialty-by-year effects</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2019 volume deciles</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">State indicators</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>For rituximab, each 2.7-fold increase in 2019 payments from the brand’s maker goes with a biosimilar share about 1.5 percentage points lower, averaged over 2020-2024 (about 1 point per doubling). The interval also excludes zero at the stricter 97.5% level we set in advance (-0.0295 to -0.0013), and the model passed G1 narrowly (4.6% of fitted values outside 0 to 1, against a 5% limit). The coefficient is a summary, not a per-dollar slope: the exposure correlates 0.90 to 0.92 with a simple paid-or-not indicator, and the top-paid group’s share lies between the unpaid and middle groups (<a href="#tbl-groups" class="quarto-xref">Table&nbsp;5</a>), so the estimate mostly reflects paid versus unpaid doctors.</p>
-<p>For bevacizumab, 23.8% of fitted values fall outside 0 to 1 and the two estimators disagree in sign, both near zero, so the model failed G1 and G2. Rituximab’s point estimate lies outside the bevacizumab interval, but because that model failed its checks and the difference between drugs was not tested, we do not conclude that the drugs differ.</p>
+<p><em>Notes:</em> Standard errors in parentheses, clustered at the level shown; *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1. The outcome is the doctor’s biosimilar share of the drug’s units in the year (0 to 1). Payments are <span class="math inline">\(\ln(1+\text{dollars})\)</span> paid to the doctor in 2019, before biosimilar launch; “brand maker” is Genentech, which pays for all its products. Columns 1-3 are linear regressions and column 4 a logistic regression for shares (coefficients in log-odds); all are weighted by the doctor’s 2019 units. Source: Medicare Part B by Provider and Service; Open Payments general payments.</p>
+<p><a href="#tbl-ols" class="quarto-xref">Table&nbsp;4</a> reports our main estimates. For rituximab, the coefficient in column 1 is negative and statistically different from zero: a one-standard-deviation increase in 2019 brand-maker payments (2.5 log points) is associated with a biosimilar share about 3.9 percentage points lower after launch, or 5.6% of the unweighted sample mean of 0.692 (5.8% of the mean weighted by 2019 units, 0.669). The logistic version in column 4 has the same sign and significance. Payments from other companies and from biosimilar makers show no association of their own.</p>
+<p>The estimate is less precise once errors are allowed to be correlated among doctors in the same state. Clustering by state (column 2) leaves the coefficient unchanged but raises its standard error by about a third, so it is significant only at the 10% level; adding state indicators (column 3) reduces the coefficient to -0.0118, which is no longer significant. For bevacizumab (Panel B), the payment coefficient is close to zero in every column. The bevacizumab linear model also fits poorly, with about a quarter of its predictions outside 0 to 1, so we do not read its coefficients beyond “no reliable association”. We did not test whether the two drugs differ.</p>
 </section>
-<section id="group-comparisons" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="group-comparisons"><span class="header-section-number">6.2</span> Group comparisons</h2>
+<section id="paid-and-unpaid-doctors" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="paid-and-unpaid-doctors"><span class="header-section-number">6.2</span> Paid and unpaid doctors</h2>
 <div id="tbl-groups" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -517,205 +704,184 @@ Table&nbsp;5: Biosimilar share by 2019 payment group, oncologists, pooled 2020-2
 </figcaption>
 <div aria-describedby="tbl-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Drug</th>
-<th>Group</th>
-<th>Doctors</th>
-<th>Mean biosimilar share</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Rituximab</td>
-<td>Unpaid</td>
-<td>310</td>
-<td>0.682</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Middle</td>
-<td>251</td>
-<td>0.588</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Top-paid</td>
-<td>85</td>
-<td>0.627</td>
-</tr>
-<tr class="even">
-<td>Bevacizumab</td>
-<td>Unpaid</td>
-<td>112</td>
-<td>0.776</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Middle</td>
-<td>102</td>
-<td>0.763</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Top-paid</td>
-<td>39</td>
-<td>0.809</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="tbl-tests" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Rank, permutation and mean tests
-</figcaption>
-<div aria-describedby="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 39%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Test</th>
-<th>Rituximab</th>
-<th>Bevacizumab</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Rituximab</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Bevacizumab</th>
+<th style="text-align: center;"></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Kruskal-Wallis, three groups</td>
-<td>p = 0.018</td>
-<td>p = 0.536</td>
+<td style="text-align: left;"><em>2019 payment group</em></td>
+<td style="text-align: center;">Doctors</td>
+<td style="text-align: center;">Mean share</td>
+<td style="text-align: center;">Doctors</td>
+<td style="text-align: center;">Mean share</td>
 </tr>
 <tr class="even">
-<td>Middle vs unpaid (Wilcoxon, Holm)</td>
-<td>p = 0.017</td>
-<td>not tested: rank test found no difference</td>
+<td style="text-align: left;">Unpaid ($0)</td>
+<td style="text-align: center;">310</td>
+<td style="text-align: center;">0.682</td>
+<td style="text-align: center;">112</td>
+<td style="text-align: center;">0.776</td>
 </tr>
 <tr class="odd">
-<td>Top vs unpaid (Wilcoxon, Holm)</td>
-<td>p = 0.271</td>
-<td>not tested: rank test found no difference</td>
+<td style="text-align: left;">Middle</td>
+<td style="text-align: center;">251</td>
+<td style="text-align: center;">0.588</td>
+<td style="text-align: center;">102</td>
+<td style="text-align: center;">0.763</td>
 </tr>
 <tr class="even">
-<td>Top vs unpaid, permutation (gap in mean share)</td>
-<td>-0.056, p = 0.245</td>
-<td>+0.033, p = 0.597</td>
+<td style="text-align: left;">Top-paid (top quarter of paid)</td>
+<td style="text-align: center;">85</td>
+<td style="text-align: center;">0.627</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">0.809</td>
 </tr>
 <tr class="odd">
-<td>Welch ANOVA (means, unequal variances)</td>
-<td>p = 0.020</td>
-<td>p = 0.780</td>
+<td style="text-align: left;">Kruskal-Wallis, three groups (p)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.018</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.536</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wilcoxon, middle vs unpaid (p)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.017</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wilcoxon, top-paid vs unpaid (p)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.271</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">–</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>In rituximab, unpaid doctors have the highest share and the groups differ: paid doctors’ mean share is 5.5 (top-paid) and 9.4 (middle) points below the unpaid. The clear pairwise difference is middle versus unpaid; the 85 top-paid doctors alone cannot be distinguished from the unpaid. The order (unpaid, then top, then middle) is not a dose-response. In bevacizumab, the three groups are similar.</p>
+<p><em>Notes:</em> One pooled biosimilar share per doctor over 2020-2024. Groups by 2019 Genentech payments: unpaid ($0), top-paid (top quarter of paid doctors: about $200 or more for rituximab, $241 for bevacizumab), middle (all other paid doctors). Pairwise Wilcoxon p-values are Holm-adjusted and were computed only where the Kruskal-Wallis test rejected.</p>
+<p><a href="#tbl-groups" class="quarto-xref">Table&nbsp;5</a> shows where the regression coefficient comes from. Among rituximab oncologists, unpaid doctors have the highest mean biosimilar share; middle-paid doctors are 9.4 points lower and top-paid doctors 5.5 points lower. The three groups differ (Kruskal-Wallis p = 0.018), and the clear pairwise difference is between middle-paid and unpaid doctors. Because the top-paid group lies between the other two, the pattern is a gap between paid and unpaid doctors rather than a dose-response, and the regression coefficient should be read as a summary of that gap. A comparison of means (ANOVA) and a permutation test give the same conclusions. Bevacizumab groups are similar.</p>
 </section>
 <section id="sec-robust" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="sec-robust"><span class="header-section-number">6.3</span> Robustness</h2>
 <div id="tbl-robust" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7: Robustness checks: rituximab oncologists unless marked multi-class (2,195 doctors across drug classes)
+Table&nbsp;6: Robustness of the main estimate to alternative weights and payment measures
 </figcaption>
 <div aria-describedby="tbl-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 46%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Check</th>
-<th>Estimate (95% interval)</th>
-<th>Holds?</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">(1)</th>
+<th style="text-align: center;">(2)</th>
+<th style="text-align: center;">(3)</th>
+<th style="text-align: center;">(4)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Errors clustered by state (44 states) instead of doctor</td>
-<td>-0.0154 (-0.0317 to 0.0010)</td>
-<td><strong>no</strong></td>
+<td style="text-align: left;"><em>Payments / weights</em></td>
+<td style="text-align: center;">No weights</td>
+<td style="text-align: center;">Prior year</td>
+<td style="text-align: center;">Attrition weights</td>
+<td style="text-align: center;">2017-19 average</td>
 </tr>
 <tr class="even">
-<td>State indicators added (doctor-clustered / state-clustered)</td>
-<td>-0.0118 (-0.0223 to -0.0014) / (-0.0261 to 0.0024)</td>
-<td>doctor: yes; state: <strong>no</strong></td>
+<td style="text-align: left;"><strong>Panel A: Rituximab</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr class="odd">
-<td>Unweighted OLS</td>
-<td>-0.0139 (-0.0251 to -0.0027)</td>
-<td>yes</td>
+<td style="text-align: left;">Brand-maker payments (log)</td>
+<td style="text-align: center;">-0.0139**</td>
+<td style="text-align: center;">-0.0124**</td>
+<td style="text-align: center;">-0.0134**</td>
+<td style="text-align: center;">0.0021</td>
 </tr>
 <tr class="even">
-<td>Each year’s prior-year payments instead of 2019</td>
-<td>-0.0124 (-0.0225 to -0.0023)</td>
-<td>yes</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0057)</td>
+<td style="text-align: center;">(0.0052)</td>
+<td style="text-align: center;">(0.0064)</td>
+<td style="text-align: center;">(0.0063)</td>
 </tr>
 <tr class="odd">
-<td>Reweighting for doctors who drop out of the data (inverse probability weights)</td>
-<td>-0.0134 (-0.0259 to -0.0009)</td>
-<td>yes</td>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
+<td style="text-align: center;">1,551</td>
 </tr>
 <tr class="even">
-<td>2017-2019 average payments</td>
-<td>+0.0021 (-0.0102 to 0.0145)</td>
-<td><strong>no</strong></td>
+<td style="text-align: left;"><strong>Panel B: Bevacizumab</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr class="odd">
-<td>Placebo: brand-maker minus unrelated-company payments (per SD)</td>
-<td>-0.019 (-0.051 to 0.014)</td>
-<td>cannot separate</td>
+<td style="text-align: left;">Brand-maker payments (log)</td>
+<td style="text-align: center;">-0.0004</td>
+<td style="text-align: center;">-0.0016</td>
+<td style="text-align: center;">-0.0012</td>
+<td style="text-align: center;">0.0121*</td>
 </tr>
 <tr class="even">
-<td>Placebo, hazard model: unrelated-company odds ratio (brand maker in same model: 0.879, 0.787 to 0.981)</td>
-<td>0.987 (0.913 to 1.067)</td>
-<td>placebo null</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.0052)</td>
+<td style="text-align: center;">(0.0075)</td>
+<td style="text-align: center;">(0.0049)</td>
+<td style="text-align: center;">(0.0067)</td>
 </tr>
 <tr class="odd">
-<td>Leads: 2016-2018 brand volume by 2019 payments</td>
-<td>all near 0; joint p = 0.99</td>
-<td>no pre-trend</td>
-</tr>
-<tr class="even">
-<td>Hidden factor 1x / 2x as strong as billing volume (linear-probability hazard)</td>
-<td>-0.0150 (-0.0273 to -0.0027) / -0.0100 (-0.0223 to 0.0023)</td>
-<td>1x yes, 2x no</td>
-</tr>
-<tr class="odd">
-<td>Hazard model, odds ratio per 2.7-fold payments (failed checks; exploratory)</td>
-<td>0.870 (97.5%: 0.767 to 0.987)</td>
-<td>same direction; interval includes 1 with state clustering</td>
-</tr>
-<tr class="even">
-<td><em>Multi-class</em>, within doctor: same doctor across classes whose brand makers paid different amounts (exploratory)</td>
-<td>-0.006 (-0.0118 to -0.0002)</td>
-<td>yes, smaller</td>
-</tr>
-<tr class="odd">
-<td><em>Multi-class</em>, Amgen role reversal: Amgen payments where it sells the biosimilar / the brand; difference (post hoc)</td>
-<td>-0.0121 (-0.0202 to -0.0040) / -0.0076 (-0.0156 to 0.0004); +0.0045 (-0.0049 to 0.0139)</td>
-<td>against brand-specific steering</td>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
+<td style="text-align: center;">639</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>The most serious threat is shared influences within a state or practice. Doctors in one practice buy and choose together, and no data set has a practice identifier, so we cluster by state, the nearest grouping available (a post hoc check, run after the slides were finalized). The point estimate is unchanged, but the interval widens to include zero, and with state indicators the estimate shrinks to -0.0118 and includes zero again under state clustering. The fractional logit behaves the same way, and the hazard model’s interval also includes 1 with state clustering. With 44 clusters these intervals are, if anything, slightly too narrow. The association survives changes to payment timing, weighting and attrition, but not a three-year average of payments; averaging should reduce noise, so its vanishing fits chance or 2019-specific targeting. Pre-launch brand volume shows no differential trend (bevacizumab p = 0.94). An omitted-variable bound <span class="citation" data-cites="Cinelli_2019">(<a href="#ref-Cinelli_2019" role="doc-biblioref">Cinelli and Hazlett 2019</a>)</span> gives a robustness value of 0.099: a hidden factor would need to explain about 10% of the remaining variation in both payments and switching to erase the estimate (bevacizumab: inconclusive).</p>
-<p>Evidence that the association is specific to the brand maker is mixed. Unrelated-company payments show no association of their own, but the brand-minus-placebo contrast cannot be separated from zero. The Amgen check points against it. Amgen sells the brand in two classes and a biosimilar in four; if payments steered doctors toward the payer’s own product, Amgen money should go with <em>more</em> biosimilar use where Amgen sells it. Instead it goes with less, though the brand-minus-biosimilar difference is inconclusive, only 596 doctors carry it, and in a thinner subsample of classes with similar uptake (291 identifying doctors) the pattern reverses: Amgen payments go with less biosimilar use where Amgen sells the brand (-0.0131, -0.0224 to -0.0038) but not where it sells the biosimilar (-0.0022, -0.0148 to 0.0104), with the difference again inconclusive. On balance this leans, weakly, toward doctors who take industry money in general, or whom companies target, rather than the brand maker’s money in particular.</p>
+<p><em>Notes:</em> Each column changes one feature of column 1 of <a href="#tbl-ols" class="quarto-xref">Table&nbsp;4</a> and keeps its controls; errors clustered by doctor; *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1. Column 1 drops the 2019-units weights. Column 2 replaces 2019 payments with each year’s prior-year payments. Column 3 reweights by the inverse probability that a doctor remains visible in the data. Column 4 uses average payments over 2017-2019.</p>
+<p><a href="#tbl-robust" class="quarto-xref">Table&nbsp;6</a> shows that the rituximab estimate is similar in size without weights (column 1), with each year’s prior-year payments (column 2) and after reweighting for doctors who drop out of the data (column 3). It disappears with a three-year average of payments (column 4), where the bevacizumab coefficient also turns positive and marginally significant, the only such case. Averaging should reduce noise in the exposure rather than remove a true association, so this result is consistent with chance or with targeting specific to 2019.</p>
+<p>We ran several further checks, reported in the technical report. Pre-launch brand use (2016-2018) shows no differing trend by 2019 payment level. Applied to a linear version of the time-to-switch model, a standard omitted-variable sensitivity analysis <span class="citation" data-cites="Cinelli_2019">(<a href="#ref-Cinelli_2019" role="doc-biblioref">Cinelli and Hazlett 2019</a>)</span> shows that a hidden factor as strong as billing volume would not erase the payment estimate, but one twice as strong would. Our originally planned time-to-switch model, which failed its pre-set checks, gives the same direction but is also not significant with state clustering. Comparing the same doctor across drug classes whose makers paid different amounts gives a smaller estimate in the same direction.</p>
 </section>
-<section id="the-october-2022-add-on-change" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="the-october-2022-add-on-change"><span class="header-section-number">6.4</span> The October 2022 add-on change</h2>
+<section id="is-it-the-brand-makers-money" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="is-it-the-brand-makers-money"><span class="header-section-number">6.4</span> Is it the brand maker’s money?</h2>
+<p>If payments steer doctors toward the payer’s own product, the association should be specific to the brand maker. The evidence is mixed. Payments from other companies show no association of their own (<a href="#tbl-ols" class="quarto-xref">Table&nbsp;4</a>), but in a direct comparison the brand maker’s coefficient cannot be statistically distinguished from theirs. Amgen offers a natural test: it sells the brand in two drug classes and a biosimilar in four, so Amgen money should go with <em>more</em> biosimilar use where Amgen sells the biosimilar. Instead it goes with less, though the difference between the two roles is not significant and reverses in a narrower subsample. On balance this leans, weakly, toward doctors who take industry money in general, or whom companies target, rather than the brand maker’s money in particular.</p>
+</section>
+<section id="the-october-2022-add-on-change" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="the-october-2022-add-on-change"><span class="header-section-number">6.5</span> The October 2022 add-on change</h2>
 <p>The change from a 6% to an 8% add-on for qualifying biosimilars could only be described. With annual Part B data, it cannot be separated from the uptake trend already under way, and a product-level comparison failed its feasibility check (only two non-qualifying products, both in one class).</p>
 </section>
 </section>
@@ -724,10 +890,10 @@ Table&nbsp;7: Robustness checks: rituximab oncologists unless marked multi-class
 <ol type="1">
 <li><strong>Targeting versus influence.</strong> Companies may pay doctors who already favor their brand. Measuring payments in 2019 rules out reverse causation from realized biosimilar choices, but not selection on earlier preferences or targeting in anticipation of the 2020 launch; the null result with the 2017-2019 average is consistent with chance or 2019-specific targeting.</li>
 <li><strong>Payments are company-wide.</strong> Only 2% of Genentech’s 2019 payments to these oncologists named Rituxan and 5% named Avastin; 43% named Tecentriq, a lung-cancer drug. The exposure partly reflects which cancers a doctor treats and how much of Genentech’s portfolio they use.</li>
-<li><strong>Unobserved contracts and practices.</strong> Rebates, bundled contracts and group purchasing are unobserved (<a href="#sec-incentives" class="quarto-xref">Section&nbsp;2</a>), no data set identifies a doctor’s practice, and we do not know which practices joined the Oncology Care Model (2016 to mid-2022), which rewarded lower-cost drugs. Doctors who choose together make the evidence weaker than doctor-level counts suggest, which is why the result does not survive state clustering.</li>
+<li><strong>Unobserved contracts and practices.</strong> Rebates, bundled contracts and group purchasing are unobserved (<a href="#sec-incentives" class="quarto-xref">Section&nbsp;2</a>), no data set identifies a doctor’s practice, and we do not know which practices joined the Oncology Care Model (2016 to mid-2022), which rewarded lower-cost drugs. Doctors who choose together make the evidence weaker than doctor-level counts suggest, which is consistent with the result not surviving state clustering.</li>
 <li><strong>Missing patients and doctors.</strong> Part B suppresses small cells (under 11 patients) and excludes hospital claims and Medicare Advantage, so results describe office-based traditional Medicare billing only; biosimilar uptake differs between Medicare Advantage and traditional Medicare <span class="citation" data-cites="Kozlowski_2023">(<a href="#ref-Kozlowski_2023" role="doc-biblioref">Kozlowski et al. 2023</a>)</span>.</li>
-<li><strong>Specification sensitivity and multiple testing.</strong> The planned hazard model failed its checks. With about 150 specifications run (including the 12 state-clustering checks), all reported in the technical report or the result files (this report shows a subset), no single result should be read as confirmatory; the p-values are not adjusted across drugs (the rituximab Kruskal-Wallis p = 0.018 would still pass a two-drug Bonferroni level of 0.025).</li>
-<li><strong>Limited pre-period test.</strong> Biosimilar share is zero for every doctor before 2020, so pre-launch trends in share cannot be tested. Brand volume shows no differential pre-trend (rituximab p = 0.99, able to detect about 0.02 log points per 2.7-fold payments), but volume is not share, and the reference year, 2019, is also the exposure year, so anything moving both within 2019 is untested.</li>
+<li><strong>Many specifications.</strong> The planned time-to-switch model failed its checks, and we ran about 150 model variations in total (all in the result files; this report shows a subset). No single result should be read as confirmatory. The rituximab Kruskal-Wallis p = 0.018 would still pass a correction for testing two drugs (0.025).</li>
+<li><strong>Limited pre-launch test.</strong> Biosimilar share is zero for every doctor before 2020, so pre-launch trends in share cannot be tested. Brand volume shows no differing trend by payment level, but volume is not share, and 2019 is both the payment year and the reference year, so anything moving both within 2019 is untested.</li>
 </ol>
 <p>These limits are the reason every result is stated as an association. The omitted-variable bound <span class="citation" data-cites="Cinelli_2019 Oster_2017">(<a href="#ref-Cinelli_2019" role="doc-biblioref">Cinelli and Hazlett 2019</a>; see also <a href="#ref-Oster_2017" role="doc-biblioref">Oster 2017</a>)</span> says how strong a hidden factor would need to be, not whether one exists.</p>
 </section>

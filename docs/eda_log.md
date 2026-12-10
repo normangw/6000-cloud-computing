@@ -737,3 +737,31 @@ Why: class-code pulls (100k rows) cannot show file-wide quality (vaccine/organiz
 
 ## 2026-12-10 Heteroskedasticity check by payment (owner question; diagnostic only, no file written to outputs/)
 - Rscript <scratchpad>/code/hetero_check.R <scratch extract>: residuals of the main weighted OLS (rituximab 1,551, bevacizumab 639 oncology doctor-years). Residual SD by 2019 payment group, unpaid/middle/top: rituximab 0.281/0.340/0.321, Brown-Forsythe (Levene, median-centred, base R; car not installed) F = 5.13 (2, 1548), p = 0.006; bevacizumab 0.269/0.284/0.266, F = 0.34, p = 0.713. corr(|resid|, E) 0.108 / 0.032; corr(|resid|, fitted x (1 - fitted)) 0.410 / 0.755. Doctor-years are not independent, so the Levene p is approximate (likely too small). Reported SEs are cluster-robust HC1, which allow unequal variance; no change to any result.
+
+## 2026-12-10 Commit and push (owner: "finalize the model and update our github")
+- Model left as reported (weighted OLS, doctor-clustered main; state-clustered sensitivity). report/.gitignore: removed /_manuscript/ so the rendered HTML + PDF are committed.
+- Pre-commit checks: staged files listed with sizes (largest report/_manuscript/site_libs bootstrap css 423 KB; none over 25 MB); secret-pattern grep on staged diff: 0 hits; outputs/tables/*.csv: no NPI-like values, identifier-looking headers are aggregate counts only (distinct_npis etc.); no doctor names in staged diff.
+- Commit 1be1599 on milestone-1-eda, pushed with the deploy key (d7b373e..1be1599). Not committed: jars/, outputs/tables/*contextual_examples*.txt, this log entry.
+
+## 2026-12-10 Report plain-language pass (owner request)
+- Owner: rename models in plain terms, keep only well-known tests, mention test variants without listing coefficients, fewer assumption tests.
+- report/index.qmd edited (pre-edit copy in session scratchpad): "hazard model" -> "time-to-switch model"; "fractional logit" -> "logistic regression check"; G1/G2 labels replaced by "passed checks? yes/no"; Shapiro-Wilk, fitted-value percentages, 97.5% interval, leads joint p, robustness value removed from text; tests table cut to Kruskal-Wallis and Wilcoxon (ANOVA and permutation mentioned in one sentence); robustness table reduced to check + holds? (no coefficients); state-clustered interval kept once in text and abstract; Amgen paragraph without coefficients; Limitations 5-6 reworded. No numbers changed, no new runs.
+- Rendered with Positron quarto: _manuscript/index.html and index.pdf created, no warnings.
+
+## 2026-12-10 Results rewritten in journal-paper format (owner request; model: Riaño et al., mexico.pdf)
+- Reference paper downloaded to the session scratchpad (the first link, scioteca.caf.com, returned a bot-protection page and was not used); text read with pypdf in a scratch venv.
+- New script scripts/57_paper_table_main.R: refits the 4 main columns already estimated (OLS doctor-clustered; OLS state-clustered; OLS + state indicators, state-clustered; fractional logit) and adds control coefficients, weighted R2, N, clusters, outcome mean. Gate (reproduce stored main OLS E to 1e-8) passed for both drugs.
+  Command: Rscript scripts/57_paper_table_main.R <scratch extract> outputs/tables -> outputs/tables/results_15_paper_table_main_20261210.csv (24 rows, aggregate only).
+  Rituximab: E -0.0154 (0.0063) p=0.015 / state-clustered SE 0.0083 p=0.064 / +state FE -0.0118 (0.0073) p=0.106 / logit -0.1288 (0.0533) p=0.016; R2 0.509/0.509/0.592; mean share 0.692; SD of E 2.51.
+  Bevacizumab: all E near 0; R2 0.430/0.430/0.514; mean 0.831.
+- report/index.qmd Results now: Table (main regression, panels by drug, SE in parentheses, stars, R2/N/clusters/mean, Yes/No control rows, notes); table of payment groups with Kruskal-Wallis and Wilcoxon p in bottom rows; robustness table (unweighted, prior-year, IPW, 3-yr average; coefficients and SEs from results_02); prose for remaining checks; "Is it the brand maker's money?" subsection. Stars from normal p-values of stored est/se.
+- Rendered (HTML + PDF), no warnings; PDF table text checked with pypdf.
+- 2026-12-10 PDF styling: report/_quarto.yml typst block gained mainfont "New Computer Modern" (bundled with Typst), fontsize 11pt, and an include-in-header with booktabs-style tables (top/bottom 1pt rules, 9.5pt table text, captions on top). Group table label column narrowed. Rendered; PDF 15 pages, fonts NewCM10 + NewCMMath; pages 8-9 exported to PNG (scratchpad) and checked by eye.
+- 2026-12-10 17:42 The -M keep-typ render (used only to export page PNGs) left _manuscript without index.pdf; clean full quarto render restored both index.html and index.pdf (PDF link present in HTML). Stray report/site_libs/ no longer present after the clean render.
+
+## 2026-12-10 Final review fixes (owner: "fix")
+- Hidden-factor sensitivity now attributed to the linear time-to-switch model (scripts/49:64; 946 doctor-years), in abstract and robustness text.
+- Main table "Mean of outcome (unweighted)"; text adds 5.8% of weighted mean 0.669 (0.0387/0.669).
+- Limitation 3: "which is why" -> "which is consistent with".
+- Abstract: adds "3.9 points per standard deviation"; Amgen parenthetical dropped (258 words).
+- Checked: stars unchanged with t(G-1) p-values (0.070, 0.113, 0.069). Rendered HTML + PDF, no warnings.
